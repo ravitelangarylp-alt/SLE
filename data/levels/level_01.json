@@ -1,0 +1,73 @@
+{
+  "id": "level_01",
+  "title": "परिचयः",
+  "steps": [
+    {
+      "id": "s1",
+      "type": "intro",
+      "speaker": "rama",
+      "text": "अहं रामः।",
+      "audio": "अहं रामः"
+    },
+    {
+      "id": "s2",
+      "type": "choice",
+      "speaker": "rama",
+      "text": "अहं रामः। त्वं कः?",
+      "highlight": "कः",
+      "highlightGender": "m",
+      "options": [
+        { "id": "o1", "text": "अहं देवः।", "correct": true, "gender": "m" },
+        { "id": "o2", "text": "अहं सीता।", "correct": false, "gender": "f" }
+      ],
+      "audio": "त्वं कः"
+    },
+    {
+      "id": "s3",
+      "type": "choice",
+      "speaker": "rama",
+      "text": "अहं रामः। त्वं का?",
+      "highlight": "का",
+      "highlightGender": "f",
+      "options": [
+        { "id": "o3", "text": "अहं सीता।", "correct": true, "gender": "f" },
+        { "id": "o4", "text": "अहं देवः।", "correct": false, "gender": "m" }
+      ],
+      "audio": "त्वं का"
+    },
+    {
+      "id": "s4",
+      "type": "chat-fill",
+      "speaker": "sita",
+      "text": "अहं सीता। त्वं ___?",
+      "blank": "कः",
+      "chips": [
+        { "id": "c1", "text": "कः", "gender": "m" },
+        { "id": "c2", "text": "का", "gender": "f" }
+      ],
+      "audio": "त्वं का"
+    },
+    {
+      "id": "s5",
+      "type": "audio-tap",
+      "prompt": "त्वं का?",
+      "audio": "त्वं का",
+      "choices": [
+        { "id": "deva", "correct": false },
+        { "id": "sita", "correct": true }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "sentence-builder",
+      "target": "अहं रामः। त्वं कः?",
+      "chips": [
+        { "id": "x1", "text": "अहम्" },
+        { "id": "x2", "text": "रामः" },
+        { "id": "x3", "text": "त्वम्" },
+        { "id": "x4", "text": "कः" }
+      ],
+      "audio": "अहं रामः त्वं कः"
+    }
+  ]
+}

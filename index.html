@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः — गृहम्</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #EFECE6;
+      --bg-app: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5C0000;
+      --gold: #D4AF37;
+      --gold-soft: #FEF9E7;
+      --text-main: #1C1917;
+      --text-muted: #78716C;
+      --neut-border: #D6D3D1;
+      --neut-shadow: #A8A29E;
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background-color: var(--bg-outer);
+      font-family: var(--font-ui);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative;
+      width: 100%; max-width: 430px;
+      height: 100dvh; max-height: 880px;
+      background-color: var(--bg-app);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16), 0 0 0 1px rgba(28, 25, 23, 0.06);
+    }
+
+    @media (max-width: 480px) {
+      body { background-color: var(--bg-app); }
+      .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; box-shadow: none; }
+    }
+
+    .sa { font-family: var(--font-sa); line-height: 1.35; }
+    .iast { font-size: 0.84rem; color: var(--text-muted); font-weight: 500; display: block; }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: calc(14px + env(safe-area-inset-top)) 18px 12px;
+      background: var(--bg-app);
+      border-bottom: 2px solid #EFECE6;
+      flex-shrink: 0;
+    }
+
+    .brand { font-size: 1.25rem; color: var(--maroon); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+
+    .stats { display: flex; gap: 8px; }
+
+    .stat-pill {
+      display: flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px;
+      font-weight: 700; font-size: 0.88rem;
+      border: 2px solid #E7E5E4;
+    }
+    .stat-pill.streak { color: #C2410C; border-color: #FED7AA; background: #FFF7ED; }
+    .stat-pill.xp { color: #A16207; border-color: #FDE68A; background: var(--gold-soft); }
+
+    /* Main Scroll Area */
+    .home-body {
+      flex: 1; overflow-y: auto;
+      padding: 18px 20px 28px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .unit-banner {
+      background: linear-gradient(135deg, var(--maroon) 0%, #991B1B 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 6px 0 var(--maroon-dark);
+    }
+
+    .unit-tag { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; font-weight: 700; }
+    .unit-banner h1 { margin: 6px 0 2px; font-size: 1.85rem; font-weight: 400; }
+    .unit-banner .iast { color: #FDE68A; }
+
+    .level-card {
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 2.5px solid var(--neut-border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 5px 0 var(--neut-shadow);
+      transition: transform 0.09s ease, box-shadow 0.09s ease;
+      color: inherit;
+    }
+
+    .level-card:active:not(.locked) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--neut-shadow);
+    }
+
+    .level-card.done {
+      border-color: #16A34A;
+      box-shadow: 0 5px 0 #15803D;
+      background: #F0FDF4;
+    }
+
+    .level-card.locked {
+      opacity: 0.55;
+      pointer-events: none;
+      filter: grayscale(0.4);
+    }
+
+    .level-left { display: flex; align-items: center; gap: 14px; }
+
+    .level-icon {
+      width: 52px; height: 52px; border-radius: 16px;
+      background: var(--gold-soft); border: 2px solid #FDE68A;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0;
+    }
+
+    .level-title { font-size: 1.35rem; color: var(--text-main); }
+
+    .go-badge {
+      background: var(--maroon); color: #FFFFFF;
+      padding: 8px 14px; border-radius: 12px;
+      font-size: 1rem;
+      box-shadow: 0 3px 0 var(--maroon-dark);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand sa">ॐ स्वयं-शिक्षकः</div>
+      <div class="stats">
+        <div class="stat-pill streak">🔥 <span id="streakVal">1</span></div>
+        <div class="stat-pill xp">⭐ <span id="xpVal">0</span></div>
+      </div>
+    </header>
+
+    <section class="home-body">
+      <div class="unit-banner">
+        <div class="unit-tag">विभागः १ • UNIT 1</div>
+        <h1 class="sa">परिचयः</h1>
+        <span class="iast" id="welcomeSub">paricayaḥ</span>
+      </div>
+
+      <!-- LEVEL 1 -->
+      <a href="level1.html" class="level-card" id="cardL1">
+        <div class="level-left">
+          <div class="level-icon" id="iconL1">👋</div>
+          <div>
+            <div class="level-title sa">स्तरः १ — परिचयः</div>
+            <span class="iast">ahaṃ • tvaṃ • kaḥ • kā</span>
+          </div>
+        </div>
+        <span class="go-badge sa" id="btnL1">आरभत</span>
+      </a>
+
+      <!-- LEVEL 2 -->
+      <a href="level2.html" class="level-card" id="cardL2">
+        <div class="level-left">
+          <div class="level-icon" id="iconL2">✨</div>
+          <div>
+            <div class="level-title sa">स्तरः २ — अस्ति-असि-अस्मि</div>
+            <span class="iast">asti • asi • asmi</span>
+          </div>
+        </div>
+        <span class="go-badge sa" id="btnL2">आरभत</span>
+      </a>
+
+      <!-- LEVEL 3 -->
+      <a href="level3.html" class="level-card" id="cardL3">
+        <div class="level-left">
+          <div class="level-icon" id="iconL3">🌿</div>
+          <div>
+            <div class="level-title sa">स्तरः ३ — सः सा तत्</div>
+            <span class="iast">saḥ • sā • tat</span>
+          </div>
+        </div>
+        <span class="go-badge sa" id="btnL3">आरभत</span>
+      </a>
+
+      <!-- LEVEL 4 -->
+      <a href="level4.html" class="level-card" id="cardL4">
+        <div class="level-left">
+          <div class="level-icon" id="iconL4">📍</div>
+          <div>
+            <div class="level-title sa">स्तरः ४ — एषः एषा एतत्</div>
+            <span class="iast">eṣaḥ • eṣā • etat</span>
+          </div>
+        </div>
+        <span class="go-badge sa" id="btnL4">आरभत</span>
+      </a>
+
+      <!-- LEVEL 5 -->
+      <a href="level5.html" class="level-card" id="cardL5">
+        <div class="level-left">
+          <div class="level-icon" id="iconL5">🐘</div>
+          <div>
+            <div class="level-title sa">स्तरः ५ — अयम् इयम् इदम्</div>
+            <span class="iast">ayam • iyam • idam</span>
+          </div>
+        </div>
+        <span class="go-badge sa" id="btnL5">आरभत</span>
+      </a>
+
+      <!-- LEVEL 6 -->
+      <a href="level6.html" class="level-card" id="cardL6">
+        <div class="level-left">
+          <div class="level-icon" id="iconL6">💬</div>
+          <div>
+            <div class="level-title sa">स्तरः ६ — कः का किम्</div>
+            <span class="iast">kaḥ • kā • kim</span>
+          </div>
+        </div>
+        <span class="go-badge sa" id="btnL6">आरभत</span>
+      </a>
+
+      <!-- LEVEL 7 -->
+      <a href="level7.html" class="level-card" id="cardL7">
+        <div class="level-left">
+          <div class="level-icon" id="iconL7">🏕️</div>
+          <div>
+            <div class="level-title sa">स्तरः ७ — वन-प्रवासः</div>
+            <span class="iast">story • greetings • unit 1 exam</span>
+          </div>
+        </div>
+        <span class="go-badge sa" id="btnL7">आरभत</span>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const STORE_KEY = 'sss_v2_state';
+    function getState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], name: '' };
+      } catch {
+        return { xp: 0, streak: 1, completed: [], name: '' };
+      }
+    }
+
+    window.addEventListener('load', () => {
+      const st = getState();
+      document.getElementById('xpVal').textContent = st.xp || 0;
+      document.getElementById('streakVal').textContent = st.streak || 1;
+      if (st.name) {
+        document.getElementById('welcomeSub').textContent = `paricayaḥ • स्वागतम्, ${st.name}`;
+      }
+      if (st.completed && st.completed.includes(1)) {
+        document.getElementById('cardL1').classList.add('done');
+        document.getElementById('iconL1').textContent = '🏆';
+        document.getElementById('btnL1').textContent = 'पुनः';
+      }
+      if (st.completed && st.completed.includes(2)) {
+        document.getElementById('cardL2').classList.add('done');
+        document.getElementById('iconL2').textContent = '🏆';
+        document.getElementById('btnL2').textContent = 'पुनः';
+      }
+      if (st.completed && st.completed.includes(3)) {
+        document.getElementById('cardL3').classList.add('done');
+        document.getElementById('iconL3').textContent = '🏆';
+        document.getElementById('btnL3').textContent = 'पुनः';
+      }
+    });
+  </script>
+</body>
+</html>

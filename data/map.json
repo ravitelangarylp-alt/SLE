@@ -1,0 +1,12 @@
+{
+  "units": [
+    {
+      "id": "unit_1",
+      "title": "परिचयः",
+      "levels": [
+        { "id": "level_01", "title": "परिचयः", "unlocked": true },
+        { "id": "level_02", "title": "अगमनम्", "unlocked": false, "comingSoon": true }
+      ]
+    }
+  ]
+}

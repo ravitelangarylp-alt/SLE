@@ -1,0 +1,25 @@
+:root {
+  --bg-cream: #FDFBF7;
+  --ink: #1F1A18;
+  --muted: #6B635C;
+  --line: #E7E5E4;
+
+  --masc-border: #0284C7;
+  --masc-bg: #E0F2FE;
+  --masc-ink: #0C4A6E;
+
+  --fem-border: #9F1239;
+  --fem-bg: #FFE4E6;
+  --fem-ink: #7F1D1D;
+
+  --neut-border: #15803D;
+  --neut-bg: #DCFCE7;
+  --neut-ink: #14532D;
+
+  --radius: 14px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", "Mangal", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg-cream); color: var(--ink); font-family: var(--font); line-height: 1.5; font-size: 16px; }

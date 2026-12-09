@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः — स्तरः ७: वन-प्रवासः</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-outer: #EAE5DC;
+      --bg-app: #FDFBF7;
+      --maroon: #800000;
+      --maroon-dark: #5C0000;
+      --gold: #D4AF37;
+      --gold-soft: #FEF9E7;
+      --text-main: #1C1917;
+      --text-muted: #78716C;
+
+      /* Strict 3-Gender Palette */
+      --masc-border: #0284C7;
+      --masc-bg: #E0F2FE;
+      --masc-shadow: #0369A1;
+      --masc-text: #0369A1;
+
+      --fem-border: #9F1239;
+      --fem-bg: #FFE4E6;
+      --fem-shadow: #881337;
+      --fem-text: #9F1239;
+
+      --neut-border: #15803D;
+      --neut-bg: #DCFCE7;
+      --neut-shadow: #166534;
+      --neut-text: #166534;
+
+      --verb-border: #D97706;
+      --verb-bg: #FEF3C7;
+      --verb-shadow: #B45309;
+      --verb-text: #92400E;
+
+      --ui-border: #D6D3D1;
+      --ui-shadow: #A8A29E;
+      --ui-text: #44403C;
+
+      --success-bg: #DCFCE7;
+      --success-border: #16A34A;
+      --success-shadow: #15803D;
+      --success-text: #14532D;
+
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, -apple-system, sans-serif;
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: radial-gradient(circle at top, #F5F0E6 0%, var(--bg-outer) 100%);
+      font-family: var(--font-ui);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative;
+      width: 100%; max-width: 430px;
+      height: 100dvh; max-height: 880px;
+      background: var(--bg-app);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      border-radius: 34px;
+      box-shadow: 0 28px 70px rgba(28, 25, 23, 0.18), 0 0 0 1px rgba(28, 25, 23, 0.06);
+      transition: background 0.7s ease;
+    }
+
+    /* Dynamic Story Moods */
+    .app-shell.mood-morning { background: linear-gradient(180deg, #FEF3C7 0%, #FFFBEB 45%, #FDFBF7 100%); }
+    .app-shell.mood-forest  { background: linear-gradient(180deg, #DCFCE7 0%, #F0FDF4 45%, #FDFBF7 100%); }
+    .app-shell.mood-sunset  { background: linear-gradient(180deg, #FFEDD5 0%, #FFF7ED 45%, #FDFBF7 100%); }
+    .app-shell.mood-night   { background: linear-gradient(180deg, #1E1B4B 0%, #312E81 55%, #0F172A 100%); color: #F8FAFC; }
+
+    .app-shell.mood-night .top-bar { background: rgba(30, 27, 75, 0.85); border-bottom-color: rgba(255,255,255,0.12); }
+    .app-shell.mood-night .journey-bar { background: rgba(15, 23, 42, 0.55); border-bottom-color: rgba(255,255,255,0.1); }
+    .app-shell.mood-night .bottom-bar { background: rgba(15, 23, 42, 0.92); border-top-color: rgba(255,255,255,0.1); }
+
+    @media (max-width: 480px) {
+      body { background: var(--bg-app); }
+      .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; box-shadow: none; }
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+      background: rgba(253, 251, 247, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(214, 211, 209, 0.45);
+      z-index: 10; flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 12px;
+      border: 2px solid var(--ui-border); background: #FFFFFF;
+      color: var(--ui-text); font-size: 1.1rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 3px 0 var(--ui-shadow); flex-shrink: 0;
+    }
+    .icon-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ui-shadow); }
+
+    .story-title {
+      font-family: var(--font-sa); font-size: 1.18rem; font-weight: 700;
+      color: var(--maroon); letter-spacing: 0.01em;
+    }
+    .app-shell.mood-night .story-title { color: #FDE68A; }
+
+    .stat-pill {
+      display: flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: var(--radius-pill);
+      font-weight: 700; font-size: 0.85rem;
+      border: 2px solid #FDE68A; background: var(--gold-soft); color: #A16207;
+      transition: transform 0.3s var(--spring);
+    }
+    .stat-pill.pop { transform: scale(1.22); }
+
+    /* Live Journey Map Tracker */
+    .journey-bar {
+      padding: 10px 18px 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border-bottom: 1px solid rgba(214, 211, 209, 0.4);
+      flex-shrink: 0;
+    }
+    .journey-track {
+      position: relative;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 30px;
+    }
+    .journey-line {
+      position: absolute; left: 12px; right: 12px; top: 50%;
+      height: 4px; background: #E7E5E4; border-radius: 4px;
+      transform: translateY(-50%); z-index: 1;
+    }
+    .journey-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--maroon), #D97706, var(--gold));
+      border-radius: 4px;
+      transition: width 0.6s var(--spring);
+    }
+    .j-node {
+      position: relative; z-index: 2;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #FFFFFF; border: 2px solid #D6D3D1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      transition: transform 0.3s var(--spring), border-color 0.3s;
+    }
+    .j-node.reached { border-color: var(--gold); background: var(--gold-soft); }
+    .j-walker {
+      position: absolute; top: -6px; left: 0%;
+      transform: translateX(-50%);
+      font-size: 1.15rem; z-index: 4;
+      transition: left 0.6s var(--spring);
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+    }
+
+    /* Main Storybook Stage */
+    .stage-container {
+      flex: 1; overflow-y: auto; padding: 12px 18px 16px;
+      display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
+      gap: 12px; position: relative;
+    }
+    .stage-enter { animation: springEnter 0.45s var(--spring) forwards; }
+    @keyframes springEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .sa-text { font-family: var(--font-sa); line-height: 1.45; }
+    .iast-text { font-family: var(--font-ui); font-size: 0.82rem; font-weight: 500; color: var(--text-muted); }
+
+    /* Panoramic Storybook Frame */
+    .pano-frame {
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 12px 28px rgba(28, 25, 23, 0.14);
+      position: relative;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .pano-frame svg { display: block; width: 100%; height: auto; }
+    .pano-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--maroon);
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Comic Speech Bubbles */
+    .dialogue-stack {
+      width: 100%; display: flex; flex-direction: column; gap: 8px;
+    }
+    .speech-card {
+      width: 100%;
+      background: #FFFFFF; color: var(--text-main);
+      border: 2px solid #E7E5E4;
+      border-radius: 20px; padding: 11px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.06);
+      cursor: pointer;
+    }
+    .speech-card.rama { border-left: 5px solid var(--masc-border); }
+    .speech-card.sita { border-left: 5px solid var(--fem-border); }
+    .speech-card.reply {
+      background: var(--success-bg); border-color: var(--success-border);
+      color: var(--success-text);
+      animation: springEnter 0.4s var(--spring);
+    }
+    .speaker-name {
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 2px;
+    }
+    .speaker-name.rama { color: var(--masc-text); }
+    .speaker-name.sita { color: var(--fem-text); }
+
+    .hl-slot {
+      display: inline-block; min-width: 54px; text-align: center;
+      padding: 0 8px; border-radius: 8px;
+      background: var(--gold-soft); border-bottom: 2.5px dashed var(--maroon);
+      color: var(--maroon); transition: all 0.25s;
+    }
+    .hl-slot.filled {
+      background: var(--success-bg); border-bottom: 2.5px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .speaker-badge {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold-soft); border: 2px solid #FDE68A; color: var(--maroon);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+
+    /* Action Choices */
+    .choices-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    .choices-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+
+    .choice-btn {
+      padding: 13px 8px; border-radius: var(--radius-md); border: 2.5px solid;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; transition: transform 0.14s var(--spring), opacity 0.2s;
+      text-align: center;
+    }
+    .choice-btn:active:not(:disabled) { transform: translateY(4px); }
+    .choice-btn:disabled { opacity: 0.45; cursor: default; }
+    .choice-btn.warm { background: #FFFFFF; border-color: var(--verb-border); color: var(--text-main); box-shadow: 0 4px 0 var(--verb-shadow); }
+    .choice-btn.masc { background: var(--masc-bg); border-color: var(--masc-border); color: var(--masc-text); box-shadow: 0 4px 0 var(--masc-shadow); }
+    .choice-btn.fem  { background: var(--fem-bg);  border-color: var(--fem-border);  color: var(--fem-text);  box-shadow: 0 4px 0 var(--fem-shadow); }
+    .choice-btn.neut { background: var(--neut-bg); border-color: var(--neut-border); color: var(--neut-text); box-shadow: 0 4px 0 var(--neut-shadow); }
+    .choice-btn.correct-picked {
+      background: var(--success-bg); border-color: var(--success-border);
+      color: var(--success-text); box-shadow: 0 4px 0 var(--success-shadow); opacity: 1 !important;
+    }
+
+    /* Builder Tray (Scene 9) */
+    .sentence-tray {
+      width: 100%; min-height: 58px; padding: 8px 10px;
+      border-radius: var(--radius-md); background: #FFFFFF;
+      border: 2.5px dashed #D6D3D1;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+    }
+    .sentence-tray.has-items { border-style: solid; background: #FAF8F5; }
+    .chips-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+    .word-chip {
+      display: inline-flex; flex-direction: column; align-items: center;
+      padding: 8px 14px; border-radius: 14px; border: 2px solid;
+      cursor: pointer; transition: transform 0.12s var(--spring), opacity 0.2s;
+    }
+    .word-chip.masc { background: var(--masc-bg); border-color: var(--masc-border); color: var(--masc-text); box-shadow: 0 3px 0 var(--masc-shadow); }
+    .word-chip.fem  { background: var(--fem-bg);  border-color: var(--fem-border);  color: var(--fem-text);  box-shadow: 0 3px 0 var(--fem-shadow); }
+    .word-chip.neut { background: var(--neut-bg); border-color: var(--neut-border); color: var(--neut-text); box-shadow: 0 3px 0 var(--neut-shadow); }
+    .word-chip.verb { background: var(--verb-bg); border-color: var(--verb-border); color: var(--verb-text); box-shadow: 0 3px 0 var(--verb-shadow); }
+    .word-chip.used { opacity: 0.25; pointer-events: none; box-shadow: none; }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+      background: rgba(253, 251, 247, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid #EFECE6; flex-shrink: 0; z-index: 15;
+    }
+    .primary-btn {
+      width: 100%; padding: 13px 20px; border-radius: var(--radius-md); border: none;
+      background: linear-gradient(180deg, #991B1B 0%, var(--maroon) 100%);
+      color: #FFFFFF; font-family: var(--font-sa);
+      font-size: 1.4rem; cursor: pointer;
+      box-shadow: 0 5px 0 var(--maroon-dark), 0 8px 18px rgba(128, 0, 0, 0.22);
+      transition: transform 0.12s var(--spring);
+    }
+    .primary-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--maroon-dark); }
+    .primary-btn:disabled { background: #D6D3D1; color: #78716C; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
+    .primary-btn.ready-next { background: linear-gradient(180deg, #16A34A 0%, #15803D 100%); box-shadow: 0 5px 0 #14532D; }
+
+    .secondary-btn {
+      width: 100%; padding: 12px 18px; border-radius: var(--radius-md);
+      border: 2.5px solid var(--ui-border); background: #FFFFFF; color: var(--text-main);
+      font-family: var(--font-sa); font-size: 1.2rem; cursor: pointer;
+      box-shadow: 0 4px 0 var(--ui-shadow);
+    }
+
+    .shake { animation: shakeAnim 0.4s both; }
+    @keyframes shakeAnim {
+      15%, 85% { transform: translateX(-4px); } 30%, 70% { transform: translateX(6px); } 50% { transform: translateX(-6px); }
+    }
+
+    /* Victory & Confetti */
+    .confetti-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
+    .victory-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; width: 100%; margin: auto 0; }
+    .victory-title { font-family: var(--font-sa); font-size: 2rem; color: var(--maroon); margin: 0; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+    .stat-box { background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: var(--radius-md); padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-main); }
+    .stat-box.xp-box { border-color: #FDE68A; background: var(--gold-soft); }
+    .stat-box.streak-box { border-color: #FED7AA; background: #FFF7ED; }
+    .stat-box.acc-box { border-color: #BBF7D0; background: #F0FDF4; }
+    .stat-val { font-size: 1.15rem; font-weight: 800; }
+    .badge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .skill-badge {
+      background: #FFFFFF; border: 2px solid #BBF7D0; border-radius: 14px;
+      padding: 8px 10px; font-weight: 700; color: var(--success-text);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    /* Optional Notes Sheet */
+    .sheet-overlay {
+      position: absolute; inset: 0; background: rgba(28, 25, 23, 0.5);
+      display: none; align-items: flex-end; justify-content: center; z-index: 40;
+    }
+    .sheet-overlay.open { display: flex; }
+    .sheet-box {
+      width: 100%; background: #FFFFFF; color: var(--text-main);
+      border-radius: 26px 26px 0 0;
+      padding: 20px 20px 26px; max-height: 82%; overflow-y: auto;
+    }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1.5px solid #EFECE6; padding-bottom: 10px; }
+    .note-card { border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.92rem; line-height: 1.55; text-align: left; border: 1.5px solid #E7E5E4; }
+  </style>
+</head>
+<body>
+  <main class="app-shell mood-morning" id="appShell">
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+    <header class="top-bar">
+      <a href="index.html" class="icon-btn" aria-label="गृहम्">✕</a>
+      <div class="story-title">वन-प्रवासः</div>
+      <div class="stat-pill" id="xpPill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <!-- Live Journey Map -->
+    <div class="journey-bar" id="journeyBar">
+      <div class="journey-track">
+        <div class="journey-line"><div class="journey-fill" id="journeyFill"></div></div>
+        <div class="j-walker" id="jWalker">🚶</div>
+        <div class="j-node reached" id="jn-0">🏠</div>
+        <div class="j-node" id="jn-1">🛣️</div>
+        <div class="j-node" id="jn-2">🌳</div>
+        <div class="j-node" id="jn-3">💧</div>
+        <div class="j-node" id="jn-4">🌅</div>
+        <div class="j-node" id="jn-5">🌙</div>
+      </div>
+    </div>
+
+    <section class="stage-container" id="stageContainer"></section>
+
+    <footer class="bottom-bar" id="bottomBar">
+      <button class="primary-btn" id="mainActionBtn" disabled>अग्रे ➔</button>
+    </footer>
+
+    <!-- Optional Notes Sheet (विवरणम् 📖) -->
+    <div class="sheet-overlay" id="notesSheet">
+      <div class="sheet-box">
+        <div class="sheet-top">
+          <div>
+            <strong class="sa-text" style="font-size:1.35rem; color:var(--maroon);">विवरणम् 📖</strong>
+            <div class="iast-text">Unit 1 Complete: Everyday Sanskrit Greetings</div>
+          </div>
+          <button class="icon-btn" id="closeNotesBtn" type="button">✕</button>
+        </div>
+
+        <div class="note-card" style="border-left:5px solid var(--verb-border); background:var(--verb-bg);">
+          <strong>दैनिक-शिष्टाचारः (Everyday Greetings)</strong><br/>
+          • <strong>सुप्रभातम्</strong> (suprabhātam) — Good morning ☀️<br/>
+          • <strong>नमस्ते</strong> (namaste) — Hello / Salutations 🙏<br/>
+          • <strong>क्षम्यताम्</strong> (kṣamyatām) — Excuse me / Sorry<br/>
+          • <strong>चिन्ता मास्तु</strong> (cintā māstu) — No worries!<br/>
+          • <strong>धन्यवादः</strong> (dhanyavādaḥ) — Thank you<br/>
+          • <strong>स्वागतम्</strong> (svāgatam) — You're welcome<br/>
+          • <strong>पुनर्मिलामः</strong> (punarmilāmaḥ) — See you again<br/>
+          • <strong>शुभरात्रिः</strong> (śubharātriḥ) — Good night 🌙
+        </div>
+
+        <button class="primary-btn" id="okNotesBtn" type="button">अस्तु</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* ================= 1. PANORAMIC STORYBOOK SCENE GENERATOR ================= */
+    /* Reusable character snippets placed inside wide 380x168 storybook scenes */
+    const CHAR_RAMA = (x, y, scale = 1) => `
+      <g transform="translate(${x},${y}) scale(${scale})">
+        <path d="M-20 52 C-20 30 -12 24 0 24 C12 24 20 30 20 52 Z" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+        <circle cx="0" cy="4" r="18" fill="#F2BA91" stroke="#7C4A2D" stroke-width="2"/>
+        <path d="M-18 2 C-18 -14 -9 -18 0 -18 C9 -18 18 -14 18 2 C14 -6 7 -9 0 -9 C-7 -9 -14 -6 -18 2 Z" fill="#292524"/>
+        <path d="M0 -7 L0 -2" stroke="#800000" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="-6" cy="4" r="2.2" fill="#1C1917"/>
+        <circle cx="6" cy="4" r="2.2" fill="#1C1917"/>
+        <path d="M-6 11 Q0 16 6 11" stroke="#7C4A2D" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </g>`;
+
+    const CHAR_SITA = (x, y, scale = 1) => `
+      <g transform="translate(${x},${y}) scale(${scale})">
+        <path d="M-20 52 C-20 30 -12 24 0 24 C12 24 20 30 20 52 Z" fill="#9F1239" stroke="#881337" stroke-width="2"/>
+        <circle cx="0" cy="4" r="17.5" fill="#F2BA91" stroke="#7C4A2D" stroke-width="2"/>
+        <path d="M-18 4 C-18 -14 -9 -18 0 -18 C9 -18 18 -14 18 4 C14 -6 7 -9 0 -9 C-7 -9 -14 -6 -18 4 Z" fill="#1C1917"/>
+        <circle cx="0" cy="-3" r="1.8" fill="#9F1239"/>
+        <circle cx="-6" cy="4" r="2.2" fill="#1C1917"/>
+        <circle cx="6" cy="4" r="2.2" fill="#1C1917"/>
+        <path d="M-6 11 Q0 16 6 11" stroke="#7C4A2D" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </g>`;
+
+    function makeSceneSVG(type) {
+      let sky = '#FEF3C7', ground = '#86EFAC', extra = '';
+
+      if (type === 'morning') {
+        sky = '#FEF3C7'; ground = '#86EFAC';
+        extra = `
+          <circle cx="310" cy="46" r="24" fill="#FBBF24" stroke="#F59E0B" stroke-width="3"/>
+          <rect x="26" y="72" width="64" height="52" fill="#FEF9E7" stroke="#B45309" stroke-width="2.5"/>
+          <polygon points="18,74 58,42 98,74" fill="#991B1B"/>
+          <rect x="48" y="96" width="20" height="28" rx="3" fill="#B45309"/>
+          ${CHAR_RAMA(155, 108, 1.05)}
+          ${CHAR_SITA(230, 108, 1.05)}
+        `;
+      } else if (type === 'road') {
+        sky = '#E0F2FE'; ground = '#86EFAC';
+        extra = `
+          <circle cx="64" cy="36" r="18" fill="#FDE047"/>
+          <path d="M135 168 L175 110 L215 110 L265 168 Z" fill="#E7E5E4"/>
+          <circle cx="52" cy="84" r="22" fill="#22C55E"/>
+          <rect x="48" y="102" width="8" height="22" fill="#78350F"/>
+          <circle cx="328" cy="84" r="22" fill="#16A34A"/>
+          <rect x="324" y="102" width="8" height="22" fill="#78350F"/>
+          ${CHAR_RAMA(152, 108, 1.05)}
+          ${CHAR_SITA(232, 108, 1.05)}
+        `;
+      } else if (type === 'fruit') {
+        sky = '#E0F2FE'; ground = '#86EFAC';
+        extra = `
+          <rect x="282" y="74" width="14" height="56" fill="#78350F"/>
+          <circle cx="289" cy="58" r="34" fill="#16A34A"/>
+          <!-- Glowing Fruit on Tree -->
+          <circle cx="274" cy="64" r="9" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+          <circle cx="304" cy="54" r="8" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+          ${CHAR_RAMA(120, 108, 1.05)}
+          ${CHAR_SITA(195, 108, 1.05)}
+        `;
+      } else if (type === 'elephant') {
+        sky = '#DCFCE7'; ground = '#86EFAC';
+        extra = `
+          <!-- Far trees & distant small elephant -->
+          <polygon points="270,54 246,108 294,108" fill="#15803D"/>
+          <polygon points="338,50 312,108 364,108" fill="#166534"/>
+          <g transform="translate(304,96) scale(0.45)">
+            <ellipse cx="-26" cy="0" rx="14" ry="18" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+            <ellipse cx="26" cy="0" rx="14" ry="18" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+            <circle cx="0" cy="0" r="24" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+            <path d="M-5 8 C-5 28 8 36 16 28" stroke="#475569" stroke-width="6" stroke-linecap="round" fill="none"/>
+          </g>
+          ${CHAR_RAMA(92, 110, 1.1)}
+          ${CHAR_SITA(165, 110, 1.1)}
+        `;
+      } else if (type === 'cow') {
+        sky = '#DCFCE7'; ground = '#86EFAC';
+        extra = `
+          <polygon points="48,46 24,108 72,108" fill="#15803D"/>
+          <!-- Friendly Cow right next to them -->
+          <g transform="translate(290,118) scale(0.95)">
+            <path d="M-16 -24 Q-24 -36 -12 -36 M16 -24 Q24 -36 12 -36" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="-22" y="-24" width="44" height="44" rx="20" fill="#FFFFFF" stroke="#78716C" stroke-width="2.5"/>
+            <ellipse cx="0" cy="12" rx="18" ry="11" fill="#FDA4AF" stroke="#9F1239" stroke-width="2"/>
+            <circle cx="-9" cy="-6" r="2.8" fill="#1C1917"/>
+            <circle cx="9" cy="-6" r="2.8" fill="#1C1917"/>
+          </g>
+          ${CHAR_RAMA(110, 108, 1.05)}
+          ${CHAR_SITA(184, 108, 1.05)}
+        `;
+      } else if (type === 'pond') {
+        sky = '#E0F2FE'; ground = '#86EFAC';
+        extra = `
+          <!-- Blue Pond -->
+          <ellipse cx="268" cy="136" rx="92" ry="26" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/>
+          <!-- Lotus floating -->
+          <ellipse cx="272" cy="138" rx="22" ry="6" fill="#16A34A"/>
+          <path d="M272 136 C256 132 252 120 260 112 C266 118 270 126 272 136 Z" fill="#F472B6"/>
+          <path d="M272 136 C288 132 292 120 284 112 C278 118 274 126 272 136 Z" fill="#F472B6"/>
+          <path d="M272 104 C266 116 266 128 272 136 C278 128 278 116 272 104 Z" fill="#FBCFE8"/>
+          ${CHAR_RAMA(76, 108, 1.05)}
+          ${CHAR_SITA(142, 108, 1.05)}
+        `;
+      } else if (type === 'eye') {
+        sky = '#DCFCE7'; ground = '#86EFAC';
+        extra = `
+          <!-- Breeze lines -->
+          <path d="M24 44 Q64 34 94 46 M268 38 Q304 28 344 40" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Magnified Eye callout -->
+          <circle cx="294" cy="74" r="32" fill="#FFFFFF" stroke="#15803D" stroke-width="3"/>
+          <path d="M272 74 Q294 56 316 74 Q294 92 272 74 Z" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+          <circle cx="294" cy="74" r="7" fill="#0F172A"/>
+          ${CHAR_RAMA(110, 108, 1.05)}
+          ${CHAR_SITA(184, 108, 1.05)}
+        `;
+      } else if (type === 'sunset') {
+        sky = '#FED7AA'; ground = '#86EFAC';
+        extra = `
+          <circle cx="190" cy="108" r="34" fill="#FB923C" opacity="0.85"/>
+          <polygon points="40,56 16,114 64,114" fill="#166534"/>
+          <polygon points="340,56 316,114 364,114" fill="#166534"/>
+          ${CHAR_RAMA(146, 108, 1.05)}
+          ${CHAR_SITA(232, 108, 1.05)}
+        `;
+      } else if (type === 'share') {
+        sky = '#FED7AA'; ground = '#86EFAC';
+        extra = `
+          <circle cx="316" cy="52" r="22" fill="#F97316" opacity="0.8"/>
+          <!-- Shared Fruit between them -->
+          <circle cx="190" cy="126" r="12" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+          <path d="M190 114 L194 106" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+          ${CHAR_RAMA(126, 108, 1.05)}
+          ${CHAR_SITA(254, 108, 1.05)}
+        `;
+      } else if (type === 'night') {
+        sky = '#1E1B4B'; ground = '#1E293B';
+        extra = `
+          <!-- Crescent Moon & Stars -->
+          <path d="M312 24 C296 28 288 44 294 58 C300 72 316 78 328 70 C312 74 300 62 302 46 C303 36 307 28 312 24 Z" fill="#FDE68A"/>
+          <circle cx="52" cy="30" r="2.5" fill="#FEF08A"/>
+          <circle cx="122" cy="24" r="2" fill="#FEF08A"/>
+          <circle cx="236" cy="34" r="2.5" fill="#FEF08A"/>
+          <circle cx="348" cy="48" r="2" fill="#FEF08A"/>
+          <!-- Warm lit home -->
+          <rect x="28" y="76" width="60" height="48" fill="#334155" stroke="#64748B" stroke-width="2"/>
+          <polygon points="20,78 58,48 96,78" fill="#7F1D1D"/>
+          <rect x="48" y="92" width="18" height="18" rx="3" fill="#FDE047"/>
+          ${CHAR_RAMA(155, 108, 1.05)}
+          ${CHAR_SITA(230, 108, 1.05)}
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 380 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="380" height="168" fill="${sky}"/>
+          <path d="M0 112 Q190 98 380 112 V168 H0 Z" fill="${ground}"/>
+          ${extra}
+        </svg>`;
+    }
+
+    /* ================= 2. STORAGE & AUDIO ================= */
+    const STORE_KEY = 'sss_v2_state';
+    function getStoredState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], name: '' }; }
+      catch { return { xp: 0, streak: 1, completed: [], name: '' }; }
+    }
+    function saveStoredState(patch) {
+      try {
+        const next = { ...getStoredState(), ...patch };
+        localStorage.setItem(STORE_KEY, JSON.stringify(next));
+        return next;
+      } catch {
+        return { xp: 0, streak: 1, completed: [], name: '' };
+      }
+    }
+
+    const AudioEngine = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      function tone(freqs, type, dur) {
+        try {
+          const c = getCtx(); if (!c) return;
+          const now = c.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = type; osc.frequency.setValueAtTime(f, now + i * 0.09);
+            g.gain.setValueAtTime(0.16, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + dur);
+            osc.connect(g); g.connect(c.destination);
+            osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + dur + 0.02);
+          });
+        } catch (e) {}
+      }
+      function speak(text) {
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'hi-IN'; u.rate = 0.85;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+      return {
+        pop: () => tone([600], 'sine', 0.07),
+        ok:  () => tone([587.33, 880], 'triangle', 0.25),
+        err: () => tone([190, 140], 'sawtooth', 0.18),
+        win: () => tone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.35),
+        speak
+      };
+    })();
+
+    /* ================= 3. 10-SCENE STORY DATA ================= */
+    const SCENES = [
+      {
+        mood: 'mood-morning', svg: 'morning', tag: '☀️ प्रातः — १/१०',
+        speaker: 'रामः', spCls: 'rama',
+        lineSa: '<span class="hl-slot" id="slot">___</span> सीते! अहं सज्जः।',
+        lineIast: '___ sīte! ahaṃ sajjaḥ.',
+        speakLine: 'सीते! अहं सज्जः',
+        cols: 2,
+        opts: [
+          { val: 'सुप्रभातम्', iast: 'suprabhātam', cls: 'warm' },
+          { val: 'शुभरात्रिः', iast: 'śubharātriḥ', cls: 'warm' }
+        ],
+        ans: 'सुप्रभातम्',
+        replySpeaker: 'सीता', replyCls: 'sita',
+        replySa: 'सुप्रभातम् राम! वनं चलामः!',
+        replyIast: 'suprabhātam rāma! vanaṃ calāmaḥ!'
+      },
+      {
+        mood: 'mood-morning', svg: 'road', tag: '🛣️ मार्गः — २/१०',
+        speaker: 'सीता', spCls: 'sita',
+        lineSa: 'नमस्ते! अहं छात्रा अस्मि। त्वं छात्रः <span class="hl-slot" id="slot">___</span> ?',
+        lineIast: 'namaste! ahaṃ chātrā asmi. tvaṃ chātraḥ ___?',
+        speakLine: 'नमस्ते! अहं छात्रा अस्मि',
+        cols: 3,
+        opts: [
+          { val: 'अस्मि', iast: 'asmi', cls: 'warm' },
+          { val: 'असि',   iast: 'asi',  cls: 'warm' },
+          { val: 'अस्ति',  iast: 'asti', cls: 'warm' }
+        ],
+        ans: 'असि',
+        replySpeaker: 'रामः', replyCls: 'rama',
+        replySa: 'आम्! अहं छात्रः अस्मि।',
+        replyIast: 'ām! ahaṃ chātraḥ asmi.'
+      },
+      {
+        mood: 'mood-forest', svg: 'fruit', tag: '🍎 वृक्षः — ३/१०',
+        speaker: 'सीता', spCls: 'sita',
+        lineSa: 'पश्य राम! <span class="hl-slot" id="slot">___</span> फलम् अस्ति।',
+        lineIast: 'paśya rāma! ___ phalam asti.',
+        speakLine: 'पश्य राम! फलम् अस्ति',
+        cols: 3,
+        opts: [
+          { val: 'सः',  iast: 'saḥ', cls: 'masc' },
+          { val: 'सा',  iast: 'sā',  cls: 'fem' },
+          { val: 'तत्', iast: 'tat', cls: 'neut' }
+        ],
+        ans: 'तत्',
+        replySpeaker: 'रामः', replyCls: 'rama',
+        replySa: 'आम्, तत् मधुरं फलम्!',
+        replyIast: 'ām, tat madhuraṃ phalam!'
+      },
+      {
+        mood: 'mood-forest', svg: 'elephant', tag: '🌳 वन-प्रवेशः — ४/१०',
+        speaker: 'रामः', spCls: 'rama',
+        lineSa: 'पश्य! दूरे <span class="hl-slot" id="slot">___</span> गजः अस्ति।',
+        lineIast: 'paśya! dūre ___ gajaḥ asti.',
+        speakLine: 'दूरे गजः अस्ति',
+        cols: 2,
+        opts: [
+          { val: 'एषः', iast: 'eṣaḥ (समीपे)', cls: 'masc' },
+          { val: 'सः',  iast: 'saḥ (दूरे)',   cls: 'masc' }
+        ],
+        ans: 'सः',
+        replySpeaker: 'सीता', replyCls: 'sita',
+        replySa: 'अहो! सः महान् गजः!',
+        replyIast: 'aho! saḥ mahān gajaḥ!'
+      },
+      {
+        mood: 'mood-forest', svg: 'cow', tag: '🌿 वनम् — ५/१०',
+        speaker: 'सीता', spCls: 'sita',
+        lineSa: 'समीपे <span class="hl-slot" id="slot">___</span> धेनुः अस्ति।',
+        lineIast: 'samīpe ___ dhenuḥ asti.',
+        speakLine: 'समीपे धेनुः अस्ति',
+        cols: 3,
+        opts: [
+          { val: 'अयम्', iast: 'ayam', cls: 'masc' },
+          { val: 'इयम्', iast: 'iyam', cls: 'fem' },
+          { val: 'इदम्', iast: 'idam', cls: 'neut' }
+        ],
+        ans: 'इयम्',
+        replySpeaker: 'रामः', replyCls: 'rama',
+        replySa: 'इयं धेनुः अति सुन्दरी!',
+        replyIast: 'iyaṃ dhenuḥ ati sundarī!'
+      },
+      {
+        mood: 'mood-forest', svg: 'pond', tag: '💧 सरोवरः — ६/१०',
+        speaker: 'सीता', spCls: 'sita',
+        lineSa: '🔊 श्रुत्वा चिनुत — इदं <span class="hl-slot" id="slot">___</span> अस्ति।',
+        lineIast: 'śrutvā cinuta — idaṃ ___ asti.',
+        speakLine: 'इदं कमलम् अस्ति',
+        autoSpeak: true,
+        cols: 3,
+        opts: [
+          { val: 'सिंहः',  iast: 'siṃhaḥ',  cls: 'masc' },
+          { val: 'चटका',   iast: 'caṭakā',  cls: 'fem' },
+          { val: 'कमलम्', iast: 'kamalam', cls: 'neut' }
+        ],
+        ans: 'कमलम्',
+        replySpeaker: 'रामः', replyCls: 'rama',
+        replySa: 'आम्! इदं कमलम् अस्ति।',
+        replyIast: 'ām! idaṃ kamalam asti.'
+      },
+      {
+        mood: 'mood-forest', svg: 'eye', tag: '👁️ कौतुकम् — ७/१०',
+        speaker: 'सीता', spCls: 'sita',
+        lineSa: 'अरे राम! एतत् <span class="hl-slot" id="slot">___</span> ? — एतत् नेत्रम्।',
+        lineIast: 'are rāma! etat ___? — etat netram.',
+        speakLine: 'एतत् किम्? एतत् नेत्रम्',
+        cols: 3,
+        opts: [
+          { val: 'कः',  iast: 'kaḥ', cls: 'masc' },
+          { val: 'का',  iast: 'kā',  cls: 'fem' },
+          { val: 'किम्', iast: 'kim', cls: 'neut' }
+        ],
+        ans: 'किम्',
+        replySpeaker: 'रामः', replyCls: 'rama',
+        replySa: 'आम्, एतत् नेत्रम्। अधुना सम्यक्!',
+        replyIast: 'ām, etat netram. adhunā samyak!'
+      },
+      {
+        mood: 'mood-sunset', svg: 'sunset', tag: '🌅 सायङ्कालः — ८/१०',
+        speaker: 'रामः', spCls: 'rama',
+        lineSa: 'अरे, क्षम्यताम् सीते!',
+        lineIast: 'are, kṣamyatām sīte!',
+        speakLine: 'क्षम्यताम् सीते',
+        cols: 2,
+        opts: [
+          { val: 'चिन्ता मास्तु', iast: 'cintā māstu', cls: 'warm' },
+          { val: 'सुप्रभातम्',    iast: 'suprabhātam', cls: 'warm' }
+        ],
+        ans: 'चिन्ता मास्तु',
+        replySpeaker: 'सीता', replyCls: 'sita',
+        replySa: 'चिन्ता मास्तु राम! अग्रे चलामः।',
+        replyIast: 'cintā māstu rāma! agre calāmaḥ.'
+      },
+      {
+        mood: 'mood-sunset', svg: 'share', tag: '🍎 विश्रामः — ९/१०',
+        isBuilder: true,
+        speaker: 'सीता', spCls: 'sita',
+        lineSa: 'धन्यवादः राम! वाक्यं रचयत:',
+        lineIast: 'dhanyavādaḥ rāma! vākyaṃ racayata:',
+        speakLine: 'धन्यवादः राम',
+        target: 'इदम् फलम् अस्ति।',
+        replySpeaker: 'रामः', replyCls: 'rama',
+        replySa: 'स्वागतम् सीते! इदम् फलम् अस्ति।',
+        replyIast: 'svāgatam sīte! idam phalam asti.'
+      },
+      {
+        mood: 'mood-night', svg: 'night', tag: '🌙 रात्रिः — १०/१०',
+        speaker: 'सीता', spCls: 'sita',
+        lineSa: 'गृहम् आगतम्! पुनर्मिलामः, <span class="hl-slot" id="slot">___</span> !',
+        lineIast: 'gṛham āgatam! punarmilāmaḥ, ___!',
+        speakLine: 'पुनर्मिलामः',
+        cols: 2,
+        opts: [
+          { val: 'शुभरात्रिः', iast: 'śubharātriḥ', cls: 'warm' },
+          { val: 'सुप्रभातम्', iast: 'suprabhātam', cls: 'warm' }
+        ],
+        ans: 'शुभरात्रिः',
+        replySpeaker: 'रामः', replyCls: 'rama',
+        replySa: 'शुभरात्रिः सीते! प्रवासः अतीव सुन्दरः!',
+        replyIast: 'śubharātriḥ sīte! pravāsaḥ atīva sundaraḥ!'
+      }
+    ];
+
+    /* ================= 4. CONTROLLER ================= */
+    const State = { idx: 0, xp: 0, attempts: 0, correct: 0 };
+
+    const shellEl = document.getElementById('appShell');
+    const stageEl = document.getElementById('stageContainer');
+    const jFill = document.getElementById('journeyFill');
+    const jWalker = document.getElementById('jWalker');
+    const jBar = document.getElementById('journeyBar');
+    const xpVal = document.getElementById('xpVal');
+    const xpPill = document.getElementById('xpPill');
+    const mainBtn = document.getElementById('mainActionBtn');
+    const bottomBar = document.getElementById('bottomBar');
+
+    function updateJourney(idx) {
+      const pct = Math.min(100, Math.round((idx / (SCENES.length - 1)) * 100));
+      jFill.style.width = `${pct}%`;
+      jWalker.style.left = `${pct}%`;
+      const nodeIdx = Math.min(5, Math.floor((idx / SCENES.length) * 6));
+      for (let i = 0; i <= 5; i++) {
+        document.getElementById(`jn-${i}`).classList.toggle('reached', i <= nodeIdx);
+      }
+    }
+
+    function render() {
+      stopConfetti();
+      stageEl.innerHTML = '';
+      stageEl.classList.remove('stage-enter');
+      void stageEl.offsetWidth;
+      stageEl.classList.add('stage-enter');
+
+      if (State.idx >= SCENES.length) {
+        renderVictory();
+        return;
+      }
+
+      jBar.style.display = 'block';
+      bottomBar.style.display = 'block';
+      updateJourney(State.idx);
+
+      const sc = SCENES[State.idx];
+      shellEl.classList.remove('mood-morning', 'mood-forest', 'mood-sunset', 'mood-night');
+      shellEl.classList.add(sc.mood);
+
+      mainBtn.textContent = 'अग्रे ➔';
+      mainBtn.disabled = true;
+      mainBtn.classList.remove('ready-next');
+      mainBtn.onclick = () => { AudioEngine.pop(); State.idx++; render(); };
+
+      if (sc.isBuilder) {
+        renderBuilderScene(sc);
+      } else {
+        renderDialogueScene(sc);
+      }
+    }
+
+    function renderDialogueScene(sc) {
+      let solved = false;
+      stageEl.innerHTML = `
+        <div class="pano-frame">
+          ${makeSceneSVG(sc.svg)}
+          <div class="pano-badge sa-text">${sc.tag}</div>
+        </div>
+        <div class="dialogue-stack" id="dlgStack">
+          <div class="speech-card ${sc.spCls}" id="promptCard">
+            <div>
+              <div class="speaker-name ${sc.spCls} sa-text">${sc.speaker}</div>
+              <div class="sa-text" style="font-size:1.25rem;">${sc.lineSa}</div>
+              <div class="iast-text">${sc.lineIast}</div>
+            </div>
+            <div class="speaker-badge">🔊</div>
+          </div>
+        </div>
+        <div class="${sc.cols === 3 ? 'choices-3' : 'choices-2'}" id="choicesBox">
+          ${sc.opts.map(o => `
+            <button class="choice-btn ${o.cls}" data-val="${o.val}" type="button">
+              <span class="sa-text" style="font-size:1.3rem;">${o.val}</span>
+              <span class="iast-text">${o.iast}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('promptCard').onclick = () => { AudioEngine.pop(); AudioEngine.speak(sc.speakLine); };
+      if (sc.autoSpeak) setTimeout(() => AudioEngine.speak(sc.speakLine), 350);
+
+      stageEl.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (solved) return;
+          State.attempts++;
+          const val = btn.dataset.val;
+          if (val === sc.ans) {
+            solved = true;
+            State.correct++;
+            AudioEngine.ok();
+            addXP(15);
+
+            const slot = document.getElementById('slot');
+            if (slot) { slot.textContent = val; slot.classList.add('filled'); }
+
+            stageEl.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+            btn.classList.add('correct-picked');
+
+            /* Character reacts naturally to continue the story! */
+            const replyCard = document.createElement('div');
+            replyCard.className = 'speech-card reply';
+            replyCard.innerHTML = `
+              <div>
+                <div class="speaker-name ${sc.replyCls} sa-text">${sc.replySpeaker}</div>
+                <div class="sa-text" style="font-size:1.22rem;">${sc.replySa}</div>
+                <div class="iast-text" style="color:#166534;">${sc.replyIast}</div>
+              </div>
+              <div class="speaker-badge">🔊</div>
+            `;
+            replyCard.onclick = () => AudioEngine.speak(sc.replySa);
+            document.getElementById('dlgStack').appendChild(replyCard);
+            AudioEngine.speak(sc.replySa);
+
+            mainBtn.disabled = false;
+            mainBtn.classList.add('ready-next');
+          } else {
+            AudioEngine.err();
+            btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+          }
+        };
+      });
+    }
+
+    function renderBuilderScene(sc) {
+      let solved = false;
+      const chipsData = [
+        { id: 'c1', sa: 'फलम्',   iast: 'phalam', cls: 'neut' },
+        { id: 'c2', sa: 'अयम्',   iast: 'ayam',   cls: 'masc' },
+        { id: 'c3', sa: 'इदम्',   iast: 'idam',   cls: 'neut' },
+        { id: 'c4', sa: 'अस्ति।', iast: 'asti.',  cls: 'verb' },
+        { id: 'c5', sa: 'इयम्',   iast: 'iyam',   cls: 'fem' }
+      ];
+      let trayChips = [];
+
+      stageEl.innerHTML = `
+        <div class="pano-frame">
+          ${makeSceneSVG(sc.svg)}
+          <div class="pano-badge sa-text">${sc.tag}</div>
+        </div>
+        <div class="dialogue-stack" id="dlgStack">
+          <div class="speech-card ${sc.spCls}" id="promptCard">
+            <div>
+              <div class="speaker-name ${sc.spCls} sa-text">${sc.speaker}</div>
+              <div class="sa-text" style="font-size:1.2rem;">${sc.lineSa}</div>
+              <div class="iast-text">${sc.lineIast}</div>
+            </div>
+            <div class="speaker-badge">🔊</div>
+          </div>
+        </div>
+        <div class="sentence-tray" id="sentenceTray"></div>
+        <div class="chips-bank" id="chipsBank">
+          ${chipsData.map(c => `
+            <button class="word-chip ${c.cls}" data-id="${c.id}" data-sa="${c.sa}" data-iast="${c.iast}" data-cls="${c.cls}" type="button">
+              <span class="sa-text" style="font-size:1.25rem;">${c.sa}</span>
+              <span class="iast-text">${c.iast}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('promptCard').onclick = () => { AudioEngine.pop(); AudioEngine.speak(sc.speakLine); };
+      const tray = document.getElementById('sentenceTray');
+      const bank = document.getElementById('chipsBank');
+
+      mainBtn.textContent = 'शुद्धम्?';
+      mainBtn.disabled = true;
+
+      function updateTray() {
+        tray.innerHTML = '';
+        tray.classList.toggle('has-items', trayChips.length > 0);
+        trayChips.forEach((obj, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `word-chip ${obj.cls}`;
+          btn.innerHTML = `<span class="sa-text" style="font-size:1.25rem;">${obj.sa}</span>`;
+          btn.onclick = () => {
+            if (solved) return;
+            AudioEngine.pop();
+            trayChips.splice(idx, 1);
+            const orig = bank.querySelector(`[data-id="${obj.id}"]`);
+            if (orig) orig.classList.remove('used');
+            updateTray();
+          };
+          tray.appendChild(btn);
+        });
+        mainBtn.disabled = trayChips.length === 0;
+      }
+
+      bank.querySelectorAll('.word-chip').forEach(btn => {
+        btn.onclick = () => {
+          if (solved) return;
+          AudioEngine.pop(); AudioEngine.speak(btn.dataset.sa);
+          btn.classList.add('used');
+          trayChips.push({ id: btn.dataset.id, sa: btn.dataset.sa, iast: btn.dataset.iast, cls: btn.dataset.cls });
+          updateTray();
+        };
+      });
+
+      mainBtn.onclick = () => {
+        if (solved) { AudioEngine.pop(); State.idx++; render(); return; }
+        State.attempts++;
+        if (trayChips.map(c => c.sa).join(' ') === sc.target) {
+          solved = true; State.correct++;
+          AudioEngine.ok(); addXP(20);
+          bank.style.display = 'none';
+          const replyCard = document.createElement('div');
+          replyCard.className = 'speech-card reply';
+          replyCard.innerHTML = `
+            <div>
+              <div class="speaker-name ${sc.replyCls} sa-text">${sc.replySpeaker}</div>
+              <div class="sa-text" style="font-size:1.22rem;">${sc.replySa}</div>
+              <div class="iast-text" style="color:#166534;">${sc.replyIast}</div>
+            </div>
+            <div class="speaker-badge">🔊</div>
+          `;
+          document.getElementById('dlgStack').appendChild(replyCard);
+          AudioEngine.speak(sc.replySa);
+          mainBtn.textContent = 'अग्रे ➔';
+          mainBtn.classList.add('ready-next');
+        } else {
+          AudioEngine.err();
+          tray.classList.remove('shake'); void tray.offsetWidth; tray.classList.add('shake');
+        }
+      };
+    }
+
+    function renderVictory() {
+      shellEl.classList.remove('mood-forest', 'mood-sunset', 'mood-night');
+      shellEl.classList.add('mood-morning');
+      jBar.style.display = 'none';
+      bottomBar.style.display = 'none';
+      AudioEngine.win();
+      startConfetti();
+
+      const st = getStoredState();
+      const completed = st.completed.includes(7) ? st.completed : [...st.completed, 7];
+      const updated = saveStoredState({ xp: (st.xp || 0) + State.xp, completed });
+      const acc = State.attempts > 0 ? Math.round((State.correct / State.attempts) * 100) : 100;
+
+      stageEl.innerHTML = `
+        <div class="victory-wrap">
+          <div class="pano-frame" style="max-width:340px;">${makeSceneSVG('morning')}</div>
+          <div>
+            <h1 class="victory-title">प्रवासः सफलः! 🏆</h1>
+            <div class="iast-text" style="font-size:1rem;">विभागः १ समाप्तः • Unit 1 Mastered</div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box xp-box"><div class="stat-val">⭐ +${State.xp}</div><div class="sa-text">अङ्काः</div></div>
+            <div class="stat-box streak-box"><div class="stat-val">🔥 ${updated.streak}</div><div class="sa-text">दिवसः</div></div>
+            <div class="stat-box acc-box"><div class="stat-val">🎯 ${acc}%</div><div class="sa-text">शुद्धता</div></div>
+          </div>
+          <div class="badge-grid">
+            <div class="skill-badge sa-text">✓ परिचयः</div>
+            <div class="skill-badge sa-text">✓ त्रि-लिङ्गम्</div>
+            <div class="skill-badge sa-text">✓ प्रश्नाः</div>
+            <div class="skill-badge sa-text">✓ शिष्टाचारः</div>
+          </div>
+          <a href="index.html" class="primary-btn" style="text-decoration:none; margin-top:4px;">गृहम्</a>
+          <button class="secondary-btn" id="openNotesBtn" type="button">विवरणम् 📖</button>
+        </div>
+      `;
+      document.getElementById('openNotesBtn').onclick = () => {
+        AudioEngine.pop(); document.getElementById('notesSheet').classList.add('open');
+      };
+    }
+
+    document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+    document.getElementById('okNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+
+    function addXP(n) {
+      State.xp += n; xpVal.textContent = State.xp;
+      xpPill.classList.add('pop'); setTimeout(() => xpPill.classList.remove('pop'), 260);
+    }
+
+    /* CONFETTI */
+    const canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d');
+    let parts = [], animId = null;
+    function startConfetti() {
+      const r = document.getElementById('appShell').getBoundingClientRect();
+      canvas.width = r.width; canvas.height = r.height;
+      const cols = ['#800000', '#D4AF37', '#0284C7', '#9F1239', '#16A34A'];
+      parts = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * -canvas.height * 0.5,
+        w: 6 + Math.random() * 6, h: 8 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 2.4, vy: 2.2 + Math.random() * 3.4,
+        rot: Math.random() * 6, vRot: (Math.random() - 0.5) * 0.16,
+        c: cols[Math.floor(Math.random() * cols.length)]
+      }));
+      (function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+          if (p.y < canvas.height + 20) alive = true;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        if (alive) animId = requestAnimationFrame(loop);
+      })();
+    }
+    function stopConfetti() { if (animId) cancelAnimationFrame(animId); ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    /* BOOT IMMEDIATELY */
+    render();
+  </script>
+</body>
+</html>

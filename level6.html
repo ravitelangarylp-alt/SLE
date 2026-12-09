@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः — स्तरः ६: कः का किम्</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-outer: #EAE5DC;
+      --bg-app: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5C0000;
+      --gold: #D4AF37;
+      --gold-soft: #FEF9E7;
+      --text-main: #1C1917;
+      --text-muted: #78716C;
+
+      /* Strict 3-Gender Palette + Tinted Glows */
+      --masc-border: #0284C7;
+      --masc-bg: #E0F2FE;
+      --masc-shadow: #0369A1;
+      --masc-text: #0369A1;
+      --masc-glow: rgba(2, 132, 199, 0.18);
+
+      --fem-border: #9F1239;
+      --fem-bg: #FFE4E6;
+      --fem-shadow: #881337;
+      --fem-text: #9F1239;
+      --fem-glow: rgba(159, 18, 57, 0.18);
+
+      --neut-border: #15803D;
+      --neut-bg: #DCFCE7;
+      --neut-shadow: #166534;
+      --neut-text: #166534;
+      --neut-glow: rgba(21, 128, 61, 0.18);
+
+      --verb-border: #D97706;
+      --verb-bg: #FEF3C7;
+      --verb-shadow: #B45309;
+      --verb-text: #92400E;
+
+      --ui-border: #D6D3D1;
+      --ui-shadow: #A8A29E;
+      --ui-text: #44403C;
+
+      --success-bg: #DCFCE7;
+      --success-border: #16A34A;
+      --success-shadow: #15803D;
+      --success-text: #14532D;
+
+      --error-bg: #FEE2E2;
+      --error-border: #DC2626;
+      --error-shadow: #B91C1C;
+      --error-text: #7F1D1D;
+
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, -apple-system, sans-serif;
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: radial-gradient(circle at top, #F5F0E6 0%, var(--bg-outer) 100%);
+      font-family: var(--font-ui);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative;
+      width: 100%; max-width: 430px;
+      height: 100dvh; max-height: 880px;
+      background: radial-gradient(circle at 50% 0%, #FFFDF9 0%, var(--bg-app) 70%);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      border-radius: 34px;
+      box-shadow: 0 28px 70px rgba(28, 25, 23, 0.16), 0 0 0 1px rgba(28, 25, 23, 0.06);
+    }
+
+    @media (max-width: 480px) {
+      body { background: var(--bg-app); }
+      .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; box-shadow: none; }
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 12px;
+      background: rgba(253, 251, 247, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(214, 211, 209, 0.45);
+      z-index: 10; flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 2px solid var(--ui-border); background: #FFFFFF;
+      color: var(--ui-text); font-size: 1.15rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 3px 0 var(--ui-shadow); flex-shrink: 0;
+      transition: transform 0.12s var(--spring);
+    }
+    .icon-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ui-shadow); }
+
+    .progress-track {
+      flex: 1; height: 14px; background: #E7E5E4;
+      border-radius: var(--radius-pill); overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--maroon) 0%, #B45309 60%, var(--gold) 100%);
+      border-radius: var(--radius-pill);
+      transition: width 0.55s var(--spring);
+    }
+
+    .stat-pill {
+      display: flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: var(--radius-pill);
+      font-weight: 700; font-size: 0.88rem;
+      border: 2px solid #E7E5E4; flex-shrink: 0;
+      transition: transform 0.3s var(--spring);
+    }
+    .stat-pill.streak { color: #C2410C; border-color: #FED7AA; background: #FFF7ED; }
+    .stat-pill.xp { color: #A16207; border-color: #FDE68A; background: var(--gold-soft); }
+    .stat-pill.pop { transform: scale(1.22); }
+
+    /* Main Stage */
+    .stage-container {
+      flex: 1; overflow-y: auto; padding: 12px 18px 18px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 14px; position: relative;
+    }
+    .stage-enter { animation: springEnter 0.45s var(--spring) forwards; }
+    @keyframes springEnter {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .sa-text { font-family: var(--font-sa); line-height: 1.45; }
+    .iast-text { font-family: var(--font-ui); font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+
+    .hl-masc { color: var(--masc-text); background: var(--masc-bg); padding: 1px 8px; border-radius: 8px; border-bottom: 2px solid var(--masc-border); display: inline-block; }
+    .hl-fem  { color: var(--fem-text);  background: var(--fem-bg);  padding: 1px 8px; border-radius: 8px; border-bottom: 2px solid var(--fem-border);  display: inline-block; }
+    .hl-neut { color: var(--neut-text); background: var(--neut-bg); padding: 1px 8px; border-radius: 8px; border-bottom: 2px solid var(--neut-border); display: inline-block; }
+
+    .char-float { animation: gentleFloat 3.2s ease-in-out infinite; }
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+
+    .speaker-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--gold-soft); border: 2px solid #FDE68A; color: var(--maroon);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+      cursor: pointer; transition: transform 0.15s var(--spring);
+    }
+    .speaker-badge:active { transform: scale(0.9); }
+
+    /* Stage 1 & 2: Clean Unobstructed Body Map with Outer Pins */
+    .body-stage {
+      position: relative;
+      width: 100%; max-width: 340px; height: 265px;
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.08);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+
+    .pin-btn {
+      position: absolute;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      background: #FFFFFF;
+      color: var(--maroon);
+      font-size: 0.95rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+      transition: transform 0.2s var(--spring), background 0.2s;
+      z-index: 3;
+    }
+    .pin-btn:active { transform: scale(0.9); }
+    .pin-btn.visited { background: var(--gold-soft); border-color: #B45309; }
+    .pin-btn.active {
+      background: var(--maroon); color: #FFFFFF; border-color: var(--maroon);
+      transform: scale(1.18);
+      box-shadow: 0 0 0 6px rgba(128, 0, 0, 0.15);
+    }
+
+    .info-card {
+      width: 100%; min-height: 82px;
+      border-radius: var(--radius-lg); padding: 12px 16px;
+      border: 2.5px solid var(--ui-border); background: #FFFFFF;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: all 0.25s ease;
+    }
+    .info-card.masc { background: var(--masc-bg); border-color: var(--masc-border); box-shadow: 0 4px 0 var(--masc-shadow), 0 10px 20px var(--masc-glow); }
+    .info-card.fem  { background: var(--fem-bg);  border-color: var(--fem-border);  box-shadow: 0 4px 0 var(--fem-shadow),  0 10px 20px var(--fem-glow); }
+    .info-card.neut { background: var(--neut-bg); border-color: var(--neut-border); box-shadow: 0 4px 0 var(--neut-shadow), 0 10px 20px var(--neut-glow); }
+
+    /* Stage 3: 3-Way Question Sorter */
+    .dots-row { display: flex; gap: 8px; justify-content: center; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #D6D3D1; transition: all 0.25s var(--spring); }
+    .dot.active { background: var(--maroon); transform: scale(1.3); }
+    .dot.done { background: var(--success-border); }
+
+    .sorter-card {
+      width: 100%; max-width: 280px; background: #FFFFFF;
+      border: 2.5px solid var(--ui-border); border-radius: 24px;
+      padding: 20px 16px; text-align: center;
+      box-shadow: 0 6px 0 var(--ui-shadow), 0 14px 28px rgba(28, 25, 23, 0.08);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .basket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+    .basket-btn {
+      padding: 15px 8px; border-radius: var(--radius-lg); border: 2.5px solid;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; transition: transform 0.14s var(--spring);
+    }
+    .basket-btn:active { transform: translateY(4px); }
+    .basket-btn.masc { background: var(--masc-bg); border-color: var(--masc-border); color: var(--masc-text); box-shadow: 0 5px 0 var(--masc-shadow), 0 10px 18px var(--masc-glow); }
+    .basket-btn.fem  { background: var(--fem-bg);  border-color: var(--fem-border);  color: var(--fem-text);  box-shadow: 0 5px 0 var(--fem-shadow),  0 10px 18px var(--fem-glow); }
+    .basket-btn.neut { background: var(--neut-bg); border-color: var(--neut-border); color: var(--neut-text); box-shadow: 0 5px 0 var(--neut-shadow), 0 10px 18px var(--neut-glow); }
+
+    /* Stage 4: संस्कृत-मित्रम् Live Chat Simulator (8 Turns) */
+    .chat-shell {
+      width: 100%; height: 100%; max-height: 560px;
+      background: #F8FAFC;
+      border: 2.5px solid #D6D3D1;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.1);
+    }
+    .chat-header {
+      background: linear-gradient(135deg, var(--maroon) 0%, #991B1B 100%);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .chat-header-left { display: flex; align-items: center; gap: 10px; }
+    .chat-status { font-size: 0.78rem; color: #BBF7D0; display: flex; align-items: center; gap: 5px; }
+    .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; display: inline-block; }
+
+    .chat-messages {
+      flex: 1; padding: 14px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+      background-color: #F5F2EB;
+      background-image: radial-gradient(#D6D3D1 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .msg-row { display: flex; width: 100%; animation: springEnter 0.3s var(--spring); }
+    .msg-row.friend { justify-content: flex-start; }
+    .msg-row.user   { justify-content: flex-end; }
+
+    .chat-bubble {
+      max-width: 84%; padding: 10px 14px; border-radius: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    .msg-row.friend .chat-bubble {
+      background: #FFFFFF; border: 1.5px solid #E7E5E4;
+      border-bottom-left-radius: 4px;
+    }
+    .msg-row.user .chat-bubble {
+      background: #DCFCE7; border: 1.5px solid #86EFAC;
+      border-bottom-right-radius: 4px; color: #14532D; text-align: right;
+    }
+
+    .typing-pill {
+      display: none; align-self: flex-start;
+      background: #FFFFFF; border: 1.5px solid #E7E5E4;
+      padding: 6px 12px; border-radius: 14px;
+      font-size: 0.85rem; color: var(--text-muted);
+    }
+
+    .chat-replies {
+      background: #FFFFFF; border-top: 1.5px solid #E7E5E4;
+      padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      flex-shrink: 0;
+    }
+    .reply-chip {
+      padding: 10px 4px; border-radius: 14px; border: 2px solid;
+      cursor: pointer; text-align: center; transition: transform 0.12s var(--spring);
+    }
+    .reply-chip:active { transform: translateY(3px); }
+    .reply-chip.masc { background: var(--masc-bg); border-color: var(--masc-border); color: var(--masc-text); box-shadow: 0 3px 0 var(--masc-shadow); }
+    .reply-chip.fem  { background: var(--fem-bg);  border-color: var(--fem-border);  color: var(--fem-text);  box-shadow: 0 3px 0 var(--fem-shadow); }
+    .reply-chip.neut { background: var(--neut-bg); border-color: var(--neut-border); color: var(--neut-text); box-shadow: 0 3px 0 var(--neut-shadow); }
+
+    /* Stage 5: Q&A Match Pairs (NEW Mechanic) */
+    .qa-grid { display: grid; grid-template-columns: 1fr 22px 1fr; gap: 8px; align-items: center; width: 100%; }
+    .qa-col { display: flex; flex-direction: column; gap: 12px; }
+    .qa-mid { display: flex; flex-direction: column; gap: 38px; align-items: center; color: var(--gold); font-weight: 800; font-size: 1.1rem; }
+    .qa-tile {
+      padding: 14px 8px; border-radius: var(--radius-md); border: 2.5px solid;
+      text-align: center; cursor: pointer; transition: all 0.14s var(--spring);
+    }
+    .qa-tile:active { transform: translateY(3px); }
+    .qa-tile.q-masc { background: var(--masc-bg); border-color: var(--masc-border); color: var(--masc-text); box-shadow: 0 4px 0 var(--masc-shadow); }
+    .qa-tile.q-fem  { background: var(--fem-bg);  border-color: var(--fem-border);  color: var(--fem-text);  box-shadow: 0 4px 0 var(--fem-shadow); }
+    .qa-tile.q-neut { background: var(--neut-bg); border-color: var(--neut-border); color: var(--neut-text); box-shadow: 0 4px 0 var(--neut-shadow); }
+    .qa-tile.ans    { background: #FFFFFF;        border-color: var(--verb-border); color: var(--text-main); box-shadow: 0 4px 0 var(--verb-shadow); }
+    .qa-tile.selected { outline: 3.5px solid var(--maroon); outline-offset: 2px; transform: translateY(-2px); }
+    .qa-tile.matched  { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); box-shadow: none; opacity: 0.5; pointer-events: none; }
+
+    /* Stage 6: Rapid-Fire Question Blitz (NEW Mechanic) */
+    .combo-pill {
+      background: linear-gradient(135deg, #F59E0B, #DC2626);
+      color: #FFFFFF; padding: 5px 14px; border-radius: 999px;
+      font-weight: 800; font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
+      transition: transform 0.25s var(--spring);
+    }
+    .blitz-card {
+      width: 100%; background: #FFFFFF; border: 2.5px solid #E7E5E4;
+      border-radius: 26px; padding: 22px 18px; text-align: center;
+      box-shadow: 0 8px 0 #E7E5E4, 0 16px 32px rgba(28, 25, 23, 0.08);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+
+    /* Bottom Bar & Drawers */
+    .bottom-bar {
+      padding: 14px 20px calc(18px + env(safe-area-inset-bottom));
+      background: rgba(253, 251, 247, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid #EFECE6; flex-shrink: 0; z-index: 15;
+    }
+    .primary-btn {
+      width: 100%; padding: 14px 20px; border-radius: var(--radius-md); border: none;
+      background: linear-gradient(180deg, #991B1B 0%, var(--maroon) 100%);
+      color: #FFFFFF; font-family: var(--font-sa);
+      font-size: 1.45rem; cursor: pointer;
+      box-shadow: 0 5px 0 var(--maroon-dark), 0 10px 20px rgba(128, 0, 0, 0.22);
+      transition: transform 0.12s var(--spring);
+    }
+    .primary-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--maroon-dark); }
+    .primary-btn:disabled { background: #D6D3D1; color: #78716C; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
+    .primary-btn.success-btn { background: var(--success-border); box-shadow: 0 5px 0 var(--success-shadow); }
+    .primary-btn.error-btn   { background: var(--error-border);   box-shadow: 0 5px 0 var(--error-shadow); }
+
+    .secondary-btn {
+      width: 100%; padding: 12px 18px; border-radius: var(--radius-md);
+      border: 2.5px solid var(--ui-border); background: #FFFFFF; color: var(--text-main);
+      font-family: var(--font-sa); font-size: 1.25rem; cursor: pointer;
+      box-shadow: 0 4px 0 var(--ui-shadow);
+    }
+
+    .feedback-drawer {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+      border-radius: 26px 26px 0 0; z-index: 30;
+      transform: translateY(110%); transition: transform 0.35s var(--spring);
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
+    }
+    .feedback-drawer.open { transform: translateY(0); }
+    .feedback-drawer.is-success { background: var(--success-bg); border-top: 3px solid var(--success-border); color: var(--success-text); }
+    .feedback-drawer.is-error   { background: var(--error-bg);   border-top: 3px solid var(--error-border);   color: var(--error-text); }
+    .feedback-title { font-family: var(--font-sa); font-size: 1.5rem; margin: 0; }
+
+    .shake { animation: shakeAnim 0.4s both; }
+    @keyframes shakeAnim {
+      15%, 85% { transform: translateX(-4px); } 30%, 70% { transform: translateX(6px); } 50% { transform: translateX(-6px); }
+    }
+
+    /* Victory & Confetti */
+    .confetti-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
+    .victory-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; width: 100%; }
+    .victory-title { font-family: var(--font-sa); font-size: 2.2rem; color: var(--maroon); margin: 0; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+    .stat-box { background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: var(--radius-md); padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .stat-box.xp-box { border-color: #FDE68A; background: var(--gold-soft); }
+    .stat-box.streak-box { border-color: #FED7AA; background: #FFF7ED; }
+    .stat-box.acc-box { border-color: #BBF7D0; background: #F0FDF4; }
+    .stat-val { font-size: 1.2rem; font-weight: 800; }
+
+    /* Optional Notes Sheet */
+    .sheet-overlay {
+      position: absolute; inset: 0; background: rgba(28, 25, 23, 0.45);
+      display: none; align-items: flex-end; justify-content: center; z-index: 40;
+    }
+    .sheet-overlay.open { display: flex; }
+    .sheet-box {
+      width: 100%; background: #FFFFFF; border-radius: 26px 26px 0 0;
+      padding: 20px 20px 26px; max-height: 82%; overflow-y: auto;
+    }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1.5px solid #EFECE6; padding-bottom: 10px; }
+    .note-card { border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.92rem; line-height: 1.5; text-align: left; border: 1.5px solid #E7E5E4; }
+  </style>
+</head>
+<body>
+  <main class="app-shell" id="appShell">
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+    <header class="top-bar">
+      <a href="index.html" class="icon-btn" aria-label="गृहम्">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stat-pill streak">🔥 <span id="streakVal">1</span></div>
+      <div class="stat-pill xp" id="xpPill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <section class="stage-container" id="stageContainer"></section>
+
+    <footer class="bottom-bar" id="bottomBar">
+      <button class="primary-btn" id="mainActionBtn">अग्रे</button>
+    </footer>
+
+    <div class="feedback-drawer" id="feedbackDrawer">
+      <h2 class="feedback-title" id="feedbackTitle">साधु! ✨</h2>
+      <button class="primary-btn" id="drawerBtn">अग्रे</button>
+    </div>
+
+    <!-- Optional Notes Sheet (विवरणम् 📖) -->
+    <div class="sheet-overlay" id="notesSheet">
+      <div class="sheet-box">
+        <div class="sheet-top">
+          <div>
+            <strong class="sa-text" style="font-size:1.35rem; color:var(--maroon);">विवरणम् 📖</strong>
+            <div class="iast-text">Level 6 Guidebook: Body Parts & कः / का / किम्</div>
+          </div>
+          <button class="icon-btn" id="closeNotesBtn" type="button">✕</button>
+        </div>
+
+        <div class="note-card" style="border-left:5px solid var(--masc-border); background:var(--masc-bg);">
+          <strong>पुल्लिङ्गम् (Blue) — कः? (Who / Which?)</strong><br/>
+          • <em>हस्तः</em> (hand) &nbsp;|&nbsp; <em>कर्णः</em> (ear)<br/>
+          उदा: <em>एषः कः? एषः हस्तः।</em>
+        </div>
+
+        <div class="note-card" style="border-left:5px solid var(--fem-border); background:var(--fem-bg);">
+          <strong>स्त्रीलिङ्गम् (Dark-Red) — का? (Who / Which?)</strong><br/>
+          • <em>नासिका</em> (nose) &nbsp;|&nbsp; <em>जिह्वा</em> (tongue)<br/>
+          उदा: <em>एषा का? एषा नासिका।</em>
+        </div>
+
+        <div class="note-card" style="border-left:5px solid var(--neut-border); background:var(--neut-bg);">
+          <strong>नपुंसकलिङ्गम् (Green) — किम्? (What?)</strong><br/>
+          • <em>नेत्रम्</em> (eye) &nbsp;|&nbsp; <em>मुखम्</em> (mouth / face)<br/>
+          उदा: <em>एतत् किम्? एतत् नेत्रम्।</em>
+        </div>
+
+        <button class="primary-btn" id="okNotesBtn" type="button">अस्तु</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* ================= 1. CLEAN INLINE SVG ARTWORK ================= */
+    const SVG = {
+      /* Wide unobstructed Rama with neat leader lines pointing OUTSIDE the face */
+      bodyFigure: () => `
+        <svg width="320" height="250" viewBox="0 0 320 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Torso / Kurta -->
+          <path d="M102 242 C102 182 122 162 160 162 C198 162 218 182 218 242 Z" fill="#0284C7" stroke="#0369A1" stroke-width="3"/>
+          <path d="M144 162 L160 192 L176 162" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"/>
+          <!-- Waving Hand (Left) -->
+          <path d="M108 184 C88 178 78 160 84 140" stroke="#0284C7" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="84" cy="134" r="15" fill="#F2BA91" stroke="#7C4A2D" stroke-width="2.5"/>
+          <!-- Neck -->
+          <rect x="146" y="142" width="28" height="24" rx="10" fill="#E5A87E"/>
+          <!-- Ears -->
+          <circle cx="106" cy="96" r="12" fill="#F2BA91" stroke="#7C4A2D" stroke-width="2.5"/>
+          <circle cx="214" cy="96" r="12" fill="#F2BA91" stroke="#7C4A2D" stroke-width="2.5"/>
+          <!-- Head -->
+          <circle cx="160" cy="94" r="52" fill="#F2BA91" stroke="#7C4A2D" stroke-width="2.8"/>
+          <!-- Hair -->
+          <path d="M108 90 C108 46 132 34 160 34 C188 34 212 46 212 90 C202 64 182 56 160 56 C138 56 118 64 108 90 Z" fill="#292524"/>
+          <!-- Tilaka -->
+          <path d="M160 62 L160 74" stroke="#800000" stroke-width="3" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <ellipse cx="139" cy="94" rx="7.5" ry="5.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"/>
+          <circle cx="139" cy="94" r="3" fill="#1C1917"/>
+          <ellipse cx="181" cy="94" rx="7.5" ry="5.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"/>
+          <circle cx="181" cy="94" r="3" fill="#1C1917"/>
+          <!-- Nose -->
+          <path d="M160 94 L156 109 Q160 112 164 109" stroke="#7C4A2D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Mouth / Smile -->
+          <path d="M144 122 Q160 134 176 122" stroke="#9F1239" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+          <!-- Leader Lines (render on top of face/hand) -->
+          <path d="M132 94 L78 52 L46 52" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <circle cx="132" cy="94" r="4" fill="#800000" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M84 134 L46 134" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <circle cx="84" cy="134" r="4" fill="#800000" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M216 96 L274 56" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <circle cx="216" cy="96" r="4" fill="#800000" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M161 106 L218 114 L274 114" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <circle cx="161" cy="106" r="4" fill="#800000" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M160 128 L218 172 L274 172" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <circle cx="160" cy="128" r="4" fill="#800000" stroke="#FFFFFF" stroke-width="1.5"/>
+        </svg>`,
+
+      hand: (s = 72) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="52" fill="#E0F2FE"/>
+          <path d="M40 72 V42 C40 38 46 38 46 42 V58 V32 C46 28 53 28 53 32 V56 V28 C53 24 60 24 60 28 V56 V34 C60 30 67 30 67 34 V62 L76 52 C80 48 85 53 81 58 L69 78 C64 88 54 92 46 90 C40 88 40 80 40 72 Z" fill="#F2BA91" stroke="#0369A1" stroke-width="2.8" stroke-linejoin="round"/>
+        </svg>`,
+
+      ear: (s = 72) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="52" fill="#E0F2FE"/>
+          <path d="M48 36 C68 24 88 40 84 64 C80 84 64 94 52 88 C44 84 44 74 50 72" fill="#F2BA91" stroke="#0369A1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M56 48 C68 44 74 56 68 68 C64 74 58 74 56 68" stroke="#7C4A2D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>`,
+
+      nose: (s = 72) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="52" fill="#FFE4E6"/>
+          <path d="M60 28 L48 72 C44 82 52 88 60 86 C68 88 76 82 72 72 L60 28 Z" fill="#F2BA91" stroke="#9F1239" stroke-width="2.8" stroke-linejoin="round"/>
+          <circle cx="53" cy="79" r="3" fill="#881337"/>
+          <circle cx="67" cy="79" r="3" fill="#881337"/>
+        </svg>`,
+
+      tongue: (s = 72) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="52" fill="#FFE4E6"/>
+          <path d="M32 52 Q60 44 88 52 Q84 74 60 76 Q36 74 32 52 Z" fill="#881337"/>
+          <path d="M44 58 H76 V76 C76 88 68 94 60 94 C52 94 44 88 44 76 Z" fill="#FB7185" stroke="#9F1239" stroke-width="2.5"/>
+          <line x1="60" y1="62" x2="60" y2="84" stroke="#9F1239" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+
+      eye: (s = 72) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="52" fill="#DCFCE7"/>
+          <path d="M22 60 Q60 26 98 60 Q60 94 22 60 Z" fill="#FFFFFF" stroke="#15803D" stroke-width="3"/>
+          <circle cx="60" cy="60" r="15" fill="#0F172A"/>
+          <circle cx="65" cy="54" r="4.5" fill="#FFFFFF"/>
+        </svg>`,
+
+      mouth: (s = 72) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="52" fill="#DCFCE7"/>
+          <path d="M30 56 Q60 44 90 56 Q60 92 30 56 Z" fill="#FFFFFF" stroke="#15803D" stroke-width="3"/>
+          <path d="M36 58 Q60 52 84 58" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+
+      lion: (s = 54) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="52" fill="#E0F2FE"/>
+          <circle cx="60" cy="58" r="32" fill="#D97706" stroke="#78350F" stroke-width="2.5"/>
+          <circle cx="60" cy="58" r="21" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
+          <circle cx="51" cy="54" r="2.8" fill="#1C1917"/>
+          <circle cx="69" cy="54" r="2.8" fill="#1C1917"/>
+          <polygon points="55,61 65,61 60,67" fill="#78350F"/>
+        </svg>`,
+
+      girl: (s = 54) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="52" fill="#FFE4E6"/>
+          <path d="M28 110 C28 84 40 76 60 76 C80 76 92 84 92 110 Z" fill="#9F1239"/>
+          <circle cx="60" cy="48" r="23" fill="#F2BA91" stroke="#7C4A2D" stroke-width="2.2"/>
+          <path d="M36 50 C36 26 48 20 60 20 C72 20 84 26 84 50 C80 35 70 31 60 31 C50 31 40 35 36 50 Z" fill="#1C1917"/>
+          <circle cx="60" cy="39" r="2.2" fill="#9F1239"/>
+          <circle cx="51" cy="48" r="2.7" fill="#1C1917"/>
+          <circle cx="69" cy="48" r="2.7" fill="#1C1917"/>
+          <path d="M52 56 Q60 63 68 56" stroke="#7C4A2D" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        </svg>`,
+
+      lotus: (s = 54) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="52" fill="#DCFCE7"/>
+          <ellipse cx="60" cy="86" rx="36" ry="9" fill="#16A34A"/>
+          <path d="M60 84 C34 80 26 62 36 48 C44 56 52 68 60 84 Z" fill="#F472B6" stroke="#BE185D" stroke-width="2"/>
+          <path d="M60 84 C86 80 94 62 84 48 C76 56 68 68 60 84 Z" fill="#F472B6" stroke="#BE185D" stroke-width="2"/>
+          <path d="M60 28 C50 46 50 68 60 84 C70 68 70 46 60 28 Z" fill="#FBCFE8" stroke="#BE185D" stroke-width="2.2"/>
+        </svg>`,
+
+      mitra: (s = 38) => `
+        <svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="54" fill="#FEF9E7"/>
+          <circle cx="60" cy="52" r="24" fill="#F2BA91" stroke="#7C4A2D" stroke-width="2.5"/>
+          <path d="M36 50 C36 30 48 24 60 24 C72 24 84 30 84 50 C78 38 68 35 60 35 C52 35 42 38 36 50 Z" fill="#292524"/>
+          <circle cx="51" cy="52" r="2.8" fill="#1C1917"/>
+          <circle cx="69" cy="52" r="2.8" fill="#1C1917"/>
+          <path d="M52 62 Q60 68 68 62" stroke="#7C4A2D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>`
+    };
+
+    /* ================= 2. STORAGE & AUDIO ================= */
+    const STORE_KEY = 'sss_v2_state';
+    function getStoredState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], name: '' }; }
+      catch { return { xp: 0, streak: 1, completed: [], name: '' }; }
+    }
+    function saveStoredState(patch) {
+      try {
+        const next = { ...getStoredState(), ...patch };
+        localStorage.setItem(STORE_KEY, JSON.stringify(next));
+        return next;
+      } catch {
+        return { xp: 0, streak: 1, completed: [], name: '' };
+      }
+    }
+
+    const AudioEngine = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      function tone(freqs, type, dur) {
+        try {
+          const c = getCtx(); if (!c) return;
+          const now = c.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = type; osc.frequency.setValueAtTime(f, now + i * 0.09);
+            g.gain.setValueAtTime(0.16, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + dur);
+            osc.connect(g); g.connect(c.destination);
+            osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + dur + 0.02);
+          });
+        } catch (e) {}
+      }
+      function speak(text) {
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'hi-IN'; u.rate = 0.85;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+      return {
+        pop: () => tone([600], 'sine', 0.07),
+        ok:  () => tone([587.33, 880], 'triangle', 0.25),
+        err: () => tone([190, 140], 'sawtooth', 0.18),
+        win: () => tone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.35),
+        speak
+      };
+    })();
+
+    /* ================= 3. APP CONTROLLER ================= */
+    const TOTAL_STAGES = 6;
+    const State = { idx: 0, xp: 0, attempts: 0, correct: 0 };
+
+    const stageEl = document.getElementById('stageContainer');
+    const fillEl = document.getElementById('progressFill');
+    const xpVal = document.getElementById('xpVal');
+    const xpPill = document.getElementById('xpPill');
+    const mainBtn = document.getElementById('mainActionBtn');
+    const bottomBar = document.getElementById('bottomBar');
+    const drawer = document.getElementById('feedbackDrawer');
+    const drawerTitle = document.getElementById('feedbackTitle');
+    const drawerBtn = document.getElementById('drawerBtn');
+
+    function render() {
+      drawer.classList.remove('open');
+      stopConfetti();
+      fillEl.style.width = `${Math.min(100, Math.round((State.idx / TOTAL_STAGES) * 100))}%`;
+      stageEl.innerHTML = '';
+      stageEl.classList.remove('stage-enter');
+      void stageEl.offsetWidth;
+      stageEl.classList.add('stage-enter');
+      bottomBar.style.display = 'block';
+
+      switch (State.idx) {
+        case 0: renderStage1BodyExplorer(); break;
+        case 1: renderStage2BodyListening(); break;
+        case 2: renderStage3QuestionSorter(); break;
+        case 3: renderStage4ChatSimulator(); break;
+        case 4: renderStage5QAMatch(); break;
+        case 5: renderStage6RapidBlitz(); break;
+        default: renderVictory(); break;
+      }
+    }
+
+    /* Outer pin positions aligned cleanly to the leader lines in SVG.bodyFigure() */
+    const BODY_PINS = [
+      { id: 'eye',   cls: 'neut', top: '42px',  left: '20px',  sa: 'एतत् <span class="hl-neut">नेत्रम्</span>।',  speak: 'एतत् नेत्रम्',  iast: 'etat netram.' },
+      { id: 'hand',  cls: 'masc', top: '124px', left: '20px',  sa: 'एषः <span class="hl-masc">हस्तः</span>।',   speak: 'एषः हस्तः',     iast: 'eṣaḥ hastaḥ.' },
+      { id: 'ear',   cls: 'masc', top: '44px',  right: '20px', sa: 'एषः <span class="hl-masc">कर्णः</span>।',   speak: 'एषः कर्णः',     iast: 'eṣaḥ karṇaḥ.' },
+      { id: 'nose',  cls: 'fem',  top: '104px', right: '20px', sa: 'एषा <span class="hl-fem">नासिका</span>।',   speak: 'एषा नासिका',    iast: 'eṣā nāsikā.' },
+      { id: 'mouth', cls: 'neut', top: '162px', right: '20px', sa: 'एतत् <span class="hl-neut">मुखम्</span>।',   speak: 'एतत् मुखम्',    iast: 'etat mukham.' }
+    ];
+
+    function pinPosStyle(p) {
+      return `top:${p.top}; ${p.left ? 'left:' + p.left + ';' : 'right:' + p.right + ';'}`;
+    }
+
+    /* STAGE 1: Clean Body Explorer */
+    function renderStage1BodyExplorer() {
+      const explored = new Set();
+      stageEl.innerHTML = `
+        <div class="sa-text" style="font-size:1.35rem; color:var(--maroon);">अङ्गानि स्पृशत</div>
+        <div class="body-stage">
+          ${SVG.bodyFigure()}
+          ${BODY_PINS.map(p => `
+            <button class="pin-btn" id="pin-${p.id}" style="${pinPosStyle(p)}" type="button">✦</button>
+          `).join('')}
+        </div>
+        <div class="info-card" id="infoCard">
+          <div>
+            <div class="sa-text" style="font-size:1.35rem; color:var(--text-muted);">बिन्दुं स्पृशत...</div>
+            <div class="iast-text">binduṃ spṛśata...</div>
+          </div>
+          <div class="speaker-badge">🔊</div>
+        </div>
+      `;
+
+      const infoCard = document.getElementById('infoCard');
+      mainBtn.textContent = 'अग्रे';
+      mainBtn.disabled = true;
+
+      BODY_PINS.forEach(p => {
+        const btn = document.getElementById(`pin-${p.id}`);
+        btn.onclick = () => {
+          AudioEngine.pop();
+          AudioEngine.speak(p.speak);
+          explored.add(p.id);
+          stageEl.querySelectorAll('.pin-btn').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active', 'visited');
+          infoCard.className = `info-card ${p.cls}`;
+          infoCard.innerHTML = `
+            <div>
+              <div class="sa-text" style="font-size:1.45rem;">${p.sa}</div>
+              <div class="iast-text">${p.iast}</div>
+            </div>
+            <div class="speaker-badge" onclick="AudioEngine.speak('${p.speak}')">🔊</div>
+          `;
+          if (explored.size >= 3) mainBtn.disabled = false;
+        };
+      });
+
+      mainBtn.onclick = () => { AudioEngine.pop(); addXP(15); State.idx++; render(); };
+    }
+
+    /* STAGE 2: Tap-the-Body-Part Listening Exam (4 Rounds) */
+    function renderStage2BodyListening() {
+      bottomBar.style.display = 'none';
+      const targets = [
+        { id: 'nose', sa: 'एषा नासिका।', speak: 'एषा नासिका' },
+        { id: 'hand', sa: 'एषः हस्तः।',  speak: 'एषः हस्तः' },
+        { id: 'eye',  sa: 'एतत् नेत्रम्।', speak: 'एतत् नेत्रम्' },
+        { id: 'ear',  sa: 'एषः कर्णः।',  speak: 'एषः कर्णः' }
+      ];
+      let tIdx = 0;
+
+      function draw() {
+        const cur = targets[tIdx];
+        stageEl.innerHTML = `
+          <div class="dots-row">
+            ${targets.map((_, i) => `<div class="dot ${i < tIdx ? 'done' : (i === tIdx ? 'active' : '')}"></div>`).join('')}
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="sa-text" style="font-size:1.45rem; color:var(--maroon);">${cur.sa}</div>
+            <button class="speaker-badge" id="reSpeak" type="button">🔊</button>
+          </div>
+          <div class="body-stage" id="listenBody">
+            ${SVG.bodyFigure()}
+            ${BODY_PINS.map(p => `
+              <button class="pin-btn" data-id="${p.id}" style="${pinPosStyle(p)}" type="button">✦</button>
+            `).join('')}
+          </div>
+        `;
+        document.getElementById('reSpeak').onclick = () => { AudioEngine.pop(); AudioEngine.speak(cur.speak); };
+        setTimeout(() => AudioEngine.speak(cur.speak), 250);
+
+        stageEl.querySelectorAll('.pin-btn').forEach(btn => {
+          btn.onclick = () => {
+            State.attempts++;
+            if (btn.dataset.id === cur.id) {
+              State.correct++; AudioEngine.ok();
+              tIdx++;
+              if (tIdx >= targets.length) { addXP(20); openDrawer(true); }
+              else draw();
+            } else {
+              AudioEngine.err();
+              const box = document.getElementById('listenBody');
+              box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+            }
+          };
+        });
+      }
+      draw();
+    }
+
+    /* STAGE 3: 3-Way Question Sorter (कः? / का? / किम्?) */
+    function renderStage3QuestionSorter() {
+      bottomBar.style.display = 'none';
+      const items = [
+        { sa: 'हस्तः',  iast: 'hastaḥ',  svg: SVG.hand(76),   ans: 'कः?' },
+        { sa: 'नासिका', iast: 'nāsikā',  svg: SVG.nose(76),   ans: 'का?' },
+        { sa: 'नेत्रम्', iast: 'netram',  svg: SVG.eye(76),    ans: 'किम्?' },
+        { sa: 'कर्णः',  iast: 'karṇaḥ',  svg: SVG.ear(76),    ans: 'कः?' },
+        { sa: 'जिह्वा', iast: 'jihvā',   svg: SVG.tongue(76), ans: 'का?' },
+        { sa: 'मुखम्',  iast: 'mukham',  svg: SVG.mouth(76),  ans: 'किम्?' }
+      ];
+      let qIdx = 0;
+
+      function draw() {
+        const q = items[qIdx];
+        stageEl.innerHTML = `
+          <div class="dots-row">
+            ${items.map((_, i) => `<div class="dot ${i < qIdx ? 'done' : (i === qIdx ? 'active' : '')}"></div>`).join('')}
+          </div>
+          <div class="sorter-card" id="sorterCard">
+            <div>${q.svg}</div>
+            <div class="sa-text" style="font-size:1.6rem;">${q.sa}</div>
+            <div class="iast-text">${q.iast}</div>
+          </div>
+          <div class="basket-grid">
+            <button class="basket-btn masc" data-ans="कः?" type="button"><span class="sa-text" style="font-size:1.5rem;">कः?</span><span class="iast-text">kaḥ?</span></button>
+            <button class="basket-btn fem"  data-ans="का?" type="button"><span class="sa-text" style="font-size:1.5rem;">का?</span><span class="iast-text">kā?</span></button>
+            <button class="basket-btn neut" data-ans="किम्?" type="button"><span class="sa-text" style="font-size:1.5rem;">किम्?</span><span class="iast-text">kim?</span></button>
+          </div>
+        `;
+        AudioEngine.speak(q.sa);
+
+        stageEl.querySelectorAll('.basket-btn').forEach(btn => {
+          btn.onclick = () => {
+            State.attempts++;
+            if (btn.dataset.ans === q.ans) {
+              State.correct++; AudioEngine.ok();
+              qIdx++;
+              if (qIdx >= items.length) { addXP(20); openDrawer(true); }
+              else draw();
+            } else {
+              AudioEngine.err();
+              const card = document.getElementById('sorterCard');
+              card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+            }
+          };
+        });
+      }
+      draw();
+    }
+
+    /* STAGE 4: संस्कृत-मित्रम् Live Chat Simulator (8 Rich, Varied Sentences!) */
+    function renderStage4ChatSimulator() {
+      bottomBar.style.display = 'none';
+      const turns = [
+        { svg: SVG.hand(50),   msg: 'एषः हस्तः अस्ति।',    iast: 'eṣaḥ hastaḥ asti.',    ans: 'एषः कः?',  opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+        { svg: SVG.nose(50),   msg: 'इयं नासिका अस्ति।',   iast: 'iyaṃ nāsikā asti.',    ans: 'इयं का?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+        { svg: SVG.eye(50),    msg: 'तत् नेत्रम् अस्ति।',  iast: 'tat netram asti.',     ans: 'तत् किम्?', opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+        { svg: SVG.lion(50),   msg: 'सः सिंहः अस्ति।',     iast: 'saḥ siṃhaḥ asti.',     ans: 'सः कः?',   opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+        { svg: SVG.girl(50),   msg: 'एषा सीता अस्ति।',     iast: 'eṣā sītā asti.',       ans: 'एषा का?',  opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+        { svg: SVG.lotus(50),  msg: 'इदं कमलम् अस्ति।',    iast: 'idaṃ kamalam asti.',   ans: 'इदं किम्?', opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+        { svg: SVG.ear(50),    msg: 'अयं कर्णः अस्ति।',    iast: 'ayaṃ karṇaḥ asti.',    ans: 'अयं कः?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+        { svg: SVG.tongue(50), msg: 'सा जिह्वा अस्ति।',    iast: 'sā jihvā asti.',       ans: 'सा का?',   opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] }
+      ];
+      let cIdx = 0;
+
+      stageEl.innerHTML = `
+        <div class="chat-shell">
+          <div class="chat-header">
+            <div class="chat-header-left">
+              <div>${SVG.mitra(40)}</div>
+              <div>
+                <div class="sa-text" style="font-size:1.2rem; line-height:1.1;">संस्कृत-मित्रम्</div>
+                <div class="chat-status"><span class="online-dot"></span> सक्रियः</div>
+              </div>
+            </div>
+            <div class="sa-text" id="chatStep" style="font-size:0.95rem; opacity:0.9;">1 / ${turns.length}</div>
+          </div>
+          <div class="chat-messages" id="chatMsgs">
+            <div class="typing-pill sa-text" id="typingPill">लिखति...</div>
+          </div>
+          <div class="chat-replies" id="chatReplies"></div>
+        </div>
+      `;
+
+      const msgsEl = document.getElementById('chatMsgs');
+      const repliesEl = document.getElementById('chatReplies');
+      const typingEl = document.getElementById('typingPill');
+      const stepEl = document.getElementById('chatStep');
+
+      function scrollChat() { msgsEl.scrollTop = msgsEl.scrollHeight; }
+
+      function loadTurn() {
+        if (cIdx >= turns.length) {
+          repliesEl.innerHTML = '';
+          addXP(30);
+          setTimeout(() => openDrawer(true), 450);
+          return;
+        }
+        const cur = turns[cIdx];
+        stepEl.textContent = `${cIdx + 1} / ${turns.length}`;
+        repliesEl.innerHTML = '';
+        typingEl.style.display = 'block';
+        scrollChat();
+
+        setTimeout(() => {
+          typingEl.style.display = 'none';
+          const row = document.createElement('div');
+          row.className = 'msg-row friend';
+          row.innerHTML = `
+            <div class="chat-bubble">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div>${cur.svg}</div>
+                <div>
+                  <div class="sa-text" style="font-size:1.22rem;">${cur.msg}</div>
+                  <div class="iast-text" style="font-size:0.78rem;">${cur.iast}</div>
+                </div>
+              </div>
+            </div>
+          `;
+          msgsEl.insertBefore(row, typingEl);
+          scrollChat();
+          AudioEngine.speak(cur.msg);
+
+          cur.opts.forEach(o => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `reply-chip ${o.c}`;
+            btn.innerHTML = `<span class="sa-text" style="font-size:1.12rem;">${o.t}</span>`;
+            btn.onclick = () => {
+              State.attempts++;
+              AudioEngine.pop();
+              AudioEngine.speak(o.t);
+
+              if (o.t === cur.ans) {
+                State.correct++;
+                AudioEngine.ok();
+                repliesEl.innerHTML = '';
+                const uRow = document.createElement('div');
+                uRow.className = 'msg-row user';
+                uRow.innerHTML = `<div class="chat-bubble"><div class="sa-text" style="font-size:1.2rem;">${o.t}</div></div>`;
+                msgsEl.insertBefore(uRow, typingEl);
+                scrollChat();
+
+                setTimeout(() => {
+                  const okRow = document.createElement('div');
+                  okRow.className = 'msg-row friend';
+                  okRow.innerHTML = `<div class="chat-bubble"><div class="sa-text" style="font-size:1.05rem; color:var(--success-text);">उत्तमम्! 👍</div></div>`;
+                  msgsEl.insertBefore(okRow, typingEl);
+                  scrollChat();
+                  cIdx++;
+                  setTimeout(loadTurn, 500);
+                }, 350);
+              } else {
+                AudioEngine.err();
+                btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+              }
+            };
+            repliesEl.appendChild(btn);
+          });
+        }, 480);
+      }
+
+      loadTurn();
+    }
+
+    /* STAGE 5 (NEW): Q&A Pair Matching (प्रश्न-उत्तर योजनम्) */
+    function renderStage5QAMatch() {
+      bottomBar.style.display = 'none';
+      const qs = [
+        { id: '1', sa: 'एषः कः?',  cls: 'q-masc' },
+        { id: '2', sa: 'इयं का?',  cls: 'q-fem' },
+        { id: '3', sa: 'तत् किम्?', cls: 'q-neut' },
+        { id: '4', sa: 'सः कः?',   cls: 'q-masc' }
+      ];
+      const ans = [
+        { id: '3', sa: 'तत् नेत्रम्।' },
+        { id: '1', sa: 'एषः हस्तः।' },
+        { id: '4', sa: 'सः सिंहः।' },
+        { id: '2', sa: 'इयं नासिका।' }
+      ];
+      let selQ = null, selA = null, matched = 0;
+
+      stageEl.innerHTML = `
+        <div class="sa-text" style="font-size:1.35rem; color:var(--maroon);">प्रश्न-उत्तरं योजयत 🔗</div>
+        <div class="qa-grid">
+          <div class="qa-col">
+            ${qs.map(q => `<div class="qa-tile ${q.cls}" data-side="Q" data-id="${q.id}" data-sa="${q.sa}"><span class="sa-text" style="font-size:1.28rem;">${q.sa}</span></div>`).join('')}
+          </div>
+          <div class="qa-mid"><span>➔</span><span>➔</span><span>➔</span><span>➔</span></div>
+          <div class="qa-col">
+            ${ans.map(a => `<div class="qa-tile ans" data-side="A" data-id="${a.id}" data-sa="${a.sa}"><span class="sa-text" style="font-size:1.25rem;">${a.sa}</span></div>`).join('')}
+          </div>
+        </div>
+      `;
+
+      stageEl.querySelectorAll('.qa-tile').forEach(tile => {
+        tile.onclick = () => {
+          if (tile.classList.contains('matched')) return;
+          AudioEngine.pop(); AudioEngine.speak(tile.dataset.sa);
+          const side = tile.dataset.side;
+          stageEl.querySelectorAll(`.qa-tile[data-side="${side}"]`).forEach(t => t.classList.remove('selected'));
+          tile.classList.add('selected');
+          if (side === 'Q') selQ = tile; else selA = tile;
+
+          if (selQ && selA) {
+            State.attempts++;
+            if (selQ.dataset.id === selA.dataset.id) {
+              State.correct++; AudioEngine.ok();
+              selQ.classList.remove('selected'); selA.classList.remove('selected');
+              selQ.classList.add('matched'); selA.classList.add('matched');
+              selQ = null; selA = null; matched++;
+              if (matched === 4) { addXP(20); setTimeout(() => openDrawer(true), 300); }
+            } else {
+              AudioEngine.err();
+              const a = selQ, b = selA;
+              a.classList.add('shake'); b.classList.add('shake');
+              selQ = null; selA = null;
+              setTimeout(() => { a.classList.remove('selected', 'shake'); b.classList.remove('selected', 'shake'); }, 420);
+            }
+          }
+        };
+      });
+    }
+
+    /* STAGE 6 (NEW): Rapid-Fire Question Blitz (वेगेन चिनुत ⚡) */
+    function renderStage6RapidBlitz() {
+      bottomBar.style.display = 'none';
+      const rounds = [
+        { svg: SVG.nose(78),  sa: 'एषा ___ ?',  iast: 'eṣā ___ ?',  ans: 'का' },
+        { svg: SVG.eye(78),   sa: 'इदं ___ ?',  iast: 'idaṃ ___ ?', ans: 'किम्' },
+        { svg: SVG.hand(78),  sa: 'सः ___ ?',   iast: 'saḥ ___ ?',  ans: 'कः' },
+        { svg: SVG.mouth(78), sa: 'एतत् ___ ?', iast: 'etat ___ ?', ans: 'किम्' },
+        { svg: SVG.ear(78),   sa: 'अयं ___ ?',  iast: 'ayaṃ ___ ?', ans: 'कः' }
+      ];
+      let rIdx = 0, combo = 0;
+
+      function draw() {
+        const cur = rounds[rIdx];
+        stageEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+            <div class="dots-row">
+              ${rounds.map((_, i) => `<div class="dot ${i < rIdx ? 'done' : (i === rIdx ? 'active' : '')}"></div>`).join('')}
+            </div>
+            <div class="combo-pill" id="comboPill">⚡ x${combo}</div>
+          </div>
+          <div class="blitz-card" id="blitzCard">
+            <div>${cur.svg}</div>
+            <div class="sa-text" style="font-size:1.65rem; color:var(--maroon);">${cur.sa}</div>
+            <div class="iast-text">${cur.iast}</div>
+          </div>
+          <div class="basket-grid">
+            <button class="basket-btn masc" data-ans="कः" type="button"><span class="sa-text" style="font-size:1.55rem;">कः</span><span class="iast-text">kaḥ</span></button>
+            <button class="basket-btn fem"  data-ans="का" type="button"><span class="sa-text" style="font-size:1.55rem;">का</span><span class="iast-text">kā</span></button>
+            <button class="basket-btn neut" data-ans="किम्" type="button"><span class="sa-text" style="font-size:1.55rem;">किम्</span><span class="iast-text">kim</span></button>
+          </div>
+        `;
+
+        stageEl.querySelectorAll('.basket-btn').forEach(btn => {
+          btn.onclick = () => {
+            State.attempts++;
+            AudioEngine.speak(btn.dataset.ans);
+            if (btn.dataset.ans === cur.ans) {
+              State.correct++; combo++; AudioEngine.ok();
+              rIdx++;
+              if (rIdx >= rounds.length) { addXP(25); openDrawer(true); }
+              else draw();
+            } else {
+              combo = 0; AudioEngine.err();
+              document.getElementById('comboPill').textContent = '⚡ x0';
+              const card = document.getElementById('blitzCard');
+              card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+            }
+          };
+        });
+      }
+      draw();
+    }
+
+    /* VICTORY */
+    function renderVictory() {
+      bottomBar.style.display = 'none';
+      fillEl.style.width = '100%';
+      AudioEngine.win();
+      startConfetti();
+
+      const st = getStoredState();
+      const completed = st.completed.includes(6) ? st.completed : [...st.completed, 6];
+      const updated = saveStoredState({ xp: (st.xp || 0) + State.xp, completed });
+      const acc = State.attempts > 0 ? Math.round((State.correct / State.attempts) * 100) : 100;
+
+      stageEl.innerHTML = `
+        <div class="victory-wrap">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <div class="char-float">${SVG.hand(78)}</div>
+            <div class="char-float" style="animation-delay:0.25s;">${SVG.eye(84)}</div>
+            <div class="char-float" style="animation-delay:0.5s;">${SVG.nose(78)}</div>
+          </div>
+          <div>
+            <h1 class="victory-title">उत्तमम्! 🏆</h1>
+            <div class="iast-text" style="font-size:1.05rem;">स्तरः ६ समाप्तः</div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box xp-box"><div class="stat-val">⭐ +${State.xp}</div><div class="sa-text">अङ्काः</div></div>
+            <div class="stat-box streak-box"><div class="stat-val">🔥 ${updated.streak}</div><div class="sa-text">दिवसः</div></div>
+            <div class="stat-box acc-box"><div class="stat-val">🎯 ${acc}%</div><div class="sa-text">शुद्धता</div></div>
+          </div>
+          <a href="index.html" class="primary-btn" style="text-decoration:none; margin-top:6px;">अग्रे</a>
+          <button class="secondary-btn" id="openNotesBtn" type="button">विवरणम् 📖</button>
+        </div>
+      `;
+      document.getElementById('openNotesBtn').onclick = () => {
+        AudioEngine.pop(); document.getElementById('notesSheet').classList.add('open');
+      };
+    }
+
+    document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+    document.getElementById('okNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+
+    function openDrawer(ok) {
+      drawer.classList.remove('is-success', 'is-error');
+      drawer.classList.add(ok ? 'is-success' : 'is-error', 'open');
+      if (ok) {
+        drawerTitle.textContent = 'साधु! ✨';
+        drawerBtn.textContent = 'अग्रे';
+        drawerBtn.className = 'primary-btn success-btn';
+        drawerBtn.onclick = () => { AudioEngine.pop(); State.idx++; render(); };
+      } else {
+        drawerTitle.textContent = 'पुनः प्रयतताम्';
+        drawerBtn.textContent = 'पुनः';
+        drawerBtn.className = 'primary-btn error-btn';
+        drawerBtn.onclick = () => { AudioEngine.pop(); drawer.classList.remove('open'); };
+      }
+    }
+
+    function addXP(n) {
+      State.xp += n; xpVal.textContent = State.xp;
+      xpPill.classList.add('pop'); setTimeout(() => xpPill.classList.remove('pop'), 260);
+    }
+
+    /* CONFETTI */
+    const canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d');
+    let parts = [], animId = null;
+    function startConfetti() {
+      const r = document.getElementById('appShell').getBoundingClientRect();
+      canvas.width = r.width; canvas.height = r.height;
+      const cols = ['#800000', '#D4AF37', '#0284C7', '#9F1239', '#16A34A'];
+      parts = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * -canvas.height * 0.5,
+        w: 6 + Math.random() * 6, h: 8 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 2.2, vy: 2.2 + Math.random() * 3.2,
+        rot: Math.random() * 6, vRot: (Math.random() - 0.5) * 0.16,
+        c: cols[Math.floor(Math.random() * cols.length)]
+      }));
+      (function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+          if (p.y < canvas.height + 20) alive = true;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        if (alive) animId = requestAnimationFrame(loop);
+      })();
+    }
+    function stopConfetti() { if (animId) cancelAnimationFrame(animId); ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    /* BOOT IMMEDIATELY */
+    const initState = getStoredState();
+    document.getElementById('streakVal').textContent = initState.streak || 1;
+    render();
+  </script>
+</body>
+</html>
