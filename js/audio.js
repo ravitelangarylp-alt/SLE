@@ -26,7 +26,7 @@ function tone(freq, type, dur, vol) {
   o.stop(t + dur);
 }
 
-export async function play(id) {
+ async function play(id) {
   const url = `${AUDIO_DIR}/${id}.mp3`;
   try {
     const res = await fetch(url, { method: 'HEAD' });

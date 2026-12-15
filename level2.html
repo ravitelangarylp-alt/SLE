@@ -33,7 +33,7 @@
       --fem-shadow: #881337;
       --fem-text: #9F1239;
 
-      /* Pronouns / Accent: Indigo & Teal */
+      /* Pronouns: Indigo & Teal */
       --pron1-border: #7C3AED;
       --pron1-bg: #EDE9FE;
       --pron1-shadow: #5B21B6;
@@ -53,7 +53,6 @@
       --neut-border: #D6D3D1;
       --neut-bg: #FFFFFF;
       --neut-shadow: #A8A29E;
-      --neut-text: #44403C;
 
       --success-bg: #DCFCE7;
       --success-border: #16A34A;
@@ -82,7 +81,6 @@
       color: var(--text-main);
       overflow: hidden;
     }
-
     body { display: flex; justify-content: center; align-items: center; }
 
     .app-shell {
@@ -95,31 +93,30 @@
       border-radius: 32px;
       box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16), 0 0 0 1px rgba(28, 25, 23, 0.06);
     }
-
     @media (max-width: 480px) {
       body { background-color: var(--bg-app); }
       .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; box-shadow: none; }
     }
 
     .top-bar {
-      display: flex; align-items: center; gap: 10px;
-      padding: calc(14px + env(safe-area-inset-top)) 16px 12px;
+      display: flex; align-items: center; gap: 8px;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 8px;
       background: var(--bg-app); z-index: 10; flex-shrink: 0;
     }
-
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 12px;
+      width: 36px; height: 36px; border-radius: 12px;
       border: 2px solid var(--neut-border); background: #FFFFFF;
-      color: var(--text-muted); font-size: 1.15rem; font-weight: 700;
+      color: var(--text-muted); font-size: 1.05rem; font-weight: 700;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; text-decoration: none;
       box-shadow: 0 3px 0 var(--neut-shadow);
       flex-shrink: 0;
     }
     .icon-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--neut-shadow); }
+    .icon-btn.tip-btn { border-color: #FDE68A; background: var(--gold-soft); color: #A16207; box-shadow: 0 3px 0 #EAB308; }
 
     .progress-track {
-      flex: 1; height: 14px; background: #E7E5E4;
+      flex: 1; height: 13px; background: #E7E5E4;
       border-radius: var(--radius-pill); overflow: hidden;
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
     }
@@ -132,8 +129,8 @@
 
     .stat-pill {
       display: flex; align-items: center; gap: 4px;
-      padding: 5px 10px; border-radius: var(--radius-pill);
-      font-weight: 700; font-size: 0.88rem;
+      padding: 4px 9px; border-radius: var(--radius-pill);
+      font-weight: 700; font-size: 0.84rem;
       border: 2px solid #E7E5E4; flex-shrink: 0;
       transition: transform 0.25s ease;
     }
@@ -141,16 +138,155 @@
     .stat-pill.xp { color: #A16207; border-color: #FDE68A; background: var(--gold-soft); }
     .stat-pill.pop { transform: scale(1.18); }
 
-    .stage-container {
-      flex: 1; overflow-y: auto; padding: 10px 20px 20px;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      gap: 16px; position: relative;
+    /* ================= LIVE ANIMATED RAMA HOST BAR ================= */
+    .rama-stage-bar {
+      padding: 4px 14px 8px;
+      display: flex; align-items: center; gap: 11px;
+      flex-shrink: 0; z-index: 9;
     }
-    .stage-enter { animation: stageFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes stageFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .rama-avatar-box {
+      position: relative; width: 78px; height: 78px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .rama-avatar-img {
+      width: 78px; height: 78px; object-fit: contain;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 5px 9px rgba(28, 25, 23, 0.16));
+      will-change: transform;
+    }
+    .rama-avatar-img.anim-idle { animation: ramaLiveIdle 2.5s ease-in-out infinite; }
+    .rama-avatar-img.anim-talking { animation: ramaLiveTalk 0.26s ease-in-out infinite alternate !important; }
+    .rama-avatar-img.anim-happy { animation: ramaLiveJump 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) 3 !important; }
+    .rama-avatar-img.anim-encourage { animation: ramaLiveEncourage 0.52s ease-in-out 2 !important; }
+
+    @keyframes ramaLiveIdle {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+      25% { transform: translateY(-5px) rotate(-2.5deg) scale(1.02, 0.99); }
+      50% { transform: translateY(-8px) rotate(0deg) scale(0.99, 1.03); }
+      75% { transform: translateY(-4px) rotate(2.5deg) scale(1.02, 0.99); }
+    }
+    @keyframes ramaLiveTalk {
+      0% { transform: translateY(0px) scale(1.06, 0.93) rotate(-3.5deg); }
+      100% { transform: translateY(-8px) scale(0.95, 1.09) rotate(3.5deg); }
+    }
+    @keyframes ramaLiveJump {
+      0%, 100% { transform: translateY(0) scale(1.06, 0.92) rotate(0deg); }
+      45% { transform: translateY(-18px) scale(0.94, 1.1) rotate(-5deg); }
+      70% { transform: translateY(-9px) scale(1.02, 1.02) rotate(5deg); }
+    }
+    @keyframes ramaLiveEncourage {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      30% { transform: rotate(-8deg) translateY(-4px); }
+      70% { transform: rotate(8deg) translateY(-4px); }
+    }
+
+    .talk-waves {
+      position: absolute; right: -4px; top: 4px;
+      display: flex; align-items: flex-end; gap: 3px; height: 18px;
+      opacity: 0; transition: opacity 0.16s; pointer-events: none;
+    }
+    .rama-avatar-box.is-speaking .talk-waves { opacity: 1; }
+    .talk-waves span {
+      width: 4px; border-radius: 4px; background: var(--maroon);
+      animation: waveBar 0.32s ease-in-out infinite alternate;
+    }
+    .talk-waves span:nth-child(1) { height: 7px; animation-delay: 0s; }
+    .talk-waves span:nth-child(2) { height: 16px; animation-delay: 0.11s; }
+    .talk-waves span:nth-child(3) { height: 10px; animation-delay: 0.22s; }
+    @keyframes waveBar {
+      from { transform: scaleY(0.35); background: var(--gold); }
+      to { transform: scaleY(1.18); background: var(--maroon); }
+    }
+
+    .rama-sparkle { position: absolute; font-size: 1.05rem; pointer-events: none; opacity: 0; }
+    .rama-avatar-box.is-cheering .rama-sparkle { animation: sparkleBurst 0.9s ease-out forwards; }
+    .sp1 { top: -6px; left: 2px; }
+    .sp2 { top: -8px; right: 2px; animation-delay: 0.1s !important; }
+    .sp3 { bottom: 14px; left: -6px; animation-delay: 0.18s !important; }
+    @keyframes sparkleBurst {
+      0% { opacity: 0; transform: scale(0.3) translateY(8px); }
+      40% { opacity: 1; transform: scale(1.25) translateY(-10px); }
+      100% { opacity: 0; transform: scale(0.8) translateY(-22px); }
+    }
+
+    .rama-speech {
+      flex: 1; background: #FFFFFF; border: 2px solid #FDE68A;
+      border-radius: 16px; padding: 8px 12px;
+      box-shadow: 0 3px 0 #FDE68A; position: relative; cursor: pointer;
+    }
+    .rama-speech::before {
+      content: ''; position: absolute; left: -9px; top: 50%; transform: translateY(-50%);
+      border-width: 7px 9px 7px 0; border-style: solid;
+      border-color: transparent #FDE68A transparent transparent;
+    }
+    .rama-speech-sa {
+      font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700;
+      color: var(--maroon); margin: 0; line-height: 1.28;
+    }
+    .rama-speech-sub {
+      font-size: 0.76rem; color: var(--text-muted); font-weight: 600;
+      margin: 2px 0 0; line-height: 1.25;
+    }
+
+    /* ================= CONCEPT POP-UP MODAL ================= */
+    .concept-overlay {
+      position: absolute; inset: 0; background: rgba(28, 25, 23, 0.56);
+      backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px; z-index: 50;
+    }
+    .concept-overlay.open { display: flex; animation: fadeBg 0.22s ease; }
+    @keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
+
+    .concept-modal {
+      width: 100%; max-height: 88%; overflow-y: auto;
+      background: #FFFDF9; border: 3px solid var(--gold);
+      border-radius: 26px; padding: 18px 18px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      animation: popModal 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popModal { from { opacity: 0; transform: scale(0.9) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    .concept-head {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+      padding-bottom: 10px; border-bottom: 1.5px solid #FDE68A;
+    }
+    .concept-rama-img {
+      width: 82px; height: 82px; object-fit: contain; flex-shrink: 0;
+      animation: ramaLiveIdle 2.3s ease-in-out infinite;
+      filter: drop-shadow(0 5px 8px rgba(28, 25, 23, 0.14));
+    }
+    .concept-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--maroon); background: var(--gold-soft);
+      border: 1px solid #FDE68A; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .concept-title { font-family: var(--font-sa); font-size: 1.38rem; color: var(--maroon); margin: 0; line-height: 1.2; }
+    .concept-subtitle { font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0; font-weight: 600; }
+    .concept-body { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .concept-rule {
+      background: #FFFFFF; border: 1.5px solid #E7E5E4; border-left-width: 5px;
+      border-radius: 14px; padding: 10px 12px; font-size: 0.87rem; line-height: 1.45;
+    }
+    .concept-rule strong.sa-key { font-family: var(--font-sa); font-size: 1.08rem; color: var(--maroon); }
+    .concept-ex {
+      display: block; margin-top: 3px; font-family: var(--font-sa);
+      font-size: 1rem; color: var(--text-main); font-weight: 700;
+    }
+
+    /* ================= STAGE AREA ================= */
+    .stage-container {
+      flex: 1; overflow-y: auto; padding: 6px 18px 16px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 14px; position: relative;
+    }
+    .stage-enter { animation: stageFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes stageFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
     .sa-text { font-family: var(--font-sa); line-height: 1.35; }
-    .iast-text { font-family: var(--font-ui); font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+    .iast-text { font-family: var(--font-ui); font-size: 0.84rem; font-weight: 500; color: var(--text-muted); }
 
     .hl-verb { color: var(--verb-text); background: var(--verb-bg); padding: 1px 8px; border-radius: 8px; border-bottom: 2px solid var(--verb-border); display: inline-block; }
     .hl-masc { color: var(--masc-text); background: var(--masc-bg); padding: 1px 8px; border-radius: 8px; border-bottom: 2px solid var(--masc-border); display: inline-block; }
@@ -160,17 +296,17 @@
     @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
 
     .speaker-badge {
-      width: 38px; height: 38px; border-radius: 50%;
+      width: 36px; height: 36px; border-radius: 50%;
       background: var(--gold-soft); border: 2px solid #FDE68A; color: var(--maroon);
-      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0;
     }
 
     /* Stage 1 & 3: Intro Cards with SVG */
-    .mirror-list { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+    .mirror-list { display: flex; flex-direction: column; gap: 12px; width: 100%; }
     .mirror-card {
       background: #FFFFFF; border: 2.5px solid var(--neut-border);
-      border-radius: var(--radius-lg); padding: 12px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-radius: var(--radius-lg); padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 5px 0 var(--neut-shadow); cursor: pointer;
       transition: transform 0.1s ease, border-color 0.2s, background 0.2s;
     }
@@ -178,50 +314,31 @@
     .mirror-card.fem { background: var(--fem-bg); border-color: var(--fem-border); box-shadow: 0 5px 0 var(--fem-shadow); }
     .mirror-card:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--neut-shadow); }
     .mirror-card.played { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 5px 0 #CA8A04; }
-    .mirror-left { display: flex; align-items: center; gap: 12px; }
+    .mirror-left { display: flex; align-items: center; gap: 11px; }
     .mirror-svg { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 
     /* Stage 2: Colourful Match Pairs */
     .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
-    .match-col { display: flex; flex-direction: column; gap: 14px; }
+    .match-col { display: flex; flex-direction: column; gap: 12px; }
     .match-tile {
-      position: relative;
-      border-radius: var(--radius-md); padding: 16px 10px;
-      text-align: center; cursor: pointer;
-      border: 2.5px solid; transition: all 0.12s ease;
+      position: relative; border-radius: var(--radius-md); padding: 14px 10px;
+      text-align: center; cursor: pointer; border: 2.5px solid; transition: all 0.12s ease;
     }
     .match-tile:active { transform: translateY(3px); }
-
-    /* Distinct vibrant styles for Match Tiles */
     .match-tile.t-p1 { background: var(--pron1-bg); border-color: var(--pron1-border); color: var(--pron1-text); box-shadow: 0 5px 0 var(--pron1-shadow); }
     .match-tile.t-p2 { background: var(--pron2-bg); border-color: var(--pron2-border); color: var(--pron2-text); box-shadow: 0 5px 0 var(--pron2-shadow); }
     .match-tile.t-m  { background: var(--masc-bg);  border-color: var(--masc-border);  color: var(--masc-text);  box-shadow: 0 5px 0 var(--masc-shadow); }
     .match-tile.t-v  { background: var(--verb-bg);  border-color: var(--verb-border);  color: var(--verb-text);  box-shadow: 0 5px 0 var(--verb-shadow); }
-
     .match-tile.selected { outline: 4px solid var(--maroon); outline-offset: 2px; transform: translateY(-2px); }
     .match-tile.matched {
       border-color: var(--success-border); background: var(--success-bg);
       color: var(--success-text); box-shadow: none; opacity: 0.55; pointer-events: none;
     }
-    .match-tile .tile-sa { font-family: var(--font-sa); font-size: 1.5rem; display: block; }
-
-    /* Subtle connector dots between left and right columns */
-    .match-tile[data-side="L"]::after {
-      content: '•'; position: absolute; right: -7px; top: 50%; transform: translateY(-50%);
-      font-size: 1.1rem; line-height: 1; color: var(--text-muted); opacity: 0.55; pointer-events: none;
-    }
-    .match-tile[data-side="R"]::before {
-      content: '•'; position: absolute; left: -7px; top: 50%; transform: translateY(-50%);
-      font-size: 1.1rem; line-height: 1; color: var(--text-muted); opacity: 0.55; pointer-events: none;
-    }
-
-    /* Header cue: "योजयत 🔗" + arrow cue (generic, no answers given away) */
-    .match-header { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
-    .match-title { font-size: 1.5rem; font-weight: 800; color: var(--maroon); letter-spacing: 0.04em; }
-    .match-sub { font-size: 0.82rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
-    .match-arrow { font-size: 1.3rem; color: var(--maroon); opacity: 0.75; }
-
-    /* Pulse hint: right column glows when a left tile is chosen */
+    .match-tile .tile-sa { font-family: var(--font-sa); font-size: 1.48rem; display: block; }
+    .match-tile[data-side="L"]::after { content: '•'; position: absolute; right: -7px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; color: var(--text-muted); opacity: 0.55; pointer-events: none; }
+    .match-tile[data-side="R"]::before { content: '•'; position: absolute; left: -7px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; color: var(--text-muted); opacity: 0.55; pointer-events: none; }
+    .match-header { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .match-title { font-family: var(--font-sa); font-size: 1.42rem; font-weight: 800; color: var(--maroon); }
     @keyframes pulseGlow {
       0% { box-shadow: 0 0 0 0 rgba(16, 132, 199, 0.5); }
       60% { box-shadow: 0 0 0 12px rgba(16, 132, 199, 0); }
@@ -232,7 +349,7 @@
     /* Choice Cards (Stages 4 & 6) */
     .speech-bubble {
       background: #FFFFFF; border: 2.5px solid #E7E5E4;
-      border-radius: var(--radius-lg); padding: 14px 18px;
+      border-radius: var(--radius-lg); padding: 12px 16px;
       box-shadow: 0 4px 0 #E7E5E4;
       display: flex; align-items: center; gap: 12px; cursor: pointer; width: 100%;
     }
@@ -241,8 +358,8 @@
 
     .choices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
     .choice-card {
-      border-radius: var(--radius-lg); padding: 18px 12px;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      border-radius: var(--radius-lg); padding: 16px 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
       cursor: pointer; border: 2.5px solid; transition: transform 0.1s;
     }
     .choice-card:active { transform: translateY(4px); }
@@ -254,20 +371,20 @@
     .sentence-words {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
       background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: var(--radius-lg);
-      padding: 18px 14px; width: 100%; box-shadow: 0 4px 0 #E7E5E4;
+      padding: 16px 12px; width: 100%; box-shadow: 0 4px 0 #E7E5E4;
     }
     .tap-word {
-      padding: 10px 16px; border-radius: 14px; border: 2.5px solid var(--neut-border);
+      padding: 9px 14px; border-radius: 14px; border: 2.5px solid var(--neut-border);
       background: #FAF8F5; cursor: pointer; text-align: center;
       box-shadow: 0 4px 0 var(--neut-shadow); transition: all 0.12s ease;
     }
     .tap-word.spotted { border-color: var(--error-border); background: var(--error-bg); color: var(--error-text); box-shadow: 0 4px 0 var(--error-shadow); }
     .tap-word.fixed { border-color: var(--success-border); background: var(--success-bg); color: var(--success-text); box-shadow: 0 4px 0 var(--success-shadow); }
 
-    .fix-bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; margin-top: 4px; }
+    .fix-bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; margin-top: 2px; }
     .word-chip {
       display: inline-flex; flex-direction: column; align-items: center;
-      padding: 10px 18px; border-radius: var(--radius-md);
+      padding: 9px 16px; border-radius: var(--radius-md);
       background: var(--verb-bg); border: 2.5px solid var(--verb-border); color: var(--verb-text);
       box-shadow: 0 4px 0 var(--verb-shadow); cursor: pointer;
     }
@@ -278,18 +395,18 @@
 
     /* Stage 7: Quick True / False */
     .dots-row { display: flex; gap: 8px; justify-content: center; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; background: #D6D3D1; transition: background 0.2s; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: #D6D3D1; transition: background 0.2s; }
     .dot.active { background: var(--maroon); transform: scale(1.2); }
     .dot.done { background: var(--success-border); }
 
     .tf-card {
       width: 100%; background: #FFFFFF; border: 2.5px solid #E7E5E4;
-      border-radius: 24px; padding: 22px 18px; text-align: center;
-      box-shadow: 0 6px 0 #E7E5E4; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      border-radius: 22px; padding: 18px 14px; text-align: center;
+      box-shadow: 0 6px 0 #E7E5E4; display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
     .tf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
     .tf-btn {
-      padding: 16px; border-radius: 20px; font-size: 2rem; font-weight: 800; cursor: pointer;
+      padding: 14px; border-radius: 20px; font-size: 1.85rem; font-weight: 800; cursor: pointer;
       border: 3px solid; transition: transform 0.1s;
     }
     .tf-btn:active { transform: translateY(4px); }
@@ -297,32 +414,32 @@
     .tf-btn.no { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); box-shadow: 0 5px 0 var(--error-shadow); }
 
     /* Stage 8: Mini Chat */
-    .chat-box { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+    .chat-box { display: flex; flex-direction: column; gap: 10px; width: 100%; }
     .chat-row { display: flex; align-items: flex-end; gap: 10px; }
     .chat-row.right { flex-direction: row-reverse; }
     .chat-avatar-svg { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .chat-bubble {
       background: #FFFFFF; border: 2px solid #E7E5E4; border-radius: 18px;
-      padding: 12px 14px; max-width: 78%; box-shadow: 0 3px 0 #E7E5E4;
+      padding: 10px 13px; max-width: 78%; box-shadow: 0 3px 0 #E7E5E4;
     }
     .chat-row.right .chat-bubble { background: var(--fem-bg); border-color: var(--fem-border); }
     .blank-pill {
-      display: inline-block; min-width: 62px; padding: 2px 10px; text-align: center;
+      display: inline-block; min-width: 58px; padding: 2px 9px; text-align: center;
       border-radius: 10px; border: 2px dashed var(--maroon); background: #FFFFFF;
-      font-family: var(--font-sa); font-size: 1.25rem; cursor: pointer;
+      font-family: var(--font-sa); font-size: 1.2rem; cursor: pointer;
     }
     .blank-pill.active-blank { background: var(--gold-soft); border-style: solid; border-color: var(--gold); }
     .blank-pill.filled { background: var(--verb-bg); border-style: solid; border-color: var(--verb-border); color: var(--verb-text); }
 
     /* Bottom Bar & Drawers */
     .bottom-bar {
-      padding: 14px 20px calc(18px + env(safe-area-inset-bottom));
+      padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
       background: var(--bg-app); border-top: 2px solid #EFECE6; flex-shrink: 0; z-index: 15;
     }
     .primary-btn {
-      width: 100%; padding: 14px 20px; border-radius: var(--radius-md); border: none;
+      width: 100%; padding: 13px 18px; border-radius: var(--radius-md); border: none;
       background: var(--maroon); color: #FFFFFF; font-family: var(--font-sa);
-      font-size: 1.45rem; cursor: pointer; box-shadow: 0 5px 0 var(--maroon-dark);
+      font-size: 1.4rem; cursor: pointer; box-shadow: 0 5px 0 var(--maroon-dark);
     }
     .primary-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--maroon-dark); }
     .primary-btn:disabled { background: #D6D3D1; color: #78716C; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
@@ -330,24 +447,27 @@
     .primary-btn.error-btn { background: var(--error-border); box-shadow: 0 5px 0 var(--error-shadow); }
 
     .secondary-btn {
-      width: 100%; padding: 12px 18px; border-radius: var(--radius-md);
+      width: 100%; padding: 11px 16px; border-radius: var(--radius-md);
       border: 2.5px solid var(--neut-border); background: #FFFFFF; color: var(--text-main);
-      font-family: var(--font-sa); font-size: 1.25rem; cursor: pointer;
+      font-family: var(--font-sa); font-size: 1.2rem; cursor: pointer;
       box-shadow: 0 4px 0 var(--neut-shadow);
     }
 
     .feedback-drawer {
       position: absolute; left: 0; right: 0; bottom: 0;
-      padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+      padding: 16px 20px calc(18px + env(safe-area-inset-bottom));
       border-radius: 24px 24px 0 0; z-index: 30;
       transform: translateY(110%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex; flex-direction: column; gap: 14px;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
     }
     .feedback-drawer.open { transform: translateY(0); }
     .feedback-drawer.is-success { background: var(--success-bg); border-top: 3px solid var(--success-border); color: var(--success-text); }
     .feedback-drawer.is-error { background: var(--error-bg); border-top: 3px solid var(--error-border); color: var(--error-text); }
-    .feedback-title { font-family: var(--font-sa); font-size: 1.5rem; margin: 0; }
+    .drawer-top { display: flex; align-items: center; gap: 12px; }
+    .drawer-rama { width: 62px; height: 62px; object-fit: contain; }
+    .feedback-title { font-family: var(--font-sa); font-size: 1.45rem; margin: 0; }
+    .feedback-sub { font-size: 0.84rem; margin: 2px 0 0; font-weight: 600; opacity: 0.9; }
 
     .shake { animation: shakeAnim 0.4s both; }
     @keyframes shakeAnim {
@@ -355,15 +475,19 @@
     }
 
     .confetti-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
-    .victory-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; width: 100%; }
-    .scene-row { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
-    .victory-title { font-family: var(--font-sa); font-size: 2.2rem; color: var(--maroon); margin: 0; }
+    .victory-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; width: 100%; }
+    .victory-rama {
+      width: 158px; height: 158px; object-fit: contain;
+      animation: ramaLiveJump 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 2, ramaLiveIdle 2.5s ease-in-out 1.5s infinite;
+      filter: drop-shadow(0 8px 14px rgba(28, 25, 23, 0.18));
+    }
+    .victory-title { font-family: var(--font-sa); font-size: 2.1rem; color: var(--maroon); margin: 0; }
     .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
-    .stat-box { background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: var(--radius-md); padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .stat-box { background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: var(--radius-md); padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .stat-box.xp-box { border-color: #FDE68A; background: var(--gold-soft); }
     .stat-box.streak-box { border-color: #FED7AA; background: #FFF7ED; }
     .stat-box.acc-box { border-color: #BBF7D0; background: #F0FDF4; }
-    .stat-val { font-size: 1.2rem; font-weight: 800; }
+    .stat-val { font-size: 1.15rem; font-weight: 800; }
 
     /* Optional Notes Sheet */
     .sheet-overlay {
@@ -376,7 +500,7 @@
       padding: 20px 20px 26px; max-height: 82%; overflow-y: auto;
     }
     .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1.5px solid #EFECE6; padding-bottom: 10px; }
-    .note-card { background: #FAF8F5; border: 1.5px solid #E7E5E4; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.92rem; line-height: 1.5; text-align: left; }
+    .note-card { background: #FAF8F5; border: 1.5px solid #E7E5E4; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.9rem; line-height: 1.5; text-align: left; }
   </style>
 </head>
 <body>
@@ -386,9 +510,25 @@
     <header class="top-bar">
       <a href="index.html" class="icon-btn" aria-label="गृहम्">✕</a>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <button type="button" class="icon-btn tip-btn" id="reopenTipBtn" title="Grammar Tip">💡</button>
       <div class="stat-pill streak">🔥 <span id="streakVal">1</span></div>
       <div class="stat-pill xp" id="xpPill">⭐ <span id="xpVal">0</span></div>
     </header>
+
+    <!-- LIVE ANIMATED RAMA HOST BAR -->
+    <div class="rama-stage-bar" id="ramaBar">
+      <div class="rama-avatar-box" id="ramaAvatarBox" title="Tap Rama to hear again">
+        <img src="assets/mascot/rama-welcome.png" alt="रामः" class="rama-avatar-img anim-idle" id="ramaImg" />
+        <div class="talk-waves"><span></span><span></span><span></span></div>
+        <span class="rama-sparkle sp1">✨</span>
+        <span class="rama-sparkle sp2">⭐</span>
+        <span class="rama-sparkle sp3">✨</span>
+      </div>
+      <div class="rama-speech" id="ramaSpeechBox">
+        <p class="rama-speech-sa" id="ramaSa">स्वागतम्! अस्ति-असि-अस्मि पठामः!</p>
+        <p class="rama-speech-sub" id="ramaSub">Tap any card to hear Rama speak</p>
+      </div>
+    </div>
 
     <section class="stage-container" id="stageContainer"></section>
 
@@ -397,8 +537,30 @@
     </footer>
 
     <div class="feedback-drawer" id="feedbackDrawer">
-      <h2 class="feedback-title" id="feedbackTitle">साधु! ✨</h2>
+      <div class="drawer-top">
+        <img src="assets/mascot/rama-happy.png" alt="रामः" class="drawer-rama" id="drawerRamaImg" />
+        <div>
+          <h2 class="feedback-title" id="feedbackTitle">साधु! ✨</h2>
+          <p class="feedback-sub" id="feedbackSub"></p>
+        </div>
+      </div>
       <button class="primary-btn" id="drawerBtn">अग्रे</button>
+    </div>
+
+    <!-- CONCEPT EXPLANATION POP-UP (HOSTED BY RAMA IN BRITISH ENGLISH) -->
+    <div class="concept-overlay" id="conceptOverlay">
+      <div class="concept-modal">
+        <div class="concept-head">
+          <img src="assets/mascot/rama-explain.png" alt="रामः" class="concept-rama-img" />
+          <div>
+            <span class="concept-badge" id="conceptBadge">New Concept</span>
+            <h2 class="concept-title" id="conceptTitle">अस्मि • असि • अस्ति</h2>
+            <p class="concept-subtitle" id="conceptSubtitle">Rama explains before we begin</p>
+          </div>
+        </div>
+        <div class="concept-body" id="conceptBody"></div>
+        <button type="button" class="primary-btn" id="closeConceptBtn">अस्तु — Let’s Begin!</button>
+      </div>
     </div>
 
     <!-- Optional Notes Sheet (विवरणम् 📖) -->
@@ -407,39 +569,107 @@
         <div class="sheet-top">
           <div>
             <strong class="sa-text" style="font-size:1.35rem; color:var(--maroon);">विवरणम् 📖</strong>
-            <div class="iast-text">Level 2 Guidebook (Optional)</div>
+            <div class="iast-text">Level 2 Guidebook (British English)</div>
           </div>
           <button class="icon-btn" id="closeNotesBtn" type="button">✕</button>
         </div>
 
         <div class="note-card" style="border-left:5px solid var(--verb-border); background:var(--verb-bg);">
           <strong>१. क्रियापदानि (Verbs: अस्मि • असि • अस्ति)</strong><br/>
-          • <strong>अहम् ➔ अस्मि</strong> (I am) — अहं छात्रः अस्मि।<br/>
-          • <strong>त्वम् ➔ असि</strong> (You are) — त्वं छात्रा असि।<br/>
-          • <strong>नाम / सः / सा ➔ अस्ति</strong> (is) — देवः छात्रः अस्ति।
+          • <strong>अहम् ➔ अस्मि</strong> (I am) — Used only with <em>I</em>.<br/>
+          • <strong>त्वम् ➔ असि</strong> (You are) — Used only with <em>You</em>.<br/>
+          • <strong>नाम / सः / सा ➔ अस्ति</strong> (is) — Used when referring to any other person or thing.
         </div>
 
         <div class="note-card" style="border-left:5px solid var(--masc-border); background:var(--masc-bg);">
           <strong>२. पुल्लिङ्गम् — Masculine (Blue)</strong><br/>
-          Usually ends with visarga (<strong>ः</strong>): <em>छात्रः</em> (boy student), <em>रामः</em>, <em>देवः</em>.<br/>
-          Notice: <em>अहम्</em> and <em>अस्मि</em> stay the same!
+          Often ends with a visarga (<strong>ः</strong>): e.g. <em>छात्रः</em>, <em>बालकः</em>, <em>शिक्षकः</em>.<br/>
+          Notice that <em>अहम्</em> and <em>अस्मि</em> remain unchanged!
         </div>
 
         <div class="note-card" style="border-left:5px solid var(--fem-border); background:var(--fem-bg);">
-          <strong>३. स्त्रीलिङ्गम् — Feminine (Dark-Red)</strong><br/>
-          Often ends with long ā (<strong>आ</strong>): <em>छात्रा</em> (girl student), <em>सीता</em>.<br/>
-          उदा: <em>अहं छात्रा अस्मि।</em> (I am a girl student.)
+          <strong>३. स्त्रीलिङ्गम् — Feminine (Dark Red)</strong><br/>
+          Often ends with a long ā (<strong>आ</strong>): e.g. <em>छात्रा</em>, <em>बालिका</em>, <em>शिक्षिका</em>.<br/>
+          Example: <em>अहं छात्रा अस्मि।</em> (I am a female student.)
         </div>
 
         <button class="primary-btn" id="okNotesBtn" type="button">अस्तु</button>
       </div>
     </div>
   </main>
+<script src="assets/audio/audio-map.js"></script>
+<script src="js/vagdhenu-audio.js"></script>
+
 
   <script>
-    /* ================= 1. INLINE SVG CHARACTERS ================= */
+    /* ================= 1. 5x VARIATION CORPUS (5 COMPLETE SETS) ================= */
+    const CORPUS_SETS = [
+      {
+        setNum: 1,
+        m1: { sa: 'रामः', iast: 'rāmaḥ' },
+        f1: { sa: 'सीता', iast: 'sītā' },
+        m2: { sa: 'देवः', iast: 'devaḥ' },
+        roleM: { sa: 'छात्रः', iast: 'chātraḥ', en: 'male student' },
+        roleF: { sa: 'छात्रा', iast: 'chātrā', en: 'female student' }
+      },
+      {
+        setNum: 2,
+        m1: { sa: 'कृष्णः', iast: 'kṛṣṇaḥ' },
+        f1: { sa: 'राधा', iast: 'rādhā' },
+        m2: { sa: 'गोपालः', iast: 'gopālaḥ' },
+        roleM: { sa: 'बालकः', iast: 'bālakaḥ', en: 'boy' },
+        roleF: { sa: 'बालिका', iast: 'bālikā', en: 'girl' }
+      },
+      {
+        setNum: 3,
+        m1: { sa: 'अर्जुनः', iast: 'arjunaḥ' },
+        f1: { sa: 'गीता', iast: 'gītā' },
+        m2: { sa: 'मोहनः', iast: 'mōhanaḥ' },
+        roleM: { sa: 'शिक्षकः', iast: 'śikṣakaḥ', en: 'male teacher' },
+        roleF: { sa: 'शिक्षिका', iast: 'śikṣikā', en: 'female teacher' }
+      },
+      {
+        setNum: 4,
+        m1: { sa: 'गणेशः', iast: 'gaṇēśaḥ' },
+        f1: { sa: 'उमा', iast: 'umā' },
+        m2: { sa: 'सुरेशः', iast: 'surēśaḥ' },
+        roleM: { sa: 'गायकः', iast: 'gāyakaḥ', en: 'male singer' },
+        roleF: { sa: 'गायिका', iast: 'gāyikā', en: 'female singer' }
+      },
+      {
+        setNum: 5,
+        m1: { sa: 'हरिः', iast: 'hariḥ' },
+        f1: { sa: 'रमा', iast: 'ramā' },
+        m2: { sa: 'महेशः', iast: 'mahēśaḥ' },
+        roleM: { sa: 'लेखकः', iast: 'lēkhakaḥ', en: 'male writer' },
+        roleF: { sa: 'लेखिका', iast: 'lēkhikā', en: 'female writer' }
+      }
+    ];
+
+    /* Pure Sanskrit anusvara helper (अहम् before vowel, अहं before consonant) */
+    const VOWELS = 'अआइईउऊऋएऐओऔ';
+    const ahamFor = (nextWord) => VOWELS.includes(nextWord[0]) ? 'अहम्' : 'अहं';
+    const tvamFor = (nextWord) => VOWELS.includes(nextWord[0]) ? 'त्वम्' : 'त्वं';
+    const ahamIastFor = (nextWord) => VOWELS.includes(nextWord[0]) ? 'aham' : 'ahaṃ';
+    const tvamIastFor = (nextWord) => VOWELS.includes(nextWord[0]) ? 'tvam' : 'tvaṃ';
+
+    /* Rotate through the 5 sets automatically so every replay is fresh */
+    function selectSessionSet() {
+      let idx = 0;
+      try {
+        const prev = parseInt(localStorage.getItem('sss_l2_set_idx') || '-1', 10);
+        idx = (isNaN(prev) ? 0 : (prev + 1)) % CORPUS_SETS.length;
+        localStorage.setItem('sss_l2_set_idx', String(idx));
+      } catch {
+        idx = Math.floor(Math.random() * CORPUS_SETS.length);
+      }
+      return CORPUS_SETS[idx];
+    }
+    const SET = selectSessionSet();
+
+    /* ================= 2. INLINE SVG CHARACTERS ================= */
     const SVG_CHARS = {
-      mirrorRama: (size = 76) => `
+      mirrorRama: (size = 72) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="18" y="8" width="84" height="104" rx="42" fill="#FEF3C7" stroke="#D4AF37" stroke-width="5"/>
           <rect x="25" y="15" width="70" height="90" rx="35" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="2"/>
@@ -452,8 +682,7 @@
           <circle cx="68" cy="54" r="2.4" fill="#1C1917"/>
           <path d="M53 62 Q60 68 67 62" stroke="#7C4A2D" stroke-width="2.2" stroke-linecap="round" fill="none"/>
         </svg>`,
-
-      rama: (size = 76) => `
+      rama: (size = 72) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="62" r="52" fill="#E0F2FE"/>
           <path d="M28 112 C28 84 40 76 60 76 C80 76 92 84 92 112 Z" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
@@ -466,8 +695,7 @@
           <circle cx="69" cy="48" r="2.8" fill="#1C1917"/>
           <path d="M52 57 Q60 64 68 57" stroke="#7C4A2D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
         </svg>`,
-
-      sita: (size = 76) => `
+      sita: (size = 72) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="62" r="52" fill="#FFE4E6"/>
           <path d="M78 52 C86 64 86 82 82 96" stroke="#1C1917" stroke-width="9" stroke-linecap="round"/>
@@ -483,8 +711,7 @@
           <circle cx="69" cy="48" r="2.7" fill="#1C1917"/>
           <path d="M52 56 Q60 63 68 56" stroke="#7C4A2D" stroke-width="2.4" stroke-linecap="round" fill="none"/>
         </svg>`,
-
-      sitaStudent: (size = 76) => `
+      sitaStudent: (size = 72) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="62" r="52" fill="#FFE4E6"/>
           <path d="M78 52 C86 64 86 82 82 96" stroke="#1C1917" stroke-width="9" stroke-linecap="round"/>
@@ -500,8 +727,7 @@
           <path d="M36 92 L60 98 L84 92 L84 112 L60 116 L36 112 Z" fill="#FEF9E7" stroke="#9F1239" stroke-width="2.5"/>
           <line x1="60" y1="98" x2="60" y2="116" stroke="#9F1239" stroke-width="2"/>
         </svg>`,
-
-      devaStudent: (size = 76) => `
+      devaStudent: (size = 72) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="62" r="52" fill="#DBEAFE"/>
           <path d="M28 112 C28 84 40 76 60 76 C80 76 92 84 92 112 Z" fill="#0369A1" stroke="#075985" stroke-width="2.5"/>
@@ -516,6 +742,154 @@
         </svg>`
     };
 
+    /* ================= 3. LIVE ANIMATED RAMA CONTROLLER ================= */
+    const RAMA_POSES = {
+      full: 'assets/mascot/rama-full.png',
+      welcome: 'assets/mascot/rama-welcome.png',
+      happy: 'assets/mascot/rama-happy.png',
+      encourage: 'assets/mascot/rama-encourage.png',
+      explain: 'assets/mascot/rama-explain.png'
+    };
+
+    const ramaBar = document.getElementById('ramaBar');
+    const ramaAvatarBox = document.getElementById('ramaAvatarBox');
+    const ramaImg = document.getElementById('ramaImg');
+    const ramaSaEl = document.getElementById('ramaSa');
+    const ramaSubEl = document.getElementById('ramaSub');
+    const drawerRamaImg = document.getElementById('drawerRamaImg');
+
+    let lastSpokenText = 'स्वागतम्! अस्ति असि अस्मि पठामः';
+    let talkStopTimer = null;
+    let reactionTimer = null;
+
+    const RamaHost = {
+      set(pose, sa, sub = '') {
+        clearTimeout(reactionTimer);
+        ramaImg.src = RAMA_POSES[pose] || RAMA_POSES.explain;
+        ramaSaEl.textContent = sa;
+        ramaSubEl.textContent = sub;
+        ramaImg.className = 'rama-avatar-img anim-idle';
+        ramaAvatarBox.classList.remove('is-cheering');
+      },
+      startTalking(text) {
+        clearTimeout(talkStopTimer);
+        lastSpokenText = text || lastSpokenText;
+        ramaAvatarBox.classList.add('is-speaking');
+        ramaImg.classList.add('anim-talking');
+        // Guaranteed fallback duration so animation always plays visibly
+        const estMs = Math.max(950, Math.min(3400, (text || '').length * 95));
+        talkStopTimer = setTimeout(() => this.stopTalking(), estMs);
+      },
+      stopTalking() {
+        clearTimeout(talkStopTimer);
+        ramaAvatarBox.classList.remove('is-speaking');
+        ramaImg.classList.remove('anim-talking');
+      },
+      celebrate(sa = 'साधु! उत्तमम्!', sub = 'Well done!') {
+        clearTimeout(reactionTimer);
+        ramaImg.src = RAMA_POSES.happy;
+        ramaSaEl.textContent = sa;
+        ramaSubEl.textContent = sub;
+        ramaImg.className = 'rama-avatar-img anim-happy';
+        ramaAvatarBox.classList.remove('is-cheering');
+        void ramaAvatarBox.offsetWidth;
+        ramaAvatarBox.classList.add('is-cheering');
+        reactionTimer = setTimeout(() => {
+          ramaImg.className = 'rama-avatar-img anim-idle';
+          ramaAvatarBox.classList.remove('is-cheering');
+        }, 1500);
+      },
+      encourage(sa = 'चिन्ता मास्तु!', sub = 'Have another go — you can do it!') {
+        clearTimeout(reactionTimer);
+        ramaImg.src = RAMA_POSES.encourage;
+        ramaSaEl.textContent = sa;
+        ramaSubEl.textContent = sub;
+        ramaImg.className = 'rama-avatar-img anim-encourage';
+        reactionTimer = setTimeout(() => {
+          ramaImg.className = 'rama-avatar-img anim-idle';
+        }, 1300);
+      }
+    };
+
+    ramaAvatarBox.onclick = () => { AudioEngine.pop(); AudioEngine.speak(lastSpokenText); };
+    document.getElementById('ramaSpeechBox').onclick = () => { AudioEngine.pop(); AudioEngine.speak(lastSpokenText); };
+
+    /* ================= 4. CONCEPT POP-UP ENGINE (BRITISH ENGLISH) ================= */
+    const conceptOverlay = document.getElementById('conceptOverlay');
+    const conceptBadge = document.getElementById('conceptBadge');
+    const conceptTitle = document.getElementById('conceptTitle');
+    const conceptSubtitle = document.getElementById('conceptSubtitle');
+    const conceptBody = document.getElementById('conceptBody');
+    const closeConceptBtn = document.getElementById('closeConceptBtn');
+
+    let currentTipKey = 'verbs';
+
+    const CONCEPTS = {
+      verbs: {
+        badge: `Set ${SET.setNum}/5 • Verb Agreement`,
+        title: 'अस्मि • असि • अस्ति',
+        subtitle: 'When to use “am”, “are”, and “is” in Sanskrit',
+        rules: [
+          {
+            border: 'var(--pron1-border)', bg: 'var(--pron1-bg)',
+            html: `<strong class="sa-key">अस्मि (asmi — am)</strong><br/>Use <strong>अस्मि</strong> only when speaking about yourself with <strong>अहम् (I)</strong>.<span class="concept-ex">${ahamFor(SET.m1.sa)} ${SET.m1.sa} अस्मि। — I am ${SET.m1.iast}.</span>`
+          },
+          {
+            border: 'var(--pron2-border)', bg: 'var(--pron2-bg)',
+            html: `<strong class="sa-key">असि (asi — are)</strong><br/>Use <strong>असि</strong> only when addressing someone directly with <strong>त्वम् (You)</strong>.<span class="concept-ex">${tvamFor(SET.f1.sa)} ${SET.f1.sa} असि। — You are ${SET.f1.iast}.</span>`
+          },
+          {
+            border: 'var(--masc-border)', bg: 'var(--masc-bg)',
+            html: `<strong class="sa-key">अस्ति (asti — is)</strong><br/>Use <strong>अस्ति</strong> when talking about any other person, name, or object.<span class="concept-ex">${SET.m2.sa} ${SET.roleM.sa} अस्ति। — ${SET.m2.iast} is a ${SET.roleM.en}.</span>`
+          }
+        ]
+      },
+      gender: {
+        badge: `Set ${SET.setNum}/5 • Grammatical Gender`,
+        title: 'पुल्लिङ्गम् • स्त्रीलिङ्गम्',
+        subtitle: 'Spot the masculine and feminine word endings',
+        rules: [
+          {
+            border: 'var(--masc-border)', bg: 'var(--masc-bg)',
+            html: `<strong class="sa-key">पुल्लिङ्गम् — Masculine (Blue)</strong><br/>Masculine nouns often end with a visarga (<strong>ः</strong>).<span class="concept-ex">${ahamFor(SET.roleM.sa)} ${SET.roleM.sa} अस्मि। — I am a ${SET.roleM.en}.</span>`
+          },
+          {
+            border: 'var(--fem-border)', bg: 'var(--fem-bg)',
+            html: `<strong class="sa-key">स्त्रीलिङ्गम् — Feminine (Dark Red)</strong><br/>Feminine nouns often end with a long ā (<strong>आ</strong>).<span class="concept-ex">${ahamFor(SET.roleF.sa)} ${SET.roleF.sa} अस्मि। — I am a ${SET.roleF.en}.</span>`
+          },
+          {
+            border: 'var(--verb-border)', bg: 'var(--verb-bg)',
+            html: `<strong class="sa-key">Helpful Note</strong><br/>Pronouns (<strong>अहम्</strong>, <strong>त्वम्</strong>) and verbs (<strong>अस्मि</strong>, <strong>असि</strong>, <strong>अस्ति</strong>) never change for gender — only the noun changes!`
+          }
+        ]
+      }
+    };
+
+    function openConceptPopup(key) {
+      currentTipKey = key;
+      const c = CONCEPTS[key];
+      if (!c) return;
+      conceptBadge.textContent = c.badge;
+      conceptTitle.textContent = c.title;
+      conceptSubtitle.textContent = c.subtitle;
+      conceptBody.innerHTML = c.rules.map(r => `
+        <div class="concept-rule" style="border-left-color:${r.border}; background:${r.bg};">
+          ${r.html}
+        </div>
+      `).join('');
+      conceptOverlay.classList.add('open');
+    }
+
+    closeConceptBtn.onclick = () => {
+      AudioEngine.pop();
+      conceptOverlay.classList.remove('open');
+    };
+    document.getElementById('reopenTipBtn').onclick = () => {
+      AudioEngine.pop();
+      openConceptPopup(currentTipKey);
+    };
+
+    /* ================= 5. STORAGE & AUDIO ENGINE ================= */
     const STORE_KEY = 'sss_v2_state';
     function getStoredState() {
       try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], name: '' }; }
@@ -527,47 +901,12 @@
       return next;
     }
 
-    const AudioEngine = (() => {
-      let ctx = null;
-      function getCtx() {
-        if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); }
-        if (ctx && ctx.state === 'suspended') ctx.resume();
-        return ctx;
-      }
-      function tone(freqs, type, dur) {
-        try {
-          const c = getCtx(); if (!c) return;
-          const now = c.currentTime;
-          freqs.forEach((f, i) => {
-            const osc = c.createOscillator(), g = c.createGain();
-            osc.type = type; osc.frequency.setValueAtTime(f, now + i * 0.09);
-            g.gain.setValueAtTime(0.16, now + i * 0.09);
-            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + dur);
-            osc.connect(g); g.connect(c.destination);
-            osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + dur + 0.02);
-          });
-        } catch (e) {}
-      }
-      function speak(text) {
-        try {
-          if (!('speechSynthesis' in window)) return;
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'hi-IN'; u.rate = 0.85;
-          window.speechSynthesis.speak(u);
-        } catch (e) {}
-      }
-      return {
-        pop: () => tone([600], 'sine', 0.07),
-        ok: () => tone([587.33, 880], 'triangle', 0.25),
-        err: () => tone([190, 140], 'sawtooth', 0.18),
-        win: () => tone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.35),
-        speak
-      };
-    })();
 
+
+    /* ================= 6. STAGE ENGINE (ALL 8 STAGES + 5x CORPUS) ================= */
     const TOTAL_STAGES = 8;
     const State = { idx: 0, xp: 0, attempts: 0, correct: 0 };
+    const shownPopups = { verbs: false, gender: false };
 
     const stageEl = document.getElementById('stageContainer');
     const fillEl = document.getElementById('progressFill');
@@ -577,6 +916,7 @@
     const bottomBar = document.getElementById('bottomBar');
     const drawer = document.getElementById('feedbackDrawer');
     const drawerTitle = document.getElementById('feedbackTitle');
+    const drawerSub = document.getElementById('feedbackSub');
     const drawerBtn = document.getElementById('drawerBtn');
 
     function render() {
@@ -588,6 +928,7 @@
       void stageEl.offsetWidth;
       stageEl.classList.add('stage-enter');
       bottomBar.style.display = 'block';
+      ramaBar.style.display = State.idx >= TOTAL_STAGES ? 'none' : 'flex';
 
       switch (State.idx) {
         case 0: renderStage1Mirror(); break;
@@ -604,11 +945,34 @@
 
     /* STAGE 1: Mirror & Character SVG Intro */
     function renderStage1Mirror() {
+      currentTipKey = 'verbs';
+      RamaHost.set('welcome', 'शृणोतु, वदतु च!', `Set ${SET.setNum}/5 • Tap each card to listen`);
+      if (!shownPopups.verbs) {
+        shownPopups.verbs = true;
+        openConceptPopup('verbs');
+      }
+
       const items = [
-        { svg: SVG_CHARS.mirrorRama(74), sa: 'अहं रामः <span class="hl-verb">अस्मि</span>।', speak: 'अहं रामः अस्मि', iast: 'ahaṃ rāmaḥ asmi.' },
-        { svg: SVG_CHARS.sita(74), sa: 'त्वं सीता <span class="hl-verb">असि</span>।', speak: 'त्वं सीता असि', iast: 'tvaṃ sītā asi.' },
-        { svg: SVG_CHARS.devaStudent(74), sa: 'देवः छात्रः <span class="hl-verb">अस्ति</span>।', speak: 'देवः छात्रः अस्ति', iast: 'devaḥ chātraḥ asti.' }
+        {
+          svg: SVG_CHARS.mirrorRama(70),
+          sa: `${ahamFor(SET.m1.sa)} ${SET.m1.sa} <span class="hl-verb">अस्मि</span>।`,
+          speak: `${ahamFor(SET.m1.sa)} ${SET.m1.sa} अस्मि`,
+          iast: `${ahamIastFor(SET.m1.sa)} ${SET.m1.iast} asmi.`
+        },
+        {
+          svg: SVG_CHARS.sita(70),
+          sa: `${tvamFor(SET.f1.sa)} ${SET.f1.sa} <span class="hl-verb">असि</span>।`,
+          speak: `${tvamFor(SET.f1.sa)} ${SET.f1.sa} असि`,
+          iast: `${tvamIastFor(SET.f1.sa)} ${SET.f1.iast} asi.`
+        },
+        {
+          svg: SVG_CHARS.devaStudent(70),
+          sa: `${SET.m2.sa} ${SET.roleM.sa} <span class="hl-verb">अस्ति</span>।`,
+          speak: `${SET.m2.sa} ${SET.roleM.sa} अस्ति`,
+          iast: `${SET.m2.iast} ${SET.roleM.iast} asti.`
+        }
       ];
+
       stageEl.innerHTML = `
         <div class="mirror-list">
           ${items.map((it, i) => `
@@ -616,7 +980,7 @@
               <div class="mirror-left">
                 <div class="mirror-svg">${it.svg}</div>
                 <div>
-                  <div class="sa-text" style="font-size:1.38rem;">${it.sa}</div>
+                  <div class="sa-text" style="font-size:1.34rem;">${it.sa}</div>
                   <div class="iast-text">${it.iast}</div>
                 </div>
               </div>
@@ -636,11 +1000,14 @@
 
     /* STAGE 2: Colourful Match Pairs */
     function renderStage2Match() {
+      currentTipKey = 'verbs';
       bottomBar.style.display = 'none';
+      RamaHost.set('explain', 'पदानि योजयत!', 'Match each subject with its matching verb');
+
       const left = [
-        { id: '1', sa: 'अहम्', iast: 'ahaṃ', cls: 't-p1' },
-        { id: '2', sa: 'त्वम्', iast: 'tvaṃ', cls: 't-p2' },
-        { id: '3', sa: 'रामः', iast: 'rāmaḥ', cls: 't-m' }
+        { id: '1', sa: 'अहम्', iast: 'aham', cls: 't-p1' },
+        { id: '2', sa: 'त्वम्', iast: 'tvam', cls: 't-p2' },
+        { id: '3', sa: SET.m1.sa, iast: SET.m1.iast, cls: 't-m' }
       ];
       const right = [
         { id: '3', sa: 'अस्ति', iast: 'asti', cls: 't-v' },
@@ -660,8 +1027,6 @@
       stageEl.innerHTML = `
         <div class="match-header">
           <div class="match-title">योजयत 🔗</div>
-          <div class="match-sub">पदं योजयत्</div>
-          <div class="match-arrow">⇄</div>
         </div>
         <div class="match-grid">
           <div class="match-col">
@@ -687,12 +1052,14 @@
             State.attempts++;
             if (selL.dataset.id === selR.dataset.id) {
               State.correct++; AudioEngine.ok();
+              RamaHost.celebrate('साधु! ✨', 'Spot on! Keep going.');
               selL.classList.remove('selected'); selR.classList.remove('selected');
               selL.classList.add('matched'); selR.classList.add('matched');
               selL = null; selR = null; matchedCount++;
-              if (matchedCount === 3) { addXP(15); setTimeout(() => openDrawer(true), 300); }
+              if (matchedCount === 3) { addXP(15); setTimeout(() => openDrawer(true, 'All three verb pairs matched!'), 300); }
             } else {
               AudioEngine.err();
+              RamaHost.encourage('चिन्ता मास्तु!', 'Check the subject and try again.');
               const a = selL, b = selR;
               a.classList.add('shake'); b.classList.add('shake');
               selL = null; selR = null;
@@ -703,11 +1070,28 @@
       });
     }
 
-    /* STAGE 3: Masculine vs Feminine with अस्मि (छात्रः / छात्रा) */
+    /* STAGE 3: Masculine vs Feminine with अस्मि */
     function renderStage3GenderIntro() {
+      currentTipKey = 'gender';
+      RamaHost.set('explain', 'पुल्लिङ्गम् • स्त्रीलिङ्गम्', 'Notice the blue (-ः) and dark-red (-आ) endings');
+      if (!shownPopups.gender) {
+        shownPopups.gender = true;
+        openConceptPopup('gender');
+      }
+
       const items = [
-        { cls: 'masc', svg: SVG_CHARS.devaStudent(82), sa: 'अहं <span class="hl-masc">छात्रः</span> अस्मि।', speak: 'अहं छात्रः अस्मि', iast: 'ahaṃ chātraḥ asmi.' },
-        { cls: 'fem',  svg: SVG_CHARS.sitaStudent(82), sa: 'अहं <span class="hl-fem">छात्रा</span> अस्मि।', speak: 'अहं छात्रा अस्मि', iast: 'ahaṃ chātrā asmi.' }
+        {
+          cls: 'masc', svg: SVG_CHARS.devaStudent(78),
+          sa: `${ahamFor(SET.roleM.sa)} <span class="hl-masc">${SET.roleM.sa}</span> अस्मि।`,
+          speak: `${ahamFor(SET.roleM.sa)} ${SET.roleM.sa} अस्मि`,
+          iast: `${ahamIastFor(SET.roleM.sa)} ${SET.roleM.iast} asmi. (${SET.roleM.en})`
+        },
+        {
+          cls: 'fem', svg: SVG_CHARS.sitaStudent(78),
+          sa: `${ahamFor(SET.roleF.sa)} <span class="hl-fem">${SET.roleF.sa}</span> अस्मि।`,
+          speak: `${ahamFor(SET.roleF.sa)} ${SET.roleF.sa} अस्मि`,
+          iast: `${ahamIastFor(SET.roleF.sa)} ${SET.roleF.iast} asmi. (${SET.roleF.en})`
+        }
       ];
       stageEl.innerHTML = `
         <div class="mirror-list">
@@ -716,7 +1100,7 @@
               <div class="mirror-left">
                 <div class="mirror-svg">${it.svg}</div>
                 <div>
-                  <div class="sa-text" style="font-size:1.45rem;">${it.sa}</div>
+                  <div class="sa-text" style="font-size:1.42rem;">${it.sa}</div>
                   <div class="iast-text">${it.iast}</div>
                 </div>
               </div>
@@ -733,29 +1117,34 @@
       mainBtn.onclick = () => { AudioEngine.pop(); addXP(10); State.idx++; render(); };
     }
 
-    /* STAGE 4: Feminine Choice (Sita -> छात्रा) */
+    /* STAGE 4: Feminine Choice */
     function renderStage4FemChoice() {
+      currentTipKey = 'gender';
+      RamaHost.set('explain', 'समीचीनं पदं चिनुत!', `Pick the feminine noun (${SET.roleF.en})`);
       let chosen = null;
+      const fullSpeak = `${ahamFor(SET.roleF.sa)} ${SET.roleF.sa} अस्मि`;
+
       stageEl.innerHTML = `
-        <div class="char-float">${SVG_CHARS.sitaStudent(110)}</div>
-        <div class="speech-bubble fem" onclick="AudioEngine.speak('अहं छात्रा अस्मि')">
+        <div class="char-float">${SVG_CHARS.sitaStudent(98)}</div>
+        <div class="speech-bubble fem" id="bubble4">
           <div class="speaker-badge">🔊</div>
           <div>
-            <div class="sa-text" style="font-size:1.45rem;">अहं <span id="slot4" class="hl-fem">___</span> अस्मि।</div>
-            <div class="iast-text">ahaṃ ___ asmi.</div>
+            <div class="sa-text" style="font-size:1.42rem;">${ahamFor(SET.roleF.sa)} <span id="slot4" class="hl-fem">___</span> अस्मि।</div>
+            <div class="iast-text">${ahamIastFor(SET.roleF.sa)} ___ asmi.</div>
           </div>
         </div>
         <div class="choices-grid">
-          <div class="choice-card masc" data-val="छात्रः">
-            <div class="sa-text" style="font-size:1.5rem;">छात्रः</div>
-            <div class="iast-text">chātraḥ</div>
+          <div class="choice-card masc" data-val="${SET.roleM.sa}">
+            <div class="sa-text" style="font-size:1.45rem;">${SET.roleM.sa}</div>
+            <div class="iast-text">${SET.roleM.iast}</div>
           </div>
-          <div class="choice-card fem" data-val="छात्रा">
-            <div class="sa-text" style="font-size:1.5rem;">छात्रा</div>
-            <div class="iast-text">chātrā</div>
+          <div class="choice-card fem" data-val="${SET.roleF.sa}">
+            <div class="sa-text" style="font-size:1.45rem;">${SET.roleF.sa}</div>
+            <div class="iast-text">${SET.roleF.iast}</div>
           </div>
         </div>
       `;
+      document.getElementById('bubble4').onclick = () => AudioEngine.speak(fullSpeak);
       mainBtn.textContent = 'शुद्धम्?';
       mainBtn.disabled = true;
 
@@ -772,21 +1161,30 @@
 
       mainBtn.onclick = () => {
         State.attempts++;
-        if (chosen === 'छात्रा') { State.correct++; AudioEngine.ok(); addXP(15); openDrawer(true); }
-        else { AudioEngine.err(); openDrawer(false); }
+        if (chosen === SET.roleF.sa) {
+          State.correct++; AudioEngine.ok(); addXP(15);
+          RamaHost.celebrate('साधु! उत्तमम्!', `${SET.roleF.sa} matches the feminine ending.`);
+          openDrawer(true, `${ahamFor(SET.roleF.sa)} ${SET.roleF.sa} अस्मि।`);
+        } else {
+          AudioEngine.err();
+          RamaHost.encourage('पुनः पश्यतु!', 'Look for the feminine -आ ending.');
+          openDrawer(false, 'Remember: feminine nouns end in -आ.');
+        }
       };
     }
 
     /* STAGE 5: Spot the Mistake (Verb Agreement) */
     function renderStage5SpotMistake() {
+      currentTipKey = 'verbs';
+      RamaHost.set('explain', 'दोषं स्पृशत!', 'Tap the wrong word and replace it with the right verb');
       let spotted = false, chosenFix = null;
+
       stageEl.innerHTML = `
-        <div class="char-float">${SVG_CHARS.rama(96)}</div>
-        <div class="sa-text" style="font-size:1.35rem; color:var(--maroon);">दोषं स्पृशत</div>
+        <div class="char-float">${SVG_CHARS.rama(86)}</div>
         <div class="sentence-words">
-          <div class="tap-word" id="w0"><div class="sa-text" style="font-size:1.45rem;">अहं</div><div class="iast-text">ahaṃ</div></div>
-          <div class="tap-word" id="w1"><div class="sa-text" style="font-size:1.45rem;">रामः</div><div class="iast-text">rāmaḥ</div></div>
-          <div class="tap-word" id="w2"><div class="sa-text" style="font-size:1.45rem;">अस्ति।</div><div class="iast-text">asti.</div></div>
+          <div class="tap-word" id="w0"><div class="sa-text" style="font-size:1.4rem;">${ahamFor(SET.m1.sa)}</div><div class="iast-text">${ahamIastFor(SET.m1.sa)}</div></div>
+          <div class="tap-word" id="w1"><div class="sa-text" style="font-size:1.4rem;">${SET.m1.sa}</div><div class="iast-text">${SET.m1.iast}</div></div>
+          <div class="tap-word" id="w2"><div class="sa-text" style="font-size:1.4rem;">अस्ति।</div><div class="iast-text">asti.</div></div>
         </div>
         <div class="fix-bank" id="fixBank" style="display:none;">
           <div class="word-chip" data-val="अस्मि"><span class="sa-text" style="font-size:1.35rem;">अस्मि</span><span class="iast-text">asmi</span></div>
@@ -799,7 +1197,9 @@
       ['w0', 'w1'].forEach(id => {
         document.getElementById(id).onclick = (e) => {
           if (spotted) return;
-          AudioEngine.err(); e.currentTarget.classList.add('shake');
+          AudioEngine.err();
+          RamaHost.encourage('अन्यत् पदं पश्यतु!', 'Check the verb at the end of the sentence.');
+          e.currentTarget.classList.add('shake');
           setTimeout(() => e.currentTarget.classList.remove('shake'), 400);
         };
       });
@@ -810,6 +1210,7 @@
         spotted = true; AudioEngine.pop();
         w2.classList.add('spotted');
         document.getElementById('fixBank').style.display = 'flex';
+        RamaHost.set('explain', 'उत्तमम्! शुद्धं क्रियापदं चिनुत।', 'Now pick the right verb for अहम्');
       };
 
       stageEl.querySelectorAll('.word-chip').forEach(ch => {
@@ -818,7 +1219,7 @@
           stageEl.querySelectorAll('.word-chip').forEach(c => c.classList.remove('selected'));
           ch.classList.add('selected');
           chosenFix = ch.dataset.val;
-          w2.innerHTML = `<div class="sa-text" style="font-size:1.45rem;">${chosenFix}।</div><div class="iast-text">${chosenFix === 'अस्मि' ? 'asmi.' : 'asi.'}</div>`;
+          w2.innerHTML = `<div class="sa-text" style="font-size:1.4rem;">${chosenFix}।</div><div class="iast-text">${chosenFix === 'अस्मि' ? 'asmi.' : 'asi.'}</div>`;
           w2.classList.remove('spotted'); w2.classList.add('fixed');
           mainBtn.disabled = false;
         };
@@ -826,34 +1227,46 @@
 
       mainBtn.onclick = () => {
         State.attempts++;
-        if (chosenFix === 'अस्मि') { State.correct++; AudioEngine.ok(); addXP(15); openDrawer(true); }
-        else { AudioEngine.err(); openDrawer(false); }
+        if (chosenFix === 'अस्मि') {
+          State.correct++; AudioEngine.ok(); addXP(15);
+          RamaHost.celebrate('साधु! ✨', 'अहम् always pairs with अस्मि.');
+          openDrawer(true, `${ahamFor(SET.m1.sa)} ${SET.m1.sa} अस्मि।`);
+        } else {
+          AudioEngine.err();
+          RamaHost.encourage('चिन्ता मास्तु!', 'असि is for त्वम् (You). Use अस्मि for अहम् (I).');
+          openDrawer(false, 'अहम् always takes अस्मि.');
+        }
       };
     }
 
-    /* STAGE 6: Masculine Choice (Deva -> छात्रः असि) */
+    /* STAGE 6: Masculine Choice */
     function renderStage6MascChoice() {
+      currentTipKey = 'gender';
+      RamaHost.set('explain', 'पुल्लिङ्गं पदं चिनुत!', `Pick the masculine noun (${SET.roleM.en})`);
       let chosen = null;
+      const fullSpeak = `${tvamFor(SET.roleM.sa)} ${SET.roleM.sa} असि`;
+
       stageEl.innerHTML = `
-        <div class="char-float">${SVG_CHARS.devaStudent(110)}</div>
-        <div class="speech-bubble masc" onclick="AudioEngine.speak('त्वं छात्रः असि')">
+        <div class="char-float">${SVG_CHARS.devaStudent(98)}</div>
+        <div class="speech-bubble masc" id="bubble6">
           <div class="speaker-badge">🔊</div>
           <div>
-            <div class="sa-text" style="font-size:1.45rem;">त्वं <span id="slot6" class="hl-masc">___</span> असि।</div>
-            <div class="iast-text">tvaṃ ___ asi.</div>
+            <div class="sa-text" style="font-size:1.42rem;">${tvamFor(SET.roleM.sa)} <span id="slot6" class="hl-masc">___</span> असि।</div>
+            <div class="iast-text">${tvamIastFor(SET.roleM.sa)} ___ asi.</div>
           </div>
         </div>
         <div class="choices-grid">
-          <div class="choice-card masc" data-val="छात्रः">
-            <div class="sa-text" style="font-size:1.5rem;">छात्रः</div>
-            <div class="iast-text">chātraḥ</div>
+          <div class="choice-card masc" data-val="${SET.roleM.sa}">
+            <div class="sa-text" style="font-size:1.45rem;">${SET.roleM.sa}</div>
+            <div class="iast-text">${SET.roleM.iast}</div>
           </div>
-          <div class="choice-card fem" data-val="छात्रा">
-            <div class="sa-text" style="font-size:1.5rem;">छात्रा</div>
-            <div class="iast-text">chātrā</div>
+          <div class="choice-card fem" data-val="${SET.roleF.sa}">
+            <div class="sa-text" style="font-size:1.45rem;">${SET.roleF.sa}</div>
+            <div class="iast-text">${SET.roleF.iast}</div>
           </div>
         </div>
       `;
+      document.getElementById('bubble6').onclick = () => AudioEngine.speak(fullSpeak);
       mainBtn.textContent = 'शुद्धम्?';
       mainBtn.disabled = true;
 
@@ -870,19 +1283,29 @@
 
       mainBtn.onclick = () => {
         State.attempts++;
-        if (chosen === 'छात्रः') { State.correct++; AudioEngine.ok(); addXP(15); openDrawer(true); }
-        else { AudioEngine.err(); openDrawer(false); }
+        if (chosen === SET.roleM.sa) {
+          State.correct++; AudioEngine.ok(); addXP(15);
+          RamaHost.celebrate('उत्तमम्! ✨', `${SET.roleM.sa} has the masculine -ः ending.`);
+          openDrawer(true, `${tvamFor(SET.roleM.sa)} ${SET.roleM.sa} असि।`);
+        } else {
+          AudioEngine.err();
+          RamaHost.encourage('पुनः प्रयतस्व!', 'Look for the masculine -ः ending.');
+          openDrawer(false, 'Masculine nouns end with visarga (-ः).');
+        }
       };
     }
 
     /* STAGE 7: Quick True / False (Verb + Gender Mix) */
     function renderStage7QuickTF() {
+      currentTipKey = 'verbs';
       bottomBar.style.display = 'none';
+      RamaHost.set('explain', 'शुद्धम् वा अशुद्धम्?', 'Check both the verb ending and the gender!');
+
       const qs = [
-        { svg: SVG_CHARS.sita(82), sa: 'त्वं सीता असि।', iast: 'tvaṃ sītā asi.', ans: true },
-        { svg: SVG_CHARS.mirrorRama(82), sa: 'अहं देवः अस्ति।', iast: 'ahaṃ devaḥ asti.', ans: false },
-        { svg: SVG_CHARS.sitaStudent(82), sa: 'सीता छात्रा अस्ति।', iast: 'sītā chātrā asti.', ans: true },
-        { svg: SVG_CHARS.rama(82), sa: 'रामः छात्रा अस्ति।', iast: 'rāmaḥ chātrā asti.', ans: false }
+        { svg: SVG_CHARS.sita(74), sa: `${tvamFor(SET.f1.sa)} ${SET.f1.sa} असि।`, iast: `${tvamIastFor(SET.f1.sa)} ${SET.f1.iast} asi.`, ans: true },
+        { svg: SVG_CHARS.mirrorRama(74), sa: `${ahamFor(SET.m2.sa)} ${SET.m2.sa} अस्ति।`, iast: `${ahamIastFor(SET.m2.sa)} ${SET.m2.iast} asti.`, ans: false },
+        { svg: SVG_CHARS.sitaStudent(74), sa: `${SET.f1.sa} ${SET.roleF.sa} अस्ति।`, iast: `${SET.f1.iast} ${SET.roleF.iast} asti.`, ans: true },
+        { svg: SVG_CHARS.rama(74), sa: `${SET.m1.sa} ${SET.roleF.sa} अस्ति।`, iast: `${SET.m1.iast} ${SET.roleF.iast} asti.`, ans: false }
       ];
       let qIdx = 0;
 
@@ -894,25 +1317,28 @@
           </div>
           <div class="tf-card" id="tfCard">
             <div>${q.svg}</div>
-            <div class="sa-text" style="font-size:1.6rem;">${q.sa}</div>
+            <div class="sa-text" style="font-size:1.52rem;">${q.sa}</div>
             <div class="iast-text">${q.iast}</div>
-            <button class="speaker-badge" style="cursor:pointer;" onclick="AudioEngine.speak('${q.sa}')">🔊</button>
+            <button class="speaker-badge" style="cursor:pointer;" id="tfSpeakBtn">🔊</button>
           </div>
           <div class="tf-btns">
             <button class="tf-btn yes" id="btnYes">✓</button>
             <button class="tf-btn no" id="btnNo">✗</button>
           </div>
         `;
+        document.getElementById('tfSpeakBtn').onclick = () => AudioEngine.speak(q.sa);
         AudioEngine.speak(q.sa);
 
         function check(val) {
           State.attempts++;
           if (val === q.ans) {
             State.correct++; AudioEngine.ok(); qIdx++;
-            if (qIdx >= qs.length) { addXP(20); openDrawer(true); }
+            RamaHost.celebrate('साधु!', 'Brilliant catch!');
+            if (qIdx >= qs.length) { addXP(20); openDrawer(true, 'You aced the True / False round!'); }
             else drawQ();
           } else {
             AudioEngine.err();
+            RamaHost.encourage('पुनः चिन्तयतु!', 'Check the subject, gender, and verb ending carefully.');
             const card = document.getElementById('tfCard');
             card.classList.add('shake');
             setTimeout(() => card.classList.remove('shake'), 400);
@@ -926,39 +1352,41 @@
 
     /* STAGE 8: Mini Conversation (Gender + Verb Combo) */
     function renderStage8MiniChat() {
+      currentTipKey = 'gender';
+      RamaHost.set('explain', 'संवादं पूरयत!', 'Fill both blanks to complete the dialogue');
       let activeBlank = 1;
       const ans = { 1: null, 2: null };
 
       stageEl.innerHTML = `
         <div class="chat-box">
           <div class="chat-row">
-            <div class="chat-avatar-svg">${SVG_CHARS.devaStudent(54)}</div>
+            <div class="chat-avatar-svg">${SVG_CHARS.devaStudent(50)}</div>
             <div class="chat-bubble">
-              <div class="sa-text" style="font-size:1.25rem;">अहं छात्रः अस्मि।</div>
-              <div class="iast-text">ahaṃ chātraḥ asmi.</div>
+              <div class="sa-text" style="font-size:1.22rem;">${ahamFor(SET.roleM.sa)} ${SET.roleM.sa} अस्मि।</div>
+              <div class="iast-text">${ahamIastFor(SET.roleM.sa)} ${SET.roleM.iast} asmi.</div>
             </div>
           </div>
           <div class="chat-row right">
-            <div class="chat-avatar-svg">${SVG_CHARS.sitaStudent(54)}</div>
+            <div class="chat-avatar-svg">${SVG_CHARS.sitaStudent(50)}</div>
             <div class="chat-bubble">
-              <div class="sa-text" style="font-size:1.25rem;">अहं <span class="blank-pill active-blank" id="b1">___</span> अस्मि।</div>
-              <div class="iast-text">ahaṃ ___ asmi.</div>
+              <div class="sa-text" style="font-size:1.22rem;">${ahamFor(SET.roleF.sa)} <span class="blank-pill active-blank" id="b1">___</span> अस्मि।</div>
+              <div class="iast-text">${ahamIastFor(SET.roleF.sa)} ___ asmi.</div>
             </div>
           </div>
           <div class="chat-row">
-            <div class="chat-avatar-svg">${SVG_CHARS.devaStudent(54)}</div>
+            <div class="chat-avatar-svg">${SVG_CHARS.devaStudent(50)}</div>
             <div class="chat-bubble">
-              <div class="sa-text" style="font-size:1.25rem;">त्वं छात्रा <span class="blank-pill" id="b2">___</span>।</div>
-              <div class="iast-text">tvaṃ chātrā ___.</div>
+              <div class="sa-text" style="font-size:1.22rem;">${tvamFor(SET.roleF.sa)} ${SET.roleF.sa} <span class="blank-pill" id="b2">___</span>।</div>
+              <div class="iast-text">${tvamIastFor(SET.roleF.sa)} ${SET.roleF.iast} ___.</div>
             </div>
           </div>
         </div>
 
         <div class="fix-bank">
-          <div class="word-chip fem" data-val="छात्रा"><span class="sa-text" style="font-size:1.28rem;">छात्रा</span><span class="iast-text">chātrā</span></div>
-          <div class="word-chip masc" data-val="छात्रः"><span class="sa-text" style="font-size:1.28rem;">छात्रः</span><span class="iast-text">chātraḥ</span></div>
-          <div class="word-chip" data-val="असि"><span class="sa-text" style="font-size:1.28rem;">असि</span><span class="iast-text">asi</span></div>
-          <div class="word-chip" data-val="अस्ति"><span class="sa-text" style="font-size:1.28rem;">अस्ति</span><span class="iast-text">asti</span></div>
+          <div class="word-chip fem" data-val="${SET.roleF.sa}"><span class="sa-text" style="font-size:1.24rem;">${SET.roleF.sa}</span><span class="iast-text">${SET.roleF.iast}</span></div>
+          <div class="word-chip masc" data-val="${SET.roleM.sa}"><span class="sa-text" style="font-size:1.24rem;">${SET.roleM.sa}</span><span class="iast-text">${SET.roleM.iast}</span></div>
+          <div class="word-chip" data-val="असि"><span class="sa-text" style="font-size:1.24rem;">असि</span><span class="iast-text">asi</span></div>
+          <div class="word-chip" data-val="अस्ति"><span class="sa-text" style="font-size:1.24rem;">अस्ति</span><span class="iast-text">asti</span></div>
         </div>
       `;
 
@@ -988,10 +1416,14 @@
 
       mainBtn.onclick = () => {
         State.attempts++;
-        if (ans[1] === 'छात्रा' && ans[2] === 'असि') {
-          State.correct++; AudioEngine.ok(); addXP(20); openDrawer(true);
+        if (ans[1] === SET.roleF.sa && ans[2] === 'असि') {
+          State.correct++; AudioEngine.ok(); addXP(20);
+          RamaHost.celebrate('उत्तमः संवादः! 🎉', 'Both blanks are spot on!');
+          openDrawer(true, `${tvamFor(SET.roleF.sa)} ${SET.roleF.sa} असि।`);
         } else {
-          AudioEngine.err(); openDrawer(false);
+          AudioEngine.err();
+          RamaHost.encourage('पुनः प्रयतस्व!', 'First blank needs the feminine noun; second blank needs असि.');
+          openDrawer(false, 'Tap a blank above to change your answer.');
         }
       };
     }
@@ -1009,23 +1441,21 @@
 
       stageEl.innerHTML = `
         <div class="victory-wrap">
-          <div class="scene-row">
-            <div class="char-float">${SVG_CHARS.devaStudent(102)}</div>
-            <div class="char-float" style="animation-delay:0.4s;">${SVG_CHARS.sitaStudent(102)}</div>
-          </div>
+          <img src="assets/mascot/rama-full.png" alt="रामः" class="victory-rama" />
           <div>
             <h1 class="victory-title">उत्तमम्! 🏆</h1>
-            <div class="iast-text" style="font-size:1.05rem;">स्तरः २ समाप्तः</div>
+            <div class="iast-text" style="font-size:1rem;">स्तरः २ समाप्तः • Set ${SET.setNum}/5 Completed</div>
           </div>
           <div class="stats-row">
             <div class="stat-box xp-box"><div class="stat-val">⭐ +${State.xp}</div><div class="sa-text">अङ्काः</div></div>
             <div class="stat-box streak-box"><div class="stat-val">🔥 ${updated.streak}</div><div class="sa-text">दिवसः</div></div>
             <div class="stat-box acc-box"><div class="stat-val">🎯 ${acc}%</div><div class="sa-text">शुद्धता</div></div>
           </div>
-          <a href="index.html" class="primary-btn" style="text-decoration:none; margin-top:6px;">अग्रे</a>
+          <a href="index.html" class="primary-btn" style="text-decoration:none; margin-top:4px;">अग्रे</a>
           <button class="secondary-btn" id="openNotesBtn" type="button">विवरणम् 📖</button>
         </div>
       `;
+      AudioEngine.speak('साधु! उत्तमम्! स्तरः द्वितीयः समाप्तः!');
       document.getElementById('openNotesBtn').onclick = () => {
         AudioEngine.pop(); document.getElementById('notesSheet').classList.add('open');
       };
@@ -1034,15 +1464,20 @@
     document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
     document.getElementById('okNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
 
-    function openDrawer(ok) {
+    function openDrawer(ok, subText = '') {
       drawer.classList.remove('is-success', 'is-error');
       drawer.classList.add(ok ? 'is-success' : 'is-error', 'open');
+      drawerSub.textContent = subText;
       if (ok) {
+        drawerRamaImg.src = RAMA_POSES.happy;
+        drawerRamaImg.className = 'drawer-rama anim-happy';
         drawerTitle.textContent = 'साधु! ✨';
         drawerBtn.textContent = 'अग्रे';
         drawerBtn.className = 'primary-btn success-btn';
         drawerBtn.onclick = () => { AudioEngine.pop(); State.idx++; render(); };
       } else {
+        drawerRamaImg.src = RAMA_POSES.encourage;
+        drawerRamaImg.className = 'drawer-rama anim-encourage';
         drawerTitle.textContent = 'पुनः प्रयतताम्';
         drawerBtn.textContent = 'पुनः';
         drawerBtn.className = 'primary-btn error-btn';

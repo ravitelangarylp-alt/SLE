@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -23,7 +23,6 @@
       --error: #DC2626;
       --error-bg: #FEE2E2;
       --font-sa: 'Tiro Devanagari Sanskrit', serif;
-      --font-kn: 'Noto Sans Kannada', sans-serif;
       --font-ui: 'Outfit', system-ui, sans-serif;
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -75,7 +74,7 @@
     }
 
     .prompt-sa { font-family: var(--font-sa); font-size: 1.5rem; color: var(--maroon); margin: 0 0 2px; line-height: 1.3; }
-    .prompt-kn { font-family: var(--font-kn); font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+    .prompt-kn { font-family: var(--font-ui); font-size: 0.85rem; color: var(--text-muted); margin: 0; }
 
     /* Visual SVG Card (Supports 1, 2, or 3 items side by side) */
     .visual-box {
@@ -219,46 +218,46 @@
     /* ================= 2. 18 STEPS (EVERY WORD GETS ITS OWN ILLUSTRATION) ================= */
     const STEPS = [
       // Intro Cards (1-4): Each item has its own SVG & tap-to-hear
-      { type: 'intro', note: 'ಅಕಾರಾಂತ ಪುಲ್ಲಿಂಗ ಶಬ್ದದ ಕೊನೆಯಲ್ಲಿ ವಿಸರ್ಗ (ः) ಇರುತ್ತದೆ.',
-        items: [{ word: 'बालकः', iast: 'bālakaḥ (ಹುಡುಗ)', svg: 'balakah' }] },
-      { type: 'intro', note: 'ಚಿತ್ರಗಳನ್ನು ಒತ್ತಿ ಪ್ರತ್ಯೇಕ ಉಚ್ಚಾರಣೆ ಕೇಳಿ—ಎರಡರ ಕೊನೆಯಲ್ಲೂ ವಿಸರ್ಗವಿದೆ.',
+      { type: 'intro', note: 'An akānta puṃliṅga word ends with visarga (ಃ).',
+        items: [{ word: 'बालकः', iast: 'bālakaḥ (boy)', svg: 'balakah' }] },
+      { type: 'intro', note: 'Tap the pictures to hear each pronunciation separately—both end with visarga.',
         items: [
-          { word: 'छात्रः', iast: 'ವಿದ್ಯಾರ್ಥಿ', svg: 'chatrah' },
-          { word: 'शिक्षकः', iast: 'ಶಿಕ್ಷಕ', svg: 'shikshakah' }
+          { word: 'छात्रः', iast: 'vidyārthi (student)', svg: 'chatrah' },
+          { word: 'शिक्षकः', iast: 'śikṣak (teacher)', svg: 'shikshakah' }
         ]},
-      { type: 'intro', note: 'ಪ್ರಾಣಿ-ಪಕ್ಷಿಗಳ ಅಕಾರಾಂತ ಪುಲ್ಲಿಂಗ ಹೆಸರುಗಳಿಗೂ ವಿಸರ್ಗ (ः) ಬರುತ್ತದೆ.',
-        items: [
-          { word: 'गजः', iast: 'ಆನೆ', svg: 'gajah' },
-          { word: 'अश्वः', iast: 'ಕುದುರೆ', svg: 'ashvah' },
+      { type: 'intro', note: 'Animal and bird akānta puṃliṅga names also end with visarga (ಃ).',
+          { word: 'गजः', iast: 'āne (elephant)', svg: 'gajah' },
+          { word: 'अश्वः', iast: 'kuḍure (horse)', svg: 'ashvah' },
+          { word: 'शुकः', iast: 'giḷi (parrot)', svg: 'shukah' },
           { word: 'शुकः', iast: 'ಗಿಳಿ', svg: 'shukah' }
         ]},
-      { type: 'intro', note: 'ವಸ್ತುಗಳ ಪುಲ್ಲಿಂಗ ಹೆಸರುಗಳೂ ವಿಸರ್ಗದಿಂದ ಅಂತ್ಯವಾಗುತ್ತವೆ.',
+      { type: 'intro', note: 'Object puṃliṅga names also end with visarga.',
         items: [
-          { word: 'वृक्षः', iast: 'ಮರ', svg: 'vrikshah' },
-          { word: 'चषकः', iast: 'ಲೋಟ', svg: 'chashakah' }
+          { word: 'वृक्षः', iast: 'mar (tree)', svg: 'vrikshah' },
+          { word: 'चषकः', iast: 'lōṭa (cup)', svg: 'chashakah' },
         ]},
 
       // Special Game: Visarga Sandhanam (5-6) — No dotted circle on the word!
-      { type: 'visarga', stem: 'अश्व', full: 'अश्वः', svg: 'ashvah', kn: 'ಕುದುರೆಗೆ ವಿಸರ್ಗ (ः) ಜೋಡಿಸಿ ಪುಲ್ಲಿಂಗ ರೂಪ ಮಾಡಿ:' },
-      { type: 'visarga', stem: 'शुक', full: 'शुकः', svg: 'shukah', kn: 'ಗಿಳಿಗೆ ವಿಸರ್ಗ (ः) ಜೋಡಿಸಿ ಪುಲ್ಲಿಂಗ ರೂಪ ಮಾಡಿ:' },
+      { type: 'visarga', stem: 'अश्व', full: 'अश्वः', svg: 'ashvah', kn: 'Add visarga (ಃ) to अश्व to make the puṃliṅga form:' },
+      { type: 'visarga', stem: 'शुक', full: 'शुकः', svg: 'shukah', kn: 'Add visarga (ಃ) to शुक to make the puṃliṅga form:' },
 
       // Listening & Visarga Discrimination (7-8)
-      { type: 'listen', target: 'अश्वः', kn: 'ಧ್ವನಿ ಕೇಳಿ ಸರಿಯಾದ ಚಿತ್ರವನ್ನು ಆರಿಸಿ:', options: [
-        { label: 'गजः', svg: 'gajah' }, { label: 'अश्वः', svg: 'ashvah' }, { label: 'शुकः', svg: 'shukah' }, { label: 'वृक्षः', svg: 'vrikshah' }
+      { type: 'listen', target: 'अश्वः', kn: 'Listen to the sound and choose the correct picture:', options: [
+        { label: 'गजः', svg: 'gajah' }, { label: 'अश्वः', svg: 'ashvah' }, { label: 'ಶುಕರೋ Đài', svg: 'shukah' }, { label: 'ವೃಕ್ಷವ ಪುಲ್ಲignan', svg: 'vrikshah' }
       ]},
-      { type: 'choice', prompt: 'समीचीनं पुंलिङ्गरूपं चिनुत (सः ___ अस्ति)', kn: 'ಸರಿಯಾದ ವಿಸರ್ಗ ಸಹಿತ ಪುಲ್ಲಿಂಗ ಪದ ಆರಿಸಿ:', answer: 'शिक्षकः', options: ['शिक्षक', 'शिक्षकः', 'शिक्षका', 'शिक्षकम्'] },
+      { type: 'choice', prompt: 'समीचीनं पुंलिङ्गरूपं चिनुत (सः ___ अस्ति)', kn: 'Choose the correct visarga-bearing puṃliṅga word:', answer: 'शिक्षकः', options: ['शिक्षक', 'शिक्षकः', 'शिक्षका', 'शिक्षकम्'] },
 
       // 10 Sentence Building Challenges WITH Visual Illustrations
-      { type: 'build', svg: 'balakah', kn: '೧/೧೦ — "ಅವನು ಹುಡುಗ ಇದ್ದಾನೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', valid: ['सः बालकः अस्ति।'], bank: ['अस्ति।', 'सः', 'बालकः', 'सा'] },
-      { type: 'build', svg: 'chatrah', kn: '೨/೧೦ — "ಇವನು ವಿದ್ಯಾರ್ಥಿ ಇದ್ದಾನೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', valid: ['एषः छात्रः अस्ति।'], bank: ['छात्रः', 'अस्ति।', 'एषा', 'एषः'] },
-      { type: 'build', svg: 'shikshakah', kn: '೩/೧೦ — "ಇವರು ಶಿಕ್ಷಕರು ಇದ್ದಾರೆ" (अयम् ಬಳಸಿ):', valid: ['अयं शिक्षकः अस्ति।'], bank: ['शिक्षकः', 'इयम्', 'अयं', 'अस्ति।'] },
-      { type: 'build', svg: 'gajah', kn: '೪/೧೦ — "ಯಾರು ಆನೆ ಇದ್ದಾನೆ?" ಪ್ರಶ್ನೆ ಜೋಡಿಸಿ:', valid: ['कः गजः अस्ति?', 'गजः कः अस्ति?'], bank: ['गजः', 'का', 'अस्ति?', 'कः'] },
-      { type: 'build', svg: 'ashvah', kn: '೫/೧೦ — "ಇದು ಕುದುರೆ ಇದೆ" (अयम् ಬಳಸಿ):', valid: ['अयम् अश्वः अस्ति।'], bank: ['अश्वः', 'अयम्', 'अस्ति।', 'अश्व'] },
-      { type: 'build', svg: 'shukah', kn: '೬/೧೦ — "ಇದು ಗಿಳಿ ಇದೆ" (एषः ಬಳಸಿ):', valid: ['एषः शुकः अस्ति।'], bank: ['शुकः', 'अस्ति।', 'एषः', 'तत्'] },
-      { type: 'build', svg: 'vrikshah', kn: '೭/೧೦ — "ಅಲ್ಲಿ ಮರ ಇದೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', valid: ['तत्र वृक्षः अस्ति।', 'वृक्षः तत्र अस्ति।'], bank: ['वृक्षः', 'तत्र', 'अस्ति।', 'वृक्ष'] },
-      { type: 'build', svg: 'chashakah', kn: '೮/೧೦ — "ಇಲ್ಲಿ ಲೋಟ ಇದೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', valid: ['अत्र चषकः अस्ति।', 'चषकः अत्र अस्ति।'], bank: ['अस्ति।', 'चषकः', 'अत्र', 'चषकम्'] },
-      { type: 'build', svg: 'shikshakah', kn: '೯/೧೦ — "ಅವನು ಶಿಕ್ಷಕನಲ್ಲ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', valid: ['सः शिक्षकः नास्ति।'], bank: ['शिक्षकः', 'सः', 'नास्ति।', 'अस्ति।'] },
-      { type: 'build', svg: 'chatrah', kn: '೧೦/೧೦ — "ಇವನು ನನ್ನ ವಿದ್ಯಾರ್ಥಿ ಇದ್ದಾನೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', valid: ['अयं मम छात्रः अस्ति।', 'अयम् मम छात्रः अस्ति।'], bank: ['छात्रः', 'अयं', 'अस्ति।', 'मम', 'तव'] }
+      { type: 'build', svg: 'balakah', kn: '1/10 — Build the sentence "अतः बालयां अस्ति।"', valid: ['सः बालकः अस्ति।'], bank: ['अस्ति।', 'सः', 'बालकः', 'सा'] },
+      { type: 'build', svg: 'chatrah', kn: '2/10 — Build the sentence "एषः छात्रः अस्ति।"', valid: ['एषः छात्रः अस्ति।'], bank: ['छात्रः', 'अस्ति।', 'एषा', 'एषः'] },
+      { type: 'build', svg: 'shikshakah', kn: '3/10 — Build "These are the teachers" using अयम्:', valid: ['अयं शिक्षकः अस्ति।'], bank: ['शिक्षकः', 'इयम्', 'अयं', 'अस्ति।'] },
+      { type: 'build', svg: 'gajah', kn: '4/10 — Build the question "Is this an elephant?"', valid: ['कः गजः अस्ति?', 'गजः कः अस्ति?'], bank: ['गजः', 'का', 'अस्ति?', 'कः'] },
+      { type: 'build', svg: 'ashvah', kn: '5/10 — Build "This is a horse" using अयम्:', valid: ['अयम् अश्वः अस्ति।'], bank: ['अश्वः', 'अयम्', 'अस्ति।', 'अश्व'] },
+      { type: 'build', svg: 'shukah', kn: '6/10 — Build "This is a parrot" using एषः:', valid: ['एषः शुकः अस्ति।'], bank: ['शुकः', 'अस्ति।', 'एषः', 'तत्'] },
+      { type: 'build', svg: 'vrikshah', kn: '7/10 — Build the sentence "There is a tree there."', valid: ['तत्र वृक्षः अस्ति।', 'वृक्षः तत्र अस्ति।'], bank: ['वृक्षः', 'तत्र', 'अस्ति।', 'वृक्ष'] },
+      { type: 'build', svg: 'chashakah', kn: '8/10 — Build "There is a cup here."', valid: ['अत्र चषकः अस्ति।', 'चषकः अत्र अस्ति।'], bank: ['अस्ति।', 'चषकः', 'अत्र', 'चषकम्'] },
+      { type: 'build', svg: 'shikshakah', kn: '9/10 — Build the sentence "He is not a teacher."', valid: ['सः शिक्षकः नास्ति।'], bank: ['शिक्षकः', 'सः', 'नास्ति।', 'अस्ति।'] },
+      { type: 'build', svg: 'chatrah', kn: '10/10 — Build "This is my student."', valid: ['अयं मम छात्रः अस्ति।', 'अयम् मम छात्रः अस्ति।'], bank: ['छात्रः', 'अयं', 'अस्ति।', 'मम', 'तव'] }
     ];
 
     /* ================= 3. ENGINE & SPEECH ================= */
@@ -535,7 +534,7 @@
         <div style="text-align:center; padding:24px 10px;">
           <div style="font-size:3.5rem; margin-bottom:8px;">🏆</div>
           <h2 class="prompt-sa" style="font-size:1.8rem;">मधुरै • स्तरः १ समाप्तः!</h2>
-          <p class="prompt-kn">ನೀವು ಅಕಾರಾಂತ ಪುಲ್ಲಿಂಗ ಶಬ್ದಗಳು ಮತ್ತು ೧೦ ವಾಕ್ಯ ರಚನೆಗಳನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ (+15 XP).</p>
+          <p class="prompt-kn">You have successfully completed the akānta puṃliṅga words and 10 sentence constructions (+15 XP).</p>
           <div style="background:#FFFBEB; border:2px solid #FDE68A; border-radius:16px; padding:12px; margin-top:14px; font-family:var(--font-sa); font-size:1.15rem; color:var(--maroon);">
             अग्रिमः स्तरः — आकारान्त-स्त्रीलिङ्ग-शब्दाः
           </div>

@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>मधुरै • स्तरः ८ — कन्याकुमारी-मधुरै महासंगमः (रामः सहितम्)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon: #800000;
+      --maroon-dark: #5C0000;
+      --gold: #D4AF37;
+      --gold-light: #FEF9E7;
+      --parchment: #FDFBF7;
+      --text-main: #1C1917;
+      --text-muted: #78716C;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --star3-bg: #FEF3C7;
+      --star3-text: #92400E;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --review-bg: #EFF6FF;
+      --wa-bg: #EFEAE2;
+      --wa-green: #D9FDD3;
+      --wa-header: #075E54;
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, sans-serif;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: #F5F0E6; font-family: var(--font-ui); color: var(--text-main);
+      overflow: hidden;
+    }
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative; width: 100%; max-width: 460px;
+      height: 100dvh; max-height: 900px;
+      background: var(--parchment);
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 32px; box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16);
+    }
+    @media (max-width: 500px) { .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; box-shadow: none; } }
+
+    .hud {
+      display: flex; align-items: center; gap: 8px;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+      background: var(--parchment); z-index: 10; flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid #E7E5E4;
+      background: #FFFFFF; color: var(--text-muted); font-weight: 800; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; cursor: pointer; flex-shrink: 0;
+    }
+    .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .progress-track { flex: 1; height: 12px; background: #E7E5E4; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--maroon), var(--gold)); border-radius: 999px; transition: width 0.4s var(--spring); }
+    .xp-pill {
+      padding: 4px 10px; border-radius: 999px; background: var(--gold-light);
+      border: 2px solid #FDE68A; color: #A16207; font-weight: 800; font-size: 0.85rem;
+    }
+
+    .unit-tag {
+      text-align: center; font-family: var(--font-sa); font-size: 0.92rem;
+      color: var(--maroon); background: #FEF3C7; padding: 4px 12px;
+      border-bottom: 1px solid #FDE68A; flex-shrink: 0;
+    }
+    .unit-tag.review-mode {
+      background: var(--review-bg); color: #1D4ED8; border-bottom-color: #93C5FD;
+    }
+
+    .stage {
+      flex: 1; overflow-y: auto; padding: 12px 16px 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+
+    .round-badge {
+      display: inline-block; padding: 3px 12px; border-radius: 999px;
+      background: #FEF2F2; color: var(--maroon); font-size: 0.76rem;
+      font-weight: 700; margin-bottom: 4px; border: 1px solid #FECACA;
+    }
+    .prompt-sa { font-family: var(--font-sa); font-size: 1.38rem; color: var(--maroon); margin: 0 0 2px; line-height: 1.3; }
+    .prompt-en { font-size: 0.85rem; color: var(--text-muted); margin: 0; line-height: 1.35; }
+
+    .sticker-img {
+      object-fit: contain; display: block; margin: 0 auto;
+      filter: drop-shadow(0 4px 8px rgba(28, 25, 23, 0.12));
+    }
+
+    /* ================= INTRO CARD ================= */
+    .intro-pills {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+    }
+    .intro-pill {
+      background: #FFFFFF; border: 2px solid #FDE68A; border-radius: 14px;
+      padding: 10px; text-align: center; font-size: 0.82rem; font-weight: 700;
+      color: var(--text-main); box-shadow: 0 3px 0 #FDE68A;
+    }
+    .intro-pill span {
+      display: block; font-family: var(--font-sa); font-size: 1.05rem; color: var(--maroon); margin-bottom: 2px;
+    }
+
+    /* ================= WHATSAPP-STYLE CHAT UI ================= */
+    .wa-shell {
+      display: flex; flex-direction: column; flex: 1;
+      border-radius: 20px; overflow: hidden;
+      border: 2px solid #D6D3D1; background: var(--wa-bg);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      min-height: 350px;
+    }
+    .wa-topbar {
+      background: var(--wa-header); color: #FFFFFF;
+      padding: 9px 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .wa-avatar {
+      width: 40px; height: 40px; border-radius: 50%; background: #FEF9E7;
+      padding: 2px; object-fit: contain; border: 1.5px solid #FDE68A;
+    }
+    .wa-name { font-family: var(--font-sa); font-size: 1.08rem; font-weight: 700; line-height: 1.1; }
+    .wa-status { font-size: 0.72rem; opacity: 0.88; }
+
+    .wa-messages {
+      flex: 1; overflow-y: auto; padding: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .wa-bubble {
+      max-width: 85%; padding: 9px 12px; border-radius: 14px;
+      font-family: var(--font-sa); font-size: 1.14rem; line-height: 1.38;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+      animation: popIn 0.25s var(--spring);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wa-bubble.in {
+      align-self: flex-start; background: #FFFFFF;
+      border-top-left-radius: 4px; color: var(--text-main);
+    }
+    .wa-bubble.out {
+      align-self: flex-end; background: var(--wa-green);
+      border-top-right-radius: 4px; color: #111B21;
+    }
+    .wa-sub {
+      display: block; font-family: var(--font-ui); font-size: 0.74rem;
+      color: var(--text-muted); margin-top: 3px;
+    }
+    .wa-sticker { width: 62px; height: 62px; margin: 2px 0 4px; }
+    .wa-tick { font-size: 0.72rem; color: #0284C7; margin-left: 6px; font-family: var(--font-ui); }
+
+    .wa-replies {
+      background: #F7F5F2; border-top: 1.5px solid #E7E5E4;
+      padding: 10px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .wa-reply-btn {
+      width: 100%; text-align: left; padding: 10px 14px; border-radius: 14px;
+      background: #FFFFFF; border: 2px solid #D6D3D1;
+      font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700;
+      color: var(--maroon); cursor: pointer;
+      box-shadow: 0 2px 0 #D6D3D1; transition: transform 0.12s;
+    }
+    .wa-reply-btn:active { transform: scale(0.98); }
+    .wa-reply-btn.wrong-shake { border-color: var(--error); background: var(--error-bg); color: #991B1B; }
+
+    /* ================= RAPID TRUE / FALSE ================= */
+    .tf-card {
+      background: #FFFFFF; border: 2.5px solid #FDE68A; border-radius: 22px;
+      padding: 16px 14px; text-align: center; box-shadow: 0 5px 0 #FDE68A;
+    }
+    .tf-card img { width: 104px; height: 104px; margin-bottom: 10px; }
+    .tf-sent { font-family: var(--font-sa); font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin: 0; }
+    .tf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tf-btn {
+      padding: 15px 10px; border-radius: 18px; border: 2.5px solid #E7E5E4;
+      background: #FFFFFF; font-family: var(--font-sa); font-size: 1.3rem;
+      font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #D6D3D1;
+    }
+    .tf-btn.true-btn { color: #15803D; }
+    .tf-btn.false-btn { color: #B91C1C; }
+    .tf-btn.selected { border-color: var(--maroon); background: #FEF2F2; box-shadow: 0 4px 0 var(--maroon); }
+    .tf-btn.correct { border-color: var(--success); background: var(--success-bg); box-shadow: 0 4px 0 var(--success); }
+    .tf-btn.wrong { border-color: var(--error); background: var(--error-bg); box-shadow: 0 4px 0 var(--error); }
+
+    /* ================= SCROLL WHEEL & BUG FIX ================= */
+    .sentence-card-stack {
+      background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: 20px;
+      padding: 15px 14px; text-align: center;
+      box-shadow: 0 -4px 0 -2px #F5F0E6, 0 -5px 0 -1px #E7E5E4, 0 5px 0 #E7E5E4;
+      font-family: var(--font-sa); font-size: 1.48rem; font-weight: 700;
+    }
+    .blank-slot {
+      display: inline-block; min-width: 74px; padding: 0 8px 2px;
+      border-bottom: 3px solid var(--maroon); color: var(--maroon);
+    }
+    .wheel-wrap {
+      position: relative; height: 156px; margin: 4px auto 0; width: 100%; max-width: 320px;
+      overflow: hidden;
+    }
+    .wheel-highlight {
+      position: absolute; top: 52px; left: 0; right: 0; height: 52px;
+      border: 2.5px solid var(--maroon); border-radius: 16px;
+      background: rgba(254, 249, 231, 0.72); pointer-events: none; z-index: 1;
+    }
+    .wheel-scroller {
+      height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory;
+      scrollbar-width: none; -ms-overflow-style: none;
+      padding: 52px 0; position: relative; z-index: 2;
+    }
+    .wheel-scroller::-webkit-scrollbar { display: none; }
+    .wheel-item {
+      height: 52px; display: flex; align-items: center; justify-content: center;
+      scroll-snap-align: center; font-family: var(--font-sa);
+      font-size: 1.28rem; font-weight: 600; color: var(--text-muted);
+      cursor: pointer; transition: color 0.15s, font-size 0.15s;
+    }
+    .wheel-item.active { color: var(--maroon); font-size: 1.55rem; font-weight: 700; }
+
+    .dialogue-box {
+      background: #FFFFFF; border: 2px solid #FDE68A; border-radius: 20px;
+      padding: 10px 14px; display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 3px 0 #FDE68A; margin-top: 4px;
+    }
+    .dialogue-box img { width: 72px; height: 72px; flex-shrink: 0; }
+    .q-line { font-family: var(--font-sa); font-size: 1.18rem; color: var(--maroon); font-weight: 700; margin: 0 0 3px; }
+    .a-hint { font-size: 0.84rem; color: var(--text-muted); margin: 0; font-weight: 600; }
+
+    .bug-sentence {
+      background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: 20px;
+      padding: 16px 12px; display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: center; align-items: center;
+    }
+    .bug-token {
+      padding: 8px 14px; border-radius: 14px; background: #FFFDF9;
+      border: 2px solid #D6D3D1; font-family: var(--font-sa);
+      font-size: 1.38rem; font-weight: 700; cursor: pointer;
+    }
+    .bug-token.selected-bug { border-color: var(--error); background: var(--error-bg); color: #991B1B; }
+    .bug-token.fixed-bug { border-color: var(--success); background: var(--success-bg); color: #166534; }
+    .fix-tray {
+      display: none; flex-direction: column; gap: 8px; margin-top: 8px;
+      background: #FFFBEB; border: 2px dashed var(--gold); border-radius: 18px; padding: 12px;
+    }
+    .fix-tray.show { display: flex; }
+
+    .sentence-slot {
+      min-height: 58px; background: #FFFFFF; border: 2.5px dashed #A8A29E;
+      border-radius: 18px; padding: 10px; display: flex; flex-wrap: wrap;
+      gap: 8px; align-items: center; justify-content: center;
+    }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+    .chip {
+      padding: 9px 15px; border-radius: 14px; background: #FFFFFF;
+      border: 2px solid #D6D3D1; box-shadow: 0 3px 0 #A8A29E;
+      font-family: var(--font-sa); font-size: 1.2rem; font-weight: 700;
+      color: var(--text-main); cursor: pointer;
+    }
+    .chip.used { opacity: 0.32; pointer-events: none; }
+    .chip.placed { background: var(--gold-light); border-color: var(--gold); color: var(--maroon); }
+
+    /* Footer */
+    .footer-bar {
+      padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+      background: var(--parchment); border-top: 1.5px solid #E7E5E4; flex-shrink: 0;
+    }
+    .cta-btn {
+      width: 100%; padding: 13px; border-radius: 16px; border: none;
+      background: var(--maroon); color: #FFFFFF; font-family: var(--font-sa);
+      font-size: 1.3rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 0 var(--maroon-dark);
+    }
+    .cta-btn:disabled { background: #D6D3D1; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
+    .cta-btn.ok { background: var(--success); box-shadow: 0 4px 0 #15803D; }
+    .cta-btn.star3 { background: #D97706; box-shadow: 0 4px 0 #92400E; }
+    .cta-btn.bad { background: var(--error); box-shadow: 0 4px 0 #B91C1C; }
+
+    .feedback-strip {
+      display: none; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px;
+      font-family: var(--font-sa); font-size: 1.08rem; font-weight: 700; line-height: 1.35;
+    }
+    .feedback-strip.show.good { display: block; background: var(--success-bg); color: #166534; }
+    .feedback-strip.show.star3 { display: block; background: var(--star3-bg); color: var(--star3-text); border: 1.5px solid #F59E0B; }
+    .feedback-strip.show.bad { display: block; background: var(--error-bg); color: #991B1B; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud">
+      <a href="index.html?unit=2" class="icon-btn" title="Madurai Levels">✕</a>
+      <button type="button" class="icon-btn" id="backBtn" title="Previous Step">←</button>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <div class="unit-tag" id="unitBanner">🏛️ २. मधुरै • स्तरः ८ — कन्याकुमारी-मधुरै महासंगमः</div>
+
+    <section class="stage" id="stageArea"></section>
+
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip"></div>
+      <button type="button" class="cta-btn" id="mainCta">आरभामहे</button>
+    </footer>
+  </main>
+
+  <!-- Shared Rama Mascot Engine -->
+  <script src="js/mascot.js"></script>
+
+  <script>
+    /* ================= 1. STICKERS & HELPERS ================= */
+    const STICKERS = {
+      aham: 'assets/aham.png',
+      tvam: 'assets/tvam.png',
+      hasati: 'assets/hasati.png',
+      khadati: 'assets/khadati.png',
+      dhavati: 'assets/dhavati.png',
+      vadati: 'assets/vadati.png',
+      rakshati: 'assets/rakshati.png',
+      japati: 'assets/japati.png',
+      udyana: 'assets/udyana.png',
+      pustakam: 'assets/pustakam.png',
+      kutra: 'assets/kutra.png',
+      happy: 'assets/bhavati.png',
+      shukah: 'assets/jalpati.png',
+      ghatah: 'assets/ghatah.png',
+      jalam: 'assets/jalam.png'
+    };
+
+    function renderSticker(key, cls = '', alt = '') {
+      const src = STICKERS[key] || '';
+      return `<img src="${src}" alt="${alt}" class="sticker-img ${cls}" />`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickOne(pool) {
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function pickN(pool, n) {
+      return shuffleArray(pool).slice(0, n);
+    }
+
+    /* ================= 2. DYNAMIC CORPUS POOLS (UNITS 1 + 2 MAHASANGAMA) ================= */
+    const CHAT_TURN_POOLS = [
+      // Turn 1: Greeting + Where are you going?
+      [
+        { inText: 'नमस्ते मित्र! त्वं कुत्र गच्छसि?', inSub: 'Hello friend! Where are you going?', img: 'kutra',
+          answer: 'अहं मधुरै-नगरं गच्छामि।',
+          options: ['अहं मधुरै-नगरं गच्छामि।', 'त्वं मधुरै-नगरं गच्छसि।', 'सः अत्र अस्ति।'] },
+        { inText: 'स्वागतम् यात्रिन्! त्वं कुत्र गच्छसि?', inSub: 'Welcome traveler! Where are you going?', img: 'udyana',
+          answer: 'अहं उद्यानं गच्छामि।',
+          options: ['अहं उद्यानं गच्छामि।', 'त्वं उद्यानं गच्छति।', 'अहं उद्यानं गच्छसि।'] }
+      ],
+      // Turn 2: Feminine identification (एषा का)
+      [
+        { inText: 'उत्तमम्! पश्य, एषा का हसति?', inSub: 'Great! Look, who (fem.) is laughing here?', img: 'hasati',
+          answer: 'एषा बालिका हसति।',
+          options: ['एषा बालिका हसति।', 'एषः बालिका हसति।', 'एतत् बालिका हसति।'] },
+        { inText: 'पश्य! सा का अत्र पठति?', inSub: 'Look! Who (fem.) is reading here?', img: 'pustakam',
+          answer: 'सा बालिका अत्र पठति।',
+          options: ['सा बालिका अत्र पठति।', 'सः बालिका अत्र पठति।', 'सा बालिका अत्र पठामि।'] }
+      ],
+      // Turn 3: Masculine identification (एषः कः)
+      [
+        { inText: 'एषः कः अत्र रक्षति?', inSub: 'Who (masc.) is protecting here?', img: 'rakshati',
+          answer: 'एषः सैनिकः अत्र रक्षति।',
+          options: ['एषः सैनिकः अत्र रक्षति।', 'एषा सैनिकः रक्षति।', 'अहं रक्षसि।'] },
+        { inText: 'एषः कः तत्र जपति?', inSub: 'Who (masc.) is chanting there?', img: 'japati',
+          answer: 'एषः भक्तः तत्र जपति।',
+          options: ['एषः भक्तः तत्र जपति।', 'एषा भक्तः तत्र जपति।', 'एषः भक्तः जपामि।'] }
+      ],
+      // Turn 4: First person action (त्वं किम्...)
+      [
+        { inText: 'अन्तिमः प्रश्नः — त्वं किं पठसि?', inSub: 'Final chat question: What are you reading?', img: 'pustakam',
+          answer: 'अहं संस्कृत-पुस्तकं पठामि।',
+          options: ['अहं संस्कृत-पुस्तकं पठामि।', 'अहं पुस्तकं पठति।', 'त्वं पुस्तकं पठामि।'] },
+        { inText: 'अन्तिमः प्रश्नः — त्वं किं खादसि?', inSub: 'Final chat question: What are you eating?', img: 'khadati',
+          answer: 'अहं मधुरं फलं खादामि।',
+          options: ['अहं मधुरं फलं खादामि।', 'अहं फलं खादति।', 'सः फलं खादामि।'] }
+      ]
+    ];
+
+    const TF_POOL = [
+      { id: 'tf1', type: 'truefalse', round: 'Part 2/4 • सत्यम् वा असत्यम्?',
+        img: 'hasati', sentence: 'एषः बालिका हसति।',
+        isTrue: false, explain: 'असत्यम्! बालिका is feminine, so use "एषा बालिका हसति।"' },
+      { id: 'tf2', type: 'truefalse', round: 'Part 2/4 • सत्यम् वा असत्यम्?',
+        img: 'japati', sentence: 'सः भक्तः अत्र जपति।',
+        isTrue: true, explain: 'सत्यम्! सः (masc.) + भक्तः + जपति (-ति) all agree!' },
+      { id: 'tf3', type: 'truefalse', round: 'Part 2/4 • सत्यम् वा असत्यम्?',
+        img: 'khadati', sentence: 'अहं फलं खादसि।',
+        isTrue: false, explain: 'असत्यम्! With अहम् (I), the verb must be खादामि (-आमि).' },
+      { id: 'tf4', type: 'truefalse', round: 'Part 2/4 • सत्यम् वा असत्यम्?',
+        img: 'rakshati', sentence: 'एषा सैनिकः सर्वत्र रक्षति।',
+        isTrue: false, explain: 'असत्यम्! सैनिकः is masculine, so use "एषः सैनिकः"!' },
+      { id: 'tf5', type: 'truefalse', round: 'Part 2/4 • सत्यम् वा असत्यम्?',
+        img: 'jalam', sentence: 'त्वं जलं पिबसि।',
+        isTrue: true, explain: 'सत्यम्! त्वम् (You) always takes the -सि ending!' }
+    ];
+
+    const WHEEL_POOL = [
+      { id: 'w1', type: 'wheel', round: 'Part 3/4 • सङ्गम-चक्रम् (Units 1 + 2)',
+        coach: 'Combine Unit 1 (एषा) & Unit 2 (Place)! Spin to "everywhere":',
+        prefix: 'एषा बालिका', suffix: 'पश्यति।',
+        options: ['अत्र', 'एकत्र', 'सर्वत्र'], answer: 'सर्वत्र' },
+      { id: 'w2', type: 'wheel', round: 'Part 3/4 • सङ्गम-चक्रम् (Units 1 + 2)',
+        coach: 'Subject is अहम् (I)! Spin the wheel to the matching verb:',
+        prefix: 'अहम् अत्र संस्कृतं', suffix: '।',
+        options: ['वदति', 'वदसि', 'वदामि'], answer: 'वदामि' },
+      { id: 'w3', type: 'wheel', round: 'Part 3/4 • सङ्गम-चक्रम् (Units 1 + 2)',
+        coach: 'पुस्तकम् is Neuter (नपुंसकलिङ्गम्)! Pick the matching "This":',
+        prefix: '', suffix: 'पुस्तकम् अत्र अस्ति।',
+        options: ['एषः', 'एषा', 'एतत्'], answer: 'एतत्' }
+    ];
+
+    const BUG_POOL = [
+      { id: 'bug1', type: 'bugfix', round: 'Part 3/4 • दोषं शोधयत (Units 1 + 2)', img: 'pustakam',
+        en: 'Gender mismatch! Tap the wrong pronoun for बालिका and fix it:',
+        tokens: ['एषः', 'बालिका', 'पुस्तकं', 'पठति।'], bugIndex: 0,
+        fixOptions: ['एषा', 'एषः', 'एतत्'], correctFix: 'एषा' },
+      { id: 'bug2', type: 'bugfix', round: 'Part 3/4 • दोषं शोधयत (Units 1 + 2)', img: 'jalam',
+        en: 'Verb mismatch! Tap the wrong verb for अहम् (I) and fix it:',
+        tokens: ['अहम्', 'अत्र', 'जलं', 'पिबति।'], bugIndex: 3,
+        fixOptions: ['पिबामि।', 'पिबसि।', 'पिबति।'], correctFix: 'पिबामि।' },
+      { id: 'bug3', type: 'bugfix', round: 'Part 3/4 • दोषं शोधयत (Units 1 + 2)', img: 'dhavati',
+        en: 'Question word mismatch! बालकः is masculine—fix the wrong word:',
+        tokens: ['का', 'बालकः', 'तत्र', 'धावति?'], bugIndex: 0,
+        fixOptions: ['कः', 'का', 'किम्'], correctFix: 'कः' }
+    ];
+
+    const BUILD_POOL = [
+      { id: 'b1', type: 'build', round: 'Part 4/4 • महासंगम-वाक्यानि', img: 'hasati',
+        qLine: 'Unit 1 (एषा) + Unit 2 (अत्र / हसति)',
+        en: 'Build: "This girl laughs here"',
+        ideal: ['एषा बालिका अत्र हसति।'],
+        reqWords: ['एषा', 'बालिका', 'अत्र', 'हसति।'],
+        bank: ['एषा', 'बालिका', 'अत्र', 'हसति।', 'एषः'] },
+      { id: 'b2', type: 'build', round: 'Part 4/4 • महासंगम-वाक्यानि', img: 'rakshati',
+        qLine: 'Unit 1 (सः) + Unit 2 (सर्वत्र / रक्षति)',
+        en: 'Build: "That soldier protects everywhere"',
+        ideal: ['सः सैनिकः सर्वत्र रक्षति।'],
+        reqWords: ['सः', 'सैनिकः', 'सर्वत्र', 'रक्षति।'],
+        bank: ['सः', 'सैनिकः', 'सर्वत्र', 'रक्षति।', 'सा'] },
+      { id: 'b3', type: 'build', round: 'Part 4/4 • महासंगम-वाक्यानि', img: 'pustakam',
+        qLine: 'Unit 1 (पुस्तकम्) + Unit 2 (अहम् / तत्र / पठामि)',
+        en: 'Build: "I read a book there"',
+        ideal: ['अहं तत्र पुस्तकं पठामि।', 'अहं पुस्तकं तत्र पठामि।'],
+        reqWords: ['अहं', 'तत्र', 'पुस्तकं', 'पठामि।'],
+        bank: ['अहं', 'तत्र', 'पुस्तकं', 'पठामि।', 'पठति।'] },
+      { id: 'b4', type: 'build', round: 'Part 4/4 • महासंगम-वाक्यानि', img: 'shukah',
+        qLine: 'Unit 1 (एषः) + Unit 2 (कुत्र / गच्छति)',
+        en: 'Ask: "Where does this parrot go?"',
+        ideal: ['एषः शुकः कुत्र गच्छति?'],
+        reqWords: ['एषः', 'शुकः', 'कुत्र', 'गच्छति?'],
+        bank: ['एषः', 'शुकः', 'कुत्र', 'गच्छति?', 'का'] },
+      { id: 'b5', type: 'build', round: 'Part 4/4 • महासंगम-वाक्यानि', img: 'happy',
+        qLine: 'Unit 1 + Unit 2 Victory Sentence',
+        en: 'Build: "I become happy here"',
+        ideal: ['अहम् अत्र प्रसन्नः भवामि।', 'अहं अत्र प्रसन्नः भवामि।'],
+        reqWords: ['अहम्', 'अत्र', 'प्रसन्नः', 'भवामि।'],
+        bank: ['अहम्', 'अत्र', 'प्रसन्नः', 'भवामि।', 'भवति।'] },
+      { id: 'b6', type: 'build', round: 'Part 4/4 • महासंगम-वाक्यानि', img: 'japati',
+        qLine: 'Unit 1 (एषः) + Unit 2 (अत्र / जपति)',
+        en: 'Build: "This devotee chants here"',
+        ideal: ['एषः भक्तः अत्र जपति।'],
+        reqWords: ['एषः', 'भक्तः', 'अत्र', 'जपति।'],
+        bank: ['एषः', 'भक्तः', 'अत्र', 'जपति।', 'एषा'] },
+      { id: 'b7', type: 'build', round: 'Part 4/4 • महासंगम-वाक्यानि', img: 'ghatah',
+        qLine: 'Unit 1 (एषः / अस्ति) + Unit 2 (तत्र)',
+        en: 'Build: "This pot is there"',
+        ideal: ['एषः घटः तत्र अस्ति।'],
+        reqWords: ['एषः', 'घटः', 'तत्र', 'अस्ति।'],
+        bank: ['एषः', 'घटः', 'तत्र', 'अस्ति।', 'एतत्'] }
+    ];
+
+    /* Build a fresh dynamic session on every load */
+    function buildDynamicSteps() {
+      const chatStep = {
+        id: 'chat_dyn',
+        type: 'chat',
+        round: 'Part 1/4 • यात्रा-संवादः (WhatsApp Chat)',
+        contactName: 'रामः • यात्रा-मित्रम्',
+        contactAvatar: 'assets/mascot/rama-welcome.png',
+        turns: CHAT_TURN_POOLS.map(pool => pickOne(pool))
+      };
+
+      const selectedBuilds = pickN(BUILD_POOL, 5).map((b, i) => ({
+        ...b,
+        en: `${i + 1}/5 — ${b.en}`
+      }));
+
+      return [
+        { id: 'intro', type: 'intro' },
+        chatStep,
+        ...pickN(TF_POOL, 3),
+        pickOne(WHEEL_POOL),
+        pickOne(BUG_POOL),
+        ...selectedBuilds
+      ];
+    }
+
+    /* ================= 3. ENGINE WITH RAMA MASCOT + BACK + SMART REVIEW ================= */
+    const STORE_KEY = 'sss_v2_state';
+    function getState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], name: '' }; }
+      catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], name: '' }; }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+
+    function speak(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'hi-IN'; u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    let queue = buildDynamicSteps();
+    let idx = 0;
+    let state = getState();
+    let selectedTF = null;
+    let builtWords = [];
+    let wheelVal = '';
+    let bugChosenFix = null;
+    let checked = false;
+
+    const stage = document.getElementById('stageArea');
+    const progBar = document.getElementById('progBar');
+    const xpVal = document.getElementById('xpVal');
+    const mainCta = document.getElementById('mainCta');
+    const fbStrip = document.getElementById('fbStrip');
+    const unitBanner = document.getElementById('unitBanner');
+    const backBtn = document.getElementById('backBtn');
+
+    xpVal.textContent = state.xp || 0;
+
+    backBtn.onclick = () => {
+      if (idx > 0) {
+        idx--;
+        renderStep();
+      }
+    };
+
+    function sameMultiset(arrA, arrB) {
+      if (arrA.length !== arrB.length) return false;
+      const a = [...arrA].sort();
+      const b = [...arrB].sort();
+      return a.every((v, i) => v === b[i]);
+    }
+
+    function enqueueSmartReview(stepObj) {
+      if (!queue.slice(idx + 1).some(x => x.id === stepObj.id)) {
+        queue.push({ ...stepObj, isRetry: true });
+      }
+    }
+
+    function renderStep() {
+      checked = false;
+      selectedTF = null;
+      builtWords = [];
+      bugChosenFix = null;
+      fbStrip.className = 'feedback-strip';
+      mainCta.className = 'cta-btn';
+      backBtn.disabled = idx === 0;
+      progBar.style.width = `${Math.min(100, Math.round((idx / queue.length) * 100))}%`;
+
+      if (idx >= queue.length) {
+        renderVictory();
+        return;
+      }
+
+      const s = queue[idx];
+      if (s.isRetry) {
+        unitBanner.classList.add('review-mode');
+        unitBanner.textContent = '🔄 पुनरभ्यासः — Smart Review (Master your missed items)';
+      } else {
+        unitBanner.classList.remove('review-mode');
+        unitBanner.textContent = '🏛️ २. मधुरै • स्तरः ८ — कन्याकुमारी-मधुरै महासंगमः';
+      }
+
+      /* ---- STEP 0: RAMA WELCOME INTRO ---- */
+      if (s.type === 'intro') {
+        checked = true;
+        mainCta.disabled = false;
+        mainCta.textContent = 'यात्राम् आरभामहे ➔';
+
+        stage.innerHTML = `
+          <div style="margin:auto 0;">
+            ${RamaMascot.renderHTML({
+              pose: 'welcome',
+              size: 'lg',
+              vertical: true,
+              sa: 'नमस्ते! अहं रामः। महासंगम-परीक्षायां स्वागतम्!',
+              en: 'Welcome! I am Rama. Let us combine everything from Kanyakumari (Unit 1) & Madurai (Unit 2) in a fresh challenge!'
+            })}
+            <div class="intro-pills">
+              <div class="intro-pill"><span>💬 यात्रा-संवादः</span>WhatsApp Chat</div>
+              <div class="intro-pill"><span>⚡ सत्यम् / असत्यम्</span>Quick Check</div>
+              <div class="intro-pill"><span>🎡 सङ्गम-चक्रम्</span>Wheel & Bug Fix</div>
+              <div class="intro-pill"><span>🧩 महा-वाक्यानि</span>Dynamic Sentences</div>
+            </div>
+          </div>
+        `;
+        speak('नमस्ते! अहं रामः। महासंगम-परीक्षायां स्वागतम्!');
+        return;
+      }
+
+      /* ---- PART 1: WHATSAPP-STYLE INTERACTIVE CHAT WITH RAMA ---- */
+      if (s.type === 'chat') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'अग्रिमम्';
+        let turnIdx = 0;
+
+        stage.innerHTML = `
+          <div>
+            <div class="round-badge">${s.round}</div>
+            <p class="prompt-en">Chat with <strong>रामः</strong> in Sanskrit to complete the journey:</p>
+          </div>
+          <div class="wa-shell">
+            <div class="wa-topbar">
+              <img src="${s.contactAvatar}" alt="रामः" class="wa-avatar" />
+              <div>
+                <div class="wa-name">${s.contactName}</div>
+                <div class="wa-status">online • संस्कृत-यात्रा</div>
+              </div>
+            </div>
+            <div class="wa-messages" id="waMsgs"></div>
+            <div class="wa-replies" id="waReplies"></div>
+          </div>
+        `;
+
+        const waMsgs = document.getElementById('waMsgs');
+        const waReplies = document.getElementById('waReplies');
+
+        function pushIncoming(turn) {
+          const div = document.createElement('div');
+          div.className = 'wa-bubble in';
+          div.innerHTML = `
+            ${turn.img ? `<img src="${STICKERS[turn.img]}" alt="" class="wa-sticker" />` : ''}
+            <div>${turn.inText}</div>
+            <span class="wa-sub">${turn.inSub}</span>
+          `;
+          waMsgs.appendChild(div);
+          waMsgs.scrollTop = waMsgs.scrollHeight;
+          speak(turn.inText);
+
+          const opts = shuffleArray(turn.options);
+          waReplies.innerHTML = opts.map(o => `<button type="button" class="wa-reply-btn" data-val="${o}">${o}</button>`).join('');
+          waReplies.querySelectorAll('.wa-reply-btn').forEach(btn => {
+            btn.onclick = () => {
+              if (btn.dataset.val === turn.answer) {
+                const out = document.createElement('div');
+                out.className = 'wa-bubble out';
+                out.innerHTML = `${turn.answer}<span class="wa-tick">✓✓</span>`;
+                waMsgs.appendChild(out);
+                waMsgs.scrollTop = waMsgs.scrollHeight;
+                speak(turn.answer);
+
+                turnIdx++;
+                if (turnIdx < s.turns.length) {
+                  waReplies.innerHTML = '<div style="text-align:center; font-size:0.82rem; color:var(--text-muted); padding:8px;">रामः लिखति...</div>';
+                  setTimeout(() => pushIncoming(s.turns[turnIdx]), 650);
+                } else {
+                  waReplies.innerHTML = '<div style="text-align:center; font-family:var(--font-sa); font-weight:700; color:#15803D; padding:8px;">🎉 साधु! उत्तमः यात्रा-संवादः!</div>';
+                  RamaMascot.toast({ pose: 'happy', sa: 'साधु! उत्तमः संवादः!', en: 'You completed the Sanskrit chat!', tone: 'good' });
+                  checked = true;
+                  mainCta.className = 'cta-btn ok';
+                  mainCta.disabled = false;
+                }
+              } else {
+                btn.classList.add('wrong-shake');
+                RamaMascot.toast({ pose: 'encourage', sa: 'चिन्ता मास्तु!', en: 'Check gender & verb ending and try again!', tone: 'encourage', duration: 1800 });
+                setTimeout(() => btn.classList.remove('wrong-shake'), 380);
+              }
+            };
+          });
+        }
+
+        pushIncoming(s.turns[0]);
+      }
+
+      /* ---- PART 2: RAPID TRUE / FALSE ---- */
+      else if (s.type === 'truefalse') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+
+        stage.innerHTML = `
+          <div>
+            <div class="round-badge">${s.round}</div>
+            <h2 class="prompt-sa">सत्यम् वा असत्यम्?</h2>
+            <p class="prompt-en">Check gender, pronoun, and verb ending carefully:</p>
+          </div>
+          <div class="tf-card">
+            ${renderSticker(s.img, '', '')}
+            <p class="tf-sent">${s.sentence}</p>
+          </div>
+          <div class="tf-btns">
+            <button type="button" class="tf-btn true-btn" data-tf="true">✓ सत्यम् (True)</button>
+            <button type="button" class="tf-btn false-btn" data-tf="false">✕ असत्यम् (False)</button>
+          </div>
+        `;
+        speak(s.sentence);
+
+        stage.querySelectorAll('.tf-btn').forEach(btn => {
+          btn.onclick = () => {
+            if (checked) return;
+            stage.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedTF = btn.dataset.tf === 'true';
+            mainCta.disabled = false;
+          };
+        });
+      }
+
+      /* ---- PART 3A: CENTERED SCROLL-WHEEL HOSTED BY RAMA ---- */
+      else if (s.type === 'wheel') {
+        mainCta.disabled = false;
+        mainCta.textContent = 'परीक्षताम्';
+        const startIdx = 1;
+        wheelVal = s.options[startIdx];
+
+        stage.innerHTML = `
+          <div>
+            <div class="round-badge">${s.round}</div>
+            ${RamaMascot.renderHTML({ pose: 'explain', size: 'sm', sa: 'रिक्तां पूरयत!', en: s.coach })}
+          </div>
+
+          <div class="sentence-card-stack">
+            ${s.prefix ? s.prefix + ' ' : ''}<span class="blank-slot" id="blankSlot">${wheelVal}</span> ${s.suffix}
+          </div>
+
+          <div class="wheel-wrap">
+            <div class="wheel-highlight"></div>
+            <div class="wheel-scroller" id="wheelScroller">
+              ${s.options.map((opt, idxOpt) => `<div class="wheel-item ${idxOpt === startIdx ? 'active' : ''}" data-idx="${idxOpt}" data-val="${opt}">${opt}</div>`).join('')}
+            </div>
+          </div>
+        `;
+
+        const scroller = document.getElementById('wheelScroller');
+        const blankSlot = document.getElementById('blankSlot');
+        const items = scroller.querySelectorAll('.wheel-item');
+
+        function setWheelIndex(newIdx) {
+          const clamped = Math.max(0, Math.min(s.options.length - 1, newIdx));
+          wheelVal = s.options[clamped];
+          blankSlot.textContent = wheelVal;
+          items.forEach((it, i) => it.classList.toggle('active', i === clamped));
+        }
+
+        scroller.scrollTop = startIdx * 52;
+        setWheelIndex(startIdx);
+
+        scroller.addEventListener('scroll', () => {
+          if (checked) return;
+          const activeIdx = Math.round(scroller.scrollTop / 52);
+          setWheelIndex(activeIdx);
+        });
+
+        items.forEach((it, i) => {
+          it.onclick = () => {
+            if (checked) return;
+            scroller.scrollTo({ top: i * 52, behavior: 'smooth' });
+            setWheelIndex(i);
+            speak(it.dataset.val);
+          };
+        });
+      }
+
+      /* ---- PART 3B: SPOT & FIX BUG HOSTED BY RAMA ---- */
+      else if (s.type === 'bugfix') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+        const shuffledFixes = shuffleArray(s.fixOptions);
+
+        stage.innerHTML = `
+          <div>
+            <div class="round-badge">${s.round}</div>
+            ${RamaMascot.renderHTML({ pose: 'explain', size: 'sm', sa: 'दोषं शोधयत!', en: s.en })}
+          </div>
+          <div>
+            <div class="bug-sentence">
+              ${s.tokens.map((tok, i) => `<button type="button" class="bug-token" data-i="${i}">${tok}</button>`).join('')}
+            </div>
+            <div class="fix-tray" id="fixTray">
+              <div style="font-size:0.84rem; font-weight:700; color:var(--maroon); text-align:center;">
+                Good catch! Tap the correct replacement:
+              </div>
+              <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                ${shuffledFixes.map(f => `<button type="button" class="chip fix-opt" data-val="${f}">${f}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div></div>
+        `;
+
+        const bugTokens = stage.querySelectorAll('.bug-token');
+        const fixTray = document.getElementById('fixTray');
+
+        bugTokens.forEach(tok => {
+          tok.onclick = () => {
+            if (checked) return;
+            const i = Number(tok.dataset.i);
+            if (i === s.bugIndex) {
+              tok.classList.add('selected-bug');
+              fixTray.classList.add('show');
+              speak(tok.textContent);
+            } else {
+              tok.style.borderColor = '#F59E0B';
+              setTimeout(() => { tok.style.borderColor = '#D6D3D1'; }, 350);
+            }
+          };
+        });
+
+        stage.querySelectorAll('.fix-opt').forEach(opt => {
+          opt.onclick = () => {
+            if (checked) return;
+            stage.querySelectorAll('.fix-opt').forEach(o => o.classList.remove('placed'));
+            opt.classList.add('placed');
+            bugChosenFix = opt.dataset.val;
+            bugTokens[s.bugIndex].textContent = bugChosenFix;
+            speak(bugChosenFix);
+            mainCta.disabled = false;
+          };
+        });
+      }
+
+      /* ---- PART 4: SHUFFLED SENTENCE BUILDER ---- */
+      else if (s.type === 'build') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+        const shuffledBank = shuffleArray(s.bank);
+
+        stage.innerHTML = `
+          <div>
+            <div class="round-badge">${s.round}</div>
+            <h2 class="prompt-sa">महासंगम-वाक्यं रचयत</h2>
+            <div class="dialogue-box">
+              ${renderSticker(s.img, '', '')}
+              <div>
+                <p class="q-line">${s.qLine}</p>
+                <p class="a-hint">${s.en}</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="sentence-slot" id="slotArea"></div>
+            <div class="word-bank" id="bankArea">
+              ${shuffledBank.map((w, i) => `<button type="button" class="chip" data-i="${i}" data-w="${w}">${w}</button>`).join('')}
+            </div>
+          </div>
+          <div></div>
+        `;
+        const slotArea = document.getElementById('slotArea');
+        const bankChips = stage.querySelectorAll('#bankArea .chip');
+
+        function redrawChips() {
+          bankChips.forEach(c => c.classList.toggle('used', builtWords.some(item => item.i === c.dataset.i)));
+          slotArea.innerHTML = builtWords.map((item, pos) => `<button type="button" class="chip placed" data-pos="${pos}">${item.w}</button>`).join('');
+          slotArea.querySelectorAll('.chip').forEach(p => {
+            p.onclick = () => {
+              if (checked) return;
+              builtWords.splice(Number(p.dataset.pos), 1);
+              redrawChips();
+            };
+          });
+          mainCta.disabled = builtWords.length === 0;
+        }
+
+        bankChips.forEach(c => {
+          c.onclick = () => {
+            if (checked) return;
+            speak(c.dataset.w);
+            builtWords.push({ i: c.dataset.i, w: c.dataset.w });
+            redrawChips();
+          };
+        });
+      }
+    }
+
+    mainCta.onclick = () => {
+      if (idx >= queue.length) { window.location.href = 'index.html?unit=2'; return; }
+      const s = queue[idx];
+
+      if (checked) {
+        idx++;
+        renderStep();
+        return;
+      }
+
+      checked = true;
+
+      if (s.type === 'truefalse') {
+        const isRight = selectedTF === s.isTrue;
+        stage.querySelectorAll('.tf-btn').forEach(b => {
+          const val = b.dataset.tf === 'true';
+          if (val === s.isTrue) b.classList.add('correct');
+          else if (val === selectedTF) b.classList.add('wrong');
+        });
+        if (isRight) {
+          fbStrip.textContent = `🎉 ${s.explain}`;
+          fbStrip.className = 'feedback-strip show good';
+          mainCta.className = 'cta-btn ok';
+          mainCta.textContent = 'अग्रिमम्';
+          RamaMascot.toast({ pose: 'happy', sa: 'साधु! उत्तमम्!', en: 'Spot on!', tone: 'good', duration: 2000 });
+        } else {
+          enqueueSmartReview(s);
+          fbStrip.textContent = `❌ ${s.explain} (Added to Smart Review)`;
+          fbStrip.className = 'feedback-strip show bad';
+          mainCta.className = 'cta-btn bad';
+          mainCta.textContent = 'अवगतम्';
+          RamaMascot.toast({ pose: 'encourage', sa: 'चिन्ता मास्तु!', en: 'We will review this again soon!', tone: 'encourage', duration: 2200 });
+        }
+        return;
+      }
+
+      if (s.type === 'wheel') {
+        const isRight = wheelVal === s.answer;
+        const fullSent = `${s.prefix ? s.prefix + ' ' : ''}${s.answer} ${s.suffix}`;
+        if (isRight) {
+          fbStrip.textContent = `🎉 साधु! ${fullSent}`;
+          fbStrip.className = 'feedback-strip show good';
+          mainCta.className = 'cta-btn ok';
+          mainCta.textContent = 'अग्रिमम्';
+          RamaMascot.toast({ pose: 'happy', sa: 'साधु! उत्तमम्!', en: fullSent, tone: 'good', duration: 2000 });
+          speak(fullSent);
+        } else {
+          enqueueSmartReview(s);
+          fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${s.answer} (Added to Smart Review)`;
+          fbStrip.className = 'feedback-strip show bad';
+          mainCta.className = 'cta-btn bad';
+          mainCta.textContent = 'अवगतम्';
+          RamaMascot.toast({ pose: 'encourage', sa: 'चिन्ता मास्तु!', en: `Correct: ${s.answer}`, tone: 'encourage', duration: 2200 });
+          speak(fullSent);
+        }
+        return;
+      }
+
+      if (s.type === 'bugfix') {
+        const isRight = bugChosenFix === s.correctFix;
+        const bugTokens = stage.querySelectorAll('.bug-token');
+        const fixedSent = s.tokens.map((t, i) => i === s.bugIndex ? s.correctFix : t).join(' ');
+        if (isRight) {
+          bugTokens[s.bugIndex].classList.remove('selected-bug');
+          bugTokens[s.bugIndex].classList.add('fixed-bug');
+          fbStrip.textContent = `🎉 साधु! ${fixedSent}`;
+          fbStrip.className = 'feedback-strip show good';
+          mainCta.className = 'cta-btn ok';
+          mainCta.textContent = 'अग्रिमम्';
+          RamaMascot.toast({ pose: 'happy', sa: 'उत्तमं शोधनम्!', en: fixedSent, tone: 'good', duration: 2000 });
+          speak(fixedSent);
+        } else {
+          enqueueSmartReview(s);
+          fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${s.correctFix} (Added to Smart Review)`;
+          fbStrip.className = 'feedback-strip show bad';
+          mainCta.className = 'cta-btn bad';
+          mainCta.textContent = 'अवगतम्';
+          RamaMascot.toast({ pose: 'encourage', sa: 'पुनः प्रयतस्व!', en: `Correct word: ${s.correctFix}`, tone: 'encourage', duration: 2200 });
+          speak(fixedSent);
+        }
+        return;
+      }
+
+      if (s.type === 'build') {
+        const userWords = builtWords.map(x => x.w);
+        const userSent = userWords.join(' ');
+        const isIdeal = s.ideal.includes(userSent);
+        const isValidPerm = sameMultiset(userWords, s.reqWords);
+
+        if (isIdeal) {
+          fbStrip.textContent = '⭐⭐⭐⭐⭐ साधु! उत्तमः पदक्रमः!';
+          fbStrip.className = 'feedback-strip show good';
+          mainCta.className = 'cta-btn ok';
+          mainCta.textContent = 'अग्रिमम्';
+          RamaMascot.toast({ pose: 'happy', sa: 'साधु! ⭐⭐⭐⭐⭐', en: userSent, tone: 'good', duration: 2000 });
+          speak(userSent);
+        } else if (isValidPerm) {
+          enqueueSmartReview(s);
+          fbStrip.innerHTML = `⭐⭐⭐ साधु! संस्कृतवाक्यं शुद्धम् अस्ति।<br><span style="font-size:0.92rem;">(Natural order: ${s.ideal[0]})</span>`;
+          fbStrip.className = 'feedback-strip show star3';
+          mainCta.className = 'cta-btn star3';
+          mainCta.textContent = 'अग्रिमम्';
+          RamaMascot.toast({ pose: 'encourage', sa: 'साधु! ⭐⭐⭐', en: `Natural order: ${s.ideal[0]}`, tone: 'encourage', duration: 2200 });
+          speak(userSent);
+        } else {
+          enqueueSmartReview(s);
+          fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${s.ideal[0]} (Added to Smart Review)`;
+          fbStrip.className = 'feedback-strip show bad';
+          mainCta.className = 'cta-btn bad';
+          mainCta.textContent = 'अवगतम्';
+          RamaMascot.toast({ pose: 'encourage', sa: 'चिन्ता मास्तु!', en: `Try again in Smart Review!`, tone: 'encourage', duration: 2200 });
+          speak(s.ideal[0]);
+        }
+      }
+    };
+
+    function renderVictory() {
+      progBar.style.width = '100%';
+      const cur = getState();
+      const u2Done = new Set(cur.u2Completed || []);
+      u2Done.add(8);
+      const nextXp = (cur.xp || 0) + 40;
+      setState({ xp: nextXp, u2Completed: Array.from(u2Done) });
+      xpVal.textContent = nextXp;
+
+      stage.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          ${RamaMascot.renderHTML({
+            pose: 'full',
+            size: 'lg',
+            vertical: true,
+            sa: '🏅 दक्षिण-यात्री! महासंगमः समाप्तः!',
+            en: 'Congratulations! You conquered Kanyakumari (Unit 1) & Madurai (Unit 2) together (+40 XP).'
+          })}
+          ${RamaMascot.noteCardHTML({
+            title: 'महासंगम-टिप्पणी (Units 1 & 2 Recap)',
+            intro: 'Keep these golden patterns in mind for Mysuru (Unit 3):',
+            items: [
+              { sa: 'एषः / सः', en: 'Masculine (This / That)' },
+              { sa: 'एषा / सा', en: 'Feminine (This / That)' },
+              { sa: 'एतत् / तत्', en: 'Neuter (This / That)' },
+              { sa: '-ति / -सि / -आमि', en: 'He-She / You / I' },
+              { sa: 'कः / का / किम्', en: 'Who (M/F) / What' },
+              { sa: 'अत्र / तत्र / सर्वत्र', en: 'Here / There / Everywhere' }
+            ]
+          })}
+        </div>
+      `;
+      mainCta.className = 'cta-btn ok';
+      mainCta.textContent = 'मधुरै-स्तरान् पश्यतु ➔';
+      speak('साधु! कन्याकुमारी-मधुरै महासंगमः समाप्तः! अभिनन्दनानि!');
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>

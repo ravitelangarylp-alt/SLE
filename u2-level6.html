@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>मधुरै • स्तरः ६ — चतुरः शुकः (कः? का? किम्? कुत्र?)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon: #800000;
+      --maroon-dark: #5C0000;
+      --gold: #D4AF37;
+      --gold-light: #FEF9E7;
+      --parchment: #FDFBF7;
+      --text-main: #1C1917;
+      --text-muted: #78716C;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --star3-bg: #FEF3C7;
+      --star3-text: #92400E;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --review-bg: #EFF6FF;
+      --water: #0EA5E9;
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, sans-serif;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: #F5F0E6; font-family: var(--font-ui); color: var(--text-main);
+      overflow: hidden;
+    }
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative; width: 100%; max-width: 460px;
+      height: 100dvh; max-height: 900px;
+      background: var(--parchment);
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 32px; box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16);
+    }
+    @media (max-width: 500px) { .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; box-shadow: none; } }
+
+    .hud {
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+      background: var(--parchment); z-index: 10; flex-shrink: 0;
+    }
+    .close-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid #E7E5E4;
+      background: #FFFFFF; color: var(--text-muted); font-weight: 800;
+      display: flex; align-items: center; justify-content: center; text-decoration: none;
+    }
+    .progress-track { flex: 1; height: 12px; background: #E7E5E4; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--maroon), var(--gold)); border-radius: 999px; transition: width 0.4s var(--spring); }
+    .xp-pill {
+      padding: 4px 10px; border-radius: 999px; background: var(--gold-light);
+      border: 2px solid #FDE68A; color: #A16207; font-weight: 800; font-size: 0.85rem;
+    }
+
+    .unit-tag {
+      text-align: center; font-family: var(--font-sa); font-size: 0.92rem;
+      color: var(--maroon); background: #FEF3C7; padding: 4px 12px;
+      border-bottom: 1px solid #FDE68A; flex-shrink: 0;
+    }
+    .unit-tag.review-mode {
+      background: var(--review-bg); color: #1D4ED8; border-bottom-color: #93C5FD;
+    }
+
+    .stage {
+      flex: 1; overflow-y: auto; padding: 14px 18px 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+
+    .prompt-sa { font-family: var(--font-sa); font-size: 1.45rem; color: var(--maroon); margin: 0 0 2px; line-height: 1.3; }
+    .prompt-en { font-size: 0.87rem; color: var(--text-muted); margin: 0; line-height: 1.38; }
+
+    .sticker-img {
+      object-fit: contain; display: block; margin: 0 auto;
+      filter: drop-shadow(0 4px 8px rgba(28, 25, 23, 0.12));
+    }
+
+    /* Story Card with Tap-to-Peek Glossary */
+    .story-card {
+      background: #FFFFFF; border: 2.5px solid #FDE68A; border-radius: 22px;
+      padding: 16px 14px; text-align: center; box-shadow: 0 5px 0 #FDE68A;
+    }
+    .scene-pill {
+      display: inline-block; padding: 3px 12px; border-radius: 999px;
+      background: #FEF2F2; color: var(--maroon); font-size: 0.78rem;
+      font-weight: 700; margin-bottom: 8px; border: 1px solid #FECACA;
+    }
+    .story-visual {
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+      margin: 4px 0 10px;
+    }
+    .story-visual img { width: 92px; height: 92px; }
+    .story-text {
+      font-family: var(--font-sa); font-size: 1.38rem; line-height: 1.65;
+      color: var(--text-main); margin: 8px 0 10px;
+    }
+    .peek-word {
+      color: var(--maroon); font-weight: 700;
+      border-bottom: 2px dotted var(--gold); cursor: pointer;
+      padding: 0 2px; border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .peek-word:hover, .peek-word.active { background: var(--gold-light); }
+    .peek-box {
+      min-height: 36px; padding: 7px 12px; border-radius: 12px;
+      background: #FFFBEB; border: 1.5px solid #FDE68A;
+      font-size: 0.84rem; color: var(--maroon); font-weight: 600;
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: center;
+    }
+    .audio-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px;
+      border-radius: 999px; border: 2px solid var(--gold); background: var(--gold-light);
+      color: var(--maroon); font-family: var(--font-sa); font-weight: 700; font-size: 1rem;
+      cursor: pointer; box-shadow: 0 3px 0 #D97706;
+    }
+    .audio-btn:active { transform: translateY(2px); box-shadow: none; }
+
+    /* Centered Scroll-Wheel Picker */
+    .coach-row { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .coach-avatar { width: 68px; height: 68px; flex-shrink: 0; }
+    .speech-bubble {
+      flex: 1; background: #FFFFFF; border: 2px solid #E7E5E4;
+      border-radius: 18px; padding: 10px 14px; font-size: 0.85rem;
+      color: var(--text-main); font-weight: 600; line-height: 1.35;
+      box-shadow: 0 3px 0 #E7E5E4;
+    }
+    .sentence-card-stack {
+      background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: 20px;
+      padding: 16px 14px; text-align: center;
+      box-shadow: 0 -4px 0 -2px #F5F0E6, 0 -5px 0 -1px #E7E5E4, 0 5px 0 #E7E5E4;
+      font-family: var(--font-sa); font-size: 1.5rem; font-weight: 700;
+    }
+    .blank-slot {
+      display: inline-block; min-width: 78px; padding: 0 8px 2px;
+      border-bottom: 3px solid var(--maroon); color: var(--maroon);
+    }
+    .wheel-wrap {
+      position: relative; height: 156px; margin: 4px auto 0; width: 100%; max-width: 320px;
+      overflow: hidden;
+    }
+    .wheel-highlight {
+      position: absolute; top: 52px; left: 0; right: 0; height: 52px;
+      border: 2.5px solid var(--maroon); border-radius: 16px;
+      background: rgba(254, 249, 231, 0.72); pointer-events: none; z-index: 1;
+    }
+    .wheel-scroller {
+      height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory;
+      scrollbar-width: none; -ms-overflow-style: none;
+      padding: 52px 0; position: relative; z-index: 2;
+    }
+    .wheel-scroller::-webkit-scrollbar { display: none; }
+    .wheel-item {
+      height: 52px; display: flex; align-items: center; justify-content: center;
+      scroll-snap-align: center; font-family: var(--font-sa);
+      font-size: 1.28rem; font-weight: 600; color: var(--text-muted);
+      cursor: pointer; transition: color 0.15s, font-size 0.15s;
+    }
+    .wheel-item.active { color: var(--maroon); font-size: 1.55rem; font-weight: 700; }
+
+    /* Tap-Pair Matching (मेलयत) */
+    .match-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-top: 6px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-btn {
+      padding: 13px 10px; border-radius: 16px; background: #FFFFFF;
+      border: 2.5px solid #E7E5E4; box-shadow: 0 4px 0 #D6D3D1;
+      font-weight: 700; cursor: pointer; text-align: center;
+      transition: transform 0.15s var(--spring), background 0.15s;
+    }
+    .match-btn.sa-item { font-family: var(--font-sa); font-size: 1.35rem; color: var(--maroon); }
+    .match-btn.en-item { font-size: 0.95rem; color: var(--text-main); }
+    .match-btn.selected { border-color: var(--maroon); background: #FEF2F2; box-shadow: 0 4px 0 var(--maroon); }
+    .match-btn.matched { border-color: var(--success); background: var(--success-bg); color: #166534; opacity: 0.55; pointer-events: none; box-shadow: none; }
+    .match-btn.wrong-flash { border-color: var(--error); background: var(--error-bg); }
+
+    /* Spot & Fix the Grammar Bug (दोषं शोधयत) */
+    .bug-sentence {
+      background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: 20px;
+      padding: 18px 12px; display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: center; align-items: center;
+    }
+    .bug-token {
+      padding: 8px 14px; border-radius: 14px; background: #FFFDF9;
+      border: 2px solid #D6D3D1; font-family: var(--font-sa);
+      font-size: 1.45rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s var(--spring);
+    }
+    .bug-token.selected-bug { border-color: var(--error); background: var(--error-bg); color: #991B1B; }
+    .bug-token.fixed-bug { border-color: var(--success); background: var(--success-bg); color: #166534; }
+    .fix-tray {
+      display: none; flex-direction: column; gap: 8px; margin-top: 8px;
+      background: #FFFBEB; border: 2px dashed var(--gold); border-radius: 18px; padding: 12px;
+    }
+    .fix-tray.show { display: flex; }
+
+    /* Interactive Pebble Drop Mini-Game */
+    .pebble-arena {
+      background: linear-gradient(180deg, #FFFBEB 0%, #E0F2FE 100%);
+      border: 2.5px dashed var(--gold); border-radius: 22px;
+      padding: 14px; text-align: center;
+    }
+    .pot-stage {
+      position: relative; width: 140px; height: 130px; margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pot-stage img { width: 112px; height: 112px; position: relative; z-index: 2; }
+    .water-meter {
+      width: 100%; height: 16px; background: #E2E8F0; border-radius: 999px;
+      overflow: hidden; border: 2px solid #94A3B8; margin: 6px 0 12px;
+    }
+    .water-fill {
+      height: 100%; width: 22%; background: linear-gradient(90deg, #38BDF8, #0284C7);
+      transition: width 0.45s var(--spring);
+    }
+    .pebble-row { display: flex; justify-content: center; gap: 10px; }
+    .pebble-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 8px 12px; border-radius: 16px; background: #FFFFFF;
+      border: 2px solid var(--gold); cursor: pointer; font-family: var(--font-sa);
+      font-weight: 700; font-size: 1rem; color: var(--maroon);
+      box-shadow: 0 4px 0 #D97706; transition: transform 0.2s var(--spring), opacity 0.2s;
+    }
+    .pebble-btn img { width: 42px; height: 42px; }
+    .pebble-btn.dropped { opacity: 0.3; pointer-events: none; transform: scale(0.85); box-shadow: none; }
+
+    /* Options & Sentence Builder */
+    .dialogue-box {
+      background: #FFFFFF; border: 2px solid #FDE68A; border-radius: 20px;
+      padding: 10px 14px; display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 3px 0 #FDE68A;
+    }
+    .dialogue-box img { width: 78px; height: 78px; flex-shrink: 0; }
+    .q-line { font-family: var(--font-sa); font-size: 1.2rem; color: var(--maroon); font-weight: 700; margin: 0 0 3px; }
+    .a-hint { font-size: 0.84rem; color: var(--text-muted); margin: 0; font-weight: 600; }
+
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt-card {
+      background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: 18px;
+      padding: 12px 10px; text-align: center; cursor: pointer;
+      box-shadow: 0 4px 0 #D6D3D1; transition: transform 0.15s var(--spring);
+    }
+    .opt-card:active { transform: translateY(3px); box-shadow: none; }
+    .opt-card.selected { border-color: var(--maroon); background: #FEF2F2; box-shadow: 0 4px 0 var(--maroon); }
+    .opt-card.correct { border-color: var(--success); background: var(--success-bg); box-shadow: 0 4px 0 var(--success); }
+    .opt-card.wrong { border-color: var(--error); background: var(--error-bg); box-shadow: 0 4px 0 var(--error); }
+    .opt-sa { font-family: var(--font-sa); font-size: 1.25rem; font-weight: 700; }
+
+    .sentence-slot {
+      min-height: 58px; background: #FFFFFF; border: 2.5px dashed #A8A29E;
+      border-radius: 18px; padding: 10px; display: flex; flex-wrap: wrap;
+      gap: 8px; align-items: center; justify-content: center;
+    }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+    .chip {
+      padding: 9px 15px; border-radius: 14px; background: #FFFFFF;
+      border: 2px solid #D6D3D1; box-shadow: 0 3px 0 #A8A29E;
+      font-family: var(--font-sa); font-size: 1.22rem; font-weight: 700;
+      color: var(--text-main); cursor: pointer;
+    }
+    .chip.used { opacity: 0.32; pointer-events: none; }
+    .chip.placed { background: var(--gold-light); border-color: var(--gold); color: var(--maroon); }
+
+    /* Study Notes Card on Victory */
+    .notes-card {
+      background: #FFFFFF; border: 2px solid #FDE68A; border-radius: 18px;
+      padding: 12px 14px; text-align: left; margin-top: 12px;
+    }
+    .notes-title {
+      font-family: var(--font-sa); font-size: 1.15rem; color: var(--maroon);
+      font-weight: 700; margin: 0 0 8px; border-bottom: 1.5px solid #FEF3C7; padding-bottom: 4px;
+    }
+    .notes-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;
+      font-size: 0.82rem; line-height: 1.35;
+    }
+    .notes-sa { font-family: var(--font-sa); font-weight: 700; color: var(--maroon); font-size: 0.98rem; }
+
+    /* Footer */
+    .footer-bar {
+      padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+      background: var(--parchment); border-top: 1.5px solid #E7E5E4; flex-shrink: 0;
+    }
+    .cta-btn {
+      width: 100%; padding: 13px; border-radius: 16px; border: none;
+      background: var(--maroon); color: #FFFFFF; font-family: var(--font-sa);
+      font-size: 1.3rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 0 var(--maroon-dark);
+    }
+    .cta-btn:disabled { background: #D6D3D1; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
+    .cta-btn.ok { background: var(--success); box-shadow: 0 4px 0 #15803D; }
+    .cta-btn.star3 { background: #D97706; box-shadow: 0 4px 0 #92400E; }
+    .cta-btn.bad { background: var(--error); box-shadow: 0 4px 0 #B91C1C; }
+
+    .feedback-strip {
+      display: none; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px;
+      font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700; line-height: 1.35;
+    }
+    .feedback-strip.show.good { display: block; background: var(--success-bg); color: #166534; }
+    .feedback-strip.show.star3 { display: block; background: var(--star3-bg); color: var(--star3-text); border: 1.5px solid #F59E0B; }
+    .feedback-strip.show.bad { display: block; background: var(--error-bg); color: #991B1B; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud">
+      <a href="index.html" class="close-btn" title="Map">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <div class="unit-tag" id="unitBanner">🏛️ २. मधुरै • स्तरः ६ — चतुरः शुकः (कः? का? किम्? कुत्र?)</div>
+
+    <section class="stage" id="stageArea"></section>
+
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip"></div>
+      <button type="button" class="cta-btn" id="mainCta">अग्रिमम्</button>
+    </footer>
+  </main>
+
+  <script>
+    /* ================= 1. CANVA STICKER ASSETS ================= */
+    const STICKERS = {
+      shukah: 'assets/jalpati.png',
+      happy: 'assets/bhavati.png',
+      kutra: 'assets/kutra.png',
+      ghatah: 'assets/ghatah.png',
+      shila: 'assets/shila.png',
+      udyana: 'assets/udyana.png',
+      jalam: 'assets/jalam.png'
+    };
+
+    function renderSticker(key, cls = '', alt = '') {
+      const src = STICKERS[key] || '';
+      return `<img src="${src}" alt="${alt}" class="sticker-img ${cls}" />`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* ================= 2. INTERACTIVE STORY STEPS (18 STEPS) ================= */
+    const STEPS = [
+      // SCENE 1: अत्र (Here)
+      { id: 's1', type: 'story', scene: 'Scene 1/6 • अत्र (Here)',
+        imgs: ['shukah', 'jalam'],
+        speech: 'अत्र एकः शुकः अस्ति। सः तृषितः भवति। अत्र जलं नास्ति।',
+        segments: [
+          { t: 'अत्र', g: 'अत्र = here (place)' },
+          { t: ' एकः शुकः अस्ति। सः ' },
+          { t: 'तृषितः', g: 'तृषितः = thirsty' },
+          { t: ' भवति। अत्र ' },
+          { t: 'जलं', g: 'जलम् = water' },
+          { t: ' ' },
+          { t: 'नास्ति', g: 'नास्ति (न + अस्ति) = is not' },
+          { t: '।' }
+        ],
+        note: 'Tap any underlined word to peek at its meaning and root!' },
+
+      { id: 'q1', type: 'choice', img: 'shukah',
+        question: 'कथा-प्रश्नः — कः तृषितः भवति?',
+        en: 'Who becomes thirsty in the story? (कः = Who, masc.)',
+        answer: 'शुकः तृषितः भवति।',
+        options: ['शुकः तृषितः भवति।', 'बालिका तृषिता भवति।', 'अत्र जलं अस्ति।', 'घटः भ्रमति।'] },
+
+      // SCENE 2: सर्वत्र (Everywhere) + Centered Scroll-Wheel
+      { id: 's2', type: 'story', scene: 'Scene 2/6 • सर्वत्र (Everywhere)',
+        imgs: ['shukah', 'kutra'],
+        speech: 'शुकः सर्वत्र भ्रमति। सः जलं पश्यति।',
+        segments: [
+          { t: 'शुकः ' },
+          { t: 'सर्वत्र', g: 'सर्वत्र = everywhere' },
+          { t: ' भ्रमति। सः जलं ' },
+          { t: 'पश्यति', g: 'पश्यति (दृश्) = sees / looks for' },
+          { t: '।' }
+        ],
+        note: 'New verb: पश्यति (root दृश्) means "sees / looks for".' },
+
+      { id: 'w1', type: 'wheel', avatar: 'shukah',
+        coach: 'Where does the thirsty parrot wander? Spin the wheel to "everywhere"!',
+        prefix: 'शुकः', suffix: 'भ्रमति।',
+        options: ['अत्र', 'एकत्र', 'सर्वत्र'], answer: 'सर्वत्र' },
+
+      // SCENE 3: अन्यत्र (Elsewhere) + Tap-Pair Matching
+      { id: 's3', type: 'story', scene: 'Scene 3/6 • अन्यत्र (Elsewhere)',
+        imgs: ['shukah', 'udyana'],
+        speech: 'अत्र जलं नास्ति। अतः शुकः अन्यत्र गच्छति।',
+        segments: [
+          { t: 'अत्र जलं नास्ति। ' },
+          { t: 'अतः', g: 'अतः = therefore / so' },
+          { t: ' शुकः ' },
+          { t: 'अन्यत्र', g: 'अन्यत्र = elsewhere (another place)' },
+          { t: ' ' },
+          { t: 'गच्छति', g: 'गच्छति (गम्) = goes' },
+          { t: '।' }
+        ],
+        note: 'New verb: गच्छति (root गम्) means "goes".' },
+
+      { id: 'm1', type: 'match',
+        en: 'Match each Sanskrit place word (कुत्र?) with its English meaning:',
+        pairs: [
+          { sa: 'अत्र', en: 'Here' },
+          { sa: 'तत्र', en: 'There' },
+          { sa: 'सर्वत्र', en: 'Everywhere' },
+          { sa: 'अन्यत्र', en: 'Elsewhere' }
+        ]},
+
+      // SCENE 4: बहुत्र (In many places) + Spot & Fix the Grammar Bug
+      { id: 's4', type: 'story', scene: 'Scene 4/6 • बहुत्र (In many places)',
+        imgs: ['udyana', 'kutra'],
+        speech: 'सः बहुत्र पश्यति। उद्याने पश्यति, पाठशालायां पश्यति।',
+        segments: [
+          { t: 'सः ' },
+          { t: 'बहुत्र', g: 'बहुत्र = in many places' },
+          { t: ' ' },
+          { t: 'पश्यति', g: 'पश्यति (दृश्) = looks / sees' },
+          { t: '। ' },
+          { t: 'उद्याने', g: 'उद्याने = in the garden' },
+          { t: ' पश्यति, पाठशालायां पश्यति।' }
+        ],
+        note: 'बहुत्र means "in many places".' },
+
+      { id: 'bug1', type: 'bugfix', img: 'shukah',
+        en: 'Grammar Detective! One verb ending does not match शुकः (Third Person). Tap the wrong word and fix it:',
+        tokens: ['शुकः', 'बहुत्र', 'पश्यसि।'],
+        bugIndex: 2,
+        fixOptions: ['पश्यति।', 'पश्यामि।', 'पश्यसि।'],
+        correctFix: 'पश्यति।' },
+
+      // SCENE 5: तत्र (There) & एकत्र (Together) + Interactive Pebble Mini-Game
+      { id: 's5', type: 'story', scene: 'Scene 5/6 • तत्र (There) & एकत्र (Together)',
+        imgs: ['ghatah', 'shila'],
+        speech: 'अन्ते सः तत्र एकं घटं पश्यति। घटे जलं न्यूनम् अस्ति। शुकः शिलाखण्डान् एकत्र आनयति, घटे क्षिपति।',
+        segments: [
+          { t: 'अन्ते सः ' },
+          { t: 'तत्र', g: 'तत्र = there' },
+          { t: ' एकं ' },
+          { t: 'घटं', g: 'घटः = clay pot' },
+          { t: ' पश्यति। घटे जलं ' },
+          { t: 'न्यूनम्', g: 'न्यूनम् = very little / low' },
+          { t: ' अस्ति। शुकः शिलाखण्डान् ' },
+          { t: 'एकत्र', g: 'एकत्र = together / in one place' },
+          { t: ' ' },
+          { t: 'आनयति', g: 'आनयति (आ+नी) = brings' },
+          { t: ', घटे ' },
+          { t: 'क्षिपति', g: 'क्षिपति (क्षिप्) = drops / throws' },
+          { t: '।' }
+        ],
+        note: 'Tap आनयति (brings) and क्षिपति (drops) to hear them!' },
+
+      { id: 'peb1', type: 'pebbles',
+        en: 'Help the clever parrot! Tap all 3 pebbles to drop them together (एकत्र) into the pot and raise the water:' },
+
+      // SCENE 6: Climax & Moral (नीतिः) + Centered Scroll-Wheel
+      { id: 's6', type: 'story', scene: 'Scene 6/6 • नीतिः (Moral)',
+        imgs: ['happy', 'jalam'],
+        speech: 'जलं उपरि आगच्छति! शुकः जलं पिबति, प्रसन्नः भवति। बुद्धिः एव बलम्!',
+        segments: [
+          { t: 'जलं ' },
+          { t: 'उपरि', g: 'उपरि = up / upwards' },
+          { t: ' ' },
+          { t: 'आगच्छति', g: 'आगच्छति (आ+गम्) = comes' },
+          { t: '! शुकः जलं ' },
+          { t: 'पिबति', g: 'पिबति (पा) = drinks' },
+          { t: ', प्रसन्नः भवति। ' },
+          { t: 'बुद्धिः एव बलम्!', g: 'Moral: Intelligence alone is true strength!' }
+        ],
+        note: 'New verb: पिबति (root पा) means "drinks".' },
+
+      { id: 'w2', type: 'wheel', avatar: 'ghatah',
+        coach: 'Where did the parrot drop all the pebbles? Spin up to "together / in one place"!',
+        prefix: 'शुकः शिलाखण्डान्', suffix: 'क्षिपति।',
+        options: ['एकत्र', 'कुत्र', 'अन्यत्र'], answer: 'एकत्र' },
+
+      // 6 Shuffled Story-Based Sentence Builders (कः? का? किम्? कुत्र? + 6 Avyayas)
+      { id: 'b1', type: 'build', img: 'shukah',
+        qLine: 'उत्तरम्: शुकः सर्वत्र भ्रमति।',
+        en: '1/6 — Ask the story question: "Who wanders everywhere?"',
+        ideal: ['कः सर्वत्र भ्रमति?'], reqWords: ['कः', 'सर्वत्र', 'भ्रमति?'], bank: ['कः', 'सर्वत्र', 'भ्रमति?', 'का'] },
+      { id: 'b2', type: 'build', img: 'kutra',
+        qLine: 'उत्तरम्: शुकः अन्यत्र गच्छति।',
+        en: '2/6 — Ask: "Where does the parrot go?"',
+        ideal: ['शुकः कुत्र गच्छति?'], reqWords: ['शुकः', 'कुत्र', 'गच्छति?'], bank: ['शुकः', 'कुत्र', 'गच्छति?', 'किम्'] },
+      { id: 'b3', type: 'build', img: 'udyana',
+        qLine: 'प्रश्नः — शुकः कुत्र पश्यति?',
+        en: '3/6 — Answer: "The parrot looks in many places"',
+        ideal: ['शुकः बहुत्र पश्यति।'], reqWords: ['शुकः', 'बहुत्र', 'पश्यति।'], bank: ['शुकः', 'बहुत्र', 'पश्यति।', 'अत्र'] },
+      { id: 'b4', type: 'build', img: 'ghatah',
+        qLine: 'प्रश्नः — घटः कुत्र अस्ति?',
+        en: '4/6 — Answer: "There is a pot there" (तत्र = there)',
+        ideal: ['तत्र एकः घटः अस्ति।', 'एकः घटः तत्र अस्ति।'], reqWords: ['तत्र', 'एकः', 'घटः', 'अस्ति।'], bank: ['तत्र', 'एकः', 'घटः', 'अस्ति।', 'अत्र'] },
+      { id: 'b5', type: 'build', img: 'jalam',
+        qLine: 'प्रश्नः — शुकः किं पिबति? (What does the parrot drink?)',
+        en: '5/6 — Answer: "The parrot drinks water"',
+        ideal: ['शुकः जलं पिबति।'], reqWords: ['शुकः', 'जलं', 'पिबति।'], bank: ['शुकः', 'जलं', 'पिबति।', 'खादति।'] },
+      { id: 'b6', type: 'build', img: 'happy',
+        qLine: 'प्रश्नः — शुकः अन्ते किं भवति?',
+        en: '6/6 — Answer: "The parrot becomes happy!"',
+        ideal: ['शुकः प्रसन्नः भवति।'], reqWords: ['शुकः', 'प्रसन्नः', 'भवति।'], bank: ['शुकः', 'प्रसन्नः', 'भवति।', 'तृषितः'] }
+    ];
+
+    /* ================= 3. ENGINE WITH SMART SPACED REPETITION ================= */
+    const STORE_KEY = 'sss_v2_state';
+    function getState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], name: '' }; }
+      catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], name: '' }; }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+
+    function speak(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'hi-IN'; u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    let queue = [...STEPS];
+    let idx = 0;
+    let state = getState();
+    let selectedOpt = null;
+    let builtWords = [];
+    let wheelVal = '';
+    let bugChosenFix = null;
+    let checked = false;
+
+    const stage = document.getElementById('stageArea');
+    const progBar = document.getElementById('progBar');
+    const xpVal = document.getElementById('xpVal');
+    const mainCta = document.getElementById('mainCta');
+    const fbStrip = document.getElementById('fbStrip');
+    const unitBanner = document.getElementById('unitBanner');
+
+    xpVal.textContent = state.xp || 0;
+
+    function sameMultiset(arrA, arrB) {
+      if (arrA.length !== arrB.length) return false;
+      const a = [...arrA].sort();
+      const b = [...arrB].sort();
+      return a.every((v, i) => v === b[i]);
+    }
+
+    function enqueueSmartReview(stepObj) {
+      if (!queue.slice(idx + 1).some(x => x.id === stepObj.id)) {
+        queue.push({ ...stepObj, isRetry: true });
+      }
+    }
+
+    function renderStep() {
+      checked = false;
+      selectedOpt = null;
+      builtWords = [];
+      bugChosenFix = null;
+      fbStrip.className = 'feedback-strip';
+      mainCta.className = 'cta-btn';
+      progBar.style.width = `${Math.min(100, Math.round((idx / queue.length) * 100))}%`;
+
+      if (idx >= queue.length) {
+        renderVictory();
+        return;
+      }
+
+      const s = queue[idx];
+      if (s.isRetry) {
+        unitBanner.classList.add('review-mode');
+        unitBanner.textContent = '🔄 पुनरभ्यासः — Smart Review (Master your missed items)';
+      } else {
+        unitBanner.classList.remove('review-mode');
+        unitBanner.textContent = '🏛️ २. मधुरै • स्तरः ६ — चतुरः शुकः (कः? का? किम्? कुत्र?)';
+      }
+
+      /* ---- STORY SCENE WITH TAP-TO-PEEK ---- */
+      if (s.type === 'story') {
+        mainCta.disabled = false;
+        mainCta.textContent = 'अग्रिमम्';
+
+        const htmlLine = s.segments.map((seg, i) => {
+          if (seg.g) return `<span class="peek-word" data-g="${seg.g}" data-w="${seg.t}">${seg.t}</span>`;
+          return seg.t;
+        }).join('');
+
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">नीतिकथा — चतुरः शुकः</h2>
+            <p class="prompt-en">${s.note}</p>
+          </div>
+          <div class="story-card">
+            <div class="scene-pill">${s.scene}</div>
+            <div class="story-visual">
+              ${s.imgs.map(k => renderSticker(k, '', '')).join('')}
+            </div>
+            <div class="story-text">${htmlLine}</div>
+            <div class="peek-box" id="peekBox">💡 Tap any dotted word above to see its meaning</div>
+            <button type="button" class="audio-btn" id="sayStoryBtn">🔊 कथां शृणोतु</button>
+          </div>
+          <div></div>
+        `;
+
+        const peekBox = document.getElementById('peekBox');
+        stage.querySelectorAll('.peek-word').forEach(el => {
+          el.onclick = () => {
+            stage.querySelectorAll('.peek-word').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            peekBox.textContent = `📖 ${el.dataset.g}`;
+            speak(el.dataset.w);
+          };
+        });
+        document.getElementById('sayStoryBtn').onclick = () => speak(s.speech);
+        speak(s.speech);
+      }
+
+      /* ---- CENTERED SCROLL-WHEEL GRAMMAR PICKER ---- */
+      else if (s.type === 'wheel') {
+        mainCta.disabled = false;
+        mainCta.textContent = 'परीक्षताम्';
+        const startIdx = 1; // Always centered so top & bottom options are visible
+        wheelVal = s.options[startIdx];
+
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">रिक्तां पूरयत (अव्यय-चक्रम्)</h2>
+            <div class="coach-row">
+              ${renderSticker(s.avatar, 'coach-avatar', 'Coach')}
+              <div class="speech-bubble">${s.coach}</div>
+            </div>
+          </div>
+
+          <div class="sentence-card-stack">
+            ${s.prefix ? s.prefix + ' ' : ''}<span class="blank-slot" id="blankSlot">${wheelVal}</span> ${s.suffix}
+          </div>
+
+          <div class="wheel-wrap">
+            <div class="wheel-highlight"></div>
+            <div class="wheel-scroller" id="wheelScroller">
+              ${s.options.map((opt, idxOpt) => `<div class="wheel-item ${idxOpt === startIdx ? 'active' : ''}" data-idx="${idxOpt}" data-val="${opt}">${opt}</div>`).join('')}
+            </div>
+          </div>
+        `;
+
+        const scroller = document.getElementById('wheelScroller');
+        const blankSlot = document.getElementById('blankSlot');
+        const items = scroller.querySelectorAll('.wheel-item');
+
+        function setWheelIndex(newIdx) {
+          const clamped = Math.max(0, Math.min(s.options.length - 1, newIdx));
+          wheelVal = s.options[clamped];
+          blankSlot.textContent = wheelVal;
+          items.forEach((it, i) => it.classList.toggle('active', i === clamped));
+        }
+
+        scroller.scrollTop = startIdx * 52;
+        setWheelIndex(startIdx);
+
+        scroller.addEventListener('scroll', () => {
+          if (checked) return;
+          const activeIdx = Math.round(scroller.scrollTop / 52);
+          setWheelIndex(activeIdx);
+        });
+
+        items.forEach((it, i) => {
+          it.onclick = () => {
+            if (checked) return;
+            scroller.scrollTo({ top: i * 52, behavior: 'smooth' });
+            setWheelIndex(i);
+            speak(it.dataset.val);
+          };
+        });
+      }
+
+      /* ---- TAP-PAIR MATCHING (मेलयत) ---- */
+      else if (s.type === 'match') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'अग्रिमम्';
+        const leftItems = shuffleArray(s.pairs.map(p => p.sa));
+        const rightItems = shuffleArray(s.pairs.map(p => p.en));
+        const pairMap = Object.fromEntries(s.pairs.map(p => [p.sa, p.en]));
+        let pickLeft = null;
+        let pickRight = null;
+        let matchedCount = 0;
+
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">मेलयत (Match the Pairs)</h2>
+            <p class="prompt-en">${s.en}</p>
+          </div>
+          <div class="match-grid">
+            <div class="match-col" id="leftCol">
+              ${leftItems.map(sa => `<button type="button" class="match-btn sa-item" data-sa="${sa}">${sa}</button>`).join('')}
+            </div>
+            <div class="match-col" id="rightCol">
+              ${rightItems.map(en => `<button type="button" class="match-btn en-item" data-en="${en}">${en}</button>`).join('')}
+            </div>
+          </div>
+          <div></div>
+        `;
+
+        function tryMatch() {
+          if (!pickLeft || !pickRight) return;
+          const lEl = pickLeft;
+          const rEl = pickRight;
+          pickLeft = null;
+          pickRight = null;
+
+          if (pairMap[lEl.dataset.sa] === rEl.dataset.en) {
+            lEl.classList.remove('selected');
+            rEl.classList.remove('selected');
+            lEl.classList.add('matched');
+            rEl.classList.add('matched');
+            matchedCount++;
+            if (matchedCount === s.pairs.length) {
+              checked = true;
+              fbStrip.textContent = '🎉 साधु! सर्वाणि युग्लानि सम्यक् मेलितानि!';
+              fbStrip.className = 'feedback-strip show good';
+              mainCta.className = 'cta-btn ok';
+              mainCta.disabled = false;
+            }
+          } else {
+            lEl.classList.add('wrong-flash');
+            rEl.classList.add('wrong-flash');
+            setTimeout(() => {
+              lEl.classList.remove('selected', 'wrong-flash');
+              rEl.classList.remove('selected', 'wrong-flash');
+            }, 380);
+          }
+        }
+
+        stage.querySelectorAll('#leftCol .match-btn').forEach(btn => {
+          btn.onclick = () => {
+            speak(btn.dataset.sa);
+            stage.querySelectorAll('#leftCol .match-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            pickLeft = btn;
+            tryMatch();
+          };
+        });
+        stage.querySelectorAll('#rightCol .match-btn').forEach(btn => {
+          btn.onclick = () => {
+            stage.querySelectorAll('#rightCol .match-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            pickRight = btn;
+            tryMatch();
+          };
+        });
+      }
+
+      /* ---- SPOT & FIX THE GRAMMAR BUG (दोषं शोधयत) ---- */
+      else if (s.type === 'bugfix') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+        const shuffledFixes = shuffleArray(s.fixOptions);
+
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">दोषं शोधयत (Spot & Fix the Bug)</h2>
+            <div class="dialogue-box">
+              ${renderSticker(s.img, '', '')}
+              <p class="a-hint" style="color:var(--text-main);">${s.en}</p>
+            </div>
+          </div>
+          <div>
+            <div class="bug-sentence" id="bugSent">
+              ${s.tokens.map((tok, i) => `<button type="button" class="bug-token" data-i="${i}">${tok}</button>`).join('')}
+            </div>
+            <div class="fix-tray" id="fixTray">
+              <div style="font-size:0.84rem; font-weight:700; color:var(--maroon); text-align:center;">
+                Good eye! Choose the correct verb for शुकः:
+              </div>
+              <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                ${shuffledFixes.map(f => `<button type="button" class="chip fix-opt" data-val="${f}">${f}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div></div>
+        `;
+
+        const bugTokens = stage.querySelectorAll('.bug-token');
+        const fixTray = document.getElementById('fixTray');
+
+        bugTokens.forEach(tok => {
+          tok.onclick = () => {
+            if (checked) return;
+            const i = Number(tok.dataset.i);
+            if (i === s.bugIndex) {
+              tok.classList.add('selected-bug');
+              fixTray.classList.add('show');
+              speak(tok.textContent);
+            } else {
+              tok.style.borderColor = '#F59E0B';
+              setTimeout(() => { tok.style.borderColor = '#D6D3D1'; }, 350);
+            }
+          };
+        });
+
+        stage.querySelectorAll('.fix-opt').forEach(opt => {
+          opt.onclick = () => {
+            if (checked) return;
+            stage.querySelectorAll('.fix-opt').forEach(o => o.classList.remove('placed'));
+            opt.classList.add('placed');
+            bugChosenFix = opt.dataset.val;
+            bugTokens[s.bugIndex].textContent = bugChosenFix;
+            speak(bugChosenFix);
+            mainCta.disabled = false;
+          };
+        });
+      }
+
+      /* ---- INTERACTIVE PEBBLE DROP MINI-GAME (एकत्र) ---- */
+      else if (s.type === 'pebbles') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'अग्रिमम्';
+        let dropped = 0;
+
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">शिलाखण्डान् एकत्र क्षिपति!</h2>
+            <p class="prompt-en">${s.en}</p>
+          </div>
+          <div class="pebble-arena">
+            <div class="pot-stage">
+              ${renderSticker('ghatah', '', 'Pot')}
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:#0369A1;" id="waterStatus">Water level: Low (न्यूनम्)</div>
+            <div class="water-meter"><div class="water-fill" id="waterFill"></div></div>
+            <div class="pebble-row">
+              ${[1, 2, 3].map(n => `
+                <button type="button" class="pebble-btn" data-n="${n}">
+                  ${renderSticker('shila', '', 'Pebble')}
+                  <span>शिला ${n}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div></div>
+        `;
+
+        const waterFill = document.getElementById('waterFill');
+        const waterStatus = document.getElementById('waterStatus');
+
+        stage.querySelectorAll('.pebble-btn').forEach(btn => {
+          btn.onclick = () => {
+            if (btn.classList.contains('dropped')) return;
+            btn.classList.add('dropped');
+            dropped++;
+            const pct = 22 + dropped * 26;
+            waterFill.style.width = `${pct}%`;
+
+            if (dropped < 3) {
+              waterStatus.textContent = `Dropping pebbles together (एकत्र)... ${dropped}/3`;
+              speak('शुकः शिलाखण्डं क्षिपति।');
+            } else {
+              checked = true;
+              waterStatus.textContent = '🌊 जलं उपरि आगच्छति! (The water rises!)';
+              fbStrip.textContent = '🎉 साधु! शिलाखण्डाः एकत्र पतिताः — जलं उपरि आगतम्!';
+              fbStrip.className = 'feedback-strip show good';
+              mainCta.className = 'cta-btn ok';
+              mainCta.disabled = false;
+              speak('जलं उपरि आगच्छति! शुकः प्रसन्नः भवति।');
+            }
+          };
+        });
+      }
+
+      /* ---- STORY COMPREHENSION CHOICE ---- */
+      else if (s.type === 'choice') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+        const shuffledOpts = shuffleArray(s.options);
+
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">कथा-प्रश्नः</h2>
+            <div class="dialogue-box">
+              ${renderSticker(s.img, '', '')}
+              <div>
+                <p class="q-line">${s.question}</p>
+                <p class="a-hint">${s.en}</p>
+              </div>
+            </div>
+          </div>
+          <div class="opt-grid">
+            ${shuffledOpts.map(o => `<div class="opt-card" data-val="${o}"><div class="opt-sa">${o}</div></div>`).join('')}
+          </div>
+          <div></div>
+        `;
+        stage.querySelectorAll('.opt-card').forEach(el => {
+          el.onclick = () => {
+            if (checked) return;
+            stage.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedOpt = el.dataset.val;
+            speak(selectedOpt);
+            mainCta.disabled = false;
+          };
+        });
+      }
+
+      /* ---- SHUFFLED SENTENCE BUILDER ---- */
+      else if (s.type === 'build') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+        const shuffledBank = shuffleArray(s.bank);
+
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">कथा-वाक्यं रचयत</h2>
+            <div class="dialogue-box">
+              ${renderSticker(s.img, '', '')}
+              <div>
+                <p class="q-line">${s.qLine}</p>
+                <p class="a-hint">${s.en}</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="sentence-slot" id="slotArea"></div>
+            <div class="word-bank" id="bankArea">
+              ${shuffledBank.map((w, i) => `<button type="button" class="chip" data-i="${i}" data-w="${w}">${w}</button>`).join('')}
+            </div>
+          </div>
+          <div></div>
+        `;
+        const slotArea = document.getElementById('slotArea');
+        const bankChips = stage.querySelectorAll('#bankArea .chip');
+
+        function redrawChips() {
+          bankChips.forEach(c => c.classList.toggle('used', builtWords.some(item => item.i === c.dataset.i)));
+          slotArea.innerHTML = builtWords.map((item, pos) => `<button type="button" class="chip placed" data-pos="${pos}">${item.w}</button>`).join('');
+          slotArea.querySelectorAll('.chip').forEach(p => {
+            p.onclick = () => {
+              if (checked) return;
+              builtWords.splice(Number(p.dataset.pos), 1);
+              redrawChips();
+            };
+          });
+          mainCta.disabled = builtWords.length === 0;
+        }
+
+        bankChips.forEach(c => {
+          c.onclick = () => {
+            if (checked) return;
+            speak(c.dataset.w);
+            builtWords.push({ i: c.dataset.i, w: c.dataset.w });
+            redrawChips();
+          };
+        });
+      }
+    }
+
+    mainCta.onclick = () => {
+      if (idx >= queue.length) { window.location.href = 'index.html'; return; }
+      const s = queue[idx];
+
+      if (s.type === 'story' || checked) {
+        idx++;
+        renderStep();
+        return;
+      }
+
+      checked = true;
+
+      if (s.type === 'wheel') {
+        const isRight = wheelVal === s.answer;
+        const fullSent = `${s.prefix ? s.prefix + ' ' : ''}${s.answer} ${s.suffix}`;
+        if (isRight) {
+          fbStrip.textContent = `🎉 साधु! ${fullSent}`;
+          fbStrip.className = 'feedback-strip show good';
+          mainCta.className = 'cta-btn ok';
+          mainCta.textContent = 'अग्रिमम्';
+          speak(fullSent);
+        } else {
+          enqueueSmartReview(s);
+          fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${s.answer} (Added to Smart Review)`;
+          fbStrip.className = 'feedback-strip show bad';
+          mainCta.className = 'cta-btn bad';
+          mainCta.textContent = 'अवगतम्';
+          speak(fullSent);
+        }
+        return;
+      }
+
+      if (s.type === 'bugfix') {
+        const isRight = bugChosenFix === s.correctFix;
+        const bugTokens = stage.querySelectorAll('.bug-token');
+        if (isRight) {
+          bugTokens[s.bugIndex].classList.remove('selected-bug');
+          bugTokens[s.bugIndex].classList.add('fixed-bug');
+          fbStrip.textContent = '🎉 साधु! शुकः बहुत्र पश्यति। (Third Person = -ति)';
+          fbStrip.className = 'feedback-strip show good';
+          mainCta.className = 'cta-btn ok';
+          mainCta.textContent = 'अग्रिमम्';
+          speak('शुकः बहुत्र पश्यति।');
+        } else {
+          enqueueSmartReview(s);
+          fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${s.correctFix} (Added to Smart Review)`;
+          fbStrip.className = 'feedback-strip show bad';
+          mainCta.className = 'cta-btn bad';
+          mainCta.textContent = 'अवगतम्';
+          speak('शुकः बहुत्र पश्यति।');
+        }
+        return;
+      }
+
+      if (s.type === 'build') {
+        const userWords = builtWords.map(x => x.w);
+        const userSent = userWords.join(' ');
+        const isIdeal = s.ideal.includes(userSent);
+        const isValidPerm = sameMultiset(userWords, s.reqWords);
+
+        if (isIdeal) {
+          fbStrip.textContent = '⭐⭐⭐⭐⭐ साधु! उत्तमः पदक्रमः!';
+          fbStrip.className = 'feedback-strip show good';
+          mainCta.className = 'cta-btn ok';
+          mainCta.textContent = 'अग्रिमम्';
+          speak(userSent);
+        } else if (isValidPerm) {
+          enqueueSmartReview(s);
+          fbStrip.innerHTML = `⭐⭐⭐ साधु! संस्कृतवाक्यं शुद्धम् अस्ति।<br><span style="font-size:0.92rem;">(Natural order: ${s.ideal[0]})</span>`;
+          fbStrip.className = 'feedback-strip show star3';
+          mainCta.className = 'cta-btn star3';
+          mainCta.textContent = 'अग्रिमम्';
+          speak(userSent);
+        } else {
+          enqueueSmartReview(s);
+          fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${s.ideal[0]} (Added to Smart Review)`;
+          fbStrip.className = 'feedback-strip show bad';
+          mainCta.className = 'cta-btn bad';
+          mainCta.textContent = 'अवगतम्';
+          speak(s.ideal[0]);
+        }
+        return;
+      }
+
+      if (s.type === 'choice') {
+        const isRight = selectedOpt === s.answer;
+        stage.querySelectorAll('.opt-card').forEach(c => {
+          if (c.dataset.val === s.answer) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+        if (isRight) {
+          fbStrip.textContent = '🎉 साधु! उत्तमम् उत्तरम्!';
+          fbStrip.className = 'feedback-strip show good';
+          mainCta.className = 'cta-btn ok';
+          mainCta.textContent = 'अग्रिमम्';
+        } else {
+          enqueueSmartReview(s);
+          fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${s.answer} (Added to Smart Review)`;
+          fbStrip.className = 'feedback-strip show bad';
+          mainCta.className = 'cta-btn bad';
+          mainCta.textContent = 'अवगतम्';
+        }
+      }
+    };
+
+    function renderVictory() {
+      progBar.style.width = '100%';
+      const cur = getState();
+      const u2Done = new Set(cur.u2Completed || []);
+      u2Done.add(6);
+      const nextXp = (cur.xp || 0) + 25;
+      setState({ xp: nextXp, u2Completed: Array.from(u2Done) });
+      xpVal.textContent = nextXp;
+
+      stage.innerHTML = `
+        <div style="text-align:center; padding:8px 2px;">
+          <div style="font-size:2.8rem; margin-bottom:4px;">🏆</div>
+          <h2 class="prompt-sa" style="font-size:1.6rem;">चतुरः शुकः • स्तरः ६ समाप्तः!</h2>
+          <p class="prompt-en" style="margin-bottom:8px;"><strong>नीतिः — बुद्धिः एव बलम्!</strong> (+25 XP)</p>
+
+          <div class="notes-card">
+            <div class="notes-title">📘 पाठ-टिप्पणी (Story Study Notes)</div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">6 Place Avyayas (कुत्र? — Where?)</div>
+            <div class="notes-grid" style="margin-bottom:10px;">
+              <div><span class="notes-sa">अत्र</span> — Here</div>
+              <div><span class="notes-sa">तत्र</span> — There</div>
+              <div><span class="notes-sa">सर्वत्र</span> — Everywhere</div>
+              <div><span class="notes-sa">अन्यत्र</span> — Elsewhere</div>
+              <div><span class="notes-sa">एकत्र</span> — Together</div>
+              <div><span class="notes-sa">बहुत्र</span> — In many places</div>
+            </div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">5 New Story Verbs (धातवः)</div>
+            <div class="notes-grid">
+              <div><span class="notes-sa">पश्यति</span> (दृश्) — sees</div>
+              <div><span class="notes-sa">गच्छति</span> (गम्) — goes</div>
+              <div><span class="notes-sa">आनयति</span> (आ+नी) — brings</div>
+              <div><span class="notes-sa">क्षिपति</span> (क्षिप्) — drops</div>
+              <div><span class="notes-sa">पिबति</span> (पा) — drinks</div>
+            </div>
+          </div>
+        </div>
+      `;
+      mainCta.className = 'cta-btn ok';
+      mainCta.textContent = 'मानचित्रं प्रति गच्छतु ➔';
+      speak('साधु! चतुरः शुकः कथा समाप्ता। बुद्धिः एव बलम्!');
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>

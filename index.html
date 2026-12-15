@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -21,7 +21,6 @@
       --success: #16A34A;
       --success-bg: #DCFCE7;
       --font-sa: 'Tiro Devanagari Sanskrit', serif;
-      --font-kn: 'Noto Sans Kannada', sans-serif;
       --font-ui: 'Outfit', system-ui, sans-serif;
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -254,7 +253,7 @@
       border-bottom: 1.5px solid #E7E5E4; padding-bottom: 12px; margin-bottom: 12px;
     }
     .place-sa { font-family: var(--font-sa); font-size: 1.55rem; color: var(--maroon); margin: 0; }
-    .place-sub { font-family: var(--font-kn); font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
+    .place-sub { font-family: var(--font-ui); font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
 
     .close-x {
       width: 34px; height: 34px; border-radius: 50%;
@@ -267,7 +266,7 @@
       border-radius: 18px; padding: 12px 14px; margin-bottom: 14px;
     }
     .heritage-sa { font-family: var(--font-sa); font-size: 1.15rem; line-height: 1.55; margin-bottom: 6px; }
-    .heritage-kn { font-family: var(--font-kn); font-size: 0.86rem; color: #57534E; line-height: 1.5; border-top: 1px dashed #D97706; padding-top: 6px; }
+    .heritage-en { font-family: var(--font-ui); font-size: 0.86rem; color: #57534E; line-height: 1.5; border-top: 1px dashed #D97706; padding-top: 6px; }
     .speak-mini {
       display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
       padding: 4px 10px; border-radius: 999px; background: #FFFFFF;
@@ -296,6 +295,8 @@
       padding: 6px 14px; border-radius: 999px; font-size: 0.92rem;
     }
     .lvl-row.done .lvl-btn { background: var(--success); }
+    .lvl-row.disabled { opacity: 0.55; pointer-events: none; filter: grayscale(0.45); border-color: #D6D3D1; background: #F3F4F6; box-shadow: none; }
+    .lvl-row.disabled .lvl-btn { background: #9CA3AF; color: #D1D5DB; }
 
     /* Smart Login Modal */
     .login-modal {
@@ -320,7 +321,7 @@
     }
     .skip-link {
       margin-top: 10px; background: none; border: none; color: var(--text-muted);
-      font-family: var(--font-kn); font-size: 0.82rem; cursor: pointer; text-decoration: underline;
+      font-family: var(--font-ui); font-size: 0.82rem; cursor: pointer; text-decoration: underline;
     }
   </style>
 </head>
@@ -367,11 +368,11 @@
       <div class="login-box">
         <div style="font-size:2.2rem; margin-bottom:4px;">🚩</div>
         <h3 class="place-sa" style="font-size:1.4rem; margin-bottom:4px;">प्रगतिं रक्षितुं प्रविशत!</h3>
-        <p class="place-sub" style="margin:0 0 12px;">ನಿಮ್ಮ <strong id="modalXp">0</strong> XP ಮತ್ತು ಭಾರತ-ಪರಿಕ್ರಮ ಪ್ರಯಾಣ ಕಳೆದುಹೋಗದಂತೆ ಈಗಲೇ ಲಾಗಿನ್ ಮಾಡಿ.</p>
-        <input type="text" id="userNameInput" class="login-input" placeholder="भवतः नाम / ನಿಮ್ಮ ಹೆಸರು" />
-        <input type="text" id="userContactInput" class="login-input" placeholder="दूरवाणी / Email (ಐಚ್ಛಿಕ)" />
+        <p class="place-sub" style="margin:0 0 12px;">Save your <strong id="modalXp">0</strong> XP and Bharat Parikrama journey — log in now.</p>
+        <input type="text" id="userNameInput" class="login-input"       placeholder="भवतः नाम / Your name" />
+        <input type="text" id="userContactInput" class="login-input"       placeholder="दूरवाणी / Email (Optional)" />
         <button type="button" class="primary-cta" id="saveLoginBtn">प्रविशत (Login)</button>
-        <button type="button" class="skip-link" id="skipLoginBtn">ನಂತರ (Skip)</button>
+        <button type="button" class="skip-link" id="skipLoginBtn">Skip</button>
       </div>
     </div>
   </main>
@@ -379,88 +380,88 @@
   <script>
     /* ================= 1. 28 VIDYASTHANA STATIONS ALIGNED TO GOLDEN PATH ================= */
     const STATIONS = [
-      { id: 1, x: 34.6, y: 86.4, sa: '१. कन्याकुमारी', kn: 'ಕನ್ಯಾಕುಮಾರಿ (ದಕ್ಷಿಣ ತುದಿ)', topic: 'विभागः १ — परिचयः (७ स्तराः)',
+      { id: 1, x: 34.6, y: 86.4, sa: '१. कन्याकुमारी', kn: 'Kanyakumari (Southern Tip)', topic: 'विभागः १ — परिचयः (७ स्तराः)',
         descSa: 'एषा भारतस्य दक्षिणसीमा। अत्र त्रयाणां सागराणां सङ्गमः अस्ति। अत्र विवेकानन्द-शिलास्मारकं प्रसिद्धम् अस्ति।',
-        descKn: 'ಇದು ಭಾರತದ ದಕ್ಷಿಣ ಗಡಿ. ಇಲ್ಲಿ ಮೂರು ಸಾಗರಗಳ ಸಂಗಮವಿದೆ. ಇಲ್ಲಿ ವಿವೇಕಾನಂದ ಶಿಲಾಸ್ಮಾರಕವು ಪ್ರಸಿದ್ಧವಾಗಿದೆ.' },
-      { id: 2, x: 38.4, y: 82.6, sa: '२. मधुरै', kn: 'ಮಧುರೈ (ಸಂಗಮ ಸಾಹಿತ್ಯ ನಗರಿ)', topic: 'विभागः २ — नामपदानि क्रियापदानि च',
-  descSa: 'मधुरै नगरी प्राचीन-तमिळ्-सङ्गमस्य केन्द्रम् आसीत्। अत्र भव्यं मीनाक्षी-मन्दिरम् अस्ति।',
-  descKn: 'ಮಧುರೈ ನಗರವು ಪ್ರಾಚೀನ ತಮಿಳು ಸಂಗಮ ಸಾಹಿತ್ಯದ ಕೇಂದ್ರವಾಗಿತ್ತು. ಇಲ್ಲಿ ಭವ್ಯವಾದ ಮೀನಾಕ್ಷಿ ದೇವಾಲಯವಿದೆ.' },
-      { id: 3, x: 40.8, y: 78.5, sa: '३. तञ्जावूरु', kn: 'ತಂಜಾವೂರು (ಸರಸ್ವತಿ ಮಹಲ್)', topic: 'विभागः ३ — सङ्ख्याः समयः च',
+        descEn: 'This is India’s southern boundary. Here three oceans meet. The Vivekananda Rock Memorial is famous here.' },
+      { id: 2, x: 38.4, y: 82.6, sa: '२. मधुरै', kn: 'Madurai (Sangam Literature City)', topic: 'विभागः २ — नामपदानि क्रियापदानि च',
+  descSa: 'मधुरै नगरी प्राचीन-तमिळ्-सङ्गमस्य केन्द्रम् आसीत्। अत्र भव्यं मीनाक्षी-मन्दिरम् अस्ति।।',
+  descEn: 'Madurai was the center of ancient Tamil Sangam literature. The grand Meenakshi Temple is here.' },
+      { id: 3, x: 40.8, y: 78.5, sa: '३. तञ्जावूरु', kn: 'Thanjavur (Saraswati Mahal Library)', topic: 'विभागः ३ — सङ्ख्याः समयः च',
         descSa: 'अत्र प्राचीनः सरस्वती-महल्-ग्रन्थालयः अस्ति। सहस्रशः संस्कृत-ताडपत्रग्रन्थाः अत्र सुरक्षिताः सन्ति।',
-        descKn: 'ಇಲ್ಲಿ ಪ್ರಾಚೀನ ಸರಸ್ವತಿ ಮಹಲ್ ಗ್ರಂಥಾಲಯವಿದೆ. ಸಾವಿರಾರು ಸಂಸ್ಕೃತ ತಾಳೆಗರಿ ಗ್ರಂಥಗಳು ಇಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿವೆ.' },
-      { id: 4, x: 38.2, y: 73.8, sa: '४. काञ्चीपुरम्', kn: 'ಕಾಂಚೀಪುರಂ (ಘಟಿಕಾಸ್ಥಾನ)', topic: 'विभागः ४ — मम परिवारः',
+        descEn: 'This ancient Saraswati Mahal Library preserves thousands of Sanskrit palm-leaf manuscripts.' },
+      { id: 4, x: 38.2, y: 73.8, sa: '४. काञ्चीपुरम्', kn: 'Kanchipuram (Ghatikasthana)', topic: 'विभागः ४ — मम परिवारः',
         descSa: 'काञ्ची नगरी प्राचीनकाले प्रसिद्धं घटिकास्थानम् आसीत्। देशविदेशेभ्यः छात्राः अत्र विद्याभ्यासाय आगच्छन्ति स्म।',
-        descKn: 'ಕಾಂಚೀ ನಗರವು ಪ್ರಾಚೀನ ಕಾಲದಲ್ಲಿ ಪ್ರಸಿದ್ಧ ಘಟಿಕಾಸ್ಥಾನವಾಗಿತ್ತು. ದೇಶವಿದೇಶಗಳಿಂದ ವಿದ್ಯಾರ್ಥಿಗಳು ಇಲ್ಲಿಗೆ ಬರುತ್ತಿದ್ದರು.' },
-      { id: 5, x: 32.2, y: 69.8, sa: '५. तिरुपतिः', kn: 'ತಿರುಪತಿ (ಶೇಷಾಚಲ)', topic: 'विभागः ५ — सप्त ककाराः',
+        descEn: 'Kanchipuram was a renowned ancient learning centre where students came from near and far to study.' },
+      { id: 5, x: 32.2, y: 69.8, sa: '५. तिरुपतिः', kn: 'Tirupati (Sheshachalam)', topic: 'विभागः ५ — सप्त ककाराः',
         descSa: 'शेषाचलपर्वते स्थितं तिरुपति-क्षेत्रं भक्ति-संस्कृत-अध्ययनयोः महान् केन्द्रम् अस्ति।',
-        descKn: 'ಶೇಷಾಚಲ ಪರ್ವತದಲ್ಲಿರುವ ತಿರುಪತಿ ಕ್ಷೇತ್ರವು ಭಕ್ತಿ ಮತ್ತು ಸಂಸ್ಕೃತ ಅಧ್ಯಯನದ ಮಹಾನ್ ಕೇಂದ್ರವಾಗಿದೆ.' },
-      { id: 6, x: 27.6, y: 65.2, sa: '६. शृङ्गेरी', kn: 'ಶೃಂಗೇರಿ (ಶಾರದಾ ಪೀಠ)', topic: 'विभागः ६ — अव्ययानि',
+        descEn: 'Tirupati, on Sheshachalam Hill, is a major centre for devotion and Sanskrit study.' },
+      { id: 6, x: 27.6, y: 65.2, sa: '६. शृङ्गेरी', kn: 'Sringeri (Sharada Peetham)', topic: 'विभागः ६ — अव्ययानि',
         descSa: 'तुङ्गातीरे आदिशङ्कराचार्यैः स्थापितं शारदापीठम् अस्ति। अत्र वेदानां शास्त्राणां च अध्ययनं प्रचलति।',
-        descKn: 'ತುಂಗಾ ನದಿಯ ತೀರದಲ್ಲಿ ಆದಿಶಂಕರಾಚಾರ್ಯರು ಸ್ಥಾಪಿಸಿದ ಶಾರದಾ ಪೀಠವಿದೆ.' },
-      { id: 7, x: 31.4, y: 60.6, sa: '७. हम्पी', kn: 'ಹಂಪಿ (ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ)', topic: 'विभागः ७ — वर्णाः विशेषणानि च',
+        descEn: 'On the Tungabhadra riverbank stands the Sharada Peetham established by Adi Shankaracharya, where Vedas and shastras are studied.' },
+      { id: 7, x: 31.4, y: 60.6, sa: '७. हम्पी', kn: 'Hampi (Vijayanagara Empire)', topic: 'विभागः ७ — वर्णाः विशेषणानि च',
         descSa: 'विजयनगरसाम्राज्यस्य राजधानी हम्पी कलायाः साहित्यस्य च वैभवं दर्शयति।',
-        descKn: 'ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯದ ರಾಜಧಾನಿಯಾದ ಹಂಪಿಯು ಕಲೆ ಮತ್ತು ಸಾಹಿತ್ಯದ ವೈಭವವನ್ನು ತೋರಿಸುತ್ತದೆ.' },
-      { id: 8, x: 26.8, y: 55.8, sa: '८. गोकर्णम्', kn: 'ಗೋಕರ್ಣ-ಬನವಾಸಿ', topic: 'विभागः ८ — द्वितीया विभक्तिः',
+        descEn: 'Hampi, capital of the Vijayanagara Empire, displays the grandeur of art and literature.' },
+      { id: 8, x: 26.8, y: 55.8, sa: '८. गोकर्णम्', kn: 'Gokarna-Banavasi', topic: 'विभागः ८ — द्वितीया विभक्तिः',
         descSa: 'पश्चिमसमुद्रतीरे स्थितं गोकर्णं प्राचीनं विद्याक्षेत्रम्। अत्र संस्कृत-पाठशालाः प्रसिद्धाः सन्ति।',
-        descKn: 'ಪಶ್ಚಿಮ ಸಮುದ್ರ ತೀರದಲ್ಲಿರುವ ಗೋಕರ್ಣವು ಪ್ರಾಚೀನ ವಿದ್ಯಾಕ್ಷೇತ್ರವಾಗಿದೆ.' },
-      { id: 9, x: 31.2, y: 53.0, sa: '९. मैसूरु', kn: 'ಮೈಸೂರು-ಮೇಲುಕೋಟೆ', topic: 'विभागः ९ — तृतीया विभक्तिः',
+        descEn: 'Gokarna on the western coast is an ancient centre of learning with renowned Sanskrit schools.' },
+      { id: 9, x: 31.2, y: 53.0, sa: '९. मैसूरु', kn: 'Mysuru-Melukote', topic: 'विभागः ९ — तृतीया विभक्तिः',
         descSa: 'मैसूरु नगरे प्राच्यविद्यासंशोधनालयः अस्ति। अत्रैव कौटिल्यस्य अर्थशास्त्रस्य हस्तलिखितं प्राप्तम्।',
-        descKn: 'ಮೈಸೂರು ನಗರದಲ್ಲಿ ಪ್ರಾಚ್ಯವಿದ್ಯಾ ಸಂಶೋಧನಾಲಯವಿದೆ. ಇಲ್ಲಿಯೇ ಕೌಟಿಲ್ಯನ ಅರ್ಥಶಾಸ್ತ್ರದ ಹಸ್ತಪ್ರತಿ ದೊರೆಯಿತು.' },
-      { id: 10, x: 36.4, y: 51.6, sa: '१०. बादामी', kn: 'ಬಾದಾಮಿ-ಐಹೊಳೆ', topic: 'विभागः १० — चतुर्थी विभक्तिः',
+        descEn: 'Mysuru houses the Oriental Research Institute, where Kautilya\'s Arthashastra manuscript was found.' },
+      { id: 10, x: 36.4, y: 51.6, sa: '१०. बादामी', kn: 'Badami-Aihole', topic: 'विभागः १० — चतुर्थी विभक्तिः',
         descSa: 'चालुक्यवंशस्य राजधान्यां बादामीनगरे शिलालेखाः काव्यकला च अतीव प्रसिद्धा।',
-        descKn: 'ಚಾಲುಕ್ಯ ವಂಶದ ರಾಜಧಾನಿಯಾದ ಬಾದಾಮಿಯಲ್ಲಿ ಶಾಸನಗಳು ಮತ್ತು ಕಾವ್ಯಕಲೆಯು ಅತ್ಯಂತ ಪ್ರಸಿದ್ಧವಾಗಿದೆ.' },
-      { id: 11, x: 43.2, y: 49.4, sa: '११. प्रतिष्ठानम्', kn: 'ಪೈಠಣ್ (ದಕ್ಷಿಣ ಕಾಶಿ)', topic: 'विभागः ११ — पञ्चमी विभक्तिः',
+        descEn: 'Badami, the Chalukya capital, is famed for its inscriptions and poetry art.' },
+      { id: 11, x: 43.2, y: 49.4, sa: '११. प्रतिष्ठानम्', kn: 'Paithan (Dakshin Kashi)', topic: 'विभागः ११ — पञ्चमी विभक्तिः',
         descSa: 'गोदावरीतीरे स्थितं प्रतिष्ठानं प्राचीनकाले दक्षिणकाशी इति नाम्ना प्रसिद्धम् आसीत्।',
-        descKn: 'ಗೋದಾವರಿ ನದಿಯ ತೀರದಲ್ಲಿರುವ ಪ್ರತಿಷ್ಠಾನವು ಪ್ರಾಚೀನ ಕಾಲದಲ್ಲಿ ದಕ್ಷಿಣ ಕಾಶಿ ಎಂದು ಪ್ರಸಿದ್ಧವಾಗಿತ್ತು.' },
-      { id: 12, x: 40.5, y: 46.8, sa: '१२. नासिकम्', kn: 'ನಾಸಿಕ್ (ಪಂಚವಟಿ)', topic: 'विभागः १२ — षष्ठी विभक्तिः',
+        descEn: 'Paithan on the Godavari was anciently famed as Dakshin Kashi.' },
+      { id: 12, x: 40.5, y: 46.8, sa: '१२. नासिकम्', kn: 'Nashik (Panchavati)', topic: 'विभागः १२ — षष्ठी विभक्तिः',
         descSa: 'गोदावरी-उद्गमस्थानं नासिकं रामायणस्य पञ्चवटी-कथया सह सम्बद्धम् अस्ति।',
-        descKn: 'ಗೋದಾವರಿ ಉಗಮಸ್ಥಾನವಾದ ನಾಸಿಕ್ ರಾಮಾಯಣದ ಪಂಚವಟಿ ಕಥೆಯೊಂದಿಗೆ ಸಂಬಂಧ ಹೊಂದಿದೆ.' },
-      { id: 13, x: 37.6, y: 44.6, sa: '१३. सोमनाथः', kn: 'ಸೋಮನಾಥ-ದ್ವಾರಕಾ', topic: 'विभागः १३ — सप्तमी विभक्तिः',
+        descEn: 'Nashik, origin of the Godavari, is linked to the Ramayana\'s Panchavati story.' },
+      { id: 13, x: 37.6, y: 44.6, sa: '१३. सोमनाथः', kn: 'Somnath-Dwarka', topic: 'विभागः १३ — सप्तमी विभक्तिः',
         descSa: 'गुजरातप्रान्ते स्थितं सोमनाथ-द्वारका-क्षेत्रं भारतीयसंस्कृतेः शाश्वतं प्रतीकम् अस्ति।',
-        descKn: 'ಗುಜರಾತ್ ಪ್ರಾಂತ್ಯದಲ್ಲಿರುವ ಸೋಮನಾಥ-ದ್ವಾರಕಾ ಕ್ಷೇತ್ರವು ಭಾರತೀಯ ಸಂಸ್ಕೃತಿಯ ಶಾಶ್ವತ ಪ್ರತೀಕವಾಗಿದೆ.' },
-      { id: 14, x: 32.5, y: 43.5, sa: '१४. उज्जयिनी', kn: 'ಉಜ್ಜಯಿನಿ (ಸಾಂದೀಪನಿ ಆಶ್ರಮ)', topic: 'विभागः १४ — भूतकालः (लङ्)',
+        descEn: 'The Somnath-Dwarka region in Gujarat is an enduring symbol of Indian culture.' },
+      { id: 14, x: 32.5, y: 43.5, sa: '१४. उज्जयिनी', kn: 'Ujjayini (Sandipani Ashram)', topic: 'विभागः १४ — भूतकालः (लङ्)',
         descSa: 'उज्जयिन्यां सान्दीपनि-आश्रमे श्रीकृष्णः विद्याम् अपठत्। महाकविः कालिदासः अपि अत्र आसीत्।',
-        descKn: 'ಉಜ್ಜಯಿನಿಯ ಸಾಂದೀಪನಿ ಆಶ್ರಮದಲ್ಲಿ ಶ್ರೀಕೃಷ್ಣನು ವಿದ್ಯೆ ಕಲಿತನು. ಮಹಾಕವಿ ಕಾಳಿದಾಸನೂ ಇಲ್ಲಿದ್ದನು.' },
-      { id: 15, x: 27.6, y: 42.0, sa: '१५. पुष्करम्', kn: 'ಪುಷ್ಕರ-ಜಯಪುರ', topic: 'विभागः १५ — भविष्यत्कालः (लृट्)',
+        descEn: 'At Sandipani\'s ashram in Ujjayini, Lord Krishna studied; the great poet Kalidasa was also here.' },
+      { id: 15, x: 27.6, y: 42.0, sa: '१५. पुष्करम्', kn: 'Pushkar-Jaipur', topic: 'विभागः १५ — भविष्यत्कालः (लृट्)',
         descSa: 'राजस्थानप्रान्ते स्थितं पुष्करं प्राचीनं तीर्थक्षेत्रं संस्कृत-अध्ययनकेन्द्रं च अस्ति।',
-        descKn: 'ರಾಜಸ್ಥಾನದಲ್ಲಿರುವ ಪುಷ್ಕರವು ಪ್ರಾಚೀನ ತೀರ್ಥಕ್ಷೇತ್ರ ಮತ್ತು ಸಂಸ್ಕೃತ ಅಧ್ಯಯನ ಕೇಂದ್ರವಾಗಿದೆ.' },
-      { id: 16, x: 34.4, y: 38.0, sa: '१६. कुरुक्षेत्रम्', kn: 'ಕುರುಕ್ಷೇತ್ರ (ಗೀತೋಪದೇಶ ಭೂಮಿ)', topic: 'विभागः १६ — आज्ञा प्रार्थना च (लोट्)',
+        descEn: 'Pushkar in Rajasthan is an ancient tirtha and Sanskrit study centre.' },
+      { id: 16, x: 34.4, y: 38.0, sa: '१६. कुरुक्षेत्रम्', kn: 'Kurukshetra (Bhagavad Gita Land)', topic: 'विभागः १६ — आज्ञा प्रार्थना च (लोट्)',
         descSa: 'अत्रैव भगवान् श्रीकृष्णः अर्जुनाय भगवद्गीतायाः उपदेशम् अयच्छत्।',
-        descKn: 'ಇಲ್ಲಿಯೇ ಭಗವಾನ್ ಶ್ರೀಕೃಷ್ಣನು ಅರ್ಜುನನಿಗೆ ಭಗವದ್ಗೀತೆಯ ಉಪದೇಶವನ್ನು ನೀಡಿದನು.' },
-      { id: 17, x: 42.4, y: 35.4, sa: '१७. मथुरा', kn: 'ಮಥುರಾ-ವೃಂದಾವನ', topic: 'विभागः १७ — विधिलिङ् लकारः',
+        descEn: 'Here Lord Krishna gave the Bhagavad Gita teaching to Arjuna.' },
+      { id: 17, x: 42.4, y: 35.4, sa: '१७. मथुरा', kn: 'Mathura-Vrindavan', topic: 'विभागः १७ — विधिलिङ् लकारः',
         descSa: 'यमुनातीरे स्थिता मथुरा नगरी साहित्यस्य सङ्गीतस्य च मधुरं केन्द्रम् अस्ति।',
-        descKn: 'ಯಮುನಾ ತೀರದಲ್ಲಿರುವ ಮಥುರಾ ನಗರಿಯು ಸಾಹಿತ್ಯ ಮತ್ತು ಸಂಗೀತದ ಮಧುರ ಕೇಂದ್ರವಾಗಿದೆ.' },
-      { id: 18, x: 52.4, y: 33.6, sa: '१८. हरिद्वारम्', kn: 'ಹರಿದ್ವಾರ-ಋಷಿಕೇಶ', topic: 'विभागः १८ — क्त्वा-ल्यप्-तुमुन् प्रत्ययाः',
+        descEn: 'Mathura on the Yamuna is a sweet centre of literature and music.' },
+      { id: 18, x: 52.4, y: 33.6, sa: '१८. हरिद्वारम्', kn: 'Haridwar-Rishikesh', topic: 'विभागः १८ — क्त्वा-ल्यप्-तुमुन् प्रत्ययाः',
         descSa: 'हिमालयस्य पाददेशे गङ्गातीरे स्थितं हरिद्वारं गुरुकुलपरम्परायाः प्रमुखं स्थानम् अस्ति।',
-        descKn: 'ಹಿಮಾಲಯದ ತಪ್ಪಲಿನಲ್ಲಿ ಗಂಗಾ ತೀರದಲ್ಲಿರುವ ಹರಿದ್ವಾರವು ಗುರುಕುಲ ಪರಂಪರೆಯ ಪ್ರಮುಖ ಸ್ಥಾನವಾಗಿದೆ.' },
-      { id: 19, x: 56.8, y: 30.0, sa: '१९. अयोध्या', kn: 'ಅಯೋಧ್ಯಾ (ಸರಯೂ ತೀರ)', topic: 'विभागः १९ — कृदन्त-प्रयोगाः',
+        descEn: 'Haridwar on the Ganga at the Himalayan foothills is a major centre of the Gurukul tradition.' },
+      { id: 19, x: 56.8, y: 30.0, sa: '१९. अयोध्या', kn: 'Ayodhya (Sarayu River)', topic: 'विभागः १९ — कृदन्त-प्रयोगाः',
         descSa: 'सरयूनद्याः तीरे स्थिता अयोध्या नगरी आदिकाव्यस्य रामायणस्य पवित्रभूमिः अस्ति।',
-        descKn: 'ಸರಯೂ ನದಿಯ ತೀರದಲ್ಲಿರುವ ಅಯೋಧ್ಯಾ ನಗರಿಯು ಆದಿಕಾವ್ಯ ರಾಮಾಯಣದ ಪವಿತ್ರ ಭೂಮಿಯಾಗಿದೆ.' },
-      { id: 20, x: 53.0, y: 26.8, sa: '२०. प्रयागराजः', kn: 'ಪ್ರಯಾಗರಾಜ (ತ್ರಿವೇಣಿ ಸಂಗಮ)', topic: 'विभागः २० — उपसर्गाः',
+        descEn: 'Ayodhya on the Sarayu riverbank is the holy land of the Ramayana epic.' },
+      { id: 20, x: 53.0, y: 26.8, sa: '२०. प्रयागराजः', kn: 'Prayagraj (Triveni Sangam)', topic: 'विभागः २० — उपसर्गाः',
         descSa: 'गङ्गा-यमुना-सरस्वतीनां त्रिवेणीसङ्गमे स्थितः प्रयागराजः तीर्थराजः इति कथ्यते।',
         descKn: 'ಗಂಗಾ-ಯಮುನಾ-ಸರಸ್ವತಿ ನದಿಗಳ ತ್ರಿವೇಣಿ ಸಂಗಮದಲ್ಲಿರುವ ಪ್ರಯಾಗರಾಜವನ್ನು ತೀರ್ಥರಾಜ ಎಂದು ಕರೆಯುತ್ತಾರೆ.' },
-      { id: 21, x: 46.0, y: 23.6, sa: '२१. काशी', kn: 'ಕಾಶಿ (ಸರ್ವವಿದ್ಯಾ ರಾಜಧಾನಿ)', topic: 'विभागः २१ — सरल-सन्धयः',
+      { id: 21, x: 46.0, y: 23.6, sa: '२१. काशी', kn: 'Kashi (Sarva Vidya Rajadhani)', topic: 'विभागः २१ — सरल-सन्धयः',
         descSa: 'काशी नगरी सहस्रवर्षेभ्यः संस्कृतव्याकरणस्य दर्शनस्य च सर्वोच्चं केन्द्रम् अस्ति।',
-        descKn: 'ಕಾಶಿ ನಗರಿಯು ಸಾವಿರಾರು ವರ್ಷಗಳಿಂದ ಸಂಸ್ಕೃತ ವ್ಯಾಕರಣ ಮತ್ತು ದರ್ಶನಶಾಸ್ತ್ರದ ಸರ್ವೋಚ್ಚ ಕೇಂದ್ರವಾಗಿದೆ.' },
-      { id: 22, x: 43.4, y: 20.2, sa: '२२. मिथिला', kn: 'ಮಿಥಿಲಾ (ನ್ಯಾಯಶಾಸ್ತ್ರ ಭೂಮಿ)', topic: 'विभागः २२ — समास-परिचयः',
+        descEn: 'Kashi has been the supreme centre of Sanskrit grammar and philosophy for millennia.' },
+      { id: 22, x: 43.4, y: 20.2, sa: '२२. मिथिला', kn: 'Mithila (Nyaya Shastra Land)', topic: 'विभागः २२ — समास-परिचयः',
         descSa: 'जनकमहाराजस्य मिथिला नगरी न्यायशास्त्रस्य नव्यन्यायस्य च जन्मभूमिः आसीत्।',
-        descKn: 'ಜನಕ ಮಹಾರಾಜರ ಮಿಥಿಲಾ ನಗರಿಯು ನ್ಯಾಯಶಾಸ್ತ್ರ ಮತ್ತು ನವ್ಯನ್ಯಾಯದ ಜನ್ಮಭೂಮಿಯಾಗಿತ್ತು.' },
-      { id: 23, x: 51.6, y: 17.2, sa: '२३. नालन्दा', kn: 'ನಳಂದಾ ವಿಶ್ವವಿದ್ಯಾಲಯ', topic: 'विभागः २३ — तद्धित-पदानि',
+        descEn: "King Janaka's Mithila was the birthplace of Nyaya shastra and Navya-Nyaya." },
+      { id: 23, x: 51.6, y: 17.2, sa: '२३. नालन्दा', kn: 'Nalanda University', topic: 'विभागः २३ — तद्धित-पदानि',
         descSa: 'प्राचीन-नालन्दा-विश्वविद्यालये दशसहस्रं छात्राः विविधानि शास्त्राणि अधीयते स्म।',
-        descKn: 'ಪ್ರಾಚೀನ ನಳಂದಾ ವಿಶ್ವವಿದ್ಯಾಲಯದಲ್ಲಿ ಹತ್ತು ಸಾವಿರ ವಿದ್ಯಾರ್ಥಿಗಳು ವಿವಿಧ ಶಾಸ್ತ್ರಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡುತ್ತಿದ್ದರು.' },
-      { id: 24, x: 59.8, y: 16.5, sa: '२४. जगन्नाथपुरी', kn: 'ಜಗನ್ನಾಥಪುರಿ (ಗೋವರ್ಧನ ಪೀಠ)', topic: 'विभागः २४ — सुभाषितानि अन्वयः च',
+        descEn: 'In ancient Nalanda University, ten thousand students studied various shastras.' },
+      { id: 24, x: 59.8, y: 16.5, sa: '२४. जगन्नाथपुरी', kn: 'Jagannath Puri (Govardhan Peetham)', topic: 'विभागः २४ — सुभाषितानि अन्वयः च',
         descSa: 'पूर्वसमुद्रतीरे स्थिता पुरी नगरी शङ्कराचार्याणां गोवर्धनपीठेन प्रसिद्धा अस्ति।',
         descKn: 'ಪೂರ್ವ ಸಮುದ್ರ ತೀರದಲ್ಲಿರುವ ಪುರಿ ನಗರಿಯು ಶಂಕರಾಚಾರ್ಯರ ಗೋವರ್ಧನ ಪೀಠದಿಂದ ಪ್ರಸಿದ್ಧವಾಗಿದೆ.' },
-      { id: 25, x: 67.2, y: 14.0, sa: '२५. नवद्वीपम्', kn: 'ನವದ್ವೀಪ (ವಂಗದೇಶ)', topic: 'विभागः २५ — पञ्चतन्त्र-कथाः',
+      { id: 25, x: 67.2, y: 14.0, sa: '२५. नवद्वीपम्', kn: 'Navadvipa (Bengal)', topic: 'विभागः २५ — पञ्चतन्त्र-कथाः',
         descSa: 'गङ्गातीरे स्थितं नवद्वीपं काव्यस्य व्याकरणस्य न्यायशास्त्रस्य च महान् पीठः आसीत्।',
         descKn: 'ಗಂಗಾ ತೀರದಲ್ಲಿರುವ ನವದ್ವೀಪವು ಕಾವ್ಯ, ವ್ಯಾಕರಣ ಮತ್ತು ನ್ಯಾಯಶಾಸ್ತ್ರದ ಮಹಾನ್ ಪೀಠವಾಗಿತ್ತು.' },
-      { id: 26, x: 64.6, y: 11.2, sa: '२६. कामरूपम्', kn: 'ಕಾಮರೂಪ / ಗುವಾಹಟಿ', topic: 'विभागः २६ — सम्भाषणं पत्रलेखनम् च',
+      { id: 26, x: 64.6, y: 11.2, sa: '२६. कामरूपम्', kn: 'Kamrupa/Guwahati', topic: 'विभागः २६ — सम्भाषणं पत्रलेखनम् च',
         descSa: 'ब्रह्मपुत्रनद्याः तीरे स्थितं कामरूपं प्राचीनकाले प्राग्ज्योतिषपुरम् इति प्रसिद्धम् आसीत्।',
         descKn: 'ಬ್ರಹ್ಮಪುತ್ರ ನದಿಯ ತೀರದಲ್ಲಿರುವ ಕಾಮರೂಪವು ಪ್ರಾಚೀನ ಕಾಲದಲ್ಲಿ ಪ್ರಾಗ್ಜ್ಯೋತಿಷಪುರ ಎಂದು ಪ್ರಸಿದ್ಧವಾಗಿತ್ತು.' },
-      { id: 27, x: 66.2, y: 9.2, sa: '२७. तक्षशिला-जम्मू', kn: 'ತಕ್ಷಶಿಲಾ-ಜಮ್ಮು', topic: 'विभागः २७ — श्लोक-रसास्वादनम्',
+      { id: 27, x: 66.2, y: 9.2, sa: '२७. तक्षशिला-जम्मू', kn: 'Takshashila-Jammu', topic: 'विभागः २७ — श्लोक-रसास्वादनम्',
         descSa: 'महर्षिः पाणिनिः तक्षशिलाक्षेत्रे अष्टाध्यायीम् अरचयत्। एषा व्याकरणस्य पवित्रभूमिः।',
         descKn: 'ಮಹರ್ಷಿ ಪಾಣಿನಿಯು ತಕ್ಷಶಿಲಾ ಕ್ಷೇತ್ರದಲ್ಲಿ ಅಷ್ಟಾಧ್ಯಾಯಿಯನ್ನು ರಚಿಸಿದನು. ಇದು ವ್ಯಾಕರಣದ ಪವಿತ್ರ ಭೂಮಿ.' },
-      { id: 28, x: 69.6, y: 7.4, sa: '२८. काश्मीर-सर्वज्ञपीठम्', kn: 'ಕಾಶ್ಮೀರ-ಸರ್ವಜ್ಞಪೀಠ (ಮಹಾ-ಪದವಿ)', topic: 'विभागः २८ — महा-परीक्षा 🏆',
+      { id: 28, x: 69.6, y: 7.4, sa: '२८. काश्मीर-सर्वज्ञपीठम्', kn: 'Kashmir-Sarvajna Peetha', topic: 'विभागः २८ — महा-परीक्षा 🏆',
         descSa: 'हिमालयस्य मुकुटमणिः काश्मीरः। अत्र शारदा-सर्वज्ञपीठम् आसीत्। एतत् भारत-परिक्रमायाः शिखरम्!',
         descKn: 'ಹಿಮಾಲಯದ ಮುಕುಟಮಣಿ ಕಾಶ್ಮೀರ. ಇಲ್ಲಿ ಶಾರದಾ-ಸರ್ವಜ್ಞಪೀಠವಿತ್ತು. ಇದು ಭಾರತ-ಪರಿಕ್ರಮದ ಪರಮೋಚ್ಚ ಶಿಖರ!' }
     ];
@@ -473,6 +474,13 @@
       { id: 5, file: 'level5.html', sa: 'स्तरः ५ — अयम् इयम् इदम्', iast: 'ayam • iyam • idam' },
       { id: 6, file: 'level6.html', sa: 'स्तरः ६ — कः का किम्', iast: 'kaḥ • kā • kim' },
       { id: 7, file: 'level7.html', sa: 'स्तरः ७ — वन-प्रवासः', iast: 'story • greetings • unit 1 exam' }
+    ];
+
+    const UNIT2_LEVELS = [
+      { id: 1, file: 'u2-level1.html', sa: 'स्तरः १ — अकारान्त-पुंलिङ्ग-शब्दाः', iast: 'bālakaḥ • gajaḥ • aśvaḥ • śukaḥ' },
+      { id: 2, file: 'u2-level2.html', sa: 'स्तरः २ — आकारान्त-स्त्रीलिङ्ग-शब्दाः', iast: 'bālikā • mātā • latā • nagarī' },
+      { id: 3, file: 'u2-level3.html', sa: 'स्तरः ३ — धातवः १' },
+      { id: 4, file: 'u2-level4.html', sa: 'स्तरः ४ — धातवः २' }
     ];
 
     /* ================= 2. STATE & SPEECH ================= */
@@ -561,13 +569,19 @@
       world.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
     }
 
-    function focusOnSouth() {
+    function focusStation(id) {
+      const st = STATIONS.find(s => s.id === id);
+      if (!st) return;
       scale = 1.15;
       const vw = viewport.clientWidth;
       const vh = viewport.clientHeight;
-      panX = -(900 * 0.35 * scale) + vw * 0.5;
-      panY = -(1200 * 0.84 * scale) + vh * 0.65;
+      panX = -(900 * (st.x / 100) * scale) + vw * 0.5;
+      panY = -(1200 * (st.y / 100) * scale) + vh * 0.65;
       applyTransform(true);
+    }
+
+    function focusOnSouth() {
+      focusStation(1);
     }
 
     function showFullIndia() {
@@ -604,7 +618,7 @@
     document.getElementById('fullIndiaBtn').onclick = showFullIndia;
     document.getElementById('focusSouthBtn').onclick = focusOnSouth;
 
-    setTimeout(focusOnSouth, 60);
+    setTimeout(() => { if (activeStationId === 2) focusStation(2); else focusOnSouth(); }, 60);
 
     /* ================= 5. DRIFTING CLOUDS & SPARKLES CANVAS ================= */
     const canvas = document.getElementById('fxCanvas');
@@ -637,7 +651,9 @@
     const drawerSheet = document.getElementById('drawerSheet');
 
     function openStationDrawer(st) {
-      const doneArr = getState().completed || [];
+      const curState = getState();
+      const doneArr = curState.completed || [];
+      const u2DoneArr = curState.u2Completed || [];
       let levelsHTML = '';
       if (st.id === 1) {
         levelsHTML = `
@@ -654,12 +670,37 @@
                 </a>`;
             }).join('')}
           </div>`;
+      } else if (st.id === 2) {
+        if (doneArr.length >= 7) {
+          levelsHTML = `
+            <div class="level-list">
+              ${UNIT2_LEVELS.map(lv => {
+                const isDone = u2DoneArr.includes(lv.id);
+                const comingSoon = lv.id === 2;
+                return `
+                  <a href="${comingSoon ? '#' : lv.file}" class="lvl-row ${isDone ? 'done' : ''}${comingSoon ? ' disabled' : ''}">
+                    <div>
+                      <div class="lvl-sa">${isDone ? '✓ ' : ''}${lv.sa}</div>
+                      <div class="lvl-iast">${lv.iast}${comingSoon ? ' — आगमिष्यति' : ''}</div>
+                    </div>
+                    <span class="lvl-btn">${isDone ? 'पुनः' : (comingSoon ? 'शीघ्रम्' : 'आरभत')}</span>
+                  </a>`;
+              }).join('')}
+            </div>`;
+        } else {
+          levelsHTML = `
+            <div style="background:#FFFFFF; border:2px dashed #D6D3D1; border-radius:16px; padding:14px; text-align:center;">
+              <div style="font-size:1.5rem; margin-bottom:4px;">🔒</div>
+              <div style="font-family:var(--font-sa); font-size:1.1rem; color:var(--maroon);">पूर्वस्थानं समाप्य अत्र आगच्छतु!</div>
+              <div style="font-family:var(--font-ui); font-size:0.82rem; color:var(--text-muted); margin-top:4px;">First complete the 7 levels of Kanyakumari, then proceed to the next vidyasthana.</div>
+            </div>`;
+        }
       } else {
         levelsHTML = `
           <div style="background:#FFFFFF; border:2px dashed #D6D3D1; border-radius:16px; padding:14px; text-align:center;">
             <div style="font-size:1.5rem; margin-bottom:4px;">🔒</div>
             <div style="font-family:var(--font-sa); font-size:1.1rem; color:var(--maroon);">पूर्वस्थानं समाप्य अत्र आगच्छतु!</div>
-            <div style="font-family:var(--font-kn); font-size:0.82rem; color:var(--text-muted); margin-top:4px;">ಮೊದಲು ಕನ್ಯಾಕುಮಾರಿಯ ೭ ಲೆವೆಲ್‌ಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ ಮುಂದಿನ ವಿದ್ಯಾಸ್ಥಾನಕ್ಕೆ ಸಾಗಿ.</div>
+            <div style="font-family:var(--font-ui); font-size:0.82rem; color:var(--text-muted); margin-top:4px;">First complete the 7 levels of Kanyakumari, then proceed to the next vidyasthana.</div>
           </div>`;
       }
 
@@ -673,8 +714,8 @@
         </div>
         <div class="heritage-card">
           <div class="heritage-sa">${st.descSa}</div>
-          <div class="heritage-kn">${st.descKn}</div>
-          <button class="speak-mini" id="speakPlaceBtn" type="button">🔊 शृणोतु (ಕೇಳಿ)</button>
+          <div class="heritage-en">${st.descEn}</div>
+          <button class="speak-mini" id="speakPlaceBtn" type="button">🔊 शृणोतु (Listen)</button>
         </div>
         <div class="topic-pill">${st.topic}</div>
         ${levelsHTML}
