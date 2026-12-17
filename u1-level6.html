@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः — स्तरः ६: कः का किम्</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=Inknut+Antiqua:wght@500;600;700&family=Laila:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-outer: #EFECE6;
+      --bg-app: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5C0000;
+      --gold: #D4AF37;
+      --gold-soft: #FEF9E7;
+      --text-main: #1C1917;
+      --text-muted: #6E655F;
+
+      /* Masculine: Blue */
+      --masc-border: #0284C7;
+      --masc-bg: #E0F2FE;
+      --masc-shadow: #0369A1;
+      --masc-text: #0369A1;
+      --masc-glow: rgba(2, 132, 199, 0.16);
+
+      /* Feminine: Dark-Red */
+      --fem-border: #9F1239;
+      --fem-bg: #FFE4E6;
+      --fem-shadow: #881337;
+      --fem-text: #9F1239;
+      --fem-glow: rgba(159, 18, 57, 0.16);
+
+      /* Neuter: Green */
+      --neut-border: #15803D;
+      --neut-bg: #DCFCE7;
+      --neut-shadow: #166534;
+      --neut-text: #166534;
+      --neut-glow: rgba(21, 128, 61, 0.16);
+
+      /* Verb / Neutral Accent: Warm Amber */
+      --verb-border: #D97706;
+      --verb-bg: #FEF3C7;
+      --verb-shadow: #B45309;
+      --verb-text: #92400E;
+
+      /* Neutral UI Chrome */
+      --ui-border: #D6D3D1;
+      --ui-shadow: #A8A29E;
+      --ui-text: #44403C;
+
+      --success-bg: #DCFCE7;
+      --success-border: #16A34A;
+      --success-shadow: #15803D;
+      --success-text: #14532D;
+
+      --error-bg: #FEE2E2;
+      --error-border: #DC2626;
+      --error-shadow: #B91C1C;
+      --error-text: #7F1D1D;
+
+      --font-sa: 'Tiro Devanagari Sanskrit', 'Eczar', serif;
+      --font-display: 'Inknut Antiqua', 'Eczar', serif;
+      --font-ui: 'Laila', 'Eczar', system-ui, -apple-system, sans-serif;
+
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-outer);
+      font-family: var(--font-ui);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 900px;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16), 0 0 0 1px rgba(28, 25, 23, 0.06);
+    }
+
+    @media (max-width: 480px) {
+      body { background-color: var(--bg-app); }
+      .app-shell {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+      background: var(--bg-app);
+      border-bottom: 1.5px solid #EFECE6;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 2px solid var(--ui-border);
+      background: #FFFFFF;
+      color: var(--ui-text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--ui-shadow);
+      flex-shrink: 0;
+    }
+    .icon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--ui-shadow);
+    }
+    .icon-btn.gold-btn {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon);
+      box-shadow: 0 3px 0 #B59226;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #E7E5E4;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--maroon) 0%, #B45309 60%, var(--gold) 100%);
+      border-radius: var(--radius-pill);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: 2px solid #E7E5E4;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .stat-pill.streak { color: #C2410C; border-color: #FED7AA; background: #FFF7ED; }
+    .stat-pill.xp { color: #A16207; border-color: #FDE68A; background: var(--gold-soft); }
+    .stat-pill.pop { transform: scale(1.16); }
+
+    /* Sub-header: 5 Sets & 5-Way Shuffle Selector */
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #FAF6EE;
+      border-bottom: 1.5px solid #EAE2D3;
+      flex-shrink: 0;
+    }
+    .set-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .set-chip {
+      padding: 3px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #D6CEC0;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-family: var(--font-sa);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .set-chip.active {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border-color: var(--maroon-dark);
+      box-shadow: 0 2px 0 var(--maroon-dark);
+    }
+    .shuffle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Stage */
+    .stage-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+    .stage-enter {
+      animation: stageFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes stageFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sa-text { font-family: var(--font-sa); line-height: 1.38; }
+    .display-sa { font-family: var(--font-display); line-height: 1.35; }
+    .iast-text { font-family: var(--font-ui); font-size: 0.84rem; font-weight: 500; color: var(--text-muted); }
+
+    .hl-masc { color: var(--masc-text); background: var(--masc-bg); padding: 1px 8px; border-radius: 8px; border-bottom: 2px solid var(--masc-border); display: inline-block; }
+    .hl-fem  { color: var(--fem-text);  background: var(--fem-bg);  padding: 1px 8px; border-radius: 8px; border-bottom: 2px solid var(--fem-border);  display: inline-block; }
+    .hl-neut { color: var(--neut-text); background: var(--neut-bg); padding: 1px 8px; border-radius: 8px; border-bottom: 2px solid var(--neut-border); display: inline-block; }
+
+    /* Clean Static PNG / Artwork Wrapper (No distortion, no fake SVG faces) */
+    .art-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 2px solid #E7E0D2;
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(28, 25, 23, 0.06);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    /* Subtle Speaking Indicator (only active when Vāgdhenu/TTS plays) */
+    .voice-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon);
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .voice-indicator.speaking {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--maroon);
+      border-radius: 2px;
+      animation: eqPulse 0.6s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqPulse {
+      from { height: 4px; }
+      to { height: 12px; }
+    }
+
+    .speaker-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .speaker-badge:active { transform: scale(0.94); }
+
+    /* Stage 1 & 2: Clean Body Map with Outer Pins */
+    .body-stage {
+      position: relative;
+      width: 100%;
+      max-width: 344px;
+      height: 232px;
+      background: #FFFFFF;
+      border: 2.5px solid #E7E0D2;
+      border-radius: 26px;
+      box-shadow: 0 10px 26px rgba(28, 25, 23, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .body-center-art {
+      width: 152px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .body-center-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .pin-btn {
+      position: absolute;
+      padding: 4px 10px;
+      min-width: 36px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--gold);
+      background: #FFFFFF;
+      color: var(--maroon);
+      font-family: var(--font-sa);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.25);
+      transition: transform 0.15s ease, background 0.15s;
+      z-index: 3;
+    }
+    .pin-btn:active { transform: scale(0.92); }
+    .pin-btn.visited { background: var(--gold-soft); border-color: #B45309; }
+    .pin-btn.active {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border-color: var(--maroon-dark);
+      transform: scale(1.08);
+      box-shadow: 0 0 0 5px rgba(128, 0, 0, 0.14);
+    }
+
+    .info-card {
+      width: 100%;
+      min-height: 78px;
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      border: 2.5px solid var(--ui-border);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .info-card.masc { background: var(--masc-bg); border-color: var(--masc-border); box-shadow: 0 4px 0 var(--masc-shadow); }
+    .info-card.fem  { background: var(--fem-bg);  border-color: var(--fem-border);  box-shadow: 0 4px 0 var(--fem-shadow); }
+    .info-card.neut { background: var(--neut-bg); border-color: var(--neut-border); box-shadow: 0 4px 0 var(--neut-shadow); }
+
+    /* Stage 3: 3-Way Question Sorter */
+    .dots-row { display: flex; gap: 8px; justify-content: center; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: #D6D3D1; transition: all 0.2s; }
+    .dot.active { background: var(--maroon); transform: scale(1.25); }
+    .dot.done { background: var(--success-border); }
+
+    .sorter-card {
+      width: 100%;
+      max-width: 280px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ui-border);
+      border-radius: 24px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 6px 0 var(--ui-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .basket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+    .basket-btn {
+      padding: 14px 8px;
+      border-radius: var(--radius-lg);
+      border: 2.5px solid;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .basket-btn:active { transform: translateY(4px); }
+    .basket-btn.masc { background: var(--masc-bg); border-color: var(--masc-border); color: var(--masc-text); box-shadow: 0 5px 0 var(--masc-shadow); }
+    .basket-btn.fem  { background: var(--fem-bg);  border-color: var(--fem-border);  color: var(--fem-text);  box-shadow: 0 5px 0 var(--fem-shadow); }
+    .basket-btn.neut { background: var(--neut-bg); border-color: var(--neut-border); color: var(--neut-text); box-shadow: 0 5px 0 var(--neut-shadow); }
+
+    /* Stage 4: संस्कृत-मित्रम् Live Chat Simulator */
+    .chat-shell {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      background: #F8FAFC;
+      border: 2.5px solid #D6CEC0;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.1);
+    }
+    .chat-header {
+      background: linear-gradient(135deg, var(--maroon) 0%, #991B1B 100%);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .chat-header-left { display: flex; align-items: center; gap: 10px; }
+    .chat-status { font-size: 0.76rem; color: #BBF7D0; display: flex; align-items: center; gap: 5px; }
+    .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; display: inline-block; }
+
+    .chat-messages {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background-color: #F5F2EB;
+      background-image: radial-gradient(#D6D3D1 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .msg-row { display: flex; width: 100%; animation: stageFadeIn 0.25s ease; }
+    .msg-row.friend { justify-content: flex-start; }
+    .msg-row.user   { justify-content: flex-end; }
+
+    .chat-bubble {
+      max-width: 86%;
+      padding: 9px 13px;
+      border-radius: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    .msg-row.friend .chat-bubble {
+      background: #FFFFFF;
+      border: 1.5px solid #E7E5E4;
+      border-bottom-left-radius: 4px;
+    }
+    .msg-row.user .chat-bubble {
+      background: #DCFCE7;
+      border: 1.5px solid #86EFAC;
+      border-bottom-right-radius: 4px;
+      color: #14532D;
+      text-align: right;
+    }
+
+    .typing-pill {
+      display: none;
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1.5px solid #E7E5E4;
+      padding: 5px 12px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .chat-replies {
+      background: #FFFFFF;
+      border-top: 1.5px solid #E7E5E4;
+      padding: 9px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .reply-chip {
+      padding: 9px 4px;
+      border-radius: 13px;
+      border: 2px solid;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s;
+    }
+    .reply-chip:active { transform: translateY(3px); }
+    .reply-chip.masc { background: var(--masc-bg); border-color: var(--masc-border); color: var(--masc-text); box-shadow: 0 3px 0 var(--masc-shadow); }
+    .reply-chip.fem  { background: var(--fem-bg);  border-color: var(--fem-border);  color: var(--fem-text);  box-shadow: 0 3px 0 var(--fem-shadow); }
+    .reply-chip.neut { background: var(--neut-bg); border-color: var(--neut-border); color: var(--neut-text); box-shadow: 0 3px 0 var(--neut-shadow); }
+
+    /* Stage 5: Q&A Match Pairs */
+    .qa-grid { display: grid; grid-template-columns: 1fr 22px 1fr; gap: 8px; align-items: center; width: 100%; }
+    .qa-col { display: flex; flex-direction: column; gap: 11px; }
+    .qa-mid { display: flex; flex-direction: column; gap: 36px; align-items: center; color: var(--gold); font-weight: 800; font-size: 1.1rem; }
+    .qa-tile {
+      padding: 13px 8px;
+      border-radius: var(--radius-md);
+      border: 2.5px solid;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .qa-tile:active { transform: translateY(3px); }
+    .qa-tile.q-masc { background: var(--masc-bg); border-color: var(--masc-border); color: var(--masc-text); box-shadow: 0 4px 0 var(--masc-shadow); }
+    .qa-tile.q-fem  { background: var(--fem-bg);  border-color: var(--fem-border);  color: var(--fem-text);  box-shadow: 0 4px 0 var(--fem-shadow); }
+    .qa-tile.q-neut { background: var(--neut-bg); border-color: var(--neut-border); color: var(--neut-text); box-shadow: 0 4px 0 var(--neut-shadow); }
+    .qa-tile.ans    { background: #FFFFFF;        border-color: var(--verb-border); color: var(--text-main); box-shadow: 0 4px 0 var(--verb-shadow); }
+    .qa-tile.selected { outline: 3.5px solid var(--maroon); outline-offset: 2px; transform: translateY(-2px); }
+    .qa-tile.matched  { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); box-shadow: none; opacity: 0.5; pointer-events: none; }
+
+    /* Stage 6: Rapid-Fire Question Blitz */
+    .combo-pill {
+      background: linear-gradient(135deg, #F59E0B, #DC2626);
+      color: #FFFFFF;
+      padding: 4px 13px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+    .blitz-card {
+      width: 100%;
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 24px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 6px 0 #E7E5E4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Bottom Bar & Drawers */
+    .bottom-bar {
+      padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
+      background: var(--bg-app);
+      border-top: 2px solid #EFECE6;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 1.35rem;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--maroon-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .primary-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--maroon-dark); }
+    .primary-btn:disabled { background: #D6D3D1; color: #78716C; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
+    .primary-btn.success-btn { background: var(--success-border); box-shadow: 0 5px 0 var(--success-shadow); }
+    .primary-btn.error-btn   { background: var(--error-border);   box-shadow: 0 5px 0 var(--error-shadow); }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      border: 2.5px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon-dark);
+      font-family: var(--font-sa);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #C5A028;
+    }
+
+    .feedback-drawer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
+      border-radius: 24px 24px 0 0;
+      z-index: 30;
+      transform: translateY(110%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
+    }
+    .feedback-drawer.open { transform: translateY(0); }
+    .feedback-drawer.is-success { background: var(--success-bg); border-top: 3px solid var(--success-border); color: var(--success-text); }
+    .feedback-drawer.is-error   { background: var(--error-bg);   border-top: 3px solid var(--error-border);   color: var(--error-text); }
+    .feedback-title { font-family: var(--font-sa); font-size: 1.45rem; margin: 0; }
+    .feedback-note { font-family: var(--font-ui); font-size: 0.92rem; line-height: 1.45; margin: 0; font-weight: 500; }
+
+    /* Step-by-Step Explanation Pop-up Modal */
+    .explain-modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .explain-modal-overlay.open {
+      display: flex;
+      animation: fadeOverlay 0.2s ease forwards;
+    }
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .explain-modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-app);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 86%;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #EAE2D3;
+      padding-bottom: 10px;
+    }
+    .modal-step-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--maroon);
+      margin: 0;
+    }
+    .modal-rule-box {
+      background: #FFFFFF;
+      border: 2px solid #E7E0D2;
+      border-left: 5px solid var(--maroon);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+    .modal-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .modal-ex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FAF6EE;
+      border: 1.5px solid #E6DEC8;
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    /* Optional Guidebook Sheet */
+    .sheet-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 45;
+    }
+    .sheet-overlay.open { display: flex; }
+    .sheet-box {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px 24px;
+      max-height: 84%;
+      overflow-y: auto;
+    }
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid #EFECE6;
+      padding-bottom: 10px;
+    }
+    .note-card {
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      text-align: left;
+      border: 1.5px solid #E7E5E4;
+    }
+
+    /* Victory & Confetti */
+    .confetti-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
+    .victory-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; width: 100%; }
+    .scene-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .victory-title { font-family: var(--font-display); font-size: 1.85rem; color: var(--maroon); margin: 0; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+    .stat-box { background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: var(--radius-md); padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .stat-box.xp-box { border-color: #FDE68A; background: var(--gold-soft); }
+    .stat-box.streak-box { border-color: #FED7AA; background: #FFF7ED; }
+    .stat-box.acc-box { border-color: #BBF7D0; background: #F0FDF4; }
+    .stat-val { font-size: 1.1rem; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <main class="app-shell" id="appShell">
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+    <!-- Top Navigation & Stats -->
+    <header class="top-bar">
+      <a href="index.html" class="icon-btn" aria-label="गृहम्">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stat-pill streak">🔥 <span id="streakVal">1</span></div>
+      <div class="stat-pill xp" id="xpPill">⭐ <span id="xpVal">0</span></div>
+      <button class="icon-btn gold-btn" id="stepInfoBtn" type="button" title="सोपान-विवरणम्">📖</button>
+    </header>
+
+    <!-- 5 Sets & 5-Way Shuffle Control Bar -->
+    <div class="sub-bar">
+      <div class="set-pills" id="setPills">
+        <button class="set-chip active" data-set="0" type="button">सत्रम् १</button>
+        <button class="set-chip" data-set="1" type="button">सत्रम् २</button>
+        <button class="set-chip" data-set="2" type="button">सत्रम् ३</button>
+        <button class="set-chip" data-set="3" type="button">सत्रम् ४</button>
+        <button class="set-chip" data-set="4" type="button">सत्रम् ५</button>
+      </div>
+      <button class="shuffle-badge" id="shuffleCycleBtn" type="button" title="Change Shuffle Pattern">
+        🔀 <span id="shuffleLabel" class="sa-text">क्रमः १</span>
+      </button>
+    </div>
+
+    <!-- Subtle Audio Status Indicator -->
+    <div style="display:flex; justify-content:center; padding-top:6px; min-height:30px;">
+      <div class="voice-indicator" id="voiceIndicator">
+        <div class="eq-bars"><span></span><span></span><span></span></div>
+        <span>Vāgdhenu Audio...</span>
+      </div>
+    </div>
+
+    <!-- Main Interactive Stage -->
+    <section class="stage-container" id="stageContainer"></section>
+
+    <!-- Bottom Action Bar -->
+    <footer class="bottom-bar" id="bottomBar">
+      <button class="primary-btn" id="mainActionBtn">अग्रे</button>
+    </footer>
+
+    <!-- Answer Feedback Drawer -->
+    <div class="feedback-drawer" id="feedbackDrawer">
+      <h2 class="feedback-title" id="feedbackTitle">साधु! ✨</h2>
+      <p class="feedback-note" id="feedbackNote"></p>
+      <button class="primary-btn" id="drawerBtn">अग्रे</button>
+    </div>
+
+    <!-- Step-by-Step Explanation Pop-up Modal -->
+    <div class="explain-modal-overlay" id="explainModal">
+      <div class="explain-modal-card">
+        <div class="modal-header">
+          <div class="art-frame" style="width:62px; height:62px;" id="modalGuideImg"></div>
+          <div style="flex:1;">
+            <span class="modal-step-tag" id="modalStepTag">सोपानम् १ / ६</span>
+            <h3 class="modal-title" id="modalTitle">कः • का • किम्</h3>
+            <div class="iast-text" id="modalSubtitle">Step 1: Exploring Body Parts & Interrogatives</div>
+          </div>
+          <button class="icon-btn" id="closeExplainBtn" type="button" aria-label="पिदधातु">✕</button>
+        </div>
+
+        <div class="modal-rule-box" id="modalRuleText"></div>
+        <div class="modal-examples" id="modalExamples"></div>
+
+        <button class="primary-btn" id="ackExplainBtn" type="button">अवगतम् — आरभामहे ✓</button>
+      </div>
+    </div>
+
+    <!-- Full Guidebook Sheet (विवरणम् 📖) -->
+    <div class="sheet-overlay" id="notesSheet">
+      <div class="sheet-box">
+        <div class="sheet-top">
+          <div>
+            <strong class="display-sa" style="font-size:1.25rem; color:var(--maroon);">विवरणम् — कः • का • किम् 📖</strong>
+            <div class="iast-text">Complete Level 6 Reference & Body Vocabulary</div>
+          </div>
+          <button class="icon-btn" id="closeNotesBtn" type="button">✕</button>
+        </div>
+
+        <div class="note-card" style="border-left:5px solid var(--masc-border); background:var(--masc-bg);">
+          <strong>१. पुल्लिङ्गम् — Masculine (Blue): कः? (Who / Which?)</strong><br/>
+          • <em>हस्तः</em> (hand), <em>कर्णः</em> (ear), <em>पादः</em> (foot), <em>दन्तः</em> (tooth), <em>केशः</em> (hair)<br/>
+          • Example: <em>एषः कः? एषः हस्तः।</em> (What/Which is this? This is a hand.)
+        </div>
+
+        <div class="note-card" style="border-left:5px solid var(--fem-border); background:var(--fem-bg);">
+          <strong>२. स्त्रीलिङ्गम् — Feminine (Dark-Red): का? (Who / Which?)</strong><br/>
+          • <em>नासिका</em> (nose), <em>जिह्वा</em> (tongue), <em>ग्रीवा</em> (neck), <em>अङ्गुली</em> (finger), <em>भ्रूः</em> (eyebrow)<br/>
+          • Example: <em>एषा का? एषा नासिका।</em> (What/Which is this? This is a nose.)
+        </div>
+
+        <div class="note-card" style="border-left:5px solid var(--neut-border); background:var(--neut-bg);">
+          <strong>३. नपुंसकलिङ्गम् — Neuter (Green): किम्? (What?)</strong><br/>
+          • <em>नेत्रम्</em> (eye), <em>मुखम्</em> (mouth/face), <em>शिरः</em> (head), <em>उदरम्</em> (stomach), <em>ललाटम्</em> (forehead)<br/>
+          • Example: <em>एतत् किम्? एतत् नेत्रम्।</em> (What is this? This is an eye.)
+        </div>
+
+        <button class="primary-btn" id="okNotesBtn" type="button">अस्तु</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vāgdhenu AI Voice Integration (IndicF5 .m4a map + controller; leaves js/audio.js untouched) -->
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
+  <script>
+    /* ================= 1. CLEAN STATIC PNG ASSETS WITH FALLBACK SVG ================= */
+    const FALLBACK_SVG = {
+      rama: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FEF3C7"/><path d="M28 112 C28 84 40 76 60 76 C80 76 92 84 92 112 Z" fill="#0284C7"/><circle cx="60" cy="48" r="22" fill="#F2BA91"/><path d="M38 44 Q60 22 82 44" fill="#292524"/><path d="M60 33 L60 41" stroke="#800000" stroke-width="2.5" stroke-linecap="round"/><circle cx="51" cy="48" r="2.6" fill="#1C1917"/><circle cx="69" cy="48" r="2.6" fill="#1C1917"/><path d="M52 57 Q60 63 68 57" stroke="#7C4A2D" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+      hand: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#E0F2FE"/><path d="M40 72 V42 C40 38 46 38 46 42 V58 V32 C46 28 53 28 53 32 V56 V28 C53 24 60 24 60 28 V56 V34 C60 30 67 30 67 34 V62 L76 52 C80 48 85 53 81 58 L69 78 C64 88 54 92 46 90 C40 88 40 80 40 72 Z" fill="#F2BA91" stroke="#0369A1" stroke-width="2.8" stroke-linejoin="round"/></svg>`,
+      ear: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#E0F2FE"/><path d="M48 36 C68 24 88 40 84 64 C80 84 64 94 52 88 C44 84 44 74 50 72" fill="#F2BA91" stroke="#0369A1" stroke-width="3" stroke-linecap="round"/></svg>`,
+      nose: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#FFE4E6"/><path d="M60 28 L48 72 C44 82 52 88 60 86 C68 88 76 82 72 72 L60 28 Z" fill="#F2BA91" stroke="#9F1239" stroke-width="2.8" stroke-linejoin="round"/></svg>`,
+      tongue: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#FFE4E6"/><path d="M32 52 Q60 44 88 52 Q84 74 60 76 Q36 74 32 52 Z" fill="#881337"/><path d="M44 58 H76 V76 C76 88 68 94 60 94 C52 94 44 88 44 76 Z" fill="#FB7185" stroke="#9F1239" stroke-width="2.5"/></svg>`,
+      eye: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#DCFCE7"/><path d="M22 60 Q60 26 98 60 Q60 94 22 60 Z" fill="#FFFFFF" stroke="#15803D" stroke-width="3"/><circle cx="60" cy="60" r="15" fill="#0F172A"/><circle cx="65" cy="54" r="4.5" fill="#FFFFFF"/></svg>`,
+      mouth: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#DCFCE7"/><path d="M30 56 Q60 44 90 56 Q60 92 30 56 Z" fill="#FFFFFF" stroke="#15803D" stroke-width="3"/><path d="M36 58 Q60 52 84 58" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/></svg>`
+    };
+
+    const PNG_PATHS = {
+      rama: 'assets/images/rama-welcome.png',
+      hand: 'assets/images/hasta.png',
+      ear: 'assets/images/karna.png',
+      nose: 'assets/images/nasika.png',
+      tongue: 'assets/images/jihva.png',
+      eye: 'assets/images/netram.png',
+      mouth: 'assets/images/mukham.png'
+    };
+
+    function renderArt(key, size = 68, alt = '') {
+      const src = PNG_PATHS[key] || PNG_PATHS.rama;
+      const fb = encodeURIComponent(FALLBACK_SVG[key] || FALLBACK_SVG.rama);
+      return `
+        <div class="art-frame" style="width:${size}px; height:${size}px;">
+          <img src="${src}" alt="${alt}" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fb}';" />
+        </div>
+      `;
+    }
+
+    function renderCenterRama() {
+      const fb = encodeURIComponent(FALLBACK_SVG.rama);
+      return `
+        <div class="body-center-art">
+          <img src="${PNG_PATHS.rama}" alt="रामः" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fb}';" />
+        </div>
+      `;
+    }
+
+    /* Outer pin positions aligned cleanly around the static Rama image without covering the face */
+    const BODY_PINS = [
+      { id: 'eye',   cls: 'neut', top: '24px',  left: '14px',  label: '१', sa: 'एतत् <span class="hl-neut">नेत्रम्</span>।',  speak: 'एतत् नेत्रम्',  iast: 'etat netram. (This is an eye — Neuter)' },
+      { id: 'hand',  cls: 'masc', top: '124px', left: '14px',  label: '२', sa: 'एषः <span class="hl-masc">हस्तः</span>।',   speak: 'एषः हस्तः',     iast: 'eṣaḥ hastaḥ. (This is a hand — Masculine)' },
+      { id: 'ear',   cls: 'masc', top: '24px',  right: '14px', label: '३', sa: 'एषः <span class="hl-masc">कर्णः</span>।',   speak: 'एषः कर्णः',     iast: 'eṣaḥ karṇaḥ. (This is an ear — Masculine)' },
+      { id: 'nose',  cls: 'fem',  top: '98px',  right: '14px', label: '४', sa: 'एषा <span class="hl-fem">नासिका</span>।',   speak: 'एषा नासिका',    iast: 'eṣā nāsikā. (This is a nose — Feminine)' },
+      { id: 'mouth', cls: 'neut', top: '170px', right: '14px', label: '५', sa: 'एतत् <span class="hl-neut">मुखम्</span>।',   speak: 'एतत् मुखम्',    iast: 'etat mukham. (This is a mouth/face — Neuter)' }
+    ];
+
+    function pinPosStyle(p) {
+      return `top:${p.top}; ${p.left ? 'left:' + p.left + ';' : 'right:' + p.right + ';'}`;
+    }
+
+    /* ================= 2. EXPANDED VOCABULARY & 5 SETS (कः • का • किम्) ================= */
+    const VOCAB_SETS = [
+      /* SET 1: Core Body Parts */
+      {
+        name: 'सत्रम् १',
+        listenTargets: [
+          { id: 'nose', sa: 'एषा नासिका।', speak: 'एषा नासिका' },
+          { id: 'hand', sa: 'एषः हस्तः।',  speak: 'एषः हस्तः' },
+          { id: 'eye',  sa: 'एतत् नेत्रम्।', speak: 'एतत् नेत्रम्' },
+          { id: 'ear',  sa: 'एषः कर्णः।',  speak: 'एषः कर्णः' }
+        ],
+        sorter: [
+          { sa: 'हस्तः',  iast: 'hastaḥ (hand)',   art: 'hand',   ans: 'कः?' },
+          { sa: 'नासिका', iast: 'nāsikā (nose)',   art: 'nose',   ans: 'का?' },
+          { sa: 'नेत्रम्', iast: 'netram (eye)',    art: 'eye',    ans: 'किम्?' },
+          { sa: 'कर्णः',  iast: 'karṇaḥ (ear)',    art: 'ear',    ans: 'कः?' },
+          { sa: 'जिह्वा', iast: 'jihvā (tongue)',  art: 'tongue', ans: 'का?' },
+          { sa: 'मुखम्',  iast: 'mukham (mouth)',  art: 'mouth',  ans: 'किम्?' }
+        ],
+        chatTurns: [
+          { art: 'hand',   msg: 'एषः हस्तः अस्ति।',    iast: 'eṣaḥ hastaḥ asti.',   ans: 'एषः कः?',  opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+          { art: 'nose',   msg: 'इयं नासिका अस्ति।',   iast: 'iyaṃ nāsikā asti.',   ans: 'इयं का?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+          { art: 'eye',    msg: 'तत् नेत्रम् अस्ति।',  iast: 'tat netram asti.',    ans: 'तत् किम्?', opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+          { art: 'ear',    msg: 'अयं कर्णः अस्ति।',    iast: 'ayaṃ karṇaḥ asti.',   ans: 'अयं कः?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+          { art: 'tongue', msg: 'सा जिह्वा अस्ति।',    iast: 'sā jihvā asti.',      ans: 'सा का?',   opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+          { art: 'mouth',  msg: 'एतत् मुखम् अस्ति।',   iast: 'etat mukham asti.',   ans: 'एतत् किम्?', opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] }
+        ],
+        qaPairs: {
+          qs: [
+            { id: '1', sa: 'एषः कः?',  cls: 'q-masc' },
+            { id: '2', sa: 'इयं का?',  cls: 'q-fem' },
+            { id: '3', sa: 'तत् किम्?', cls: 'q-neut' },
+            { id: '4', sa: 'अयं कः?',  cls: 'q-masc' }
+          ],
+          ans: [
+            { id: '3', sa: 'तत् नेत्रम्।' },
+            { id: '1', sa: 'एषः हस्तः।' },
+            { id: '4', sa: 'अयं कर्णः।' },
+            { id: '2', sa: 'इयं नासिका।' }
+          ]
+        },
+        blitz: [
+          { art: 'nose',  sa: 'एषा ___ ?',  iast: 'eṣā ___ ?',  ans: 'का' },
+          { art: 'eye',   sa: 'इदं ___ ?',  iast: 'idaṃ ___ ?', ans: 'किम्' },
+          { art: 'hand',  sa: 'सः ___ ?',   iast: 'saḥ ___ ?',  ans: 'कः' },
+          { art: 'mouth', sa: 'एतत् ___ ?', iast: 'etat ___ ?', ans: 'किम्' },
+          { art: 'ear',   sa: 'अयं ___ ?',  iast: 'ayaṃ ___ ?', ans: 'कः' }
+        ]
+      },
+
+      /* SET 2: Extended Body & Head Vocabulary */
+      {
+        name: 'सत्रम् २',
+        listenTargets: [
+          { id: 'mouth', sa: 'एतत् मुखम्।',  speak: 'एतत् मुखम्' },
+          { id: 'ear',   sa: 'एषः कर्णः।',   speak: 'एषः कर्णः' },
+          { id: 'nose',  sa: 'एषा नासिका।',  speak: 'एषा नासिका' },
+          { id: 'hand',  sa: 'एषः हस्तः।',   speak: 'एषः हस्तः' }
+        ],
+        sorter: [
+          { sa: 'पादः',    iast: 'pādaḥ (foot)',      art: 'hand',   ans: 'कः?' },
+          { sa: 'ग्रीवा',  iast: 'grīvā (neck)',      art: 'nose',   ans: 'का?' },
+          { sa: 'ललाटम्',  iast: 'lalāṭam (forehead)', art: 'mouth',  ans: 'किम्?' },
+          { sa: 'दन्तः',   iast: 'dantaḥ (tooth)',    art: 'ear',    ans: 'कः?' },
+          { sa: 'अङ्गुली', iast: 'aṅgulī (finger)',   art: 'tongue', ans: 'का?' },
+          { sa: 'उदरम्',   iast: 'udaram (stomach)',  art: 'eye',    ans: 'किम्?' }
+        ],
+        chatTurns: [
+          { art: 'hand',   msg: 'एषः पादः अस्ति।',     iast: 'eṣaḥ pādaḥ asti.',     ans: 'एषः कः?',  opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+          { art: 'nose',   msg: 'एषा ग्रीवा अस्ति।',   iast: 'eṣā grīvā asti.',     ans: 'एषा का?',  opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+          { art: 'mouth',  msg: 'एतत् ललाटम् अस्ति।',  iast: 'etat lalāṭam asti.',   ans: 'एतत् किम्?', opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+          { art: 'ear',    msg: 'सः दन्तः अस्ति।',     iast: 'saḥ dantaḥ asti.',     ans: 'सः कः?',   opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+          { art: 'tongue', msg: 'इयं अङ्गुली अस्ति।',  iast: 'iyaṃ aṅgulī asti.',   ans: 'इयं का?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+          { art: 'eye',    msg: 'इदं उदरम् अस्ति।',    iast: 'idaṃ udaram asti.',    ans: 'इदं किम्?', opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] }
+        ],
+        qaPairs: {
+          qs: [
+            { id: '1', sa: 'एषः कः?',  cls: 'q-masc' },
+            { id: '2', sa: 'एषा का?',  cls: 'q-fem' },
+            { id: '3', sa: 'एतत् किम्?', cls: 'q-neut' },
+            { id: '4', sa: 'सा का?',   cls: 'q-fem' }
+          ],
+          ans: [
+            { id: '2', sa: 'एषा ग्रीवा।' },
+            { id: '3', sa: 'एतत् ललाटम्।' },
+            { id: '1', sa: 'एषः पादः।' },
+            { id: '4', sa: 'सा अङ्गुली।' }
+          ]
+        },
+        blitz: [
+          { art: 'hand',   sa: 'एषः ___ ?',  iast: 'eṣaḥ ___ ?',  ans: 'कः' },
+          { art: 'nose',   sa: 'इयं ___ ?',  iast: 'iyaṃ ___ ?', ans: 'का' },
+          { art: 'mouth',  sa: 'तत् ___ ?',  iast: 'tat ___ ?',  ans: 'किम्' },
+          { art: 'ear',    sa: 'सः ___ ?',   iast: 'saḥ ___ ?',  ans: 'कः' },
+          { art: 'tongue', sa: 'सा ___ ?',   iast: 'sā ___ ?',   ans: 'का' }
+        ]
+      },
+
+      /* SET 3: Classroom & Study Objects */
+      {
+        name: 'सत्रम् ३',
+        listenTargets: [
+          { id: 'eye',   sa: 'एतत् नेत्रम्।', speak: 'एतत् नेत्रम्' },
+          { id: 'nose',  sa: 'एषा नासिका।',  speak: 'एषा नासिका' },
+          { id: 'hand',  sa: 'एषः हस्तः।',   speak: 'एषः हस्तः' },
+          { id: 'mouth', sa: 'एतत् मुखम्।',  speak: 'एतत् मुखम्' }
+        ],
+        sorter: [
+          { sa: 'ग्रन्थः',  iast: 'granthaḥ (treatise)', art: 'hand',   ans: 'कः?' },
+          { sa: 'लेखनी',   iast: 'lekhanī (pen)',       art: 'nose',   ans: 'का?' },
+          { sa: 'पुस्तकम्', iast: 'pustakam (book)',     art: 'mouth',  ans: 'किम्?' },
+          { sa: 'स्यूतः',  iast: 'syūtaḥ (bag)',        art: 'ear',    ans: 'कः?' },
+          { sa: 'मापिका',  iast: 'māpikā (ruler)',      art: 'tongue', ans: 'का?' },
+          { sa: 'फलकम्',   iast: 'phalakam (board)',    art: 'eye',    ans: 'किम्?' }
+        ],
+        chatTurns: [
+          { art: 'hand',   msg: 'अयं ग्रन्थः अस्ति।',    iast: 'ayaṃ granthaḥ asti.',  ans: 'अयं कः?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+          { art: 'nose',   msg: 'एषा लेखनी अस्ति।',    iast: 'eṣā lekhanī asti.',   ans: 'एषा का?',  opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+          { art: 'mouth',  msg: 'तत् पुस्तकम् अस्ति।',  iast: 'tat pustakam asti.',  ans: 'तत् किम्?', opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+          { art: 'ear',    msg: 'सः स्यूतः अस्ति।',     iast: 'saḥ syūtaḥ asti.',    ans: 'सः कः?',   opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+          { art: 'tongue', msg: 'इयं मापिका अस्ति।',    iast: 'iyaṃ māpikā asti.',   ans: 'इयं का?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+          { art: 'eye',    msg: 'एतत् फलकम् अस्ति।',    iast: 'etat phalakam asti.', ans: 'एतत् किम्?', opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] }
+        ],
+        qaPairs: {
+          qs: [
+            { id: '1', sa: 'अयं कः?',  cls: 'q-masc' },
+            { id: '2', sa: 'इयं का?',  cls: 'q-fem' },
+            { id: '3', sa: 'इदं किम्?', cls: 'q-neut' },
+            { id: '4', sa: 'सः कः?',   cls: 'q-masc' }
+          ],
+          ans: [
+            { id: '4', sa: 'सः स्यूतः।' },
+            { id: '1', sa: 'अयं ग्रन्थः।' },
+            { id: '2', sa: 'इयं लेखनी।' },
+            { id: '3', sa: 'इदं पुस्तकम्।' }
+          ]
+        },
+        blitz: [
+          { art: 'nose',  sa: 'सा ___ ?',   iast: 'sā ___ ?',   ans: 'का' },
+          { art: 'eye',   sa: 'एतत् ___ ?', iast: 'etat ___ ?', ans: 'किम्' },
+          { art: 'hand',  sa: 'अयं ___ ?',  iast: 'ayaṃ ___ ?', ans: 'कः' },
+          { art: 'mouth', sa: 'इदं ___ ?',  iast: 'idaṃ ___ ?', ans: 'किम्' },
+          { art: 'ear',   sa: 'एषः ___ ?',  iast: 'eṣaḥ ___ ?', ans: 'कः' }
+        ]
+      },
+
+      /* SET 4: People & Professions */
+      {
+        name: 'सत्रम् ४',
+        listenTargets: [
+          { id: 'ear',   sa: 'एषः कर्णः।',   speak: 'एषः कर्णः' },
+          { id: 'eye',   sa: 'एतत् नेत्रम्।', speak: 'एतत् नेत्रम्' },
+          { id: 'nose',  sa: 'एषा नासिका।',  speak: 'एषा नासिका' },
+          { id: 'hand',  sa: 'एषः हस्तः।',   speak: 'एषः हस्तः' }
+        ],
+        sorter: [
+          { sa: 'वैद्यः',   iast: 'vaidyaḥ (doctor)',    art: 'rama',   ans: 'कः?' },
+          { sa: 'गायिका',   iast: 'gāyikā (singer)',     art: 'nose',   ans: 'का?' },
+          { sa: 'मित्रम्',  iast: 'mitram (friend)',     art: 'eye',    ans: 'किम्?' },
+          { sa: 'गायकः',    iast: 'gāyakaḥ (singer)',    art: 'hand',   ans: 'कः?' },
+          { sa: 'नर्तकी',   iast: 'nartakī (dancer)',    art: 'tongue', ans: 'का?' },
+          { sa: 'अपत्यम्',  iast: 'apatyam (child)',     art: 'mouth',  ans: 'किम्?' }
+        ],
+        chatTurns: [
+          { art: 'rama',   msg: 'एषः वैद्यः अस्ति।',    iast: 'eṣaḥ vaidyaḥ asti.',   ans: 'एषः कः?',  opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+          { art: 'nose',   msg: 'सा गायिका अस्ति।',     iast: 'sā gāyikā asti.',     ans: 'सा का?',   opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+          { art: 'eye',    msg: 'इदं मित्रम् अस्ति।',   iast: 'idaṃ mitram asti.',   ans: 'इदं किम्?', opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+          { art: 'hand',   msg: 'अयं गायकः अस्ति।',    iast: 'ayaṃ gāyakaḥ asti.',   ans: 'अयं कः?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+          { art: 'tongue', msg: 'एषा नर्तकी अस्ति।',    iast: 'eṣā nartakī asti.',   ans: 'एषा का?',  opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+          { art: 'mouth',  msg: 'तत् अपत्यम् अस्ति।',   iast: 'tat apatyam asti.',   ans: 'तत् किम्?', opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] }
+        ],
+        qaPairs: {
+          qs: [
+            { id: '1', sa: 'सः कः?',   cls: 'q-masc' },
+            { id: '2', sa: 'एषा का?',  cls: 'q-fem' },
+            { id: '3', sa: 'तत् किम्?', cls: 'q-neut' },
+            { id: '4', sa: 'इयं का?',  cls: 'q-fem' }
+          ],
+          ans: [
+            { id: '3', sa: 'तत् मित्रम्।' },
+            { id: '4', sa: 'इयं नर्तकी।' },
+            { id: '1', sa: 'सः वैद्यः।' },
+            { id: '2', sa: 'एषा गायिका।' }
+          ]
+        },
+        blitz: [
+          { art: 'rama',   sa: 'सः ___ ?',   iast: 'saḥ ___ ?',  ans: 'कः' },
+          { art: 'nose',   sa: 'एषा ___ ?',  iast: 'eṣā ___ ?',  ans: 'का' },
+          { art: 'eye',    sa: 'इदं ___ ?',  iast: 'idaṃ ___ ?', ans: 'किम्' },
+          { art: 'hand',   sa: 'अयं ___ ?',  iast: 'ayaṃ ___ ?', ans: 'कः' },
+          { art: 'tongue', sa: 'इयं ___ ?',  iast: 'iyaṃ ___ ?', ans: 'का' }
+        ]
+      },
+
+      /* SET 5: Complete Mixed Mastery */
+      {
+        name: 'सत्रम् ५',
+        listenTargets: [
+          { id: 'hand',  sa: 'एषः हस्तः।',   speak: 'एषः हस्तः' },
+          { id: 'nose',  sa: 'एषा नासिका।',  speak: 'एषा नासिका' },
+          { id: 'mouth', sa: 'एतत् मुखम्।',  speak: 'एतत् मुखम्' },
+          { id: 'eye',   sa: 'एतत् नेत्रम्।', speak: 'एतत् नेत्रम्' }
+        ],
+        sorter: [
+          { sa: 'रामः',   iast: 'rāmaḥ (Rāma)',    art: 'rama',   ans: 'कः?' },
+          { sa: 'सीता',   iast: 'sītā (Sītā)',     art: 'nose',   ans: 'का?' },
+          { sa: 'नेत्रम्', iast: 'netram (eye)',    art: 'eye',    ans: 'किम्?' },
+          { sa: 'हस्तः',  iast: 'hastaḥ (hand)',   art: 'hand',   ans: 'कः?' },
+          { sa: 'जिह्वा', iast: 'jihvā (tongue)',  art: 'tongue', ans: 'का?' },
+          { sa: 'मुखम्',  iast: 'mukham (mouth)',  art: 'mouth',  ans: 'किम्?' }
+        ],
+        chatTurns: [
+          { art: 'rama',   msg: 'सः रामः अस्ति।',      iast: 'saḥ rāmaḥ asti.',     ans: 'सः कः?',   opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+          { art: 'nose',   msg: 'इयं सीता अस्ति।',     iast: 'iyaṃ sītā asti.',     ans: 'इयं का?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+          { art: 'eye',    msg: 'एतत् नेत्रम् अस्ति।',  iast: 'etat netram asti.',   ans: 'एतत् किम्?', opts: [{ t: 'एषः कः?', c: 'masc' }, { t: 'एषा का?', c: 'fem' }, { t: 'एतत् किम्?', c: 'neut' }] },
+          { art: 'hand',   msg: 'अयं हस्तः अस्ति।',    iast: 'ayaṃ hastaḥ asti.',   ans: 'अयं कः?',  opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] },
+          { art: 'tongue', msg: 'सा जिह्वा अस्ति।',    iast: 'sā jihvā asti.',      ans: 'सा का?',   opts: [{ t: 'सः कः?', c: 'masc' },  { t: 'सा का?', c: 'fem' },  { t: 'तत् किम्?', c: 'neut' }] },
+          { art: 'mouth',  msg: 'इदं मुखम् अस्ति।',    iast: 'idaṃ mukham asti.',   ans: 'इदं किम्?', opts: [{ t: 'अयं कः?', c: 'masc' }, { t: 'इयं का?', c: 'fem' }, { t: 'इदं किम्?', c: 'neut' }] }
+        ],
+        qaPairs: {
+          qs: [
+            { id: '1', sa: 'एषः कः?',  cls: 'q-masc' },
+            { id: '2', sa: 'सा का?',   cls: 'q-fem' },
+            { id: '3', sa: 'इदं किम्?', cls: 'q-neut' },
+            { id: '4', sa: 'सः कः?',   cls: 'q-masc' }
+          ],
+          ans: [
+            { id: '2', sa: 'सा जिह्वा।' },
+            { id: '4', sa: 'सः रामः।' },
+            { id: '1', sa: 'एषः हस्तः।' },
+            { id: '3', sa: 'इदं मुखम्।' }
+          ]
+        },
+        blitz: [
+          { art: 'eye',   sa: 'तत् ___ ?',  iast: 'tat ___ ?',  ans: 'किम्' },
+          { art: 'rama',  sa: 'एषः ___ ?',  iast: 'eṣaḥ ___ ?', ans: 'कः' },
+          { art: 'nose',  sa: 'सा ___ ?',   iast: 'sā ___ ?',   ans: 'का' },
+          { art: 'mouth', sa: 'इदं ___ ?',  iast: 'idaṃ ___ ?', ans: 'किम्' },
+          { art: 'hand',  sa: 'अयं ___ ?',  iast: 'ayaṃ ___ ?', ans: 'कः' }
+        ]
+      }
+    ];
+
+    /* ================= 3. 5-WAY DETERMINISTIC SHUFFLE PATTERNS ================= */
+    const SHUFFLE_NAMES = ['क्रमः १', 'क्रमः २', 'क्रमः ३', 'क्रमः ४', 'क्रमः ५'];
+
+    function apply5WayShuffle(arr, patternIdx) {
+      const copy = [...arr];
+      const n = copy.length;
+      if (n <= 1) return copy;
+
+      switch (patternIdx % 5) {
+        case 0: // Pattern 1: Original balanced order
+          return copy;
+        case 1: // Pattern 2: Reverse order
+          return copy.reverse();
+        case 2: // Pattern 3: Cyclic shift by 2
+          return copy.map((_, i) => copy[(i + 2) % n]);
+        case 3: // Pattern 4: Interleaved (even indices first, then odd)
+          return [...copy.filter((_, i) => i % 2 === 0), ...copy.filter((_, i) => i % 2 === 1)];
+        case 4: // Pattern 5: Step-stride permutation
+          return copy.map((_, i) => copy[(i * 3 + 1) % n]);
+        default:
+          return copy;
+      }
+    }
+
+    /* ================= 4. STEP-BY-STEP EXPLANATION POP-UP DATA (ENGLISH EXPLANATIONS) ================= */
+    function getStepExplanation(stageIdx, setObj) {
+      const steps = [
+        {
+          tag: 'सोपानम् १ / ६ • अङ्ग-परिचयः',
+          title: 'शरीराङ्गानि (Body Parts & Gender)',
+          sub: 'Step 1: Explore Parts of the Body with Demonstratives',
+          art: 'rama',
+          rule: `Every body part in Sanskrit has a fixed grammatical gender:<br/>
+                 • <strong>Masculine (पुल्लिङ्गम्):</strong> <span class="hl-masc">हस्तः</span> (hand), <span class="hl-masc">कर्णः</span> (ear) → takes <strong>एषः / सः / अयम्</strong><br/>
+                 • <strong>Feminine (स्त्रीलिङ्गम्):</strong> <span class="hl-fem">नासिका</span> (nose), <span class="hl-fem">जिह्वा</span> (tongue) → takes <strong>एषा / सा / इयम्</strong><br/>
+                 • <strong>Neuter (नपुंसकलिङ्गम्):</strong> <span class="hl-neut">नेत्रम्</span> (eye), <span class="hl-neut">मुखम्</span> (mouth) → takes <strong>एतत् / तत् / इदम्</strong><br/>
+                 Tap at least 3 numbered pins around the figure to listen and continue.`,
+          examples: [
+            { sa: 'एषः हस्तः। / एषः कर्णः।', sub: 'Masculine body parts (hand, ear)' },
+            { sa: 'एषा नासिका।', sub: 'Feminine body part (nose)' },
+            { sa: 'एतत् नेत्रम्। / एतत् मुखम्।', sub: 'Neuter body parts (eye, mouth)' }
+          ]
+        },
+        {
+          tag: 'सोपानम् २ / ६ • श्रवण-परीक्षा',
+          title: 'श्रुत्वा अङ्गं स्पृशत (Listening Map)',
+          sub: 'Step 2: Listen & Tap the Matching Pin',
+          art: 'ear',
+          rule: `Listen to the spoken Sanskrit phrase (e.g., <strong>एषा नासिका</strong>) and tap the matching numbered pin on the body diagram.`,
+          examples: setObj.listenTargets.slice(0, 3).map(t => ({
+            sa: t.sa,
+            sub: 'Tap the speaker icon anytime to replay'
+          }))
+        },
+        {
+          tag: 'सोपानम् ३ / ६ • प्रश्न-वर्गीकरणम्',
+          title: 'कः? • का? • किम्? (Question Sorter)',
+          sub: 'Step 3: Match Nouns with Their Question Word',
+          art: 'hand',
+          rule: `In Sanskrit, the question word "Who / Which / What?" changes by gender:<br/>
+                 • <strong>कः? (kaḥ?):</strong> Masculine nouns (हस्तः, कर्णः)<br/>
+                 • <strong>का? (kā?):</strong> Feminine nouns (नासिका, जिह्वा)<br/>
+                 • <strong>किम्? (kim?):</strong> Neuter nouns (नेत्रम्, मुखम्)`,
+          examples: [
+            { sa: 'हस्तः → कः?', sub: 'Masculine takes कः?' },
+            { sa: 'नासिका → का?', sub: 'Feminine takes का?' },
+            { sa: 'नेत्रम् → किम्?', sub: 'Neuter takes किम्?' }
+          ]
+        },
+        {
+          tag: 'सोपानम् ४ / ६ • संवाद-कौशलम्',
+          title: 'संस्कृत-मित्रम् (Live Q&A Dialogue)',
+          sub: 'Step 4: Form the Right Question for Each Answer',
+          art: 'rama',
+          rule: `Your friend <strong>संस्कृत-मित्रम्</strong> states a sentence (e.g., <em>एषः हस्तः अस्ति।</em>). Choose the exact matching question (e.g., <em>एषः कः?</em>) that agrees in both <strong>pronoun</strong> and <strong>gender</strong>.`,
+          examples: setObj.chatTurns.slice(0, 2).map(ct => ({
+            sa: `${ct.ans} ➔ ${ct.msg}`,
+            sub: `${ct.iast}`
+          }))
+        },
+        {
+          tag: 'सोपानम् ५ / ६ • प्रश्न-उत्तर योजनम्',
+          title: 'प्रश्न-उत्तरं योजयत (Q&A Pair Match)',
+          sub: 'Step 5: Pair Each Question with Its Answer',
+          art: 'eye',
+          rule: `Tap a question tile on the left column and then tap its matching answer tile on the right column. Both must match in <strong>pronoun</strong> (एषः/सः/अयम्) and <strong>gender</strong>.`,
+          examples: [
+            { sa: 'एषः कः? ➔ एषः हस्तः।', sub: 'Demonstrative pronoun stays consistent' },
+            { sa: 'तत् किम्? ➔ तत् नेत्रम्।', sub: 'Neuter question pairs with neuter answer' }
+          ]
+        },
+        {
+          tag: 'सोपानम् ६ / ६ • वेग-परीक्षा',
+          title: 'वेगेन चिनुत ⚡ (Rapid-Fire Blitz)',
+          sub: 'Step 6: Fast Gender-Question Recall',
+          art: 'nose',
+          rule: `Look at the pronoun shown in each prompt (e.g., <strong>एषा ___ ?</strong> or <strong>इदं ___ ?</strong>) and quickly tap <strong>कः</strong>, <strong>का</strong>, or <strong>किम्</strong> to build your combo streak.`,
+          examples: setObj.blitz.slice(0, 3).map(b => ({
+            sa: b.sa.replace('___', b.ans),
+            sub: `${b.iast.replace('___', b.ans)}`
+          }))
+        }
+      ];
+      return steps[stageIdx] || steps[0];
+    }
+
+    /* ================= 5. STORAGE & VĀGDHENU (.m4a) AUDIO ENGINE ================= */
+    const STORE_KEY = 'sss_v2_state';
+    function getStoredState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [] };
+      } catch {
+        return { xp: 0, streak: 1, completed: [] };
+      }
+    }
+    function saveStoredState(patch) {
+      try {
+        const next = { ...getStoredState(), ...patch };
+        localStorage.setItem(STORE_KEY, JSON.stringify(next));
+        return next;
+      } catch {
+        return { xp: 0, streak: 1, completed: [] };
+      }
+    }
+
+    const AudioEngine = (() => {
+      let ctx = null;
+      const indicator = document.getElementById('voiceIndicator');
+      let indicatorTimer = null;
+
+      function showSpeaking(ms = 1600) {
+        if (!indicator) return;
+        indicator.classList.add('speaking');
+        clearTimeout(indicatorTimer);
+        indicatorTimer = setTimeout(() => indicator.classList.remove('speaking'), ms);
+      }
+
+      function hideSpeaking() {
+        if (!indicator) return;
+        clearTimeout(indicatorTimer);
+        indicator.classList.remove('speaking');
+      }
+
+      function getCtx() {
+        if (!ctx) {
+          const C = window.AudioContext || window.webkitAudioContext;
+          if (C) ctx = new C();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(freqs, type, dur) {
+        try {
+          const c = getCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f, now + i * 0.09);
+            g.gain.setValueAtTime(0.14, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + dur);
+            osc.connect(g);
+            g.connect(c.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + dur + 0.02);
+          });
+        } catch (e) {}
+      }
+
+      /* Clean punctuation, spacing, and anusvāra/visarga clarity for Vāgdhenu & TTS */
+      function normalizeUtterance(raw) {
+        return String(raw || '')
+          .replace(/[।?!.,➔]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function normalizeForTTS(clean) {
+        return clean
+          .replace(/अयं\s/g, 'अयम् ')
+          .replace(/इयं\s/g, 'इयम् ')
+          .replace(/इदं\s/g, 'इदम् ');
+      }
+
+      function speak(rawText) {
+        const cleanText = normalizeUtterance(rawText);
+        if (!cleanText) return;
+        showSpeaking(1700);
+
+        /* 1. Try Vāgdhenu AI Voice Engine (IndicF5 .m4a via audio-map.js & vagdhenu-audio.js) */
+        try {
+          if (window.VagdhenuAudio && typeof window.VagdhenuAudio.play === 'function') {
+            const handled = window.VagdhenuAudio.play(cleanText, {
+              rawText,
+              onEnd: hideSpeaking,
+              onError: () => fallbackTTS(normalizeForTTS(cleanText))
+            });
+            if (handled !== false) return;
+          }
+        } catch (e) {}
+
+        /* 2. Safe Web Speech API Fallback */
+        fallbackTTS(normalizeForTTS(cleanText));
+      }
+
+      function fallbackTTS(text) {
+        try {
+          if (!('speechSynthesis' in window)) {
+            hideSpeaking();
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'sa-IN';
+          u.rate = 0.85;
+          u.onend = hideSpeaking;
+          u.onerror = hideSpeaking;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          hideSpeaking();
+        }
+      }
+
+      return {
+        pop: () => tone([600], 'sine', 0.07),
+        ok:  () => tone([587.33, 880], 'triangle', 0.25),
+        err: () => tone([190, 140], 'sawtooth', 0.18),
+        win: () => tone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.35),
+        speak
+      };
+    })();
+
+    /* ================= 6. APP CONTROLLER & STEP POP-UP LOGIC ================= */
+    const TOTAL_STAGES = 6;
+    const State = {
+      idx: 0,
+      setIdx: 0,
+      shuffleIdx: 0,
+      xp: 0,
+      attempts: 0,
+      correct: 0,
+      autoPopupShownForStep: -1
+    };
+
+    const stageEl = document.getElementById('stageContainer');
+    const fillEl = document.getElementById('progressFill');
+    const xpVal = document.getElementById('xpVal');
+    const xpPill = document.getElementById('xpPill');
+    const mainBtn = document.getElementById('mainActionBtn');
+    const bottomBar = document.getElementById('bottomBar');
+    const drawer = document.getElementById('feedbackDrawer');
+    const drawerTitle = document.getElementById('feedbackTitle');
+    const drawerNote = document.getElementById('feedbackNote');
+    const drawerBtn = document.getElementById('drawerBtn');
+
+    const explainModal = document.getElementById('explainModal');
+    const modalStepTag = document.getElementById('modalStepTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalRuleText = document.getElementById('modalRuleText');
+    const modalExamples = document.getElementById('modalExamples');
+    const modalGuideImg = document.getElementById('modalGuideImg');
+
+    function openStepExplanation(forceOpen = false) {
+      if (State.idx >= TOTAL_STAGES) return;
+      const setObj = VOCAB_SETS[State.setIdx];
+      const info = getStepExplanation(State.idx, setObj);
+
+      modalStepTag.textContent = info.tag;
+      modalTitle.textContent = info.title;
+      modalSubtitle.textContent = info.sub;
+      modalRuleText.innerHTML = info.rule;
+      modalGuideImg.innerHTML = renderArt(info.art, 54, info.title);
+
+      modalExamples.innerHTML = info.examples.map(ex => `
+        <div class="modal-ex-row">
+          <div>
+            <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${ex.sa}</div>
+            <div class="iast-text" style="font-size:0.78rem;">${ex.sub}</div>
+          </div>
+          <button class="speaker-badge" style="width:32px; height:32px; font-size:0.9rem;" type="button" onclick="AudioEngine.speak('${ex.sa.replace(/'/g, "\\'")}')">🔊</button>
+        </div>
+      `).join('');
+
+      if (forceOpen || State.autoPopupShownForStep !== State.idx) {
+        State.autoPopupShownForStep = State.idx;
+        explainModal.classList.add('open');
+      }
+    }
+
+    function closeStepExplanation() {
+      AudioEngine.pop();
+      explainModal.classList.remove('open');
+    }
+
+    document.getElementById('stepInfoBtn').onclick = () => {
+      AudioEngine.pop();
+      openStepExplanation(true);
+    };
+    document.getElementById('closeExplainBtn').onclick = closeStepExplanation;
+    document.getElementById('ackExplainBtn').onclick = closeStepExplanation;
+
+    /* Set & 5-Way Shuffle Controls */
+    document.querySelectorAll('.set-chip').forEach(btn => {
+      btn.onclick = () => {
+        AudioEngine.pop();
+        State.setIdx = Number(btn.dataset.set);
+        State.shuffleIdx = (State.shuffleIdx + 1) % 5;
+        State.idx = 0;
+        State.autoPopupShownForStep = -1;
+        syncSetAndShuffleUI();
+        render();
+      };
+    });
+
+    document.getElementById('shuffleCycleBtn').onclick = () => {
+      AudioEngine.pop();
+      State.shuffleIdx = (State.shuffleIdx + 1) % 5;
+      syncSetAndShuffleUI();
+      render();
+    };
+
+    function syncSetAndShuffleUI() {
+      document.querySelectorAll('.set-chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.set) === State.setIdx);
+      });
+      document.getElementById('shuffleLabel').textContent = SHUFFLE_NAMES[State.shuffleIdx];
+    }
+
+    function render() {
+      drawer.classList.remove('open');
+      stopConfetti();
+      fillEl.style.width = `${Math.min(100, Math.round((State.idx / TOTAL_STAGES) * 100))}%`;
+      stageEl.innerHTML = '';
+      stageEl.classList.remove('stage-enter');
+      void stageEl.offsetWidth;
+      stageEl.classList.add('stage-enter');
+      bottomBar.style.display = 'block';
+
+      const setObj = VOCAB_SETS[State.setIdx];
+
+      switch (State.idx) {
+        case 0: renderStage1BodyExplorer(); break;
+        case 1: renderStage2BodyListening(setObj); break;
+        case 2: renderStage3QuestionSorter(setObj); break;
+        case 3: renderStage4ChatSimulator(setObj); break;
+        case 4: renderStage5QAMatch(setObj); break;
+        case 5: renderStage6RapidBlitz(setObj); break;
+        default: renderVictory(); break;
+      }
+
+      if (State.idx < TOTAL_STAGES) {
+        openStepExplanation(false);
+      }
+    }
+
+    /* STAGE 1: Clean Static PNG Body Explorer with Outer Pins */
+    function renderStage1BodyExplorer() {
+      const explored = new Set();
+      stageEl.innerHTML = `
+        <div class="sa-text" style="font-size:1.32rem; color:var(--maroon);">अङ्गानि स्पृशत (Tap Pins 1–5)</div>
+        <div class="body-stage">
+          ${renderCenterRama()}
+          ${BODY_PINS.map(p => `
+            <button class="pin-btn" id="pin-${p.id}" style="${pinPosStyle(p)}" type="button">${p.label}</button>
+          `).join('')}
+        </div>
+        <div class="info-card" id="infoCard">
+          <div>
+            <div class="sa-text" style="font-size:1.3rem; color:var(--text-muted);">बिन्दुं स्पृशत...</div>
+            <div class="iast-text">Tap any numbered pin around the image</div>
+          </div>
+          <div class="speaker-badge">🔊</div>
+        </div>
+      `;
+
+      const infoCard = document.getElementById('infoCard');
+      mainBtn.textContent = 'अग्रे';
+      mainBtn.disabled = true;
+
+      BODY_PINS.forEach(p => {
+        const btn = document.getElementById(`pin-${p.id}`);
+        btn.onclick = () => {
+          AudioEngine.pop();
+          AudioEngine.speak(p.speak);
+          explored.add(p.id);
+          stageEl.querySelectorAll('.pin-btn').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active', 'visited');
+          infoCard.className = `info-card ${p.cls}`;
+          infoCard.innerHTML = `
+            <div>
+              <div class="sa-text" style="font-size:1.4rem;">${p.sa}</div>
+              <div class="iast-text">${p.iast}</div>
+            </div>
+            <div class="speaker-badge" onclick="AudioEngine.speak('${p.speak}')">🔊</div>
+          `;
+          if (explored.size >= 3) mainBtn.disabled = false;
+        };
+      });
+
+      mainBtn.onclick = () => { AudioEngine.pop(); addXP(15); State.idx++; render(); };
+    }
+
+    /* STAGE 2: Tap-the-Body-Part Listening Exam (4 Rounds) */
+    function renderStage2BodyListening(setObj) {
+      bottomBar.style.display = 'none';
+      const targets = apply5WayShuffle(setObj.listenTargets, State.shuffleIdx);
+      let tIdx = 0;
+
+      function draw() {
+        const cur = targets[tIdx];
+        stageEl.innerHTML = `
+          <div class="dots-row">
+            ${targets.map((_, i) => `<div class="dot ${i < tIdx ? 'done' : (i === tIdx ? 'active' : '')}"></div>`).join('')}
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="sa-text" style="font-size:1.4rem; color:var(--maroon);">${cur.sa}</div>
+            <button class="speaker-badge" id="reSpeak" type="button">🔊</button>
+          </div>
+          <div class="body-stage" id="listenBody">
+            ${renderCenterRama()}
+            ${BODY_PINS.map(p => `
+              <button class="pin-btn" data-id="${p.id}" style="${pinPosStyle(p)}" type="button">${p.label}</button>
+            `).join('')}
+          </div>
+        `;
+        document.getElementById('reSpeak').onclick = () => {
+          AudioEngine.pop();
+          AudioEngine.speak(cur.speak);
+        };
+
+        stageEl.querySelectorAll('.pin-btn').forEach(btn => {
+          btn.onclick = () => {
+            State.attempts++;
+            if (btn.dataset.id === cur.id) {
+              State.correct++;
+              AudioEngine.ok();
+              tIdx++;
+              if (tIdx >= targets.length) {
+                addXP(20);
+                openDrawer(true, 'All four body parts were accurately identified from audio.');
+              } else {
+                draw();
+              }
+            } else {
+              AudioEngine.err();
+              const box = document.getElementById('listenBody');
+              box.style.borderColor = 'var(--error-border)';
+              setTimeout(() => { box.style.borderColor = '#E7E0D2'; }, 450);
+            }
+          };
+        });
+      }
+      draw();
+    }
+
+    /* STAGE 3: 3-Way Question Sorter (कः? / का? / किम्?) */
+    function renderStage3QuestionSorter(setObj) {
+      bottomBar.style.display = 'none';
+      const items = apply5WayShuffle(setObj.sorter, State.shuffleIdx);
+      let qIdx = 0;
+
+      function draw() {
+        const q = items[qIdx];
+        stageEl.innerHTML = `
+          <div class="dots-row">
+            ${items.map((_, i) => `<div class="dot ${i < qIdx ? 'done' : (i === qIdx ? 'active' : '')}"></div>`).join('')}
+          </div>
+          <div class="sorter-card" id="sorterCard">
+            ${renderArt(q.art, 74, q.sa)}
+            <div class="sa-text" style="font-size:1.6rem;">${q.sa}</div>
+            <div class="iast-text">${q.iast}</div>
+          </div>
+          <div class="basket-grid">
+            <button class="basket-btn masc" data-ans="कः?" type="button"><span class="sa-text" style="font-size:1.5rem;">कः?</span><span class="iast-text">Masculine</span></button>
+            <button class="basket-btn fem"  data-ans="का?" type="button"><span class="sa-text" style="font-size:1.5rem;">का?</span><span class="iast-text">Feminine</span></button>
+            <button class="basket-btn neut" data-ans="किम्?" type="button"><span class="sa-text" style="font-size:1.5rem;">किम्?</span><span class="iast-text">Neuter</span></button>
+          </div>
+        `;
+        if (!explainModal.classList.contains('open')) {
+          AudioEngine.speak(q.sa);
+        }
+
+        stageEl.querySelectorAll('.basket-btn').forEach(btn => {
+          btn.onclick = () => {
+            State.attempts++;
+            if (btn.dataset.ans === q.ans) {
+              State.correct++;
+              AudioEngine.ok();
+              qIdx++;
+              if (qIdx >= items.length) {
+                addXP(20);
+                openDrawer(true, 'All six nouns were matched to कः? (Masc.), का? (Fem.), or किम्? (Neut.).');
+              } else {
+                draw();
+              }
+            } else {
+              AudioEngine.err();
+              const card = document.getElementById('sorterCard');
+              card.style.borderColor = 'var(--error-border)';
+              setTimeout(() => { card.style.borderColor = 'var(--ui-border)'; }, 450);
+            }
+          };
+        });
+      }
+      draw();
+    }
+
+    /* STAGE 4: संस्कृत-मित्रम् Live Chat Simulator */
+    function renderStage4ChatSimulator(setObj) {
+      bottomBar.style.display = 'none';
+      const turns = apply5WayShuffle(setObj.chatTurns, State.shuffleIdx);
+      let cIdx = 0;
+
+      stageEl.innerHTML = `
+        <div class="chat-shell">
+          <div class="chat-header">
+            <div class="chat-header-left">
+              ${renderArt('rama', 38, 'संस्कृत-मित्रम्')}
+              <div>
+                <div class="sa-text" style="font-size:1.15rem; line-height:1.1;">संस्कृत-मित्रम्</div>
+                <div class="chat-status"><span class="online-dot"></span> Online</div>
+              </div>
+            </div>
+            <div class="sa-text" id="chatStep" style="font-size:0.92rem; opacity:0.92;">1 / ${turns.length}</div>
+          </div>
+          <div class="chat-messages" id="chatMsgs">
+            <div class="typing-pill sa-text" id="typingPill">लिखति...</div>
+          </div>
+          <div class="chat-replies" id="chatReplies"></div>
+        </div>
+      `;
+
+      const msgsEl = document.getElementById('chatMsgs');
+      const repliesEl = document.getElementById('chatReplies');
+      const typingEl = document.getElementById('typingPill');
+      const stepEl = document.getElementById('chatStep');
+
+      function scrollChat() { msgsEl.scrollTop = msgsEl.scrollHeight; }
+
+      function loadTurn() {
+        if (cIdx >= turns.length) {
+          repliesEl.innerHTML = '';
+          addXP(25);
+          setTimeout(() => openDrawer(true, 'Great dialogue! You paired every answer with its exact Sanskrit question.'), 400);
+          return;
+        }
+        const cur = turns[cIdx];
+        const opts = apply5WayShuffle(cur.opts, State.shuffleIdx);
+        stepEl.textContent = `${cIdx + 1} / ${turns.length}`;
+        repliesEl.innerHTML = '';
+        typingEl.style.display = 'block';
+        scrollChat();
+
+        setTimeout(() => {
+          typingEl.style.display = 'none';
+          const row = document.createElement('div');
+          row.className = 'msg-row friend';
+          row.innerHTML = `
+            <div class="chat-bubble">
+              <div style="display:flex; align-items:center; gap:10px;">
+                ${renderArt(cur.art, 44, cur.msg)}
+                <div>
+                  <div class="sa-text" style="font-size:1.18rem;">${cur.msg}</div>
+                  <div class="iast-text" style="font-size:0.76rem;">${cur.iast}</div>
+                </div>
+              </div>
+            </div>
+          `;
+          msgsEl.insertBefore(row, typingEl);
+          scrollChat();
+          if (!explainModal.classList.contains('open')) {
+            AudioEngine.speak(cur.msg);
+          }
+
+          opts.forEach(o => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `reply-chip ${o.c}`;
+            btn.innerHTML = `<span class="sa-text" style="font-size:1.08rem;">${o.t}</span>`;
+            btn.onclick = () => {
+              State.attempts++;
+              AudioEngine.pop();
+              AudioEngine.speak(o.t);
+
+              if (o.t === cur.ans) {
+                State.correct++;
+                AudioEngine.ok();
+                repliesEl.innerHTML = '';
+                const uRow = document.createElement('div');
+                uRow.className = 'msg-row user';
+                uRow.innerHTML = `<div class="chat-bubble"><div class="sa-text" style="font-size:1.15rem;">${o.t}</div></div>`;
+                msgsEl.insertBefore(uRow, typingEl);
+                scrollChat();
+
+                setTimeout(() => {
+                  const okRow = document.createElement('div');
+                  okRow.className = 'msg-row friend';
+                  okRow.innerHTML = `<div class="chat-bubble"><div class="sa-text" style="font-size:1.02rem; color:var(--success-text);">उत्तमम्! 👍</div></div>`;
+                  msgsEl.insertBefore(okRow, typingEl);
+                  scrollChat();
+                  cIdx++;
+                  setTimeout(loadTurn, 450);
+                }, 300);
+              } else {
+                AudioEngine.err();
+                btn.style.borderColor = 'var(--error-border)';
+                setTimeout(() => { btn.style.borderColor = ''; }, 400);
+              }
+            };
+            repliesEl.appendChild(btn);
+          });
+        }, 420);
+      }
+
+      loadTurn();
+    }
+
+    /* STAGE 5: Q&A Pair Matching (प्रश्न-उत्तर योजनम्) */
+    function renderStage5QAMatch(setObj) {
+      bottomBar.style.display = 'none';
+      const qs = apply5WayShuffle(setObj.qaPairs.qs, State.shuffleIdx);
+      const ans = apply5WayShuffle(setObj.qaPairs.ans, (State.shuffleIdx + 2) % 5);
+      let selQ = null, selA = null, matched = 0;
+
+      stageEl.innerHTML = `
+        <div class="sa-text" style="font-size:1.32rem; color:var(--maroon);">प्रश्न-उत्तरं योजयत 🔗</div>
+        <div class="iast-text">Tap a question on the left and its matching answer on the right</div>
+        <div class="qa-grid">
+          <div class="qa-col">
+            ${qs.map(q => `<div class="qa-tile ${q.cls}" data-side="Q" data-id="${q.id}" data-sa="${q.sa}"><span class="sa-text" style="font-size:1.25rem;">${q.sa}</span></div>`).join('')}
+          </div>
+          <div class="qa-mid"><span>➔</span><span>➔</span><span>➔</span><span>➔</span></div>
+          <div class="qa-col">
+            ${ans.map(a => `<div class="qa-tile ans" data-side="A" data-id="${a.id}" data-sa="${a.sa}"><span class="sa-text" style="font-size:1.22rem;">${a.sa}</span></div>`).join('')}
+          </div>
+        </div>
+      `;
+
+      stageEl.querySelectorAll('.qa-tile').forEach(tile => {
+        tile.onclick = () => {
+          if (tile.classList.contains('matched')) return;
+          AudioEngine.pop();
+          AudioEngine.speak(tile.dataset.sa);
+          const side = tile.dataset.side;
+          stageEl.querySelectorAll(`.qa-tile[data-side="${side}"]`).forEach(t => t.classList.remove('selected'));
+          tile.classList.add('selected');
+          if (side === 'Q') selQ = tile; else selA = tile;
+
+          if (selQ && selA) {
+            State.attempts++;
+            if (selQ.dataset.id === selA.dataset.id) {
+              State.correct++;
+              AudioEngine.ok();
+              selQ.classList.remove('selected');
+              selA.classList.remove('selected');
+              selQ.classList.add('matched');
+              selA.classList.add('matched');
+              selQ = null;
+              selA = null;
+              matched++;
+              if (matched === 4) {
+                addXP(20);
+                setTimeout(() => openDrawer(true, 'All four question-answer pairs were matched properly.'), 300);
+              }
+            } else {
+              AudioEngine.err();
+              const a = selQ, b = selA;
+              selQ = null;
+              selA = null;
+              setTimeout(() => { a.classList.remove('selected'); b.classList.remove('selected'); }, 400);
+            }
+          }
+        };
+      });
+    }
+
+    /* STAGE 6: Rapid-Fire Question Blitz (वेगेन चिनुत ⚡) */
+    function renderStage6RapidBlitz(setObj) {
+      bottomBar.style.display = 'none';
+      const rounds = apply5WayShuffle(setObj.blitz, State.shuffleIdx);
+      let rIdx = 0, combo = 0;
+
+      function draw() {
+        const cur = rounds[rIdx];
+        stageEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+            <div class="dots-row">
+              ${rounds.map((_, i) => `<div class="dot ${i < rIdx ? 'done' : (i === rIdx ? 'active' : '')}"></div>`).join('')}
+            </div>
+            <div class="combo-pill" id="comboPill">⚡ x${combo}</div>
+          </div>
+          <div class="blitz-card" id="blitzCard">
+            ${renderArt(cur.art, 74, cur.sa)}
+            <div class="sa-text" style="font-size:1.6rem; color:var(--maroon);">${cur.sa}</div>
+            <div class="iast-text">${cur.iast}</div>
+          </div>
+          <div class="basket-grid">
+            <button class="basket-btn masc" data-ans="कः" type="button"><span class="sa-text" style="font-size:1.55rem;">कः</span><span class="iast-text">kaḥ</span></button>
+            <button class="basket-btn fem"  data-ans="का" type="button"><span class="sa-text" style="font-size:1.55rem;">का</span><span class="iast-text">kā</span></button>
+            <button class="basket-btn neut" data-ans="किम्" type="button"><span class="sa-text" style="font-size:1.55rem;">किम्</span><span class="iast-text">kim</span></button>
+          </div>
+        `;
+
+        stageEl.querySelectorAll('.basket-btn').forEach(btn => {
+          btn.onclick = () => {
+            State.attempts++;
+            AudioEngine.speak(btn.dataset.ans);
+            if (btn.dataset.ans === cur.ans) {
+              State.correct++;
+              combo++;
+              AudioEngine.ok();
+              rIdx++;
+              if (rIdx >= rounds.length) {
+                addXP(25);
+                openDrawer(true, `Blitz complete! Final combo streak: x${combo}.`);
+              } else {
+                draw();
+              }
+            } else {
+              combo = 0;
+              AudioEngine.err();
+              document.getElementById('comboPill').textContent = '⚡ x0';
+              const card = document.getElementById('blitzCard');
+              card.style.borderColor = 'var(--error-border)';
+              setTimeout(() => { card.style.borderColor = '#E7E5E4'; }, 400);
+            }
+          };
+        });
+      }
+      draw();
+    }
+
+    /* VICTORY SCREEN */
+    function renderVictory() {
+      bottomBar.style.display = 'none';
+      fillEl.style.width = '100%';
+      AudioEngine.win();
+      startConfetti();
+
+      const st = getStoredState();
+      const completed = st.completed.includes(6) ? st.completed : [...st.completed, 6];
+      const updated = saveStoredState({ xp: (st.xp || 0) + State.xp, completed });
+      const acc = State.attempts > 0 ? Math.round((State.correct / State.attempts) * 100) : 100;
+
+      stageEl.innerHTML = `
+        <div class="victory-wrap">
+          <div class="scene-row">
+            ${renderArt('hand', 80, 'हस्तः')}
+            ${renderArt('rama', 86, 'रामः')}
+            ${renderArt('eye', 80, 'नेत्रम्')}
+          </div>
+          <div>
+            <h1 class="victory-title">उत्तमम्! 🏆</h1>
+            <div class="iast-text" style="font-size:1rem;">${VOCAB_SETS[State.setIdx].name} • ${SHUFFLE_NAMES[State.shuffleIdx]} Completed</div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box xp-box"><div class="stat-val">⭐ +${State.xp}</div><div class="sa-text">अङ्काः</div></div>
+            <div class="stat-box streak-box"><div class="stat-val">🔥 ${updated.streak}</div><div class="sa-text">दिवसः</div></div>
+            <div class="stat-box acc-box"><div class="stat-val">🎯 ${acc}%</div><div class="sa-text">शुद्धता</div></div>
+          </div>
+          <button class="primary-btn" id="nextSetBtn" type="button">अग्रिमं सत्रम् (${VOCAB_SETS[(State.setIdx + 1) % 5].name}) ➔</button>
+          <button class="secondary-btn" id="openNotesBtn" type="button">विवरणम् 📖</button>
+          <a href="index.html" class="iast-text" style="text-decoration:underline; margin-top:4px;">गृहम् (Return Home)</a>
+        </div>
+      `;
+
+      document.getElementById('nextSetBtn').onclick = () => {
+        AudioEngine.pop();
+        State.setIdx = (State.setIdx + 1) % VOCAB_SETS.length;
+        State.shuffleIdx = (State.shuffleIdx + 1) % 5;
+        State.idx = 0;
+        State.autoPopupShownForStep = -1;
+        syncSetAndShuffleUI();
+        render();
+      };
+
+      document.getElementById('openNotesBtn').onclick = () => {
+        AudioEngine.pop();
+        document.getElementById('notesSheet').classList.add('open');
+      };
+    }
+
+    document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+    document.getElementById('okNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+
+    function openDrawer(ok, note = '') {
+      drawer.classList.remove('is-success', 'is-error');
+      drawer.classList.add(ok ? 'is-success' : 'is-error', 'open');
+      drawerNote.textContent = note;
+      if (ok) {
+        drawerTitle.textContent = 'साधु! ✨';
+        drawerBtn.textContent = 'अग्रे';
+        drawerBtn.className = 'primary-btn success-btn';
+        drawerBtn.onclick = () => { AudioEngine.pop(); State.idx++; render(); };
+      } else {
+        drawerTitle.textContent = 'पुनः प्रयतताम्';
+        drawerBtn.textContent = 'पुनः';
+        drawerBtn.className = 'primary-btn error-btn';
+        drawerBtn.onclick = () => { AudioEngine.pop(); drawer.classList.remove('open'); };
+      }
+    }
+
+    function addXP(n) {
+      State.xp += n;
+      xpVal.textContent = State.xp;
+      xpPill.classList.add('pop');
+      setTimeout(() => xpPill.classList.remove('pop'), 260);
+    }
+
+    /* CONFETTI */
+    const canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d');
+    let parts = [], animId = null;
+    function startConfetti() {
+      const r = document.getElementById('appShell').getBoundingClientRect();
+      canvas.width = r.width;
+      canvas.height = r.height;
+      const cols = ['#800000', '#D4AF37', '#0284C7', '#9F1239', '#16A34A'];
+      parts = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: 2.2 + Math.random() * 3.2,
+        rot: Math.random() * 6,
+        vRot: (Math.random() - 0.5) * 0.16,
+        c: cols[Math.floor(Math.random() * cols.length)]
+      }));
+      (function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        parts.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y < canvas.height + 20) alive = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (alive) animId = requestAnimationFrame(loop);
+      })();
+    }
+    function stopConfetti() {
+      if (animId) cancelAnimationFrame(animId);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    /* BOOT */
+    const initState = getStoredState();
+    document.getElementById('streakVal').textContent = initState.streak || 1;
+    syncSetAndShuffleUI();
+    render();
+  </script>
+</body>
+</html>

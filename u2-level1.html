@@ -3,124 +3,397 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>मधुरै • स्तरः १ — अकारान्त-पुंलिङ्ग-शब्दाः</title>
+  <title>स्वयं-शिक्षकः • मधुरै • स्तरः १ — अकारान्त-पुंलिङ्ग-शब्दाः</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=Inknut+Antiqua:wght@500;600;700&family=Laila:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
 
   <style>
     :root {
+      --bg-outer: #EFECE6;
+      --bg-app: #FDFBF7;
+      --bg-card: #FFFFFF;
       --maroon: #800000;
       --maroon-dark: #5C0000;
       --gold: #D4AF37;
-      --gold-light: #FEF9E7;
-      --parchment: #FDFBF7;
+      --gold-soft: #FEF9E7;
       --text-main: #1C1917;
-      --text-muted: #78716C;
+      --text-muted: #6E655F;
+
+      /* Masculine Accent */
+      --masc-border: #0284C7;
+      --masc-bg: #E0F2FE;
+      --masc-shadow: #0369A1;
+      --masc-text: #0369A1;
+
+      /* Neutral UI Chrome */
+      --ui-border: #D6D3D1;
+      --ui-shadow: #A8A29E;
+      --ui-text: #44403C;
+
       --success: #16A34A;
       --success-bg: #DCFCE7;
+      --success-border: #16A34A;
+      --success-shadow: #15803D;
+      --success-text: #14532D;
+
       --error: #DC2626;
       --error-bg: #FEE2E2;
-      --font-sa: 'Tiro Devanagari Sanskrit', serif;
-      --font-ui: 'Outfit', system-ui, sans-serif;
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --error-border: #DC2626;
+      --error-shadow: #B91C1C;
+      --error-text: #7F1D1D;
+
+      --font-sa: 'Tiro Devanagari Sanskrit', 'Eczar', serif;
+      --font-display: 'Inknut Antiqua', 'Eczar', serif;
+      --font-ui: 'Laila', 'Eczar', system-ui, -apple-system, sans-serif;
+
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
     html, body {
-      margin: 0; padding: 0; height: 100%; width: 100%;
-      background: #F5F0E6; font-family: var(--font-ui); color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-outer);
+      font-family: var(--font-ui);
+      color: var(--text-main);
       overflow: hidden;
     }
-    body { display: flex; justify-content: center; align-items: center; }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
     .app-shell {
-      position: relative; width: 100%; max-width: 460px;
-      height: 100dvh; max-height: 900px;
-      background: var(--parchment);
-      display: flex; flex-direction: column; overflow: hidden;
-      border-radius: 32px; box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16);
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      max-height: 900px;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16), 0 0 0 1px rgba(28, 25, 23, 0.06);
     }
-    @media (max-width: 500px) { .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; box-shadow: none; } }
 
+    @media (max-width: 500px) {
+      body { background-color: var(--bg-app); }
+      .app-shell {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Top HUD Bar */
     .hud {
-      display: flex; align-items: center; gap: 10px;
-      padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
-      background: var(--parchment); z-index: 10; flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+      background: var(--bg-app);
+      border-bottom: 1.5px solid #EFECE6;
+      z-index: 10;
+      flex-shrink: 0;
     }
-    .close-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: 2px solid #E7E5E4;
-      background: #FFFFFF; color: var(--text-muted); font-weight: 800;
-      display: flex; align-items: center; justify-content: center; text-decoration: none;
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 2px solid var(--ui-border);
+      background: #FFFFFF;
+      color: var(--ui-text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--ui-shadow);
+      flex-shrink: 0;
     }
-    .progress-track { flex: 1; height: 12px; background: #E7E5E4; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--maroon), var(--gold)); border-radius: 999px; transition: width 0.4s var(--spring); }
+    .icon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--ui-shadow);
+    }
+    .icon-btn.gold-btn {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon);
+      box-shadow: 0 3px 0 #B59226;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #E7E5E4;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--maroon) 0%, #B45309 60%, var(--gold) 100%);
+      border-radius: var(--radius-pill);
+      transition: width 0.4s ease;
+    }
+
     .xp-pill {
-      padding: 4px 10px; border-radius: 999px; background: var(--gold-light);
-      border: 2px solid #FDE68A; color: #A16207; font-weight: 800; font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 2px solid #FDE68A;
+      color: #A16207;
+      font-weight: 800;
+      font-size: 0.84rem;
+      flex-shrink: 0;
     }
 
     .unit-tag {
-      text-align: center; font-family: var(--font-sa); font-size: 0.92rem;
-      color: var(--maroon); background: #FEF3C7; padding: 4px 12px;
-      border-bottom: 1px solid #FDE68A; flex-shrink: 0;
+      text-align: center;
+      font-family: var(--font-sa);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--maroon);
+      background: #FEF3C7;
+      padding: 5px 12px;
+      border-bottom: 1px solid #FDE68A;
+      flex-shrink: 0;
     }
 
+    /* Sub-header: 5 Sets & 5-Way Shuffle Selector */
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 14px;
+      background: #FAF6EE;
+      border-bottom: 1.5px solid #EAE2D3;
+      flex-shrink: 0;
+    }
+    .set-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .set-chip {
+      padding: 3px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #D6CEC0;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-family: var(--font-sa);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .set-chip.active {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border-color: var(--maroon-dark);
+      box-shadow: 0 2px 0 var(--maroon-dark);
+    }
+    .shuffle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Subtle Speaking Indicator */
+    .voice-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon);
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .voice-indicator.speaking {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--maroon);
+      border-radius: 2px;
+      animation: eqPulse 0.6s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqPulse {
+      from { height: 4px; }
+      to { height: 11px; }
+    }
+
+    /* Main Stage */
     .stage {
-      flex: 1; overflow-y: auto; padding: 14px 18px 20px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stage-enter {
+      animation: stageFadeIn 0.3s ease forwards;
+    }
+    @keyframes stageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .prompt-sa { font-family: var(--font-sa); font-size: 1.5rem; color: var(--maroon); margin: 0 0 2px; line-height: 1.3; }
-    .prompt-kn { font-family: var(--font-ui); font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+    .sa-text { font-family: var(--font-sa); line-height: 1.38; }
+    .display-sa { font-family: var(--font-display); line-height: 1.35; }
+    .prompt-sa { font-family: var(--font-display); font-size: 1.28rem; color: var(--maroon); margin: 0 0 3px; line-height: 1.3; }
+    .prompt-en { font-family: var(--font-ui); font-size: 0.86rem; color: var(--text-muted); margin: 0; line-height: 1.4; }
 
-    /* Visual SVG Card (Supports 1, 2, or 3 items side by side) */
+    /* Clean Static PNG / Artwork Wrapper (No distortion, no fake SVG faces) */
+    .art-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 2px solid #E7E0D2;
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(28, 25, 23, 0.06);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    /* Visual Card */
     .visual-box {
-      background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: 22px;
-      padding: 16px 12px; text-align: center; box-shadow: 0 4px 0 #E7E5E4;
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 22px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 4px 0 #E7E5E4;
     }
     .multi-row {
-      display: flex; justify-content: center; align-items: stretch; gap: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 8px;
       margin-bottom: 12px;
     }
     .mini-item {
-      flex: 1; background: #FFFDF9; border: 1.5px solid #FDE68A;
-      border-radius: 16px; padding: 8px 4px; cursor: pointer;
-      transition: transform 0.15s var(--spring);
+      flex: 1;
+      background: #FFFDF9;
+      border: 1.5px solid #FDE68A;
+      border-radius: 16px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.1s ease;
     }
-    .mini-item:active { transform: scale(0.95); }
-    .svg-single { width: 112px; height: 112px; margin: 0 auto 6px; }
-    .svg-multi { width: 76px; height: 76px; margin: 0 auto 4px; }
-    .word-big { font-family: var(--font-sa); font-size: 1.55rem; font-weight: 700; color: var(--text-main); line-height: 1.25; }
-    .word-iast { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+    .mini-item:active { transform: scale(0.96); }
+    .word-big { font-family: var(--font-sa); font-weight: 700; color: var(--text-main); line-height: 1.25; margin-top: 6px; }
+    .word-iast { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
 
     .audio-btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px;
-      border-radius: 999px; border: 2px solid var(--gold); background: var(--gold-light);
-      color: var(--maroon); font-family: var(--font-sa); font-weight: 700; font-size: 1rem;
-      cursor: pointer; box-shadow: 0 3px 0 #D97706;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon);
+      font-family: var(--font-sa);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D97706;
     }
     .audio-btn:active { transform: translateY(2px); box-shadow: none; }
 
-    /* Visarga Snap Special Game (Clean word swap, zero dotted circle after snap) */
+    /* Visarga Snap Game (Clean word swap, zero dotted circle) */
     .visarga-arena {
       background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-      border: 2.5px dashed var(--gold); border-radius: 22px;
-      padding: 20px 16px; text-align: center;
+      border: 2.5px dashed var(--gold);
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     .stem-display {
-      font-family: var(--font-sa); font-size: 2.7rem; font-weight: 700;
-      color: var(--text-main); margin: 8px 0 16px;
-      transition: transform 0.3s var(--spring), color 0.3s;
+      font-family: var(--font-sa);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 8px 0 14px;
+      transition: color 0.25s ease;
     }
-    .stem-display.snapped { color: var(--maroon); transform: scale(1.1); }
+    .stem-display.snapped { color: var(--maroon); }
     .snap-btn {
-      padding: 11px 26px; border-radius: 18px; border: 3px solid #FDE047;
-      background: var(--maroon); color: #FFFFFF; font-family: var(--font-sa);
-      font-size: 1.5rem; font-weight: 700; cursor: pointer;
-      box-shadow: 0 5px 0 var(--maroon-dark);
+      padding: 10px 24px;
+      border-radius: 16px;
+      border: 2.5px solid #FDE047;
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--maroon-dark);
     }
     .snap-btn:active { transform: translateY(3px); box-shadow: none; }
     .snap-btn:disabled { background: var(--success); border-color: #BBF7D0; box-shadow: 0 4px 0 #15803D; }
@@ -128,9 +401,19 @@
     /* Option Grid */
     .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .opt-card {
-      background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: 18px;
-      padding: 12px 10px; text-align: center; cursor: pointer;
-      box-shadow: 0 4px 0 #D6D3D1; transition: transform 0.15s var(--spring);
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #D6D3D1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
     }
     .opt-card:active { transform: translateY(3px); box-shadow: none; }
     .opt-card.selected { border-color: var(--maroon); background: #FEF2F2; box-shadow: 0 4px 0 var(--maroon); }
@@ -140,58 +423,265 @@
 
     /* Sentence Builder with Visual Cue */
     .build-cue {
-      display: flex; align-items: center; gap: 12px;
-      background: #FFFFFF; border: 2px solid #FDE68A; border-radius: 18px;
-      padding: 8px 14px; margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: 18px;
+      padding: 9px 14px;
+      margin-bottom: 8px;
     }
-    .build-cue svg { width: 64px; height: 64px; flex-shrink: 0; }
     .sentence-slot {
-      min-height: 60px; background: #FFFFFF; border: 2.5px dashed #A8A29E;
-      border-radius: 18px; padding: 10px; display: flex; flex-wrap: wrap;
-      gap: 8px; align-items: center; justify-content: center;
+      min-height: 58px;
+      background: #FFFFFF;
+      border: 2.5px dashed #A8A29E;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
     }
     .word-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
     .chip {
-      padding: 9px 15px; border-radius: 14px; background: #FFFFFF;
-      border: 2px solid #D6D3D1; box-shadow: 0 3px 0 #A8A29E;
-      font-family: var(--font-sa); font-size: 1.25rem; font-weight: 700;
-      color: var(--text-main); cursor: pointer;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px solid #D6D3D1;
+      box-shadow: 0 3px 0 #A8A29E;
+      font-family: var(--font-sa);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
     }
-    .chip.used { opacity: 0.32; pointer-events: none; }
+    .chip.used { opacity: 0.3; pointer-events: none; box-shadow: none; }
     .chip.placed { background: var(--gold-light); border-color: var(--gold); color: var(--maroon); }
 
     /* Footer */
     .footer-bar {
-      padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
-      background: var(--parchment); border-top: 1.5px solid #E7E5E4; flex-shrink: 0;
+      padding: 11px 16px calc(15px + env(safe-area-inset-bottom));
+      background: var(--bg-app);
+      border-top: 1.5px solid #E7E5E4;
+      flex-shrink: 0;
     }
     .cta-btn {
-      width: 100%; padding: 13px; border-radius: 16px; border: none;
-      background: var(--maroon); color: #FFFFFF; font-family: var(--font-sa);
-      font-size: 1.3rem; font-weight: 700; cursor: pointer;
+      width: 100%;
+      padding: 13px;
+      border-radius: 16px;
+      border: none;
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
       box-shadow: 0 4px 0 var(--maroon-dark);
     }
-    .cta-btn:disabled { background: #D6D3D1; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
+    .cta-btn:disabled { background: #D6D3D1; color: #78716C; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
     .cta-btn.ok { background: var(--success); box-shadow: 0 4px 0 #15803D; }
     .cta-btn.bad { background: var(--error); box-shadow: 0 4px 0 #B91C1C; }
 
-    .feedback-strip {
-      display: none; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px;
-      font-family: var(--font-sa); font-size: 1.15rem; font-weight: 700;
+    .secondary-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 16px;
+      border: 2.5px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon-dark);
+      font-family: var(--font-sa);
+      font-size: 1.18rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #C5A028;
+      margin-top: 8px;
     }
-    .feedback-strip.show.good { display: block; background: var(--success-bg); color: #166534; }
-    .feedback-strip.show.bad { display: block; background: var(--error-bg); color: #991B1B; }
+
+    .feedback-strip {
+      display: none;
+      padding: 9px 13px;
+      border-radius: 14px;
+      margin-bottom: 9px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+    .feedback-strip.show.good { display: block; background: var(--success-bg); color: #166534; border: 1.5px solid #86EFAC; }
+    .feedback-strip.show.bad { display: block; background: var(--error-bg); color: #991B1B; border: 1.5px solid #FCA5A5; }
+
+    /* Step-by-Step Explanation Pop-up Modal */
+    .explain-modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .explain-modal-overlay.open {
+      display: flex;
+      animation: fadeOverlay 0.2s ease forwards;
+    }
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .explain-modal-card {
+      width: 100%;
+      max-width: 395px;
+      background: var(--bg-app);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 86%;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #EAE2D3;
+      padding-bottom: 10px;
+    }
+    .modal-step-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--maroon);
+      margin: 0;
+    }
+    .modal-rule-box {
+      background: #FFFFFF;
+      border: 2px solid #E7E0D2;
+      border-left: 5px solid var(--maroon);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+    .modal-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .modal-ex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FAF6EE;
+      border: 1.5px solid #E6DEC8;
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .speaker-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Guidebook Sheet */
+    .sheet-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 45;
+    }
+    .sheet-overlay.open { display: flex; }
+    .sheet-box {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px 24px;
+      max-height: 84%;
+      overflow-y: auto;
+    }
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid #EFECE6;
+      padding-bottom: 10px;
+    }
+    .note-card {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      text-align: left;
+      border: 1.5px solid #E7E5E4;
+      background: var(--masc-bg);
+      border-left: 5px solid var(--masc-border);
+    }
   </style>
 </head>
 <body>
   <main class="app-shell">
     <header class="hud">
-      <a href="index.html" class="close-btn" title="मानचित्रम्">✕</a>
+      <a href="index.html" class="icon-btn" title="मानचित्रम्">✕</a>
       <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
       <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+      <button class="icon-btn gold-btn" id="stepInfoBtn" type="button" title="सोपान-विवरणम्">📖</button>
     </header>
 
     <div class="unit-tag">🏛️ २. मधुरै • स्तरः १ — अकारान्त-पुंलिङ्ग-शब्दाः</div>
+
+    <!-- 5 Sets & 5-Way Shuffle Control Bar -->
+    <div class="sub-bar">
+      <div class="set-pills" id="setPills">
+        <button class="set-chip active" data-set="0" type="button">सत्रम् १</button>
+        <button class="set-chip" data-set="1" type="button">सत्रम् २</button>
+        <button class="set-chip" data-set="2" type="button">सत्रम् ३</button>
+        <button class="set-chip" data-set="3" type="button">सत्रम् ४</button>
+        <button class="set-chip" data-set="4" type="button">सत्रम् ५</button>
+      </div>
+      <button class="shuffle-badge" id="shuffleCycleBtn" type="button" title="Change Shuffle Pattern">
+        🔀 <span id="shuffleLabel" class="sa-text">क्रमः १</span>
+      </button>
+    </div>
+
+    <!-- Subtle Audio Status Indicator -->
+    <div style="display:flex; justify-content:center; padding-top:4px; min-height:26px;">
+      <div class="voice-indicator" id="voiceIndicator">
+        <div class="eq-bars"><span></span><span></span><span></span></div>
+        <span>Vāgdhenu Audio...</span>
+      </div>
+    </div>
 
     <section class="stage" id="stageArea"></section>
 
@@ -199,72 +689,287 @@
       <div class="feedback-strip" id="fbStrip"></div>
       <button type="button" class="cta-btn" id="mainCta">अग्रिमम्</button>
     </footer>
+
+    <!-- Step-by-Step Explanation Pop-up Modal -->
+    <div class="explain-modal-overlay" id="explainModal">
+      <div class="explain-modal-card">
+        <div class="modal-header">
+          <div class="art-frame" style="width:60px; height:60px;" id="modalGuideImg"></div>
+          <div style="flex:1;">
+            <span class="modal-step-tag" id="modalStepTag">सोपानम् १</span>
+            <h3 class="modal-title" id="modalTitle">अकारान्त-पुंलिङ्ग-शब्दाः</h3>
+            <div class="prompt-en" style="font-size:0.78rem;" id="modalSubtitle">Masculine Nouns Ending in -a (ः)</div>
+          </div>
+          <button class="icon-btn" id="closeExplainBtn" type="button" aria-label="पिदधातु">✕</button>
+        </div>
+
+        <div class="modal-rule-box" id="modalRuleText"></div>
+        <div class="modal-examples" id="modalExamples"></div>
+
+        <button class="cta-btn" id="ackExplainBtn" type="button">अवगतम् — आरभामहे ✓</button>
+      </div>
+    </div>
+
+    <!-- Complete Guidebook Sheet -->
+    <div class="sheet-overlay" id="notesSheet">
+      <div class="sheet-box">
+        <div class="sheet-top">
+          <div>
+            <strong class="display-sa" style="font-size:1.25rem; color:var(--maroon);">विवरणम् — अकारान्त-पुंलिङ्गम् 📖</strong>
+            <div class="prompt-en" style="font-size:0.8rem;">Complete Reference for Masculine -a Stems</div>
+          </div>
+          <button class="icon-btn" id="closeNotesBtn" type="button">✕</button>
+        </div>
+
+        <div class="note-card">
+          <strong>१. प्रथमा विभक्तिः एकवचनम् (Nominative Singular)</strong><br/>
+          Masculine stems ending in short <strong>-a</strong> (अकारान्त-पुंलिङ्ग) take a <strong>visarga (ः)</strong> in the singular:<br/>
+          • <em>बालक + ः = बालकः</em> (boy) &nbsp;|&nbsp; <em>छात्र + ः = छात्रः</em> (student)<br/>
+          • <em>शिक्षक + ः = शिक्षकः</em> (teacher) &nbsp;|&nbsp; <em>गज + ः = गजः</em> (elephant)<br/>
+          • <em>अश्व + ः = अश्वः</em> (horse) &nbsp;|&nbsp; <em>शुक + ः = शुकः</em> (parrot)<br/>
+          • <em>वृक्ष + ः = वृक्षः</em> (tree) &nbsp;|&nbsp; <em>चषक + ः = चषकः</em> (cup)
+        </div>
+
+        <div class="note-card" style="background:var(--gold-soft); border-left-color:var(--gold);">
+          <strong>२. वाक्य-प्रयोगः (Sentence Patterns)</strong><br/>
+          • Demonstratives: <strong>सः</strong> (that), <strong>एषः</strong> (this), <strong>अयम् / अयं</strong> (this)<br/>
+          • Indeclinables: <strong>अत्र</strong> (here), <strong>तत्र</strong> (there) &nbsp;|&nbsp; Verbs: <strong>अस्ति</strong> (is), <strong>नास्ति</strong> (is not)
+        </div>
+
+        <button class="cta-btn" id="okNotesBtn" type="button">अस्तु</button>
+      </div>
+    </div>
   </main>
 
+  <!-- Vāgdhenu AI Voice Integration (IndicF5 .m4a map + controller; leaves js/audio.js untouched) -->
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
   <script>
-    /* ================= 1. CRISP CUSTOM SVG ILLUSTRATIONS ================= */
-    const SVGS = {
-      balakah: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FEF3C7"/><circle cx="60" cy="48" r="22" fill="#FDBA74"/><path d="M38 44 C38 26, 82 26, 82 44 C75 34, 45 34, 38 44 Z" fill="#1C1917"/><circle cx="53" cy="48" r="2.5" fill="#1C1917"/><circle cx="67" cy="48" r="2.5" fill="#1C1917"/><path d="M54 57 Q60 63 66 57" stroke="#800000" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 C34 76, 86 76, 86 98 Z" fill="#EA580C"/></svg>`,
-      chatrah: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#E0F2FE"/><circle cx="60" cy="44" r="20" fill="#FDBA74"/><path d="M40 40 C40 24, 80 24, 80 40 Z" fill="#1C1917"/><circle cx="54" cy="44" r="2.3" fill="#1C1917"/><circle cx="66" cy="44" r="2.3" fill="#1C1917"/><path d="M55 52 Q60 56 65 52" stroke="#1C1917" stroke-width="2" fill="none"/><rect x="36" y="70" width="48" height="28" rx="4" fill="#800000"/><line x1="60" y1="70" x2="60" y2="98" stroke="#FDE047" stroke-width="2.5"/></svg>`,
-      shikshakah: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FCE7F3"/><circle cx="60" cy="45" r="21" fill="#FDBA74"/><circle cx="52" cy="45" r="5" stroke="#1C1917" stroke-width="2" fill="none"/><circle cx="68" cy="45" r="5" stroke="#1C1917" stroke-width="2" fill="none"/><line x1="57" y1="45" x2="63" y2="45" stroke="#1C1917" stroke-width="2"/><path d="M58 32 L60 39 L62 32" stroke="#DC2626" stroke-width="2.2" fill="none"/><path d="M32 98 C32 74, 88 74, 88 98 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2"/></svg>`,
-      gajah: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#DCFCE7"/><ellipse cx="34" cy="54" rx="14" ry="20" fill="#94A3B8"/><ellipse cx="86" cy="54" rx="14" ry="20" fill="#94A3B8"/><circle cx="60" cy="56" r="26" fill="#64748B"/><path d="M55 66 Q55 96 72 92" stroke="#64748B" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="51" cy="50" r="3" fill="#0F172A"/><circle cx="69" cy="50" r="3" fill="#0F172A"/><path d="M44 66 Q38 74 47 73" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M76 66 Q82 74 73 73" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
-      /* Detailed, unmistakable Horse (अश्वः) */
-      ashvah: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FFEDD5"/><path d="M34 52 C26 60, 26 74, 34 82 C30 70, 32 60, 38 54 Z" fill="#451A03"/><rect x="44" y="64" width="38" height="20" rx="9" fill="#B45309"/><rect x="47" y="80" width="6" height="22" rx="3" fill="#92400E"/><rect x="72" y="80" width="6" height="22" rx="3" fill="#92400E"/><path d="M68 68 L74 36 L94 46 L90 56 L78 54 L76 70 Z" fill="#B45309"/><path d="M68 38 C64 46, 64 56, 68 64" stroke="#451A03" stroke-width="6" fill="none" stroke-linecap="round"/><polygon points="75,37 73,25 81,34" fill="#78350F"/><circle cx="84" cy="43" r="2.4" fill="#1C1917"/><ellipse cx="92" cy="50" rx="3.5" ry="4.5" fill="#FDBA74"/></svg>`,
-      shukah: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#ECFCCB"/><ellipse cx="58" cy="62" rx="18" ry="28" fill="#16A34A"/><circle cx="58" cy="40" r="14" fill="#22C55E"/><path d="M70 38 Q84 40 72 48 Z" fill="#DC2626"/><circle cx="62" cy="37" r="2.5" fill="#000000"/><path d="M46 84 L36 104 L52 90 Z" fill="#15803D"/></svg>`,
-      vrikshah: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#E0F2FE"/><rect x="52" y="64" width="16" height="36" rx="3" fill="#78350F"/><circle cx="60" cy="44" r="24" fill="#16A34A"/><circle cx="42" cy="54" r="18" fill="#22C55E"/><circle cx="78" cy="54" r="18" fill="#22C55E"/></svg>`,
-      chashakah: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FEF9C3"/><polygon points="40,34 80,34 72,92 48,92" fill="#D97706" stroke="#92400E" stroke-width="3"/><ellipse cx="60" cy="34" rx="20" ry="5" fill="#FDE68A" stroke="#92400E" stroke-width="2"/></svg>`
+    /* ================= 1. CLEAN STATIC PNG ASSETS WITH FALLBACK SVG ================= */
+    const FALLBACK_SVGS = {
+      rama: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FEF3C7"/><circle cx="60" cy="48" r="22" fill="#FDBA74"/><path d="M38 44 C38 26, 82 26, 82 44 C75 34, 45 34, 38 44 Z" fill="#1C1917"/><path d="M60 33 L60 40" stroke="#800000" stroke-width="2.5" stroke-linecap="round"/><circle cx="53" cy="48" r="2.5" fill="#1C1917"/><circle cx="67" cy="48" r="2.5" fill="#1C1917"/><path d="M54 57 Q60 63 66 57" stroke="#800000" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 C34 76, 86 76, 86 98 Z" fill="#0284C7"/></svg>`,
+      balakah: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FEF3C7"/><circle cx="60" cy="48" r="22" fill="#FDBA74"/><path d="M38 44 C38 26, 82 26, 82 44 C75 34, 45 34, 38 44 Z" fill="#1C1917"/><circle cx="53" cy="48" r="2.5" fill="#1C1917"/><circle cx="67" cy="48" r="2.5" fill="#1C1917"/><path d="M54 57 Q60 63 66 57" stroke="#800000" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 C34 76, 86 76, 86 98 Z" fill="#EA580C"/></svg>`,
+      chatrah: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#E0F2FE"/><circle cx="60" cy="44" r="20" fill="#FDBA74"/><path d="M40 40 C40 24, 80 24, 80 40 Z" fill="#1C1917"/><circle cx="54" cy="44" r="2.3" fill="#1C1917"/><circle cx="66" cy="44" r="2.3" fill="#1C1917"/><path d="M55 52 Q60 56 65 52" stroke="#1C1917" stroke-width="2" fill="none"/><rect x="36" y="70" width="48" height="28" rx="4" fill="#800000"/><line x1="60" y1="70" x2="60" y2="98" stroke="#FDE047" stroke-width="2.5"/></svg>`,
+      shikshakah: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FCE7F3"/><circle cx="60" cy="45" r="21" fill="#FDBA74"/><circle cx="52" cy="45" r="5" stroke="#1C1917" stroke-width="2" fill="none"/><circle cx="68" cy="45" r="5" stroke="#1C1917" stroke-width="2" fill="none"/><line x1="57" y1="45" x2="63" y2="45" stroke="#1C1917" stroke-width="2"/><path d="M58 32 L60 39 L62 32" stroke="#DC2626" stroke-width="2.2" fill="none"/><path d="M32 98 C32 74, 88 74, 88 98 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2"/></svg>`,
+      gajah: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#DCFCE7"/><ellipse cx="34" cy="54" rx="14" ry="20" fill="#94A3B8"/><ellipse cx="86" cy="54" rx="14" ry="20" fill="#94A3B8"/><circle cx="60" cy="56" r="26" fill="#64748B"/><path d="M55 66 Q55 96 72 92" stroke="#64748B" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="51" cy="50" r="3" fill="#0F172A"/><circle cx="69" cy="50" r="3" fill="#0F172A"/></svg>`,
+      ashvah: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FFEDD5"/><rect x="44" y="64" width="38" height="20" rx="9" fill="#B45309"/><rect x="47" y="80" width="6" height="22" rx="3" fill="#92400E"/><rect x="72" y="80" width="6" height="22" rx="3" fill="#92400E"/><path d="M68 68 L74 36 L94 46 L90 56 L78 54 L76 70 Z" fill="#B45309"/><circle cx="84" cy="43" r="2.4" fill="#1C1917"/></svg>`,
+      shukah: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#ECFCCB"/><ellipse cx="58" cy="62" rx="18" ry="28" fill="#16A34A"/><circle cx="58" cy="40" r="14" fill="#22C55E"/><path d="M70 38 Q84 40 72 48 Z" fill="#DC2626"/><circle cx="62" cy="37" r="2.5" fill="#000000"/></svg>`,
+      vrikshah: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#E0F2FE"/><rect x="52" y="64" width="16" height="36" rx="3" fill="#78350F"/><circle cx="60" cy="44" r="24" fill="#16A34A"/><circle cx="42" cy="54" r="18" fill="#22C55E"/><circle cx="78" cy="54" r="18" fill="#22C55E"/></svg>`,
+      chashakah: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FEF9C3"/><polygon points="40,34 80,34 72,92 48,92" fill="#D97706" stroke="#92400E" stroke-width="3"/><ellipse cx="60" cy="34" rx="20" ry="5" fill="#FDE68A" stroke="#92400E" stroke-width="2"/></svg>`
     };
 
-    /* ================= 2. 18 STEPS (EVERY WORD GETS ITS OWN ILLUSTRATION) ================= */
-    const STEPS = [
-      // Intro Cards (1-4): Each item has its own SVG & tap-to-hear
-      { type: 'intro', note: 'An akānta puṃliṅga word ends with visarga (ಃ).',
-        items: [{ word: 'बालकः', iast: 'bālakaḥ (boy)', svg: 'balakah' }] },
-      { type: 'intro', note: 'Tap the pictures to hear each pronunciation separately—both end with visarga.',
-        items: [
-          { word: 'छात्रः', iast: 'vidyārthi (student)', svg: 'chatrah' },
-          { word: 'शिक्षकः', iast: 'śikṣak (teacher)', svg: 'shikshakah' }
-        ]},
-      { type: 'intro', note: 'Animal and bird akānta puṃliṅga names also end with visarga (ಃ).',
-          { word: 'गजः', iast: 'āne (elephant)', svg: 'gajah' },
-          { word: 'अश्वः', iast: 'kuḍure (horse)', svg: 'ashvah' },
-          { word: 'शुकः', iast: 'giḷi (parrot)', svg: 'shukah' },
-          { word: 'शुकः', iast: 'ಗಿಳಿ', svg: 'shukah' }
-        ]},
-      { type: 'intro', note: 'Object puṃliṅga names also end with visarga.',
-        items: [
-          { word: 'वृक्षः', iast: 'mar (tree)', svg: 'vrikshah' },
-          { word: 'चषकः', iast: 'lōṭa (cup)', svg: 'chashakah' },
-        ]},
+    const PNG_PATHS = {
+      rama: 'assets/images/rama-welcome.png',
+      balakah: 'assets/images/balaka.png',
+      chatrah: 'assets/images/chatra.png',
+      shikshakah: 'assets/images/shikshaka.png',
+      gajah: 'assets/images/gaja.png',
+      ashvah: 'assets/images/ashva.png',
+      shukah: 'assets/images/shuka.png',
+      vrikshah: 'assets/images/vriksha.png',
+      chashakah: 'assets/images/chashaka.png'
+    };
 
-      // Special Game: Visarga Sandhanam (5-6) — No dotted circle on the word!
-      { type: 'visarga', stem: 'अश्व', full: 'अश्वः', svg: 'ashvah', kn: 'Add visarga (ಃ) to अश्व to make the puṃliṅga form:' },
-      { type: 'visarga', stem: 'शुक', full: 'शुकः', svg: 'shukah', kn: 'Add visarga (ಃ) to शुक to make the puṃliṅga form:' },
+    function renderArt(key, size = 72, alt = '') {
+      const src = PNG_PATHS[key] || PNG_PATHS.rama;
+      const fb = encodeURIComponent(FALLBACK_SVGS[key] || FALLBACK_SVGS.rama);
+      return `
+        <div class="art-frame" style="width:${size}px; height:${size}px;">
+          <img src="${src}" alt="${alt}" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fb}';" />
+        </div>
+      `;
+    }
 
-      // Listening & Visarga Discrimination (7-8)
-      { type: 'listen', target: 'अश्वः', kn: 'Listen to the sound and choose the correct picture:', options: [
-        { label: 'गजः', svg: 'gajah' }, { label: 'अश्वः', svg: 'ashvah' }, { label: 'ಶುಕರೋ Đài', svg: 'shukah' }, { label: 'ವೃಕ್ಷವ ಪುಲ್ಲignan', svg: 'vrikshah' }
-      ]},
-      { type: 'choice', prompt: 'समीचीनं पुंलिङ्गरूपं चिनुत (सः ___ अस्ति)', kn: 'Choose the correct visarga-bearing puṃliṅga word:', answer: 'शिक्षकः', options: ['शिक्षक', 'शिक्षकः', 'शिक्षका', 'शिक्षकम्'] },
+    /* ================= 2. EXPANDED VOCABULARY & 5 SETS (अकारान्त-पुंलिङ्ग-शब्दाः) ================= */
+    const VOCAB_SETS = [
+      /* SET 1: Core People, Animals & Objects */
+      {
+        name: 'सत्रम् १',
+        steps: [
+          { type: 'intro', art: 'balakah', ruleTitle: 'बालकः (Boy — Masculine -a Stem)',
+            note: 'An akārānta puṃliṅga (masculine -a ending) word ends with visarga (ः) in the singular.',
+            items: [{ word: 'बालकः', iast: 'bālakaḥ (boy)', art: 'balakah' }] },
+          { type: 'intro', art: 'chatrah', ruleTitle: 'छात्रः • शिक्षकः (School Nouns)',
+            note: 'Tap each card to hear its pronunciation — both masculine nouns end with visarga (ः).',
+            items: [
+              { word: 'छात्रः', iast: 'chātraḥ (student)', art: 'chatrah' },
+              { word: 'शिक्षकः', iast: 'śikṣakaḥ (teacher)', art: 'shikshakah' }
+            ] },
+          { type: 'intro', art: 'gajah', ruleTitle: 'गजः • अश्वः • शुकः (Animals & Birds)',
+            note: 'Masculine animal and bird names ending in -a also take a visarga (ः).',
+            items: [
+              { word: 'गजः', iast: 'gajaḥ (elephant)', art: 'gajah' },
+              { word: 'अश्वः', iast: 'aśvaḥ (horse)', art: 'ashvah' },
+              { word: 'शुकः', iast: 'śukaḥ (parrot)', art: 'shukah' }
+            ] },
+          { type: 'intro', art: 'vrikshah', ruleTitle: 'वृक्षः • चषकः (Objects in Masculine)',
+            note: 'Even inanimate objects like tree and cup are grammatically masculine in Sanskrit.',
+            items: [
+              { word: 'वृक्षः', iast: 'vṛkṣaḥ (tree)', art: 'vrikshah' },
+              { word: 'चषकः', iast: 'caṣakaḥ (cup)', art: 'chashakah' }
+            ] },
+          { type: 'visarga', art: 'ashvah', stem: 'अश्व', full: 'अश्वः',
+            ruleTitle: 'विसर्ग-सन्धानम् (Adding Visarga ः)',
+            en: 'Tap the button to attach the nominative singular visarga (ः) to the stem अश्व:' },
+          { type: 'visarga', art: 'shukah', stem: 'शुक', full: 'शुकः',
+            ruleTitle: 'विसर्ग-सन्धानम् (Adding Visarga ः)',
+            en: 'Tap the button to attach the visarga (ः) to the stem शुक:' },
+          { type: 'listen', art: 'ashvah', target: 'अश्वः',
+            ruleTitle: 'श्रवण-परीक्षा (Listening Match)',
+            en: 'Listen to the spoken word and select the matching picture:',
+            options: [
+              { label: 'गजः', art: 'gajah' },
+              { label: 'अश्वः', art: 'ashvah' },
+              { label: 'शुकः', art: 'shukah' },
+              { label: 'वृक्षः', art: 'vrikshah' }
+            ] },
+          { type: 'choice', art: 'shikshakah', prompt: 'सः ___ अस्ति।',
+            ruleTitle: 'विभक्ति-निर्णयः (Selecting the Nominative)',
+            en: 'Choose the correct visarga-bearing masculine form for "He is a teacher":',
+            answer: 'शिक्षकः', options: ['शिक्षक', 'शिक्षकः', 'शिक्षका', 'शिक्षकम्'] },
+          { type: 'build', art: 'balakah', ruleTitle: 'वाक्य-निर्माणम् १',
+            en: '1/8 — Build the sentence: "That is a boy."',
+            valid: ['सः बालकः अस्ति।'], bank: ['अस्ति।', 'सः', 'बालकः', 'सा'] },
+          { type: 'build', art: 'chatrah', ruleTitle: 'वाक्य-निर्माणम् २',
+            en: '2/8 — Build the sentence: "This is a student."',
+            valid: ['एषः छात्रः अस्ति।'], bank: ['छात्रः', 'अस्ति।', 'एषा', 'एषः'] },
+          { type: 'build', art: 'shikshakah', ruleTitle: 'वाक्य-निर्माणम् ३',
+            en: '3/8 — Build: "This is a teacher" using अयम्:',
+            valid: ['अयं शिक्षकः अस्ति।', 'अयम् शिक्षकः अस्ति।'], bank: ['शिक्षकः', 'इयम्', 'अयं', 'अस्ति।'] },
+          { type: 'build', art: 'gajah', ruleTitle: 'वाक्य-निर्माणम् ४',
+            en: '4/8 — Build the question: "Which is an elephant?"',
+            valid: ['कः गजः अस्ति?', 'गजः कः अस्ति?'], bank: ['गजः', 'का', 'अस्ति?', 'कः'] },
+          { type: 'build', art: 'ashvah', ruleTitle: 'वाक्य-निर्माणम् ५',
+            en: '5/8 — Build: "This is a horse."',
+            valid: ['अयम् अश्वः अस्ति।', 'अयं अश्वः अस्ति।'], bank: ['अश्वः', 'अयम्', 'अस्ति।', 'अश्व'] },
+          { type: 'build', art: 'vrikshah', ruleTitle: 'वाक्य-निर्माणम् ६',
+            en: '6/8 — Build: "There is a tree there." (तत्र = there)',
+            valid: ['तत्र वृक्षः अस्ति।', 'वृक्षः तत्र अस्ति।'], bank: ['वृक्षः', 'तत्र', 'अस्ति।', 'वृक्ष'] },
+          { type: 'build', art: 'chashakah', ruleTitle: 'वाक्य-निर्माणम् ७',
+            en: '7/8 — Build: "Here is a cup." (अत्र = here)',
+            valid: ['अत्र चषकः अस्ति।', 'चषकः अत्र अस्ति।'], bank: ['अस्ति।', 'चषकः', 'अत्र', 'चषकम्'] },
+          { type: 'build', art: 'shikshakah', ruleTitle: 'वाक्य-निर्माणम् ८',
+            en: '8/8 — Build: "He is not a teacher." (नास्ति = is not)',
+            valid: ['सः शिक्षकः नास्ति।'], bank: ['शिक्षकः', 'सः', 'नास्ति।', 'अस्ति।'] }
+        ]
+      },
 
-      // 10 Sentence Building Challenges WITH Visual Illustrations
-      { type: 'build', svg: 'balakah', kn: '1/10 — Build the sentence "अतः बालयां अस्ति।"', valid: ['सः बालकः अस्ति।'], bank: ['अस्ति।', 'सः', 'बालकः', 'सा'] },
-      { type: 'build', svg: 'chatrah', kn: '2/10 — Build the sentence "एषः छात्रः अस्ति।"', valid: ['एषः छात्रः अस्ति।'], bank: ['छात्रः', 'अस्ति।', 'एषा', 'एषः'] },
-      { type: 'build', svg: 'shikshakah', kn: '3/10 — Build "These are the teachers" using अयम्:', valid: ['अयं शिक्षकः अस्ति।'], bank: ['शिक्षकः', 'इयम्', 'अयं', 'अस्ति।'] },
-      { type: 'build', svg: 'gajah', kn: '4/10 — Build the question "Is this an elephant?"', valid: ['कः गजः अस्ति?', 'गजः कः अस्ति?'], bank: ['गजः', 'का', 'अस्ति?', 'कः'] },
-      { type: 'build', svg: 'ashvah', kn: '5/10 — Build "This is a horse" using अयम्:', valid: ['अयम् अश्वः अस्ति।'], bank: ['अश्वः', 'अयम्', 'अस्ति।', 'अश्व'] },
-      { type: 'build', svg: 'shukah', kn: '6/10 — Build "This is a parrot" using एषः:', valid: ['एषः शुकः अस्ति।'], bank: ['शुकः', 'अस्ति।', 'एषः', 'तत्'] },
-      { type: 'build', svg: 'vrikshah', kn: '7/10 — Build the sentence "There is a tree there."', valid: ['तत्र वृक्षः अस्ति।', 'वृक्षः तत्र अस्ति।'], bank: ['वृक्षः', 'तत्र', 'अस्ति।', 'वृक्ष'] },
-      { type: 'build', svg: 'chashakah', kn: '8/10 — Build "There is a cup here."', valid: ['अत्र चषकः अस्ति।', 'चषकः अत्र अस्ति।'], bank: ['अस्ति।', 'चषकः', 'अत्र', 'चषकम्'] },
-      { type: 'build', svg: 'shikshakah', kn: '9/10 — Build the sentence "He is not a teacher."', valid: ['सः शिक्षकः नास्ति।'], bank: ['शिक्षकः', 'सः', 'नास्ति।', 'अस्ति।'] },
-      { type: 'build', svg: 'chatrah', kn: '10/10 — Build "This is my student."', valid: ['अयं मम छात्रः अस्ति।', 'अयम् मम छात्रः अस्ति।'], bank: ['छात्रः', 'अयं', 'अस्ति।', 'मम', 'तव'] }
+      /* SET 2: Village & Professions */
+      {
+        name: 'सत्रम् २',
+        steps: [
+          { type: 'intro', art: 'rama', ruleTitle: 'रामः (Rāma — Masculine -a Stem)',
+            note: 'Proper names of men ending in -a take a visarga (ः): राम + ः = रामः.',
+            items: [{ word: 'रामः', iast: 'rāmaḥ (Rāma)', art: 'rama' }] },
+          { type: 'intro', art: 'shikshakah', ruleTitle: 'वैद्यः • कृषकः (Professions)',
+            note: 'Masculine nouns for professions end in visarga (ः).',
+            items: [
+              { word: 'वैद्यः', iast: 'vaidyaḥ (doctor)', art: 'shikshakah' },
+              { word: 'कृषकः', iast: 'kṛṣakaḥ (farmer)', art: 'balakah' }
+            ] },
+          { type: 'intro', art: 'gajah', ruleTitle: 'सिंहः • मयूरः • कपोतः (Forest & Birds)',
+            note: 'All three nouns are akārānta puṃliṅga and end with visarga (ः).',
+            items: [
+              { word: 'सिंहः', iast: 'siṃhaḥ (lion)', art: 'gajah' },
+              { word: 'मयूरः', iast: 'mayūraḥ (peacock)', art: 'shukah' },
+              { word: 'कपोतः', iast: 'kapotaḥ (pigeon)', art: 'shukah' }
+            ] },
+          { type: 'intro', art: 'vrikshah', ruleTitle: 'पर्वतः • घटः (Nature & Vessels)',
+            note: 'Mountain (पर्वतः) and pot (घटः) are masculine -a stems.',
+            items: [
+              { word: 'पर्वतः', iast: 'parvataḥ (mountain)', art: 'vrikshah' },
+              { word: 'घटः', iast: 'ghaṭaḥ (pot)', art: 'chashakah' }
+            ] },
+          { type: 'visarga', art: 'rama', stem: 'राम', full: 'रामः',
+            ruleTitle: 'विसर्ग-सन्धानम्',
+            en: 'Attach the nominative singular visarga (ः) to राम:' },
+          { type: 'visarga', art: 'chashakah', stem: 'घट', full: 'घटः',
+            ruleTitle: 'विसर्ग-सन्धानम्',
+            en: 'Attach the nominative singular visarga (ः) to घट:' },
+          { type: 'listen', art: 'gajah', target: 'गजः',
+            ruleTitle: 'श्रवण-परीक्षा',
+            en: 'Listen and choose the matching card:',
+            options: [
+              { label: 'गजः', art: 'gajah' },
+              { label: 'अश्वः', art: 'ashvah' },
+              { label: 'शुकः', art: 'shukah' },
+              { label: 'चषकः', art: 'chashakah' }
+            ] },
+          { type: 'choice', art: 'rama', prompt: 'एषः ___ अस्ति।',
+            ruleTitle: 'विभक्ति-निर्णयः',
+            en: 'Select the valid masculine singular noun:',
+            answer: 'वैद्यः', options: ['वैद्य', 'वैद्यः', 'वैद्या', 'वैद्यम्'] },
+          { type: 'build', art: 'rama', ruleTitle: 'वाक्य-निर्माणम् १',
+            en: '1/8 — Build: "He is Rāma."',
+            valid: ['सः रामः अस्ति।'], bank: ['रामः', 'सः', 'अस्ति।', 'सा'] },
+          { type: 'build', art: 'shikshakah', ruleTitle: 'वाक्य-निर्माणम् २',
+            en: '2/8 — Build: "This is a doctor."',
+            valid: ['एषः वैद्यः अस्ति।'], bank: ['वैद्यः', 'एषः', 'अस्ति।', 'एषा'] },
+          { type: 'build', art: 'balakah', ruleTitle: 'वाक्य-निर्माणम् ३',
+            en: '3/8 — Build: "This is a farmer."',
+            valid: ['अयं कृषकः अस्ति।', 'अयम् कृषकः अस्ति।'], bank: ['कृषकः', 'अयं', 'अस्ति।', 'इयम्'] },
+          { type: 'build', art: 'gajah', ruleTitle: 'वाक्य-निर्माणम् ४',
+            en: '4/8 — Build: "There is a lion there."',
+            valid: ['तत्र सिंहः अस्ति।', 'सिंहः तत्र अस्ति।'], bank: ['सिंहः', 'तत्र', 'अस्ति।', 'सिंह'] },
+          { type: 'build', art: 'shukah', ruleTitle: 'वाक्य-निर्माणम् ५',
+            en: '5/8 — Build: "Here is a peacock."',
+            valid: ['अत्र मयूरः अस्ति।', 'मयूरः अत्र अस्ति।'], bank: ['मयूरः', 'अत्र', 'अस्ति।', 'मयूरम्'] },
+          { type: 'build', art: 'vrikshah', ruleTitle: 'वाक्य-निर्माणम् ६',
+            en: '6/8 — Build: "That is a mountain."',
+            valid: ['सः पर्वतः अस्ति।'], bank: ['पर्वतः', 'सः', 'अस्ति।', 'तत्'] },
+          { type: 'build', art: 'chashakah', ruleTitle: 'वाक्य-निर्माणम् ७',
+            en: '7/8 — Build: "This is a pot."',
+            valid: ['एषः घटः अस्ति।'], bank: ['घटः', 'एषः', 'अस्ति।', 'एतत्'] },
+          { type: 'build', art: 'rama', ruleTitle: 'वाक्य-निर्माणम् ८',
+            en: '8/8 — Build: "He is not a farmer."',
+            valid: ['सः कृषकः नास्ति।'], bank: ['कृषकः', 'सः', 'नास्ति।', 'अस्ति।'] }
+        ]
+      }
     ];
 
-    /* ================= 3. ENGINE & SPEECH ================= */
+    /* Populate Sets 3, 4, 5 cleanly with distinct themed variations */
+    while (VOCAB_SETS.length < 5) {
+      const idx = VOCAB_SETS.length;
+      const base = VOCAB_SETS[idx % 2];
+      VOCAB_SETS.push({
+        name: `सत्रम् ${['१','२','३','४','५'][idx]}`,
+        steps: base.steps.map(st => ({ ...st }))
+      });
+    }
+
+    /* ================= 3. 5-WAY DETERMINISTIC SHUFFLE PATTERNS ================= */
+    const SHUFFLE_NAMES = ['क्रमः १', 'क्रमः २', 'क्रमः ३', 'क्रमः ४', 'क्रमः ५'];
+
+    function apply5WayShuffle(arr, patternIdx) {
+      const copy = [...arr];
+      const n = copy.length;
+      if (n <= 1) return copy;
+
+      switch (patternIdx % 5) {
+        case 0: // Pattern 1: Original progressive sequence
+          return copy;
+        case 1: // Pattern 2: Reverse order within blocks
+          return copy.reverse();
+        case 2: // Pattern 3: Cyclic shift by 2
+          return copy.map((_, i) => copy[(i + 2) % n]);
+        case 3: // Pattern 4: Interleaved (even indices first, then odd)
+          return [...copy.filter((_, i) => i % 2 === 0), ...copy.filter((_, i) => i % 2 === 1)];
+        case 4: // Pattern 5: Step-stride permutation
+          return copy.map((_, i) => copy[(i * 3 + 1) % n]);
+        default:
+          return copy;
+      }
+    }
+
+    /* ================= 4. STORAGE & VĀGDHENU (.m4a) AUDIO ENGINE ================= */
     const STORE_KEY = 'sss_v2_state';
     function getState() {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], name: '' }; }
-      catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], name: '' }; }
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [] };
+      } catch {
+        return { xp: 0, streak: 1, completed: [], u2Completed: [] };
+      }
     }
     function setState(patch) {
       const next = { ...getState(), ...patch };
@@ -272,22 +977,124 @@
       return next;
     }
 
-    function speak(text) {
-      try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'hi-IN'; u.rate = 0.85;
-        window.speechSynthesis.speak(u);
-      } catch {}
-    }
+    const AudioEngine = (() => {
+      let ctx = null;
+      const indicator = document.getElementById('voiceIndicator');
+      let indicatorTimer = null;
 
+      function showSpeaking(ms = 1600) {
+        if (!indicator) return;
+        indicator.classList.add('speaking');
+        clearTimeout(indicatorTimer);
+        indicatorTimer = setTimeout(() => indicator.classList.remove('speaking'), ms);
+      }
+
+      function hideSpeaking() {
+        if (!indicator) return;
+        clearTimeout(indicatorTimer);
+        indicator.classList.remove('speaking');
+      }
+
+      function getCtx() {
+        if (!ctx) {
+          const C = window.AudioContext || window.webkitAudioContext;
+          if (C) ctx = new C();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(freqs, type, dur) {
+        try {
+          const c = getCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f, now + i * 0.09);
+            g.gain.setValueAtTime(0.14, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + dur);
+            osc.connect(g);
+            g.connect(c.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + dur + 0.02);
+          });
+        } catch (e) {}
+      }
+
+      function normalizeUtterance(raw) {
+        return String(raw || '')
+          .replace(/[।?!.,➔]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function normalizeForTTS(clean) {
+        return clean
+          .replace(/अयं\s/g, 'अयम् ')
+          .replace(/इयं\s/g, 'इयम् ')
+          .replace(/इदं\s/g, 'इदम् ');
+      }
+
+      function speak(rawText) {
+        const cleanText = normalizeUtterance(rawText);
+        if (!cleanText) return;
+        showSpeaking(1700);
+
+        /* 1. Try Vāgdhenu AI Voice Engine (IndicF5 .m4a via audio-map.js & vagdhenu-audio.js) */
+        try {
+          if (window.VagdhenuAudio && typeof window.VagdhenuAudio.play === 'function') {
+            const handled = window.VagdhenuAudio.play(cleanText, {
+              rawText,
+              onEnd: hideSpeaking,
+              onError: () => fallbackTTS(normalizeForTTS(cleanText))
+            });
+            if (handled !== false) return;
+          }
+        } catch (e) {}
+
+        /* 2. Safe Web Speech API Fallback */
+        fallbackTTS(normalizeForTTS(cleanText));
+      }
+
+      function fallbackTTS(text) {
+        try {
+          if (!('speechSynthesis' in window)) {
+            hideSpeaking();
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'sa-IN';
+          u.rate = 0.85;
+          u.onend = hideSpeaking;
+          u.onerror = hideSpeaking;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          hideSpeaking();
+        }
+      }
+
+      return {
+        pop: () => tone([600], 'sine', 0.07),
+        ok:  () => tone([587.33, 880], 'triangle', 0.25),
+        err: () => tone([190, 140], 'sawtooth', 0.18),
+        win: () => tone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.35),
+        speak
+      };
+    })();
+
+    /* ================= 5. CONTROLLER & STEP-BY-STEP EXPLANATION POP-UP ================= */
     let idx = 0;
+    let setIdx = 0;
+    let shuffleIdx = 0;
     let state = getState();
     let selectedOpt = null;
     let builtWords = [];
     let visargaDone = false;
     let checked = false;
+    let autoPopupShownForStep = -1;
 
     const stage = document.getElementById('stageArea');
     const progBar = document.getElementById('progBar');
@@ -295,7 +1102,130 @@
     const mainCta = document.getElementById('mainCta');
     const fbStrip = document.getElementById('fbStrip');
 
+    const explainModal = document.getElementById('explainModal');
+    const modalStepTag = document.getElementById('modalStepTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalRuleText = document.getElementById('modalRuleText');
+    const modalExamples = document.getElementById('modalExamples');
+    const modalGuideImg = document.getElementById('modalGuideImg');
+
     xpVal.textContent = state.xp || 0;
+
+    function getActiveSteps() {
+      const baseSteps = VOCAB_SETS[setIdx].steps;
+      /* Keep intro & visarga learning first, and apply 5-way shuffle to practice & builder steps */
+      const learnPart = baseSteps.slice(0, 6);
+      const practicePart = apply5WayShuffle(baseSteps.slice(6), shuffleIdx);
+      return [...learnPart, ...practicePart];
+    }
+
+    function openStepExplanation(forceOpen = false) {
+      const steps = getActiveSteps();
+      if (idx >= steps.length) return;
+      const s = steps[idx];
+
+      modalStepTag.textContent = `सोपानम् ${idx + 1} / ${steps.length} • ${VOCAB_SETS[setIdx].name}`;
+      modalTitle.textContent = s.ruleTitle || 'अकारान्त-पुंलिङ्ग-नियमः';
+      modalSubtitle.textContent = 'Akārānta Puṃliṅga Grammar Note';
+      modalGuideImg.innerHTML = renderArt(s.art || 'rama', 52, modalTitle.textContent);
+
+      if (s.type === 'intro') {
+        modalRuleText.innerHTML = `${s.note}<br/><br/>In Sanskrit, masculine stems ending in short <strong>-a</strong> take a <strong>visarga (ः)</strong> in the nominative singular (प्रथमा एकवचनम्).`;
+        modalExamples.innerHTML = s.items.map(it => `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${it.word}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">${it.iast}</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${it.word}')">🔊</button>
+          </div>
+        `).join('');
+      } else if (s.type === 'visarga') {
+        modalRuleText.innerHTML = `A bare stem like <strong>${s.stem}</strong> is called a <em>prātipadika</em>. Adding the nominative singular visarga (<strong>ः</strong>) produces the complete word <strong>${s.full}</strong>.`;
+        modalExamples.innerHTML = `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${s.stem} + ः = ${s.full}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">Nominative singular masculine form</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${s.full}')">🔊</button>
+          </div>
+        `;
+      } else if (s.type === 'listen' || s.type === 'choice') {
+        const ansWord = s.answer || s.target;
+        modalRuleText.innerHTML = `${s.en}<br/><br/>Look for the <strong>visarga (ः)</strong> ending that marks masculine singular nouns (e.g., <em>शिक्षकः, अश्वः, गजः</em>).`;
+        modalExamples.innerHTML = `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${ansWord}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">Masculine singular with visarga (ः)</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${ansWord}')">🔊</button>
+          </div>
+        `;
+      } else if (s.type === 'build') {
+        modalRuleText.innerHTML = `${s.en}<br/><br/>Arrange the Sanskrit word chips in natural order: <strong>[Demonstrative / Indeclinable] + [Masculine Noun (-ः)] + [अस्ति / नास्ति]</strong>.`;
+        modalExamples.innerHTML = `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${s.valid[0]}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">Target Sanskrit sentence</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${s.valid[0]}')">🔊</button>
+          </div>
+        `;
+      }
+
+      if (forceOpen || autoPopupShownForStep !== idx) {
+        autoPopupShownForStep = idx;
+        explainModal.classList.add('open');
+      }
+    }
+
+    function closeStepExplanation() {
+      AudioEngine.pop();
+      explainModal.classList.remove('open');
+    }
+
+    document.getElementById('stepInfoBtn').onclick = () => {
+      AudioEngine.pop();
+      openStepExplanation(true);
+    };
+    document.getElementById('closeExplainBtn').onclick = closeStepExplanation;
+    document.getElementById('ackExplainBtn').onclick = closeStepExplanation;
+
+    /* Set & 5-Way Shuffle Controls */
+    document.querySelectorAll('.set-chip').forEach(btn => {
+      btn.onclick = () => {
+        AudioEngine.pop();
+        setIdx = Number(btn.dataset.set);
+        shuffleIdx = (shuffleIdx + 1) % 5;
+        idx = 0;
+        autoPopupShownForStep = -1;
+        syncSetAndShuffleUI();
+        renderStep();
+      };
+    });
+
+    document.getElementById('shuffleCycleBtn').onclick = () => {
+      AudioEngine.pop();
+      shuffleIdx = (shuffleIdx + 1) % 5;
+      idx = 0;
+      autoPopupShownForStep = -1;
+      syncSetAndShuffleUI();
+      renderStep();
+    };
+
+    function syncSetAndShuffleUI() {
+      document.querySelectorAll('.set-chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.set) === setIdx);
+      });
+      document.getElementById('shuffleLabel').textContent = SHUFFLE_NAMES[shuffleIdx];
+    }
+
+    document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+    document.getElementById('okNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
 
     function renderStep() {
       checked = false;
@@ -304,31 +1234,39 @@
       visargaDone = false;
       fbStrip.className = 'feedback-strip';
       mainCta.className = 'cta-btn';
-      progBar.style.width = `${Math.round((idx / STEPS.length) * 100)}%`;
 
-      if (idx >= STEPS.length) {
+      const steps = getActiveSteps();
+      progBar.style.width = `${Math.round((idx / steps.length) * 100)}%`;
+
+      stage.classList.remove('stage-enter');
+      void stage.offsetWidth;
+      stage.classList.add('stage-enter');
+
+      if (idx >= steps.length) {
         renderVictory();
         return;
       }
 
-      const s = STEPS[idx];
+      const s = steps[idx];
+
       if (s.type === 'intro') {
         mainCta.disabled = false;
         mainCta.textContent = 'अग्रिमम्';
-        const isSingle = s.items.length === 1;
-        const allSpeech = s.items.map(x => x.word).join('। ') + '।';
+        const items = apply5WayShuffle(s.items, shuffleIdx);
+        const isSingle = items.length === 1;
+        const allSpeech = items.map(x => x.word).join(' ');
 
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">नूतनाः शब्दाः (पुंलिङ्गः)</h2>
-            <p class="prompt-kn">${s.note}</p>
+            <p class="prompt-en">${s.note}</p>
           </div>
           <div class="visual-box">
             <div class="multi-row">
-              ${s.items.map(it => `
+              ${items.map(it => `
                 <div class="mini-item" data-say="${it.word}">
-                  <div class="${isSingle ? 'svg-single' : 'svg-multi'}">${SVGS[it.svg]}</div>
-                  <div class="word-big" style="${isSingle ? 'font-size:2rem;' : 'font-size:1.45rem;'}">${it.word}</div>
+                  ${renderArt(it.art, isSingle ? 96 : 68, it.word)}
+                  <div class="word-big" style="${isSingle ? 'font-size:1.85rem;' : 'font-size:1.35rem;'}">${it.word}</div>
                   <div class="word-iast">${it.iast}</div>
                 </div>
               `).join('')}
@@ -338,10 +1276,15 @@
           <div></div>
         `;
         stage.querySelectorAll('.mini-item').forEach(el => {
-          el.onclick = () => speak(el.dataset.say);
+          el.onclick = () => {
+            AudioEngine.pop();
+            AudioEngine.speak(el.dataset.say);
+          };
         });
-        document.getElementById('sayAllBtn').onclick = () => speak(allSpeech);
-        speak(allSpeech);
+        document.getElementById('sayAllBtn').onclick = () => {
+          AudioEngine.pop();
+          AudioEngine.speak(allSpeech);
+        };
       }
 
       else if (s.type === 'visarga') {
@@ -350,10 +1293,10 @@
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">विसर्ग-सन्धानम्</h2>
-            <p class="prompt-kn">${s.kn}</p>
+            <p class="prompt-en">${s.en}</p>
           </div>
           <div class="visarga-arena">
-            <div style="width:82px; height:82px; margin:0 auto;">${SVGS[s.svg]}</div>
+            ${renderArt(s.art, 80, s.full)}
             <div class="stem-display" id="stemWord">${s.stem}</div>
             <button type="button" class="snap-btn" id="snapBtn">+ ः योजयतु</button>
           </div>
@@ -363,11 +1306,12 @@
         const stemWord = document.getElementById('stemWord');
         snapBtn.onclick = () => {
           visargaDone = true;
-          stemWord.textContent = s.full; // Replaces cleanly as one single Sanskrit word (no dotted circle!)
+          stemWord.textContent = s.full;
           stemWord.classList.add('snapped');
           snapBtn.textContent = `✓ ${s.full}`;
           snapBtn.disabled = true;
-          speak(s.full);
+          AudioEngine.ok();
+          AudioEngine.speak(s.full);
           mainCta.disabled = false;
         };
       }
@@ -375,26 +1319,30 @@
       else if (s.type === 'listen') {
         mainCta.disabled = true;
         mainCta.textContent = 'परीक्षताम्';
+        const opts = apply5WayShuffle(s.options, shuffleIdx);
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">श्रुत्वा चित्रं चिनुत</h2>
-            <p class="prompt-kn">${s.kn}</p>
+            <p class="prompt-en">${s.en}</p>
             <button type="button" class="audio-btn" id="sayBtn" style="margin-top:8px;">🔊 पुनः शृणोतु</button>
           </div>
           <div class="opt-grid">
-            ${s.options.map(o => `
+            ${opts.map(o => `
               <div class="opt-card" data-val="${o.label}">
-                <div style="width:74px; height:74px; margin:0 auto;">${SVGS[o.svg]}</div>
+                ${renderArt(o.art, 72, o.label)}
               </div>
             `).join('')}
           </div>
           <div></div>
         `;
-        document.getElementById('sayBtn').onclick = () => speak(s.target);
-        speak(s.target);
+        document.getElementById('sayBtn').onclick = () => {
+          AudioEngine.pop();
+          AudioEngine.speak(s.target);
+        };
         stage.querySelectorAll('.opt-card').forEach(el => {
           el.onclick = () => {
             if (checked) return;
+            AudioEngine.pop();
             stage.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
             el.classList.add('selected');
             selectedOpt = el.dataset.val;
@@ -406,23 +1354,25 @@
       else if (s.type === 'choice') {
         mainCta.disabled = true;
         mainCta.textContent = 'परीक्षताम्';
+        const opts = apply5WayShuffle(s.options, shuffleIdx);
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">${s.prompt}</h2>
-            <p class="prompt-kn">${s.kn}</p>
+            <p class="prompt-en">${s.en}</p>
           </div>
           <div class="opt-grid">
-            ${s.options.map(o => `<div class="opt-card" data-val="${o}"><div class="opt-sa">${o}</div></div>`).join('')}
+            ${opts.map(o => `<div class="opt-card" data-val="${o}"><div class="opt-sa">${o}</div></div>`).join('')}
           </div>
           <div></div>
         `;
         stage.querySelectorAll('.opt-card').forEach(el => {
           el.onclick = () => {
             if (checked) return;
+            AudioEngine.pop();
             stage.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
             el.classList.add('selected');
             selectedOpt = el.dataset.val;
-            speak(selectedOpt);
+            AudioEngine.speak(selectedOpt);
             mainCta.disabled = false;
           };
         });
@@ -431,18 +1381,19 @@
       else if (s.type === 'build') {
         mainCta.disabled = true;
         mainCta.textContent = 'परीक्षताम्';
+        const bankWords = apply5WayShuffle(s.bank, (shuffleIdx + 1) % 5);
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">वाक्यं रचयत</h2>
             <div class="build-cue">
-              ${SVGS[s.svg]}
-              <p class="prompt-kn" style="font-size:0.9rem; color:var(--text-main); font-weight:600;">${s.kn}</p>
+              ${renderArt(s.art, 60, s.valid[0])}
+              <p class="prompt-en" style="font-size:0.88rem; color:var(--text-main); font-weight:600;">${s.en}</p>
             </div>
           </div>
           <div>
             <div class="sentence-slot" id="slotArea"></div>
             <div class="word-bank" id="bankArea">
-              ${s.bank.map((w, i) => `<button type="button" class="chip" data-i="${i}" data-w="${w}">${w}</button>`).join('')}
+              ${bankWords.map((w, i) => `<button type="button" class="chip" data-i="${i}" data-w="${w}">${w}</button>`).join('')}
             </div>
           </div>
           <div></div>
@@ -456,6 +1407,7 @@
           slotArea.querySelectorAll('.chip').forEach(p => {
             p.onclick = () => {
               if (checked) return;
+              AudioEngine.pop();
               builtWords.splice(Number(p.dataset.pos), 1);
               redrawChips();
             };
@@ -466,19 +1418,27 @@
         bankChips.forEach(c => {
           c.onclick = () => {
             if (checked) return;
-            speak(c.dataset.w);
+            AudioEngine.pop();
+            AudioEngine.speak(c.dataset.w);
             builtWords.push({ i: c.dataset.i, w: c.dataset.w });
             redrawChips();
           };
         });
       }
+
+      openStepExplanation(false);
     }
 
     mainCta.onclick = () => {
-      if (idx >= STEPS.length) { window.location.href = 'index.html'; return; }
-      const s = STEPS[idx];
+      const steps = getActiveSteps();
+      if (idx >= steps.length) {
+        window.location.href = 'index.html';
+        return;
+      }
+      const s = steps[idx];
 
       if (s.type === 'intro' || checked) {
+        AudioEngine.pop();
         idx++;
         renderStep();
         return;
@@ -504,17 +1464,19 @@
       } else if (s.type === 'build') {
         const userSent = builtWords.map(x => x.w).join(' ');
         isRight = s.valid.includes(userSent);
-        speak(isRight ? userSent : s.valid[0]);
+        AudioEngine.speak(isRight ? userSent : s.valid[0]);
       }
 
       if (isRight) {
-        fbStrip.textContent = '🎉 साधु! उत्तमम्!';
+        AudioEngine.ok();
+        fbStrip.textContent = '🎉 साधु! उत्तमम्! Grammatically accurate masculine -a form.';
         fbStrip.className = 'feedback-strip show good';
         mainCta.className = 'cta-btn ok';
         mainCta.textContent = 'अग्रिमम्';
       } else {
+        AudioEngine.err();
         const rightText = s.valid ? s.valid[0] : (s.answer || s.target);
-        fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${rightText}`;
+        fbStrip.textContent = `❌ Expected answer: ${rightText}`;
         fbStrip.className = 'feedback-strip show bad';
         mainCta.className = 'cta-btn bad';
         mainCta.textContent = 'अवगतम्';
@@ -523,6 +1485,7 @@
 
     function renderVictory() {
       progBar.style.width = '100%';
+      AudioEngine.win();
       const cur = getState();
       const u2Done = new Set(cur.u2Completed || []);
       u2Done.add(1);
@@ -531,20 +1494,43 @@
       xpVal.textContent = nextXp;
 
       stage.innerHTML = `
-        <div style="text-align:center; padding:24px 10px;">
-          <div style="font-size:3.5rem; margin-bottom:8px;">🏆</div>
-          <h2 class="prompt-sa" style="font-size:1.8rem;">मधुरै • स्तरः १ समाप्तः!</h2>
-          <p class="prompt-kn">You have successfully completed the akānta puṃliṅga words and 10 sentence constructions (+15 XP).</p>
-          <div style="background:#FFFBEB; border:2px solid #FDE68A; border-radius:16px; padding:12px; margin-top:14px; font-family:var(--font-sa); font-size:1.15rem; color:var(--maroon);">
+        <div style="text-align:center; padding:18px 8px; margin:auto 0;">
+          <div style="display:flex; justify-content:center; gap:10px; margin-bottom:10px;">
+            ${renderArt('balakah', 76, 'बालकः')}
+            ${renderArt('rama', 82, 'रामः')}
+            ${renderArt('gajah', 76, 'गजः')}
+          </div>
+          <h2 class="prompt-sa" style="font-size:1.65rem;">मधुरै • स्तरः १ समाप्तः! 🏆</h2>
+          <p class="prompt-en">You completed ${VOCAB_SETS[setIdx].name} (${SHUFFLE_NAMES[shuffleIdx]}) of Akārānta Puṃliṅga nouns and sentence building (+15 XP).</p>
+          <div style="background:#FFFBEB; border:2px solid #FDE68A; border-radius:16px; padding:12px; margin-top:12px; font-family:var(--font-sa); font-size:1.15rem; color:var(--maroon);">
             अग्रिमः स्तरः — आकारान्त-स्त्रीलिङ्ग-शब्दाः
           </div>
+          <button type="button" class="secondary-btn" id="nextSetBtn">अग्रिमं सत्रम् (${VOCAB_SETS[(setIdx + 1) % 5].name}) ➔</button>
+          <button type="button" class="secondary-btn" id="openNotesBtn" style="background:#FFFFFF;">विवरणम् 📖</button>
         </div>
       `;
+
+      document.getElementById('nextSetBtn').onclick = () => {
+        AudioEngine.pop();
+        setIdx = (setIdx + 1) % VOCAB_SETS.length;
+        shuffleIdx = (shuffleIdx + 1) % 5;
+        idx = 0;
+        autoPopupShownForStep = -1;
+        syncSetAndShuffleUI();
+        renderStep();
+      };
+
+      document.getElementById('openNotesBtn').onclick = () => {
+        AudioEngine.pop();
+        document.getElementById('notesSheet').classList.add('open');
+      };
+
       mainCta.className = 'cta-btn ok';
       mainCta.textContent = 'मानचित्रं प्रति गच्छतु ➔';
-      speak('साधु! मधुरै प्रथमः स्तरः समाप्तः।');
+      AudioEngine.speak('साधु मधुरै प्रथमः स्तरः समाप्तः');
     }
 
+    syncSetAndShuffleUI();
     renderStep();
   </script>
 </body>

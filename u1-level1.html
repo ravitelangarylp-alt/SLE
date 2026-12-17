@@ -136,82 +136,71 @@
       flex-shrink: 0; z-index: 9;
     }
     .rama-avatar-box {
-      position: relative; width: 82px; height: 82px; flex-shrink: 0;
+      position: relative; width: 72px; height: 72px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
+      cursor: pointer; overflow: hidden; border-radius: 16px;
     }
     .rama-avatar-img {
-      width: 82px; height: 82px; object-fit: contain;
+      width: 72px; height: 72px; max-width: 72px; max-height: 72px;
+      object-fit: contain; display: block;
       transform-origin: bottom center;
-      filter: drop-shadow(0 6px 10px rgba(28, 25, 23, 0.18));
+      filter: drop-shadow(0 4px 8px rgba(28, 25, 23, 0.16));
       will-change: transform;
     }
 
-    /* Clearly visible idle nod & sway */
-    .rama-avatar-img.anim-idle {
-      animation: ramaLiveIdle 2.2s ease-in-out infinite;
-    }
-    /* Bold talking head-nod & bounce */
-    .rama-avatar-img.anim-talking {
-      animation: ramaLiveTalk 0.24s ease-in-out infinite alternate !important;
-    }
-    /* Big joyful jump & celebratory tilt */
-    .rama-avatar-img.anim-happy {
-      animation: ramaLiveJump 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 3 !important;
-    }
-    /* Unmistakable side-to-side encouraging head-nod */
-    .rama-avatar-img.anim-encourage {
-      animation: ramaLiveEncourage 0.46s ease-in-out 3 !important;
-    }
+    .rama-avatar-img.anim-idle { animation: ramaLiveIdle 2.2s ease-in-out infinite; }
+    .rama-avatar-img.anim-talking { animation: ramaLiveTalk 0.24s ease-in-out infinite alternate !important; }
+    .rama-avatar-img.anim-happy { animation: ramaLiveJump 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 3 !important; }
+    .rama-avatar-img.anim-encourage { animation: ramaLiveEncourage 0.46s ease-in-out 3 !important; }
 
     @keyframes ramaLiveIdle {
       0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
-      25% { transform: translateY(-6px) rotate(-5deg) scale(1.03, 0.98); }
-      50% { transform: translateY(-9px) rotate(0deg) scale(0.98, 1.04); }
-      75% { transform: translateY(-5px) rotate(5deg) scale(1.03, 0.98); }
+      25% { transform: translateY(-4px) rotate(-4deg) scale(1.02, 0.99); }
+      50% { transform: translateY(-6px) rotate(0deg) scale(0.99, 1.03); }
+      75% { transform: translateY(-4px) rotate(4deg) scale(1.02, 0.99); }
     }
     @keyframes ramaLiveTalk {
-      0% { transform: translateY(0px) scale(1.08, 0.91) rotate(-8deg); }
-      100% { transform: translateY(-11px) scale(0.94, 1.1) rotate(8deg); }
+      0% { transform: translateY(0px) scale(1.05, 0.94) rotate(-6deg); }
+      100% { transform: translateY(-7px) scale(0.96, 1.06) rotate(6deg); }
     }
     @keyframes ramaLiveJump {
-      0%, 100% { transform: translateY(0) scale(1.08, 0.9) rotate(0deg); }
-      45% { transform: translateY(-22px) scale(0.94, 1.12) rotate(-10deg); }
-      75% { transform: translateY(-10px) scale(1.03, 1.02) rotate(10deg); }
+      0%, 100% { transform: translateY(0) scale(1.05, 0.94) rotate(0deg); }
+      45% { transform: translateY(-12px) scale(0.96, 1.08) rotate(-7deg); }
+      75% { transform: translateY(-6px) scale(1.02, 1.01) rotate(7deg); }
     }
     @keyframes ramaLiveEncourage {
       0%, 100% { transform: rotate(0deg) translateY(0) scale(1); }
-      25% { transform: rotate(-14deg) translateY(-5px) scale(1.04); }
-      75% { transform: rotate(14deg) translateY(-5px) scale(1.04); }
+      25% { transform: rotate(-10deg) translateY(-3px) scale(1.03); }
+      75% { transform: rotate(10deg) translateY(-3px) scale(1.03); }
     }
 
     .talk-waves {
-      position: absolute; right: -4px; top: 4px;
-      display: flex; align-items: flex-end; gap: 3px; height: 20px;
+      position: absolute; right: 2px; top: 2px;
+      display: flex; align-items: flex-end; gap: 2.5px; height: 16px;
       opacity: 0; transition: opacity 0.14s; pointer-events: none;
     }
     .rama-avatar-box.is-speaking .talk-waves { opacity: 1; }
     .talk-waves span {
-      width: 4.5px; border-radius: 4px; background: var(--maroon);
+      width: 4px; border-radius: 4px; background: var(--maroon);
       animation: waveBar 0.28s ease-in-out infinite alternate;
     }
-    .talk-waves span:nth-child(1) { height: 8px; animation-delay: 0s; }
-    .talk-waves span:nth-child(2) { height: 18px; animation-delay: 0.1s; }
-    .talk-waves span:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+    .talk-waves span:nth-child(1) { height: 7px; animation-delay: 0s; }
+    .talk-waves span:nth-child(2) { height: 15px; animation-delay: 0.1s; }
+    .talk-waves span:nth-child(3) { height: 10px; animation-delay: 0.2s; }
     @keyframes waveBar {
       from { transform: scaleY(0.3); background: var(--gold); }
-      to { transform: scaleY(1.22); background: var(--maroon); }
+      to { transform: scaleY(1.2); background: var(--maroon); }
     }
 
-    .rama-sparkle { position: absolute; font-size: 1.15rem; pointer-events: none; opacity: 0; }
+    .rama-sparkle { position: absolute; font-size: 1rem; pointer-events: none; opacity: 0; }
     .rama-avatar-box.is-cheering .rama-sparkle { animation: sparkleBurst 0.9s ease-out forwards; }
-    .sp1 { top: -8px; left: 0px; }
-    .sp2 { top: -10px; right: 0px; animation-delay: 0.09s !important; }
-    .sp3 { bottom: 14px; left: -8px; animation-delay: 0.16s !important; }
+    .sp1 { top: -4px; left: 0px; }
+    .sp2 { top: -6px; right: 0px; animation-delay: 0.09s !important; }
+    .sp3 { bottom: 8px; left: -4px; animation-delay: 0.16s !important; }
     @keyframes sparkleBurst {
-      0% { opacity: 0; transform: scale(0.3) translateY(8px); }
-      40% { opacity: 1; transform: scale(1.3) translateY(-12px); }
-      100% { opacity: 0; transform: scale(0.8) translateY(-24px); }
+      0% { opacity: 0; transform: scale(0.3) translateY(6px); }
+      40% { opacity: 1; transform: scale(1.2) translateY(-8px); }
+      100% { opacity: 0; transform: scale(0.8) translateY(-16px); }
     }
 
     .rama-speech {
@@ -261,7 +250,8 @@
       padding-bottom: 12px; border-bottom: 2px solid #FDE68A;
     }
     .concept-rama-img {
-      width: 112px; height: 112px; object-fit: contain;
+      width: 96px; height: 96px; max-width: 96px; max-height: 96px;
+      object-fit: contain; display: block;
       transform-origin: bottom center;
       animation: ramaLiveEncourage 1.8s ease-in-out infinite;
       filter: drop-shadow(0 6px 10px rgba(28, 25, 23, 0.16));
@@ -287,11 +277,12 @@
       font-size: 1.12rem; color: var(--text-main); font-weight: 700;
     }
 
-    /* ================= STAGE AREA ================= */
+    /* ================= STAGE AREA & STRICT SVG SIZING ================= */
     .stage-container {
-      flex: 1; overflow-y: auto; padding: 6px 18px 16px;
+      flex: 1; overflow-y: auto; overflow-x: hidden;
+      padding: 6px 18px 16px;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      gap: 15px; position: relative;
+      gap: 15px; position: relative; width: 100%;
     }
     .stage-enter { animation: stageFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes stageFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -304,11 +295,21 @@
 
     .scene-row { display: flex; align-items: flex-end; justify-content: center; gap: 10px; width: 100%; }
     .scene-col { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
-    .char-wrap { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .char-wrap {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden; border-radius: 999px;
+    }
+    .char-wrap svg, .choice-card svg {
+      max-width: 100% !important;
+      max-height: 100% !important;
+      width: auto;
+      height: auto;
+      display: block;
+    }
     .char-float { animation: gentleFloat 3.2s ease-in-out infinite; }
     @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
     .char-bounce { animation: happyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    @keyframes happyBounce { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-14px) scale(1.06); } }
+    @keyframes happyBounce { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-10px) scale(1.04); } }
 
     .speech-bubble {
       position: relative; background: #FFFFFF; border: 2.5px solid #E7E5E4;
@@ -335,7 +336,7 @@
       border: 2.5px solid var(--neut-border); border-radius: var(--radius-lg);
       padding: 14px 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px;
       cursor: pointer; box-shadow: 0 5px 0 var(--neut-shadow);
-      transition: transform 0.09s ease, box-shadow 0.09s ease;
+      transition: transform 0.09s ease, box-shadow 0.09s ease; overflow: hidden;
     }
     .choice-card:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--neut-shadow); }
     .choice-card.masc { background: var(--masc-bg); border-color: var(--masc-border); box-shadow: 0 5px 0 var(--masc-shadow); }
@@ -348,7 +349,7 @@
     .card-audio-mini {
       position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%;
       background: rgba(255, 255, 255, 0.85); border: 1.5px solid rgba(0, 0, 0, 0.08);
-      display: flex; align-items: center; justify-content: center; font-size: 0.82rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 0.82rem; cursor: pointer; z-index: 2;
     }
 
     .chips-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
@@ -448,7 +449,7 @@
     .feedback-drawer.is-error { background: var(--error-bg); border-top: 3px solid var(--error-border); color: var(--error-text); }
     .drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .drawer-left { display: flex; align-items: center; gap: 10px; }
-    .drawer-rama { width: 64px; height: 64px; object-fit: contain; transform-origin: bottom center; }
+    .drawer-rama { width: 56px; height: 56px; max-width: 56px; max-height: 56px; object-fit: contain; transform-origin: bottom center; }
     .feedback-title { font-family: var(--font-sa); font-size: 1.45rem; font-weight: 400; margin: 0; }
     .feedback-sub { font-size: 0.82rem; font-weight: 600; margin: 2px 0 0; opacity: 0.9; }
     .feedback-reveal { background: rgba(255, 255, 255, 0.8); padding: 7px 12px; border-radius: 12px; display: flex; align-items: center; gap: 8px; }
@@ -457,8 +458,8 @@
 
     .victory-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; width: 100%; }
     .victory-rama {
-      width: 158px; height: 158px; object-fit: contain;
-      transform-origin: bottom center;
+      width: 120px; height: 120px; max-width: 120px; max-height: 120px;
+      object-fit: contain; transform-origin: bottom center;
       animation: ramaLiveJump 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 2, ramaLiveIdle 2.2s ease-in-out 1.4s infinite;
       filter: drop-shadow(0 8px 14px rgba(28, 25, 23, 0.18));
     }
@@ -471,7 +472,6 @@
     .stat-val { font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
     .stat-sa { font-family: var(--font-sa); font-size: 0.92rem; color: var(--text-muted); }
 
-    /* Optional Notes & Lazy Profile Sheets */
     .sheet-overlay {
       position: absolute; inset: 0; background: rgba(28, 25, 23, 0.45);
       display: none; align-items: flex-end; justify-content: center; z-index: 40;
@@ -537,7 +537,7 @@
       <button class="primary-btn" id="drawerBtn">अग्रे</button>
     </div>
 
-    <!-- LARGE CENTRED CONCEPT EXPLANATION POP-UP (BRITISH ENGLISH) -->
+    <!-- LARGE CENTRED CONCEPT EXPLANATION POP-UP -->
     <div class="concept-overlay" id="conceptOverlay">
       <div class="concept-modal">
         <div class="concept-head">
@@ -551,13 +551,13 @@
       </div>
     </div>
 
-    <!-- Optional Notes Sheet (विवरणम् 📖) -->
+    <!-- Optional Notes Sheet -->
     <div class="sheet-overlay" id="notesSheet">
       <div class="sheet-box">
         <div class="sheet-top">
           <div>
             <strong class="sa-text" style="font-size:1.35rem; color:var(--maroon);">विवरणम् 📖</strong>
-            <div class="iast-text">Level 1 Guidebook (British English)</div>
+            <div class="iast-text">Level 1 Guidebook</div>
           </div>
           <button class="icon-btn" id="closeNotesBtn" type="button">✕</button>
         </div>
@@ -577,7 +577,7 @@
       </div>
     </div>
 
-    <!-- Lazy Profile Sheet (First Completion Only) -->
+    <!-- Lazy Profile Sheet -->
     <div class="sheet-overlay" id="profileSheet">
       <div class="sheet-box">
         <div class="sheet-top">
@@ -596,9 +596,9 @@
       </div>
     </div>
   </main>
-<script src="assets/audio/audio-map.js"></script>
-<script src="js/vagdhenu-audio.js"></script>
 
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
 
   <script>
     /* ================= 1. 5x VARIATION CORPUS (5 COMPLETE SETS) ================= */
@@ -650,7 +650,7 @@
 
     /* ================= 3. INLINE SVG CHARACTERS ================= */
     const SVG_CHARS = {
-      rama: (size = 100) => `
+      rama: (size = 90) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="62" r="52" fill="#E0F2FE"/>
           <g transform="rotate(-12 24 72)">
@@ -668,7 +668,7 @@
           <circle cx="76" cy="54" r="3.2" fill="#FDA4AF" opacity="0.5"/>
           <path d="M52 57 Q60 64 68 57" stroke="#7C4A2D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
         </svg>`,
-      deva: (size = 86) => `
+      deva: (size = 78) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="62" r="52" fill="#DBEAFE"/>
           <path d="M28 112 C28 84 40 76 60 76 C80 76 92 84 92 112 Z" fill="#0369A1" stroke="#075985" stroke-width="2.5"/>
@@ -680,7 +680,7 @@
           <circle cx="69" cy="48" r="2.8" fill="#1C1917"/>
           <path d="M51 56 Q60 65 69 56" stroke="#6B3F24" stroke-width="2.5" stroke-linecap="round" fill="none"/>
         </svg>`,
-      sita: (size = 86) => `
+      sita: (size = 78) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="62" r="52" fill="#FFE4E6"/>
           <path d="M78 52 C86 64 86 82 82 96" stroke="#1C1917" stroke-width="9" stroke-linecap="round"/>
@@ -731,7 +731,7 @@
       },
       startTalking(text) {
         clearTimeout(talkStopTimer);
-        lastSpokenText = text || lastSpokenText;
+        if (text) lastSpokenText = text;
         ramaAvatarBox.classList.add('is-speaking');
         ramaImg.classList.add('anim-talking');
         const estMs = Math.max(1000, Math.min(3400, (text || '').length * 105));
@@ -767,11 +767,18 @@
         }, 1450);
       }
     };
+    window.RamaHost = RamaHost;
 
-    ramaAvatarBox.onclick = () => { AudioEngine.playPop(); AudioEngine.speak(lastSpokenText); };
-    document.getElementById('ramaSpeechBox').onclick = () => { AudioEngine.playPop(); AudioEngine.speak(lastSpokenText); };
+    const safePop = () => { if (window.AudioEngine && typeof AudioEngine.playPop === 'function') AudioEngine.playPop(); };
+    const safeSpeak = (t) => { if (window.AudioEngine && typeof AudioEngine.speak === 'function') AudioEngine.speak(t); };
+    const safeCorrect = () => { if (window.AudioEngine && typeof AudioEngine.playCorrect === 'function') AudioEngine.playCorrect(); };
+    const safeWrong = () => { if (window.AudioEngine && typeof AudioEngine.playWrong === 'function') AudioEngine.playWrong(); };
+    const safeVictory = () => { if (window.AudioEngine && typeof AudioEngine.playVictory === 'function') AudioEngine.playVictory(); };
 
-    /* ================= 5. LARGE CENTRED CONCEPT POP-UPS (BRITISH ENGLISH) ================= */
+    ramaAvatarBox.onclick = () => { safePop(); safeSpeak(lastSpokenText); };
+    document.getElementById('ramaSpeechBox').onclick = () => { safePop(); safeSpeak(lastSpokenText); };
+
+    /* ================= 5. LARGE CENTRED CONCEPT POP-UPS ================= */
     const conceptOverlay = document.getElementById('conceptOverlay');
     const conceptBadge = document.getElementById('conceptBadge');
     const conceptTitle = document.getElementById('conceptTitle');
@@ -830,11 +837,10 @@
       conceptOverlay.classList.add('open');
     }
 
-    closeConceptBtn.onclick = () => { AudioEngine.playPop(); conceptOverlay.classList.remove('open'); };
-    document.getElementById('reopenTipBtn').onclick = () => { AudioEngine.playPop(); openConceptPopup(currentTipKey); };
+    closeConceptBtn.onclick = () => { safePop(); conceptOverlay.classList.remove('open'); };
+    document.getElementById('reopenTipBtn').onclick = () => { safePop(); openConceptPopup(currentTipKey); };
 
-  
-    /* ================= 7. STAGE ENGINE (6 STAGES + 5x CORPUS + SHUFFLE) ================= */
+    /* ================= 6. STAGE ENGINE (6 STAGES + 5x CORPUS + SHUFFLE) ================= */
     const TOTAL_STAGES = 6;
     const AppState = {
       stageIndex: 0, xp: 0, streak: 1,
@@ -891,9 +897,10 @@
       }
 
       const introSpeak = `${ahamFor(SET.m1.sa)} ${SET.m1.sa}`;
+      lastSpokenText = introSpeak;
       stageContainer.innerHTML = `
         <div class="scene-col">
-          <div class="char-wrap char-float" id="heroChar">${SVG_CHARS.rama(138)}</div>
+          <div class="char-wrap char-float" id="heroChar" style="width:110px;height:110px;">${SVG_CHARS.rama(110)}</div>
           <div class="speech-bubble masc-accent" id="introBubble">
             <div class="speaker-badge">🔊</div>
             <div class="bubble-content">
@@ -904,11 +911,11 @@
         </div>
       `;
       document.getElementById('introBubble').addEventListener('click', () => {
-        AudioEngine.playPop(); AudioEngine.speak(introSpeak); bounceChar('heroChar');
+        safePop(); safeSpeak(introSpeak); bounceChar('heroChar');
       });
       mainActionBtn.textContent = 'अग्रे';
       mainActionBtn.disabled = false;
-      mainActionBtn.onclick = () => { AudioEngine.playPop(); addXP(15); nextStage(); };
+      mainActionBtn.onclick = () => { safePop(); addXP(15); nextStage(); };
     }
 
     function renderStage2Masculine() {
@@ -920,14 +927,15 @@
       }
 
       const cards = shuffleArray([
-        { val: 'm2', cls: 'masc', svg: SVG_CHARS.deva(78), sa: `${ahamFor(SET.m2.sa)} ${SET.m2.sa}।`, iast: `${ahamIastFor(SET.m2.sa)} ${SET.m2.iast}.`, speak: `${ahamFor(SET.m2.sa)} ${SET.m2.sa}` },
-        { val: 'f1', cls: 'fem',  svg: SVG_CHARS.sita(78), sa: `${ahamFor(SET.f1.sa)} ${SET.f1.sa}।`, iast: `${ahamIastFor(SET.f1.sa)} ${SET.f1.iast}.`, speak: `${ahamFor(SET.f1.sa)} ${SET.f1.sa}` }
+        { val: 'm2', cls: 'masc', svg: SVG_CHARS.deva(72), sa: `${ahamFor(SET.m2.sa)} ${SET.m2.sa}।`, iast: `${ahamIastFor(SET.m2.sa)} ${SET.m2.iast}.`, speak: `${ahamFor(SET.m2.sa)} ${SET.m2.sa}` },
+        { val: 'f1', cls: 'fem',  svg: SVG_CHARS.sita(72), sa: `${ahamFor(SET.f1.sa)} ${SET.f1.sa}।`, iast: `${ahamIastFor(SET.f1.sa)} ${SET.f1.iast}.`, speak: `${ahamFor(SET.f1.sa)} ${SET.f1.sa}` }
       ]);
 
       const promptSpeak = `${ahamFor(SET.m1.sa)} ${SET.m1.sa}। त्वं कः?`;
+      lastSpokenText = promptSpeak;
       stageContainer.innerHTML = `
         <div class="scene-row">
-          <div class="char-wrap char-float" id="heroChar">${SVG_CHARS.rama(84)}</div>
+          <div class="char-wrap char-float" id="heroChar" style="width:74px;height:74px;">${SVG_CHARS.rama(74)}</div>
           <div class="speech-bubble masc-accent" id="promptBubble">
             <div class="speaker-badge">🔊</div>
             <div class="bubble-content">
@@ -940,7 +948,7 @@
           ${cards.map(c => `
             <div class="choice-card ${c.cls}" data-val="${c.val}">
               <button class="card-audio-mini" data-speak="${c.speak}" type="button">🔊</button>
-              ${c.svg}
+              <div class="char-wrap" style="width:72px;height:72px;">${c.svg}</div>
               <div class="card-sa">${c.sa}</div>
               <div class="iast-text">${c.iast}</div>
             </div>
@@ -956,14 +964,15 @@
       RamaHost.set('explain', 'त्वं का? — का उत्तरं ददाति?', 'Choose who replies to “त्वं का?” (Feminine)');
 
       const cards = shuffleArray([
-        { val: 'f1', cls: 'fem',  svg: SVG_CHARS.sita(78), sa: `${ahamFor(SET.f1.sa)} ${SET.f1.sa}।`, iast: `${ahamIastFor(SET.f1.sa)} ${SET.f1.iast}.`, speak: `${ahamFor(SET.f1.sa)} ${SET.f1.sa}` },
-        { val: 'm2', cls: 'masc', svg: SVG_CHARS.deva(78), sa: `${ahamFor(SET.m2.sa)} ${SET.m2.sa}।`, iast: `${ahamIastFor(SET.m2.sa)} ${SET.m2.iast}.`, speak: `${ahamFor(SET.m2.sa)} ${SET.m2.sa}` }
+        { val: 'f1', cls: 'fem',  svg: SVG_CHARS.sita(72), sa: `${ahamFor(SET.f1.sa)} ${SET.f1.sa}।`, iast: `${ahamIastFor(SET.f1.sa)} ${SET.f1.iast}.`, speak: `${ahamFor(SET.f1.sa)} ${SET.f1.sa}` },
+        { val: 'm2', cls: 'masc', svg: SVG_CHARS.deva(72), sa: `${ahamFor(SET.m2.sa)} ${SET.m2.sa}।`, iast: `${ahamIastFor(SET.m2.sa)} ${SET.m2.iast}.`, speak: `${ahamFor(SET.m2.sa)} ${SET.m2.sa}` }
       ]);
 
       const promptSpeak = `${ahamFor(SET.m1.sa)} ${SET.m1.sa}। त्वं का?`;
+      lastSpokenText = promptSpeak;
       stageContainer.innerHTML = `
         <div class="scene-row">
-          <div class="char-wrap char-float" id="heroChar">${SVG_CHARS.rama(84)}</div>
+          <div class="char-wrap char-float" id="heroChar" style="width:74px;height:74px;">${SVG_CHARS.rama(74)}</div>
           <div class="speech-bubble fem-accent" id="promptBubble">
             <div class="speaker-badge">🔊</div>
             <div class="bubble-content">
@@ -976,7 +985,7 @@
           ${cards.map(c => `
             <div class="choice-card ${c.cls}" data-val="${c.val}">
               <button class="card-audio-mini" data-speak="${c.speak}" type="button">🔊</button>
-              ${c.svg}
+              <div class="char-wrap" style="width:72px;height:72px;">${c.svg}</div>
               <div class="card-sa">${c.sa}</div>
               <div class="iast-text">${c.iast}</div>
             </div>
@@ -996,9 +1005,11 @@
         { val: 'का', iast: 'kā', gender: 'fem' }
       ]);
 
+      const promptSpeak = `${ahamFor(SET.f1.sa)} ${SET.f1.sa}। त्वं`;
+      lastSpokenText = promptSpeak;
       stageContainer.innerHTML = `
         <div class="scene-row">
-          <div class="char-wrap char-float" id="heroChar">${SVG_CHARS.sita(86)}</div>
+          <div class="char-wrap char-float" id="heroChar" style="width:74px;height:74px;">${SVG_CHARS.sita(74)}</div>
           <div class="speech-bubble fem-accent" id="promptBubble">
             <div class="speaker-badge">🔊</div>
             <div class="bubble-content">
@@ -1007,7 +1018,7 @@
             </div>
           </div>
         </div>
-        <div class="char-wrap" style="opacity:0.95;">${SVG_CHARS.rama(74)}</div>
+        <div class="char-wrap" style="width:68px;height:68px;opacity:0.95;">${SVG_CHARS.rama(68)}</div>
         <div class="chips-bank">
           ${chipsList.map(ch => `
             <button class="word-chip ${ch.gender}" data-val="${ch.val}" data-iast="${ch.iast}" data-gender="${ch.gender}" type="button">
@@ -1016,7 +1027,7 @@
           `).join('')}
         </div>
       `;
-      bindPromptAudio('promptBubble', `${ahamFor(SET.f1.sa)} ${SET.f1.sa}। त्वं`);
+      bindPromptAudio('promptBubble', promptSpeak);
       const blankSlot = document.getElementById('blankSlot');
       const blankIast = document.getElementById('blankIast');
       const chips = stageContainer.querySelectorAll('.word-chip');
@@ -1024,9 +1035,9 @@
       chips.forEach(chip => {
         chip.addEventListener('click', () => {
           if (AppState.locked) return;
-          AudioEngine.playPop();
+          safePop();
           const { val, iast, gender } = chip.dataset;
-          AudioEngine.speak(val);
+          safeSpeak(val);
           chips.forEach(c => c.classList.remove('selected'));
           chip.classList.add('selected');
           blankSlot.textContent = val;
@@ -1045,17 +1056,17 @@
 
     function renderStage5ListeningExam() {
       currentTipKey = 'who';
-      // Dynamically alternate between masculine & feminine listening test
       const askFem = Math.random() < 0.5;
       const targetVal = askFem ? 'f1' : 'm2';
       const targetSa = askFem ? 'त्वं का?' : 'त्वं कः?';
       const targetIast = askFem ? 'tvaṃ kā?' : 'tvaṃ kaḥ?';
+      lastSpokenText = targetSa;
 
       RamaHost.set('explain', 'शृणोतु, चिनुत च!', 'Listen carefully and tap the matching person');
 
       const cards = shuffleArray([
-        { val: 'm2', cls: 'masc', svg: SVG_CHARS.deva(98) },
-        { val: 'f1', cls: 'fem',  svg: SVG_CHARS.sita(98) }
+        { val: 'm2', cls: 'masc', svg: SVG_CHARS.deva(78) },
+        { val: 'f1', cls: 'fem',  svg: SVG_CHARS.sita(78) }
       ]);
 
       stageContainer.innerHTML = `
@@ -1063,13 +1074,13 @@
           <button class="audio-hero-btn" id="listenHeroBtn" type="button" aria-label="शृणु">🔊</button>
         </div>
         <div class="choices-grid">
-          ${cards.map(c => `<div class="choice-card ${c.cls}" data-val="${c.val}">${c.svg}</div>`).join('')}
+          ${cards.map(c => `<div class="choice-card ${c.cls}" data-val="${c.val}"><div class="char-wrap" style="width:78px;height:78px;">${c.svg}</div></div>`).join('')}
         </div>
       `;
       document.getElementById('listenHeroBtn').addEventListener('click', () => {
-        AudioEngine.playPop(); AudioEngine.speak(targetSa);
+        safePop(); safeSpeak(targetSa);
       });
-      setTimeout(() => AudioEngine.speak(targetSa), 350);
+      setTimeout(() => safeSpeak(targetSa), 350);
       bindChoiceCards(targetVal, 20, { sa: targetSa, iast: targetIast }, `You heard “${targetSa}”!`);
     }
 
@@ -1090,9 +1101,9 @@
 
       stageContainer.innerHTML = `
         <div class="visual-cue-strip">
-          <div class="char-wrap">${SVG_CHARS.rama(68)}</div>
+          <div class="char-wrap" style="width:62px;height:62px;">${SVG_CHARS.rama(62)}</div>
           <span class="cue-arrow">➜</span>
-          <div class="char-wrap">${SVG_CHARS.deva(68)}</div>
+          <div class="char-wrap" style="width:62px;height:62px;">${SVG_CHARS.deva(62)}</div>
         </div>
         <div class="sentence-tray" id="sentenceTray"></div>
         <div class="chips-bank" id="chipsBank">
@@ -1116,7 +1127,7 @@
           btn.innerHTML = `<span class="chip-sa">${chipObj.sa}</span><span class="chip-iast">${chipObj.iast}</span>`;
           btn.addEventListener('click', () => {
             if (AppState.locked) return;
-            AudioEngine.playPop();
+            safePop();
             AppState.trayChips.splice(idx, 1);
             const orig = bank.querySelector(`[data-id="${chipObj.id}"]`);
             if (orig) orig.classList.remove('used');
@@ -1130,7 +1141,7 @@
       bank.querySelectorAll('.word-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           if (AppState.locked) return;
-          AudioEngine.playPop(); AudioEngine.speak(btn.dataset.sa);
+          safePop(); safeSpeak(btn.dataset.sa);
           btn.classList.add('used');
           AppState.trayChips.push({ id: btn.dataset.id, sa: btn.dataset.sa, iast: btn.dataset.iast, gender: btn.dataset.gender });
           updateTrayUI();
@@ -1144,7 +1155,7 @@
     function renderVictoryScreen() {
       bottomBar.style.display = 'none';
       progressFill.style.width = '100%';
-      AudioEngine.playVictory();
+      safeVictory();
       startConfetti();
 
       const st = getStoredState();
@@ -1174,10 +1185,10 @@
           <button class="secondary-btn" id="openNotesBtn" type="button">विवरणम् 📖</button>
         </div>
       `;
-      AudioEngine.speak('साधु! उत्तमम्! स्तरः प्रथमः समाप्तः!');
+      safeSpeak('साधु! उत्तमम्! स्तरः प्रथमः समाप्तः!');
 
       document.getElementById('openNotesBtn').addEventListener('click', () => {
-        AudioEngine.playPop();
+        safePop();
         document.getElementById('notesSheet').classList.add('open');
       });
 
@@ -1186,7 +1197,6 @@
       }
     }
 
-    // Notes & Profile Sheet Handlers
     document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
     document.getElementById('okNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
     document.getElementById('closeProfileBtn').onclick = () => document.getElementById('profileSheet').classList.remove('open');
@@ -1200,7 +1210,7 @@
     function bindPromptAudio(id, text) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.addEventListener('click', () => { AudioEngine.playPop(); AudioEngine.speak(text); bounceChar('heroChar'); });
+      el.addEventListener('click', () => { safePop(); safeSpeak(text); bounceChar('heroChar'); });
     }
 
     function bindChoiceCards(correctVal, xpReward, revealObj = null, okSub = '') {
@@ -1209,12 +1219,12 @@
         const miniAudio = card.querySelector('.card-audio-mini');
         if (miniAudio) {
           miniAudio.addEventListener('click', (e) => {
-            e.stopPropagation(); AudioEngine.playPop(); AudioEngine.speak(miniAudio.dataset.speak);
+            e.stopPropagation(); safePop(); safeSpeak(miniAudio.dataset.speak);
           });
         }
         card.addEventListener('click', () => {
           if (AppState.locked) return;
-          AudioEngine.playPop();
+          safePop();
           cards.forEach(c => c.classList.remove('selected'));
           card.classList.add('selected');
           AppState.selectedValue = card.dataset.val;
@@ -1235,11 +1245,11 @@
         AppState.totalAttempts++;
         if (validatorFn()) {
           AppState.locked = true; AppState.correctAttempts++;
-          AudioEngine.playCorrect(); addXP(xpReward); bounceChar('heroChar');
+          safeCorrect(); addXP(xpReward); bounceChar('heroChar');
           RamaHost.celebrate('साधु! उत्तमम्!', okSub || 'Spot on!');
           openDrawer(true, revealObj, okSub);
         } else {
-          AudioEngine.playWrong();
+          safeWrong();
           RamaHost.encourage('चिन्ता मास्तु!', 'Check the gender clue and try again.');
           if (onWrongVisual) onWrongVisual();
           openDrawer(false, null, 'Tap 💡 above if you would like a quick reminder.');
@@ -1257,7 +1267,7 @@
         feedbackTitle.textContent = 'साधु! ✨';
         drawerBtn.textContent = 'अग्रे';
         drawerBtn.className = 'primary-btn success-btn';
-        drawerBtn.onclick = () => { AudioEngine.playPop(); nextStage(); };
+        drawerBtn.onclick = () => { safePop(); nextStage(); };
         if (revealObj) {
           feedbackReveal.style.display = 'flex';
           feedbackReveal.innerHTML = `<div><div class="sa-text" style="font-size:1.15rem;">${revealObj.sa}</div><div class="iast-text" style="font-size:0.78rem;">${revealObj.iast}</div></div>`;
@@ -1271,7 +1281,7 @@
         feedbackReveal.style.display = 'none';
         drawerBtn.textContent = 'पुनः';
         drawerBtn.className = 'primary-btn error-btn';
-        drawerBtn.onclick = () => { AudioEngine.playPop(); closeDrawer(); };
+        drawerBtn.onclick = () => { safePop(); closeDrawer(); };
       }
     }
 
@@ -1330,7 +1340,6 @@
     window.addEventListener('load', () => {
       const st = getStoredState();
       document.getElementById('streakVal').textContent = st.streak || 1;
-      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
       renderStage();
     });
   </script>

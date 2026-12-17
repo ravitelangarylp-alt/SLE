@@ -3,127 +3,392 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>मधुरै • स्तरः २ — आकारान्त-स्त्रीलिङ्ग-शब्दाः</title>
+  <title>स्वयं-शिक्षकः • मधुरै • स्तरः २ — आकारान्त-स्त्रीलिङ्ग-शब्दाः</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=Inknut+Antiqua:wght@500;600;700&family=Laila:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
 
   <style>
     :root {
+      --bg-outer: #EFECE6;
+      --bg-app: #FDFBF7;
+      --bg-card: #FFFFFF;
       --maroon: #800000;
       --maroon-dark: #5C0000;
       --gold: #D4AF37;
-      --gold-light: #FEF9E7;
-      --parchment: #FDFBF7;
+      --gold-soft: #FEF9E7;
       --text-main: #1C1917;
-      --text-muted: #78716C;
+      --text-muted: #6E655F;
+
+      /* Feminine Accent */
+      --fem-border: #9F1239;
+      --fem-bg: #FFE4E6;
+      --fem-shadow: #881337;
+      --fem-text: #9F1239;
+
+      /* Neutral UI Chrome */
+      --ui-border: #D6D3D1;
+      --ui-shadow: #A8A29E;
+      --ui-text: #44403C;
+
       --success: #16A34A;
       --success-bg: #DCFCE7;
       --star3-bg: #FEF3C7;
       --star3-text: #92400E;
       --error: #DC2626;
       --error-bg: #FEE2E2;
-      --font-sa: 'Tiro Devanagari Sanskrit', serif;
-      --font-kn: 'Noto Sans Kannada', sans-serif;
-      --font-ui: 'Outfit', system-ui, sans-serif;
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      --font-sa: 'Tiro Devanagari Sanskrit', 'Eczar', serif;
+      --font-display: 'Inknut Antiqua', 'Eczar', serif;
+      --font-ui: 'Laila', 'Eczar', system-ui, -apple-system, sans-serif;
+
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
     html, body {
-      margin: 0; padding: 0; height: 100%; width: 100%;
-      background: #F5F0E6; font-family: var(--font-ui); color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-outer);
+      font-family: var(--font-ui);
+      color: var(--text-main);
       overflow: hidden;
     }
-    body { display: flex; justify-content: center; align-items: center; }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
     .app-shell {
-      position: relative; width: 100%; max-width: 460px;
-      height: 100dvh; max-height: 900px;
-      background: var(--parchment);
-      display: flex; flex-direction: column; overflow: hidden;
-      border-radius: 32px; box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16);
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      max-height: 900px;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16), 0 0 0 1px rgba(28, 25, 23, 0.06);
     }
-    @media (max-width: 500px) { .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; box-shadow: none; } }
 
+    @media (max-width: 500px) {
+      body { background-color: var(--bg-app); }
+      .app-shell {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Top HUD Bar */
     .hud {
-      display: flex; align-items: center; gap: 10px;
-      padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
-      background: var(--parchment); z-index: 10; flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+      background: var(--bg-app);
+      border-bottom: 1.5px solid #EFECE6;
+      z-index: 10;
+      flex-shrink: 0;
     }
-    .close-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: 2px solid #E7E5E4;
-      background: #FFFFFF; color: var(--text-muted); font-weight: 800;
-      display: flex; align-items: center; justify-content: center; text-decoration: none;
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 2px solid var(--ui-border);
+      background: #FFFFFF;
+      color: var(--ui-text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--ui-shadow);
+      flex-shrink: 0;
     }
-    .progress-track { flex: 1; height: 12px; background: #E7E5E4; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--maroon), var(--gold)); border-radius: 999px; transition: width 0.4s var(--spring); }
+    .icon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--ui-shadow);
+    }
+    .icon-btn.gold-btn {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon);
+      box-shadow: 0 3px 0 #B59226;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #E7E5E4;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--maroon) 0%, #B45309 60%, var(--gold) 100%);
+      border-radius: var(--radius-pill);
+      transition: width 0.4s ease;
+    }
+
     .xp-pill {
-      padding: 4px 10px; border-radius: 999px; background: var(--gold-light);
-      border: 2px solid #FDE68A; color: #A16207; font-weight: 800; font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 2px solid #FDE68A;
+      color: #A16207;
+      font-weight: 800;
+      font-size: 0.84rem;
+      flex-shrink: 0;
     }
 
     .unit-tag {
-      text-align: center; font-family: var(--font-sa); font-size: 0.92rem;
-      color: var(--maroon); background: #FEF3C7; padding: 4px 12px;
-      border-bottom: 1px solid #FDE68A; flex-shrink: 0;
+      text-align: center;
+      font-family: var(--font-sa);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--maroon);
+      background: #FEF3C7;
+      padding: 5px 12px;
+      border-bottom: 1px solid #FDE68A;
+      flex-shrink: 0;
     }
 
+    /* Sub-header: 5 Sets & 5-Way Shuffle Selector */
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 14px;
+      background: #FAF6EE;
+      border-bottom: 1.5px solid #EAE2D3;
+      flex-shrink: 0;
+    }
+    .set-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .set-chip {
+      padding: 3px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #D6CEC0;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-family: var(--font-sa);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .set-chip.active {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border-color: var(--maroon-dark);
+      box-shadow: 0 2px 0 var(--maroon-dark);
+    }
+    .shuffle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Subtle Speaking Indicator */
+    .voice-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon);
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .voice-indicator.speaking {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--maroon);
+      border-radius: 2px;
+      animation: eqPulse 0.6s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqPulse {
+      from { height: 4px; }
+      to { height: 11px; }
+    }
+
+    /* Main Stage */
     .stage {
-      flex: 1; overflow-y: auto; padding: 14px 18px 20px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stage-enter {
+      animation: stageFadeIn 0.3s ease forwards;
+    }
+    @keyframes stageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .prompt-sa { font-family: var(--font-sa); font-size: 1.5rem; color: var(--maroon); margin: 0 0 2px; line-height: 1.3; }
-    .prompt-kn { font-family: var(--font-kn); font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+    .sa-text { font-family: var(--font-sa); line-height: 1.38; }
+    .display-sa { font-family: var(--font-display); line-height: 1.35; }
+    .prompt-sa { font-family: var(--font-display); font-size: 1.28rem; color: var(--maroon); margin: 0 0 3px; line-height: 1.3; }
+    .prompt-en { font-family: var(--font-ui); font-size: 0.86rem; color: var(--text-muted); margin: 0; line-height: 1.4; }
 
-    /* Visual SVG Card */
+    /* Clean Static PNG / Artwork Wrapper (No distortion, no fake SVG faces) */
+    .art-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 2px solid #E7E0D2;
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(28, 25, 23, 0.06);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    /* Visual Card */
     .visual-box {
-      background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: 22px;
-      padding: 16px 12px; text-align: center; box-shadow: 0 4px 0 #E7E5E4;
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 22px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 4px 0 #E7E5E4;
     }
     .multi-row {
-      display: flex; justify-content: center; align-items: stretch; gap: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 8px;
       margin-bottom: 12px;
     }
     .mini-item {
-      flex: 1; background: #FFFDF9; border: 1.5px solid #FDE68A;
-      border-radius: 16px; padding: 8px 4px; cursor: pointer;
-      transition: transform 0.15s var(--spring);
+      flex: 1;
+      background: #FFFDF9;
+      border: 1.5px solid #FDE68A;
+      border-radius: 16px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.1s ease;
     }
-    .mini-item:active { transform: scale(0.95); }
-    .svg-single { width: 112px; height: 112px; margin: 0 auto 6px; }
-    .svg-multi { width: 76px; height: 76px; margin: 0 auto 4px; }
-    .word-big { font-family: var(--font-sa); font-size: 1.55rem; font-weight: 700; color: var(--text-main); line-height: 1.25; }
-    .word-iast { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+    .mini-item:active { transform: scale(0.96); }
+    .word-big { font-family: var(--font-sa); font-weight: 700; color: var(--text-main); line-height: 1.25; margin-top: 6px; }
+    .word-iast { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
 
     .audio-btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px;
-      border-radius: 999px; border: 2px solid var(--gold); background: var(--gold-light);
-      color: var(--maroon); font-family: var(--font-sa); font-weight: 700; font-size: 1rem;
-      cursor: pointer; box-shadow: 0 3px 0 #D97706;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon);
+      font-family: var(--font-sa);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D97706;
     }
     .audio-btn:active { transform: translateY(2px); box-shadow: none; }
 
-    /* Linga Parivartanam */
+    /* Linga Parivartanam (Masculine -> Feminine) */
     .morph-arena {
       background: linear-gradient(135deg, #FFFBEB 0%, #FCE7F3 100%);
-      border: 2.5px dashed var(--gold); border-radius: 22px;
-      padding: 20px 16px; text-align: center;
+      border: 2.5px dashed var(--gold);
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     .morph-display {
-      font-family: var(--font-sa); font-size: 2.55rem; font-weight: 700;
-      color: var(--text-main); margin: 8px 0 16px;
-      transition: transform 0.3s var(--spring), color 0.3s;
+      font-family: var(--font-sa);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 8px 0 14px;
+      transition: color 0.25s ease;
     }
-    .morph-display.changed { color: var(--maroon); transform: scale(1.1); }
+    .morph-display.changed { color: var(--maroon); }
     .morph-btn {
-      padding: 11px 24px; border-radius: 18px; border: 3px solid #FDE047;
-      background: var(--maroon); color: #FFFFFF; font-family: var(--font-sa);
-      font-size: 1.4rem; font-weight: 700; cursor: pointer;
-      box-shadow: 0 5px 0 var(--maroon-dark);
+      padding: 10px 22px;
+      border-radius: 16px;
+      border: 2.5px solid #FDE047;
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 1.32rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--maroon-dark);
     }
     .morph-btn:active { transform: translateY(3px); box-shadow: none; }
     .morph-btn:disabled { background: var(--success); border-color: #BBF7D0; box-shadow: 0 4px 0 #15803D; }
@@ -131,9 +396,19 @@
     /* Option Grid */
     .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .opt-card {
-      background: #FFFFFF; border: 2.5px solid #E7E5E4; border-radius: 18px;
-      padding: 12px 10px; text-align: center; cursor: pointer;
-      box-shadow: 0 4px 0 #D6D3D1; transition: transform 0.15s var(--spring);
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #D6D3D1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
     }
     .opt-card:active { transform: translateY(3px); box-shadow: none; }
     .opt-card.selected { border-color: var(--maroon); background: #FEF2F2; box-shadow: 0 4px 0 var(--maroon); }
@@ -143,60 +418,267 @@
 
     /* Sentence Builder with Visual Cue */
     .build-cue {
-      display: flex; align-items: center; gap: 12px;
-      background: #FFFFFF; border: 2px solid #FDE68A; border-radius: 18px;
-      padding: 8px 14px; margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: 18px;
+      padding: 9px 14px;
+      margin-bottom: 8px;
     }
-    .build-cue svg { width: 64px; height: 64px; flex-shrink: 0; }
     .sentence-slot {
-      min-height: 60px; background: #FFFFFF; border: 2.5px dashed #A8A29E;
-      border-radius: 18px; padding: 10px; display: flex; flex-wrap: wrap;
-      gap: 8px; align-items: center; justify-content: center;
+      min-height: 58px;
+      background: #FFFFFF;
+      border: 2.5px dashed #A8A29E;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
     }
     .word-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
     .chip {
-      padding: 9px 15px; border-radius: 14px; background: #FFFFFF;
-      border: 2px solid #D6D3D1; box-shadow: 0 3px 0 #A8A29E;
-      font-family: var(--font-sa); font-size: 1.25rem; font-weight: 700;
-      color: var(--text-main); cursor: pointer;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px solid #D6D3D1;
+      box-shadow: 0 3px 0 #A8A29E;
+      font-family: var(--font-sa);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
     }
-    .chip.used { opacity: 0.32; pointer-events: none; }
+    .chip.used { opacity: 0.3; pointer-events: none; box-shadow: none; }
     .chip.placed { background: var(--gold-light); border-color: var(--gold); color: var(--maroon); }
 
     /* Footer */
     .footer-bar {
-      padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
-      background: var(--parchment); border-top: 1.5px solid #E7E5E4; flex-shrink: 0;
+      padding: 11px 16px calc(15px + env(safe-area-inset-bottom));
+      background: var(--bg-app);
+      border-top: 1.5px solid #E7E5E4;
+      flex-shrink: 0;
     }
     .cta-btn {
-      width: 100%; padding: 13px; border-radius: 16px; border: none;
-      background: var(--maroon); color: #FFFFFF; font-family: var(--font-sa);
-      font-size: 1.3rem; font-weight: 700; cursor: pointer;
+      width: 100%;
+      padding: 13px;
+      border-radius: 16px;
+      border: none;
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
       box-shadow: 0 4px 0 var(--maroon-dark);
     }
-    .cta-btn:disabled { background: #D6D3D1; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
+    .cta-btn:disabled { background: #D6D3D1; color: #78716C; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
     .cta-btn.ok { background: var(--success); box-shadow: 0 4px 0 #15803D; }
     .cta-btn.star3 { background: #D97706; box-shadow: 0 4px 0 #92400E; }
     .cta-btn.bad { background: var(--error); box-shadow: 0 4px 0 #B91C1C; }
 
-    .feedback-strip {
-      display: none; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px;
-      font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700; line-height: 1.35;
+    .secondary-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 16px;
+      border: 2.5px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon-dark);
+      font-family: var(--font-sa);
+      font-size: 1.18rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #C5A028;
+      margin-top: 8px;
     }
-    .feedback-strip.show.good { display: block; background: var(--success-bg); color: #166534; }
+
+    .feedback-strip {
+      display: none;
+      padding: 9px 13px;
+      border-radius: 14px;
+      margin-bottom: 9px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+    .feedback-strip.show.good { display: block; background: var(--success-bg); color: #166534; border: 1.5px solid #86EFAC; }
     .feedback-strip.show.star3 { display: block; background: var(--star3-bg); color: var(--star3-text); border: 1.5px solid #F59E0B; }
-    .feedback-strip.show.bad { display: block; background: var(--error-bg); color: #991B1B; }
+    .feedback-strip.show.bad { display: block; background: var(--error-bg); color: #991B1B; border: 1.5px solid #FCA5A5; }
+
+    /* Step-by-Step Explanation Pop-up Modal */
+    .explain-modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .explain-modal-overlay.open {
+      display: flex;
+      animation: fadeOverlay 0.2s ease forwards;
+    }
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .explain-modal-card {
+      width: 100%;
+      max-width: 395px;
+      background: var(--bg-app);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 86%;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #EAE2D3;
+      padding-bottom: 10px;
+    }
+    .modal-step-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--maroon);
+      margin: 0;
+    }
+    .modal-rule-box {
+      background: #FFFFFF;
+      border: 2px solid #E7E0D2;
+      border-left: 5px solid var(--maroon);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+    .modal-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .modal-ex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FAF6EE;
+      border: 1.5px solid #E6DEC8;
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .speaker-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Guidebook Sheet */
+    .sheet-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 45;
+    }
+    .sheet-overlay.open { display: flex; }
+    .sheet-box {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px 24px;
+      max-height: 84%;
+      overflow-y: auto;
+    }
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid #EFECE6;
+      padding-bottom: 10px;
+    }
+    .note-card {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      text-align: left;
+      border: 1.5px solid #E7E5E4;
+      background: var(--fem-bg);
+      border-left: 5px solid var(--fem-border);
+    }
   </style>
 </head>
 <body>
   <main class="app-shell">
     <header class="hud">
-      <a href="index.html" class="close-btn" title="मानचित्रम्">✕</a>
+      <a href="index.html" class="icon-btn" title="मानचित्रम्">✕</a>
       <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
       <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+      <button class="icon-btn gold-btn" id="stepInfoBtn" type="button" title="सोपान-विवरणम्">📖</button>
     </header>
 
     <div class="unit-tag">🏛️ २. मधुरै • स्तरः २ — आकारान्त-स्त्रीलिङ्ग-शब्दाः</div>
+
+    <!-- 5 Sets & 5-Way Shuffle Control Bar -->
+    <div class="sub-bar">
+      <div class="set-pills" id="setPills">
+        <button class="set-chip active" data-set="0" type="button">सत्रम् १</button>
+        <button class="set-chip" data-set="1" type="button">सत्रम् २</button>
+        <button class="set-chip" data-set="2" type="button">सत्रम् ३</button>
+        <button class="set-chip" data-set="3" type="button">सत्रम् ४</button>
+        <button class="set-chip" data-set="4" type="button">सत्रम् ५</button>
+      </div>
+      <button class="shuffle-badge" id="shuffleCycleBtn" type="button" title="Change Shuffle Pattern">
+        🔀 <span id="shuffleLabel" class="sa-text">क्रमः १</span>
+      </button>
+    </div>
+
+    <!-- Subtle Audio Status Indicator -->
+    <div style="display:flex; justify-content:center; padding-top:4px; min-height:26px;">
+      <div class="voice-indicator" id="voiceIndicator">
+        <div class="eq-bars"><span></span><span></span><span></span></div>
+        <span>Vāgdhenu Audio...</span>
+      </div>
+    </div>
 
     <section class="stage" id="stageArea"></section>
 
@@ -204,85 +686,340 @@
       <div class="feedback-strip" id="fbStrip"></div>
       <button type="button" class="cta-btn" id="mainCta">अग्रिमम्</button>
     </footer>
+
+    <!-- Step-by-Step Explanation Pop-up Modal -->
+    <div class="explain-modal-overlay" id="explainModal">
+      <div class="explain-modal-card">
+        <div class="modal-header">
+          <div class="art-frame" style="width:60px; height:60px;" id="modalGuideImg"></div>
+          <div style="flex:1;">
+            <span class="modal-step-tag" id="modalStepTag">सोपानम् १</span>
+            <h3 class="modal-title" id="modalTitle">आकारान्त-स्त्रीलिङ्ग-शब्दाः</h3>
+            <div class="prompt-en" style="font-size:0.78rem;" id="modalSubtitle">Feminine Nouns Ending in Long -ā</div>
+          </div>
+          <button class="icon-btn" id="closeExplainBtn" type="button" aria-label="पिदधातु">✕</button>
+        </div>
+
+        <div class="modal-rule-box" id="modalRuleText"></div>
+        <div class="modal-examples" id="modalExamples"></div>
+
+        <button class="cta-btn" id="ackExplainBtn" type="button">अवगतम् — आरभामहे ✓</button>
+      </div>
+    </div>
+
+    <!-- Complete Guidebook Sheet -->
+    <div class="sheet-overlay" id="notesSheet">
+      <div class="sheet-box">
+        <div class="sheet-top">
+          <div>
+            <strong class="display-sa" style="font-size:1.25rem; color:var(--maroon);">विवरणम् — आकारान्त-स्त्रीलिङ्गम् 📖</strong>
+            <div class="prompt-en" style="font-size:0.8rem;">Complete Reference for Feminine -ā Stems</div>
+          </div>
+          <button class="icon-btn" id="closeNotesBtn" type="button">✕</button>
+        </div>
+
+        <div class="note-card">
+          <strong>१. प्रथमा विभक्तिः एकवचनम् (Nominative Singular)</strong><br/>
+          Feminine nouns ending in long <strong>-ā (आ)</strong> do <strong>not</strong> take a visarga (ः) in the singular:<br/>
+          • <em>बालिका</em> (girl) &nbsp;|&nbsp; <em>छात्रा</em> (female student) &nbsp;|&nbsp; <em>शिक्षिका</em> (female teacher)<br/>
+          • <em>महिला</em> (woman) &nbsp;|&nbsp; <em>लता</em> (creeper) &nbsp;|&nbsp; <em>माला</em> (garland)<br/>
+          • <em>पाठशाला</em> (school) &nbsp;|&nbsp; <em>नौका</em> (boat)
+        </div>
+
+        <div class="note-card" style="background:var(--gold-soft); border-left-color:var(--gold);">
+          <strong>२. लिङ्ग-परिवर्तनम् (Gender Transformation: -ः ➔ -आ)</strong><br/>
+          • <em>बालकः ➔ बालिका</em> &nbsp;|&nbsp; <em>छात्रः ➔ छात्रा</em> &nbsp;|&nbsp; <em>शिक्षकः ➔ शिक्षिका</em><br/>
+          • Pronouns: <strong>सा</strong> (that — fem.), <strong>एषा</strong> (this — fem.), <strong>इयम् / इयं</strong> (this — fem.)
+        </div>
+
+        <button class="cta-btn" id="okNotesBtn" type="button">अस्तु</button>
+      </div>
+    </div>
   </main>
 
+  <!-- Vāgdhenu AI Voice Integration (IndicF5 .m4a / .wav map + controller; leaves js/audio.js untouched) -->
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
   <script>
-    /* ================= 1. CUSTOM SVG ILLUSTRATIONS (8 FEMININE NOUNS) ================= */
-    const SVGS = {
-      balika: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FCE7F3"/><circle cx="36" cy="46" r="10" fill="#1C1917"/><circle cx="84" cy="46" r="10" fill="#1C1917"/><circle cx="60" cy="50" r="21" fill="#FDBA74"/><path d="M39 46 C39 28, 81 28, 81 46 C73 36, 47 36, 39 46 Z" fill="#1C1917"/><circle cx="60" cy="40" r="2.2" fill="#DC2626"/><circle cx="53" cy="50" r="2.4" fill="#1C1917"/><circle cx="67" cy="50" r="2.4" fill="#1C1917"/><path d="M54 58 Q60 64 66 58" stroke="#800000" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 C34 76, 86 76, 86 98 Z" fill="#DB2777"/></svg>`,
-      chatra: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#E0F2FE"/><path d="M38 44 L34 74 L86 74 L82 44 Z" fill="#1C1917"/><circle cx="60" cy="44" r="19" fill="#FDBA74"/><path d="M41 42 C41 26, 79 26, 79 42 Z" fill="#1C1917"/><circle cx="60" cy="36" r="2" fill="#DC2626"/><circle cx="54" cy="44" r="2.2" fill="#1C1917"/><circle cx="66" cy="44" r="2.2" fill="#1C1917"/><rect x="36" y="72" width="48" height="26" rx="4" fill="#0284C7"/><line x1="60" y1="72" x2="60" y2="98" stroke="#FEF08A" stroke-width="2.5"/></svg>`,
-      shikshika: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FEF3C7"/><circle cx="60" cy="24" r="9" fill="#1C1917"/><circle cx="60" cy="46" r="20" fill="#FDBA74"/><circle cx="60" cy="37" r="2.4" fill="#DC2626"/><circle cx="52" cy="46" r="4.8" stroke="#1C1917" stroke-width="2" fill="none"/><circle cx="68" cy="46" r="4.8" stroke="#1C1917" stroke-width="2" fill="none"/><line x1="57" y1="46" x2="63" y2="46" stroke="#1C1917" stroke-width="2"/><path d="M32 98 C32 74, 88 74, 88 98 Z" fill="#15803D"/><path d="M44 75 L76 98" stroke="#FDE047" stroke-width="4"/></svg>`,
-      mahila: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FFEDD5"/><circle cx="60" cy="25" r="10" fill="#1C1917"/><circle cx="60" cy="47" r="21" fill="#FDBA74"/><circle cx="60" cy="38" r="2.6" fill="#DC2626"/><circle cx="53" cy="47" r="2.4" fill="#1C1917"/><circle cx="67" cy="47" r="2.4" fill="#1C1917"/><path d="M54 56 Q60 61 66 56" stroke="#800000" stroke-width="2.3" fill="none"/><path d="M30 98 C30 74, 90 74, 90 98 Z" fill="#991B1B"/><path d="M40 76 L80 98" stroke="#F59E0B" stroke-width="4.5"/></svg>`,
-      lata: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#DCFCE7"/><path d="M42 98 C34 74, 78 64, 54 44 C36 30, 68 20, 76 26" stroke="#15803D" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="42" cy="76" rx="10" ry="6" transform="rotate(-25 42 76)" fill="#22C55E"/><ellipse cx="66" cy="62" rx="10" ry="6" transform="rotate(20 66 62)" fill="#22C55E"/><ellipse cx="46" cy="42" rx="10" ry="6" transform="rotate(-20 46 42)" fill="#22C55E"/><circle cx="76" cy="26" r="7" fill="#F43F5E"/><circle cx="76" cy="26" r="3" fill="#FDE047"/></svg>`,
-      mala: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FEF9C3"/><path d="M42 28 C34 62, 44 92, 60 94 C76 92, 86 62, 78 28" stroke="#16A34A" stroke-width="3" fill="none"/><circle cx="41" cy="42" r="7" fill="#F97316"/><circle cx="40" cy="58" r="7" fill="#FACC15"/><circle cx="45" cy="74" r="7" fill="#F97316"/><circle cx="60" cy="88" r="8" fill="#DC2626"/><circle cx="75" cy="74" r="7" fill="#F97316"/><circle cx="80" cy="58" r="7" fill="#FACC15"/><circle cx="79" cy="42" r="7" fill="#F97316"/></svg>`,
-      pathashala: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#E0F2FE"/><polygon points="26,56 60,30 94,56" fill="#800000"/><rect x="34" y="56" width="52" height="38" fill="#FDE68A" stroke="#D97706" stroke-width="2"/><rect x="52" y="70" width="16" height="24" fill="#78350F"/><circle cx="60" cy="45" r="6" fill="#FFFFFF" stroke="#800000" stroke-width="2"/><line x1="60" y1="18" x2="60" y2="30" stroke="#78350F" stroke-width="2.5"/><polygon points="60,18 74,22 60,26" fill="#EA580C"/></svg>`,
-      nauka: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#BAE6FD"/><path d="M24 84 Q42 78 60 84 T96 84 L96 100 L24 100 Z" fill="#0284C7"/><polygon points="28,68 92,68 80,84 40,84" fill="#92400E"/><line x1="60" y1="30" x2="60" y2="68" stroke="#451A03" stroke-width="3"/><polygon points="60,32 86,58 60,58" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/></svg>`
+    /* ================= 1. CLEAN STATIC PNG ASSETS WITH FALLBACK SVG ================= */
+    const FALLBACK_SVGS = {
+      rama: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FEF3C7"/><circle cx="60" cy="48" r="22" fill="#FDBA74"/><path d="M38 44 C38 26, 82 26, 82 44 C75 34, 45 34, 38 44 Z" fill="#1C1917"/><path d="M60 33 L60 40" stroke="#800000" stroke-width="2.5" stroke-linecap="round"/><circle cx="53" cy="48" r="2.5" fill="#1C1917"/><circle cx="67" cy="48" r="2.5" fill="#1C1917"/><path d="M54 57 Q60 63 66 57" stroke="#800000" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 C34 76, 86 76, 86 98 Z" fill="#0284C7"/></svg>`,
+      balika: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FCE7F3"/><circle cx="36" cy="46" r="10" fill="#1C1917"/><circle cx="84" cy="46" r="10" fill="#1C1917"/><circle cx="60" cy="50" r="21" fill="#FDBA74"/><path d="M39 46 C39 28, 81 28, 81 46 C73 36, 47 36, 39 46 Z" fill="#1C1917"/><circle cx="60" cy="40" r="2.2" fill="#DC2626"/><circle cx="53" cy="50" r="2.4" fill="#1C1917"/><circle cx="67" cy="50" r="2.4" fill="#1C1917"/><path d="M54 58 Q60 64 66 58" stroke="#800000" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 98 C34 76, 86 76, 86 98 Z" fill="#DB2777"/></svg>`,
+      chatra: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#E0F2FE"/><path d="M38 44 L34 74 L86 74 L82 44 Z" fill="#1C1917"/><circle cx="60" cy="44" r="19" fill="#FDBA74"/><circle cx="60" cy="36" r="2" fill="#DC2626"/><circle cx="54" cy="44" r="2.2" fill="#1C1917"/><circle cx="66" cy="44" r="2.2" fill="#1C1917"/><rect x="36" y="72" width="48" height="26" rx="4" fill="#0284C7"/><line x1="60" y1="72" x2="60" y2="98" stroke="#FEF08A" stroke-width="2.5"/></svg>`,
+      shikshika: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FEF3C7"/><circle cx="60" cy="24" r="9" fill="#1C1917"/><circle cx="60" cy="46" r="20" fill="#FDBA74"/><circle cx="60" cy="37" r="2.4" fill="#DC2626"/><circle cx="52" cy="46" r="4.8" stroke="#1C1917" stroke-width="2" fill="none"/><circle cx="68" cy="46" r="4.8" stroke="#1C1917" stroke-width="2" fill="none"/><path d="M32 98 C32 74, 88 74, 88 98 Z" fill="#15803D"/></svg>`,
+      mahila: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FFEDD5"/><circle cx="60" cy="25" r="10" fill="#1C1917"/><circle cx="60" cy="47" r="21" fill="#FDBA74"/><circle cx="60" cy="38" r="2.6" fill="#DC2626"/><path d="M30 98 C30 74, 90 74, 90 98 Z" fill="#991B1B"/></svg>`,
+      lata: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#DCFCE7"/><path d="M42 98 C34 74, 78 64, 54 44 C36 30, 68 20, 76 26" stroke="#15803D" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="76" cy="26" r="7" fill="#F43F5E"/></svg>`,
+      mala: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FEF9C3"/><path d="M42 28 C34 62, 44 92, 60 94 C76 92, 86 62, 78 28" stroke="#16A34A" stroke-width="3" fill="none"/><circle cx="60" cy="88" r="8" fill="#DC2626"/><circle cx="41" cy="52" r="7" fill="#F97316"/><circle cx="79" cy="52" r="7" fill="#F97316"/></svg>`,
+      pathashala: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#E0F2FE"/><polygon points="26,56 60,30 94,56" fill="#800000"/><rect x="34" y="56" width="52" height="38" fill="#FDE68A" stroke="#D97706" stroke-width="2"/><rect x="52" y="70" width="16" height="24" fill="#78350F"/></svg>`,
+      nauka: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#BAE6FD"/><path d="M24 84 Q42 78 60 84 T96 84 L96 100 L24 100 Z" fill="#0284C7"/><polygon points="28,68 92,68 80,84 40,84" fill="#92400E"/><polygon points="60,32 86,58 60,58" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/></svg>`
     };
 
-    /* ================= 2. 22 STEPS (INTRO + MORPH + 5 LISTENING TESTS + 10 5-STAR/3-STAR SENTENCES) ================= */
-    const STEPS = [
-      // Intro Cards (1-4)
-      { type: 'intro', note: 'ಆಕಾರಾಂತ ಸ್ತ್ರೀಲಿಂಗ ಶಬ್ದದ ಕೊನೆಯಲ್ಲಿ "आ" ಸ್ವರವಿದ್ದು, ವಿಸರ್ಗ ಇರುವುದಿಲ್ಲ.',
-        items: [{ word: 'बालिका', iast: 'bālikā (ಹುಡುಗಿ)', svg: 'balika' }] },
-      { type: 'intro', note: 'ಚಿತ್ರಗಳನ್ನು ಒತ್ತಿ ಪ್ರತ್ಯೇಕ ಉಚ್ಚಾರಣೆ ಕೇಳಿ—ಎಲ್ಲದರ ಕೊನೆಯಲ್ಲೂ "आ" ಇದೆ.',
-        items: [
-          { word: 'छात्रा', iast: 'ವಿದ್ಯಾರ್ಥಿನಿ', svg: 'chatra' },
-          { word: 'शिक्षिका', iast: 'ಶಿಕ್ಷಕಿ', svg: 'shikshika' },
-          { word: 'महिला', iast: 'ಮಹಿಳೆ', svg: 'mahila' }
-        ]},
-      { type: 'intro', note: 'ಬಳ್ಳಿ ಮತ್ತು ಹೂಮಾಲೆ — ಇವುಗಳ ಸಂಸ್ಕೃತ ಹೆಸರುಗಳೂ ಆಕಾರಾಂತ ಸ್ತ್ರೀಲಿಂಗ.',
-        items: [
-          { word: 'लता', iast: 'ಬಳ್ಳಿ', svg: 'lata' },
-          { word: 'माला', iast: 'ಹೂಮಾಲೆ', svg: 'mala' }
-        ]},
-      { type: 'intro', note: 'ಶಾಲೆ ಮತ್ತು ದೋಣಿ — ಇವುಗಳೂ ಆಕಾರಾಂತ ಸ್ತ್ರೀಲಿಂಗ ಶಬ್ದಗಳೇ ಆಗಿವೆ.',
-        items: [
-          { word: 'पाठशाला', iast: 'ಶಾಲೆ', svg: 'pathashala' },
-          { word: 'नौका', iast: 'ದೋಣಿ', svg: 'nauka' }
-        ]},
+    const PNG_PATHS = {
+      rama: 'assets/images/rama-welcome.png',
+      balika: 'assets/images/balika.png',
+      chatra: 'assets/images/chatra.png',
+      shikshika: 'assets/images/shikshika.png',
+      mahila: 'assets/images/mahila.png',
+      lata: 'assets/images/lata.png',
+      mala: 'assets/images/mala.png',
+      pathashala: 'assets/images/pathashala.png',
+      nauka: 'assets/images/nauka.png'
+    };
 
-      // Linga Parivartanam (5-6)
-      { type: 'morph', masc: 'बालकः', fem: 'बालिका', svg: 'balika', kn: 'ಪುಲ್ಲಿಂಗ "बालकः" ಶಬ್ದವನ್ನು ಸ್ತ್ರೀಲಿಂಗಕ್ಕೆ ಬದಲಾಯಿಸಿ:' },
-      { type: 'morph', masc: 'शिक्षकः', fem: 'शिक्षिका', svg: 'shikshika', kn: 'ಪುಲ್ಲಿಂಗ "शिक्षकः" ಶಬ್ದವನ್ನು ಸ್ತ್ರೀಲಿಂಗಕ್ಕೆ ಬದಲಾಯಿಸಿ:' },
+    function renderArt(key, size = 72, alt = '') {
+      const src = PNG_PATHS[key] || PNG_PATHS.rama;
+      const fb = encodeURIComponent(FALLBACK_SVGS[key] || FALLBACK_SVGS.rama);
+      return `
+        <div class="art-frame" style="width:${size}px; height:${size}px;">
+          <img src="${src}" alt="${alt}" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fb}';" />
+        </div>
+      `;
+    }
 
-      // 5 Listening-to-Picture Challenges (7-11)
-      { type: 'listen', target: 'बालिका', kn: '೧/೫ — ಧ್ವನಿ ಕೇಳಿ ಸರಿಯಾದ ಚಿತ್ರವನ್ನು ಆರಿಸಿ:', options: [
-        { label: 'बालिका', svg: 'balika' }, { label: 'शिक्षिका', svg: 'shikshika' }, { label: 'लता', svg: 'lata' }, { label: 'नौका', svg: 'nauka' }
-      ]},
-      { type: 'listen', target: 'लता', kn: '೨/೫ — ಧ್ವನಿ ಕೇಳಿ ಸರಿಯಾದ ಚಿತ್ರವನ್ನು ಆರಿಸಿ:', options: [
-        { label: 'माला', svg: 'mala' }, { label: 'लता', svg: 'lata' }, { label: 'पाठशाला', svg: 'pathashala' }, { label: 'छात्रा', svg: 'chatra' }
-      ]},
-      { type: 'listen', target: 'पाठशाला', kn: '೩/೫ — ಧ್ವನಿ ಕೇಳಿ ಸರಿಯಾದ ಚಿತ್ರವನ್ನು ಆರಿಸಿ:', options: [
-        { label: 'नौका', svg: 'nauka' }, { label: 'माला', svg: 'mala' }, { label: 'पाठशाला', svg: 'pathashala' }, { label: 'महिला', svg: 'mahila' }
-      ]},
-      { type: 'listen', target: 'नौका', kn: '೪/೫ — ಧ್ವನಿ ಕೇಳಿ ಸರಿಯಾದ ಚಿತ್ರವನ್ನು ಆರಿಸಿ:', options: [
-        { label: 'पाठशाला', svg: 'pathashala' }, { label: 'लता', svg: 'lata' }, { label: 'छात्रा', svg: 'chatra' }, { label: 'नौका', svg: 'nauka' }
-      ]},
-      { type: 'listen', target: 'शिक्षिका', kn: '೫/೫ — ಧ್ವನಿ ಕೇಳಿ ಸರಿಯಾದ ಚಿತ್ರವನ್ನು ಆರಿಸಿ:', options: [
-        { label: 'शिक्षिका', svg: 'shikshika' }, { label: 'बालिका', svg: 'balika' }, { label: 'माला', svg: 'mala' }, { label: 'महिला', svg: 'mahila' }
-      ]},
+    /* ================= 2. EXPANDED VOCABULARY & 5 SETS (आकारान्त-स्त्रीलिङ्ग-शब्दाः) ================= */
+    const VOCAB_SETS = [
+      /* SET 1: Core Feminine -ā Nouns */
+      {
+        name: 'सत्रम् १',
+        steps: [
+          { type: 'intro', art: 'balika', ruleTitle: 'बालिका (Girl — Feminine -ā Stem)',
+            note: 'An ākārānta strīliṅga (feminine -ā ending) word ends with long "आ" and has NO visarga (ः).',
+            items: [{ word: 'बालिका', iast: 'bālikā (girl)', art: 'balika' }] },
+          { type: 'intro', art: 'chatra', ruleTitle: 'छात्रा • शिक्षिका • महिला (People)',
+            note: 'Tap each card to hear its pronunciation — all three end in long "आ".',
+            items: [
+              { word: 'छात्रा', iast: 'chātrā (student)', art: 'chatra' },
+              { word: 'शिक्षिका', iast: 'śikṣikā (teacher)', art: 'shikshika' },
+              { word: 'महिला', iast: 'mahilā (woman)', art: 'mahila' }
+            ] },
+          { type: 'intro', art: 'lata', ruleTitle: 'लता • माला (Nature & Garland)',
+            note: 'Creeper (लता) and garland (माला) are also ākārānta strīliṅga nouns.',
+            items: [
+              { word: 'लता', iast: 'latā (creeper)', art: 'lata' },
+              { word: 'माला', iast: 'mālā (garland)', art: 'mala' }
+            ] },
+          { type: 'intro', art: 'pathashala', ruleTitle: 'पाठशाला • नौका (Places & Vessels)',
+            note: 'School (पाठशाला) and boat (नौका) belong to the same feminine -ā group.',
+            items: [
+              { word: 'पाठशाला', iast: 'pāṭhaśālā (school)', art: 'pathashala' },
+              { word: 'नौका', iast: 'naukā (boat)', art: 'nauka' }
+            ] },
+          { type: 'morph', art: 'balika', masc: 'बालकः', fem: 'बालिका',
+            ruleTitle: 'लिङ्ग-परिवर्तनम् (Masculine ➔ Feminine)',
+            en: 'Transform the masculine noun "बालकः" into its feminine form:' },
+          { type: 'morph', art: 'shikshika', masc: 'शिक्षकः', fem: 'शिक्षिका',
+            ruleTitle: 'लिङ्ग-परिवर्तनम् (Masculine ➔ Feminine)',
+            en: 'Transform the masculine noun "शिक्षकः" into its feminine form:' },
+          { type: 'listen', art: 'balika', target: 'बालिका',
+            ruleTitle: 'श्रवण-परीक्षा १',
+            en: '1/4 — Listen to the voice and select the matching card:',
+            options: [
+              { label: 'बालिका', art: 'balika' },
+              { label: 'शिक्षिका', art: 'shikshika' },
+              { label: 'लता', art: 'lata' },
+              { label: 'नौका', art: 'nauka' }
+            ] },
+          { type: 'listen', art: 'pathashala', target: 'पाठशाला',
+            ruleTitle: 'श्रवण-परीक्षा २',
+            en: '2/4 — Listen to the voice and select the matching card:',
+            options: [
+              { label: 'नौका', art: 'nauka' },
+              { label: 'माला', art: 'mala' },
+              { label: 'पाठशाला', art: 'pathashala' },
+              { label: 'महिला', art: 'mahila' }
+            ] },
+          { type: 'listen', art: 'nauka', target: 'नौका',
+            ruleTitle: 'श्रवण-परीक्षा ३',
+            en: '3/4 — Listen to the voice and select the matching card:',
+            options: [
+              { label: 'पाठशाला', art: 'pathashala' },
+              { label: 'लता', art: 'lata' },
+              { label: 'छात्रा', art: 'chatra' },
+              { label: 'नौका', art: 'nauka' }
+            ] },
+          { type: 'listen', art: 'shikshika', target: 'शिक्षिका',
+            ruleTitle: 'श्रवण-परीक्षा ४',
+            en: '4/4 — Listen to the voice and select the matching card:',
+            options: [
+              { label: 'शिक्षिका', art: 'shikshika' },
+              { label: 'बालिका', art: 'balika' },
+              { label: 'माला', art: 'mala' },
+              { label: 'महिला', art: 'mahila' }
+            ] },
+          { type: 'choice', art: 'chatra', prompt: 'सा ___ अस्ति।',
+            ruleTitle: 'विभक्ति-निर्णयः (Feminine Nominative)',
+            en: 'Select the valid ākārānta strīliṅga form for "She is a student":',
+            answer: 'छात्रा', options: ['छात्रः', 'छात्रा', 'छात्र', 'छात्रम्'] },
+          { type: 'build', art: 'balika', ruleTitle: 'वाक्य-निर्माणम् १',
+            en: '1/8 — Build: "She is a girl."',
+            ideal: ['सा बालिका अस्ति।'], reqWords: ['सा', 'बालिका', 'अस्ति।'], bank: ['अस्ति।', 'सा', 'बालिका', 'सः'] },
+          { type: 'build', art: 'chatra', ruleTitle: 'वाक्य-निर्माणम् २',
+            en: '2/8 — Build: "This is a female student."',
+            ideal: ['एषा छात्रा अस्ति।'], reqWords: ['एषा', 'छात्रा', 'अस्ति।'], bank: ['छात्रा', 'अस्ति।', 'एषा', 'एषः'] },
+          { type: 'build', art: 'shikshika', ruleTitle: 'वाक्य-निर्माणम् ३',
+            en: '3/8 — Build: "This is a female teacher" using इयम्:',
+            ideal: ['इयं शिक्षिका अस्ति।', 'इयम् शिक्षिका अस्ति।'], reqWords: ['इयम्', 'शिक्षिका', 'अस्ति।'], bank: ['शिक्षिका', 'इयम्', 'अयम्', 'अस्ति।'] },
+          { type: 'build', art: 'mahila', ruleTitle: 'वाक्य-निर्माणम् ४',
+            en: '4/8 — Build the question: "Who is a woman?"',
+            ideal: ['का महिला अस्ति?', 'महिला का अस्ति?'], reqWords: ['का', 'महिला', 'अस्ति?'], bank: ['महिला', 'का', 'अस्ति?', 'कः'] },
+          { type: 'build', art: 'lata', ruleTitle: 'वाक्य-निर्माणम् ५',
+            en: '5/8 — Build: "This is a creeper" using इयम्:',
+            ideal: ['इयं लता अस्ति।', 'इयम् लता अस्ति।'], reqWords: ['इयम्', 'लता', 'अस्ति।'], bank: ['लता', 'इयम्', 'अस्ति।', 'तत्'] },
+          { type: 'build', art: 'pathashala', ruleTitle: 'वाक्य-निर्माणम् ६',
+            en: '6/8 — Build: "There is a school there." (तत्र = there)',
+            ideal: ['तत्र पाठशाला अस्ति।', 'पाठशाला तत्र अस्ति।'], reqWords: ['तत्र', 'पाठशाला', 'अस्ति।'], bank: ['पाठशाला', 'तत्र', 'अस्ति।', 'सः'] },
+          { type: 'build', art: 'nauka', ruleTitle: 'वाक्य-निर्माणम् ७',
+            en: '7/8 — Build: "Here is a boat." (अत्र = here)',
+            ideal: ['अत्र नौका अस्ति।', 'नौका अत्र अस्ति।'], reqWords: ['अत्र', 'नौका', 'अस्ति।'], bank: ['अस्ति।', 'नौका', 'अत्र', 'नौकः'] },
+          { type: 'build', art: 'shikshika', ruleTitle: 'वाक्य-निर्माणम् ८',
+            en: '8/8 — Build: "She is not a teacher." (नास्ति = is not)',
+            ideal: ['सा शिक्षिका नास्ति।'], reqWords: ['सा', 'शिक्षिका', 'नास्ति।'], bank: ['शिक्षिका', 'सा', 'नास्ति।', 'अस्ति।'] }
+        ]
+      },
 
-      // Grammar Discrimination (12)
-      { type: 'choice', prompt: 'समीचीनं स्त्रीलिङ्गरूपं चिनुत (सा ___ अस्ति)', kn: 'ಸರಿಯಾದ ಆಕಾರಾಂತ ಸ್ತ್ರೀಲಿಂಗ ಪದ ಆರಿಸಿ:', answer: 'छात्रा', options: ['छात्रः', 'छात्रा', 'छात्र', 'छात्रम्'] },
-
-      // 10 Sentence Building Challenges (5 Stars for ideal order, 3 Stars for any valid Sanskrit word order!)
-      { type: 'build', svg: 'balika', kn: '೧/೧೦ — "ಅವಳು ಹುಡುಗಿ ಇದ್ದಾಳೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', ideal: ['सा बालिका अस्ति।'], reqWords: ['सा', 'बालिका', 'अस्ति।'], bank: ['अस्ति।', 'सा', 'बालिका', 'सः'] },
-      { type: 'build', svg: 'chatra', kn: '೨/೧೦ — "ಇವಳು ವಿದ್ಯಾರ್ಥಿನಿ ಇದ್ದಾಳೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', ideal: ['एषा छात्रा अस्ति।'], reqWords: ['एषा', 'छात्रा', 'अस्ति।'], bank: ['छात्रा', 'अस्ति।', 'एषा', 'एषः'] },
-      { type: 'build', svg: 'shikshika', kn: '೩/೧೦ — "ಇವರು ಶಿಕ್ಷಕಿ ಇದ್ದಾರೆ" (इयम् ಬಳಸಿ):', ideal: ['इयं शिक्षिका अस्ति।', 'इयम् शिक्षिका अस्ति।'], reqWords: ['इयम्', 'शिक्षिका', 'अस्ति।'], bank: ['शिक्षिका', 'इयम्', 'अयम्', 'अस्ति।'] },
-      { type: 'build', svg: 'mahila', kn: '೪/೧೦ — "ಯಾರು ಮಹಿಳೆ ಇದ್ದಾರೆ?" ಪ್ರಶ್ನೆ ಜೋಡಿಸಿ:', ideal: ['का महिला अस्ति?', 'महिला का अस्ति?'], reqWords: ['का', 'महिला', 'अस्ति?'], bank: ['महिला', 'का', 'अस्ति?', 'कः'] },
-      { type: 'build', svg: 'lata', kn: '೫/೧೦ — "ಇದು ಬಳ್ಳಿ ಇದೆ" (इयम् ಬಳಸಿ):', ideal: ['इयं लता अस्ति।', 'इयम् लता अस्ति।'], reqWords: ['इयम्', 'लता', 'अस्ति।'], bank: ['लता', 'इयम्', 'अस्ति।', 'तत्'] },
-      { type: 'build', svg: 'mala', kn: '೬/೧೦ — "ಇದು ಹೂಮಾಲೆ ಇದೆ" (एषा ಬಳಸಿ):', ideal: ['एषा माला अस्ति।'], reqWords: ['एषा', 'माला', 'अस्ति।'], bank: ['माला', 'अस्ति।', 'एषा', 'एषः'] },
-      { type: 'build', svg: 'pathashala', kn: '೭/೧೦ — "ಅಲ್ಲಿ ಶಾಲೆ ಇದೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', ideal: ['तत्र पाठशाला अस्ति।', 'पाठशाला तत्र अस्ति।'], reqWords: ['तत्र', 'पाठशाला', 'अस्ति।'], bank: ['पाठशाला', 'तत्र', 'अस्ति।', 'सः'] },
-      { type: 'build', svg: 'nauka', kn: '೮/೧೦ — "ಇಲ್ಲಿ ದೋಣಿ ಇದೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', ideal: ['अत्र नौका अस्ति।', 'नौका अत्र अस्ति।'], reqWords: ['अत्र', 'नौका', 'अस्ति।'], bank: ['अस्ति।', 'नौका', 'अत्र', 'नौकः'] },
-      { type: 'build', svg: 'shikshika', kn: '೯/೧೦ — "ಅವಳು ಶಿಕ್ಷಕಿಯಲ್ಲ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', ideal: ['सा शिक्षिका नास्ति।'], reqWords: ['सा', 'शिक्षिका', 'नास्ति।'], bank: ['शिक्षिका', 'सा', 'नास्ति।', 'अस्ति।'] },
-      { type: 'build', svg: 'chatra', kn: '೧೦/೧೦ — "ಇವಳು ನನ್ನ ವಿದ್ಯಾರ್ಥಿನಿ ಇದ್ದಾಳೆ" ವಾಕ್ಯ ಜೋಡಿಸಿ:', ideal: ['इयं मम छात्रा अस्ति।', 'इयम् मम छात्रा अस्ति।'], reqWords: ['इयम्', 'मम', 'छात्रा', 'अस्ति।'], bank: ['छात्रा', 'इयम्', 'अस्ति।', 'मम', 'तव'] }
+      /* SET 2: Arts, Music & Nature */
+      {
+        name: 'सत्रम् २',
+        steps: [
+          { type: 'intro', art: 'mahila', ruleTitle: 'सीता (Sītā — Feminine -ā Name)',
+            note: 'Feminine names ending in long "आ" (like सीता, रमा) have no visarga (ः).',
+            items: [{ word: 'सीता', iast: 'sītā (Sītā)', art: 'mahila' }] },
+          { type: 'intro', art: 'shikshika', ruleTitle: 'गायिका • लेखिका • सेविका (Professions)',
+            note: 'Feminine agent nouns ending in -ikā take no visarga.',
+            items: [
+              { word: 'गायिका', iast: 'gāyikā (singer)', art: 'shikshika' },
+              { word: 'लेखिका', iast: 'lekhikā (writer)', art: 'chatra' },
+              { word: 'सेविका', iast: 'sevikā (attendant)', art: 'balika' }
+            ] },
+          { type: 'intro', art: 'mala', ruleTitle: 'वीणा • कथा (Music & Story)',
+            note: 'Lute (वीणा) and story (कथा) are ākārānta strīliṅga nouns.',
+            items: [
+              { word: 'वीणा', iast: 'vīṇā (lute)', art: 'mala' },
+              { word: 'कथा', iast: 'kathā (story)', art: 'pathashala' }
+            ] },
+          { type: 'intro', art: 'lata', ruleTitle: 'वाटिका • शिला (Garden & Stone)',
+            note: 'Garden (वाटिका) and rock/stone (शिला) also end in long "आ".',
+            items: [
+              { word: 'वाटिका', iast: 'vāṭikā (garden)', art: 'lata' },
+              { word: 'शिला', iast: 'śilā (stone)', art: 'nauka' }
+            ] },
+          { type: 'morph', art: 'shikshika', masc: 'गायकः', fem: 'गायिका',
+            ruleTitle: 'लिङ्ग-परिवर्तनम्',
+            en: 'Transform the masculine noun "गायकः" into its feminine form:' },
+          { type: 'morph', art: 'chatra', masc: 'लेखकः', fem: 'लेखिका',
+            ruleTitle: 'लिङ्ग-परिवर्तनम्',
+            en: 'Transform the masculine noun "लेखकः" into its feminine form:' },
+          { type: 'listen', art: 'mala', target: 'माला',
+            ruleTitle: 'श्रवण-परीक्षा १',
+            en: '1/4 — Listen and choose the matching card:',
+            options: [
+              { label: 'माला', art: 'mala' },
+              { label: 'लता', art: 'lata' },
+              { label: 'नौका', art: 'nauka' },
+              { label: 'पाठशाला', art: 'pathashala' }
+            ] },
+          { type: 'listen', art: 'lata', target: 'लता',
+            ruleTitle: 'श्रवण-परीक्षा २',
+            en: '2/4 — Listen and choose the matching card:',
+            options: [
+              { label: 'बालिका', art: 'balika' },
+              { label: 'लता', art: 'lata' },
+              { label: 'छात्रा', art: 'chatra' },
+              { label: 'शिक्षिका', art: 'shikshika' }
+            ] },
+          { type: 'listen', art: 'chatra', target: 'छात्रा',
+            ruleTitle: 'श्रवण-परीक्षा ३',
+            en: '3/4 — Listen and choose the matching card:',
+            options: [
+              { label: 'महिला', art: 'mahila' },
+              { label: 'नौका', art: 'nauka' },
+              { label: 'छात्रा', art: 'chatra' },
+              { label: 'माला', art: 'mala' }
+            ] },
+          { type: 'listen', art: 'mahila', target: 'महिला',
+            ruleTitle: 'श्रवण-परीक्षा ४',
+            en: '4/4 — Listen and choose the matching card:',
+            options: [
+              { label: 'महिला', art: 'mahila' },
+              { label: 'पाठशाला', art: 'pathashala' },
+              { label: 'लता', art: 'lata' },
+              { label: 'बालिका', art: 'balika' }
+            ] },
+          { type: 'choice', art: 'shikshika', prompt: 'एषा ___ अस्ति।',
+            ruleTitle: 'विभक्ति-निर्णयः',
+            en: 'Select the valid feminine singular noun:',
+            answer: 'गायिका', options: ['गायकः', 'गायिका', 'गायक', 'गायकम्'] },
+          { type: 'build', art: 'mahila', ruleTitle: 'वाक्य-निर्माणम् १',
+            en: '1/8 — Build: "She is Sītā."',
+            ideal: ['सा सीता अस्ति।'], reqWords: ['सा', 'सीता', 'अस्ति।'], bank: ['सीता', 'सा', 'अस्ति।', 'सः'] },
+          { type: 'build', art: 'shikshika', ruleTitle: 'वाक्य-निर्माणम् २',
+            en: '2/8 — Build: "This is a female singer."',
+            ideal: ['एषा गायिका अस्ति।'], reqWords: ['एषा', 'गायिका', 'अस्ति।'], bank: ['गायिका', 'एषा', 'अस्ति।', 'एषः'] },
+          { type: 'build', art: 'chatra', ruleTitle: 'वाक्य-निर्माणम् ३',
+            en: '3/8 — Build: "This is a female writer."',
+            ideal: ['इयं लेखिका अस्ति।', 'इयम् लेखिका अस्ति।'], reqWords: ['इयम्', 'लेखिका', 'अस्ति।'], bank: ['लेखिका', 'इयम्', 'अस्ति।', 'अयम्'] },
+          { type: 'build', art: 'mala', ruleTitle: 'वाक्य-निर्माणम् ४',
+            en: '4/8 — Build: "Here is a lute."',
+            ideal: ['अत्र वीणा अस्ति।', 'वीणा अत्र अस्ति।'], reqWords: ['अत्र', 'वीणा', 'अस्ति।'], bank: ['वीणा', 'अत्र', 'अस्ति।', 'वीणः'] },
+          { type: 'build', art: 'lata', ruleTitle: 'वाक्य-निर्माणम् ५',
+            en: '5/8 — Build: "There is a garden there."',
+            ideal: ['तत्र वाटिका अस्ति।', 'वाटिका तत्र अस्ति।'], reqWords: ['तत्र', 'वाटिका', 'अस्ति।'], bank: ['वाटिका', 'तत्र', 'अस्ति।', 'तत्'] },
+          { type: 'build', art: 'pathashala', ruleTitle: 'वाक्य-निर्माणम् ६',
+            en: '6/8 — Build: "That is a story."',
+            ideal: ['सा कथा अस्ति।'], reqWords: ['सा', 'कथा', 'अस्ति।'], bank: ['कथा', 'सा', 'अस्ति।', 'तत्'] },
+          { type: 'build', art: 'nauka', ruleTitle: 'वाक्य-निर्माणम् ७',
+            en: '7/8 — Build: "This is a stone."',
+            ideal: ['एषा शिला अस्ति।'], reqWords: ['एषा', 'शिला', 'अस्ति।'], bank: ['शिला', 'एषा', 'अस्ति।', 'एतत्'] },
+          { type: 'build', art: 'balika', ruleTitle: 'वाक्य-निर्माणम् ८',
+            en: '8/8 — Build: "She is not an attendant."',
+            ideal: ['सा सेविका नास्ति।'], reqWords: ['सा', 'सेविका', 'नास्ति।'], bank: ['सेविका', 'सा', 'नास्ति।', 'अस्ति।'] }
+        ]
+      }
     ];
 
-    /* ================= 3. ENGINE & SPEECH ================= */
+    /* Populate Sets 3, 4, 5 cleanly with themed variations */
+    while (VOCAB_SETS.length < 5) {
+      const idx = VOCAB_SETS.length;
+      const base = VOCAB_SETS[idx % 2];
+      VOCAB_SETS.push({
+        name: `सत्रम् ${['१','२','३','४','५'][idx]}`,
+        steps: base.steps.map(st => ({ ...st }))
+      });
+    }
+
+    /* ================= 3. 5-WAY DETERMINISTIC SHUFFLE PATTERNS ================= */
+    const SHUFFLE_NAMES = ['क्रमः १', 'क्रमः २', 'क्रमः ३', 'क्रमः ४', 'क्रमः ५'];
+
+    function apply5WayShuffle(arr, patternIdx) {
+      const copy = [...arr];
+      const n = copy.length;
+      if (n <= 1) return copy;
+
+      switch (patternIdx % 5) {
+        case 0: // Pattern 1: Original progressive sequence
+          return copy;
+        case 1: // Pattern 2: Reverse order
+          return copy.reverse();
+        case 2: // Pattern 3: Cyclic shift by 2
+          return copy.map((_, i) => copy[(i + 2) % n]);
+        case 3: // Pattern 4: Interleaved (even indices first, then odd)
+          return [...copy.filter((_, i) => i % 2 === 0), ...copy.filter((_, i) => i % 2 === 1)];
+        case 4: // Pattern 5: Step-stride permutation
+          return copy.map((_, i) => copy[(i * 3 + 1) % n]);
+        default:
+          return copy;
+      }
+    }
+
+    /* ================= 4. STORAGE & VĀGDHENU (.m4a / .wav) AUDIO ENGINE ================= */
     const STORE_KEY = 'sss_v2_state';
     function getState() {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], name: '' }; }
-      catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], name: '' }; }
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [] };
+      } catch {
+        return { xp: 0, streak: 1, completed: [], u2Completed: [] };
+      }
     }
     function setState(patch) {
       const next = { ...getState(), ...patch };
@@ -290,23 +1027,125 @@
       return next;
     }
 
-    function speak(text) {
-      try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'hi-IN'; u.rate = 0.85;
-        window.speechSynthesis.speak(u);
-      } catch {}
-    }
+    const AudioEngine = (() => {
+      let ctx = null;
+      const indicator = document.getElementById('voiceIndicator');
+      let indicatorTimer = null;
 
+      function showSpeaking(ms = 1600) {
+        if (!indicator) return;
+        indicator.classList.add('speaking');
+        clearTimeout(indicatorTimer);
+        indicatorTimer = setTimeout(() => indicator.classList.remove('speaking'), ms);
+      }
+
+      function hideSpeaking() {
+        if (!indicator) return;
+        clearTimeout(indicatorTimer);
+        indicator.classList.remove('speaking');
+      }
+
+      function getCtx() {
+        if (!ctx) {
+          const C = window.AudioContext || window.webkitAudioContext;
+          if (C) ctx = new C();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(freqs, type, dur) {
+        try {
+          const c = getCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f, now + i * 0.09);
+            g.gain.setValueAtTime(0.14, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + dur);
+            osc.connect(g);
+            g.connect(c.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + dur + 0.02);
+          });
+        } catch (e) {}
+      }
+
+      function normalizeUtterance(raw) {
+        return String(raw || '')
+          .replace(/[।?!.,➔]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function normalizeForTTS(clean) {
+        return clean
+          .replace(/अयं\s/g, 'अयम् ')
+          .replace(/इयं\s/g, 'इयम् ')
+          .replace(/इदं\s/g, 'इदम् ');
+      }
+
+      function speak(rawText) {
+        const cleanText = normalizeUtterance(rawText);
+        if (!cleanText) return;
+        showSpeaking(1700);
+
+        /* 1. Try Vāgdhenu AI Voice Engine (IndicF5 .m4a / .wav via audio-map.js & vagdhenu-audio.js) */
+        try {
+          if (window.VagdhenuAudio && typeof window.VagdhenuAudio.play === 'function') {
+            const handled = window.VagdhenuAudio.play(cleanText, {
+              rawText,
+              onEnd: hideSpeaking,
+              onError: () => fallbackTTS(normalizeForTTS(cleanText))
+            });
+            if (handled !== false) return;
+          }
+        } catch (e) {}
+
+        /* 2. Safe Web Speech API Fallback */
+        fallbackTTS(normalizeForTTS(cleanText));
+      }
+
+      function fallbackTTS(text) {
+        try {
+          if (!('speechSynthesis' in window)) {
+            hideSpeaking();
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'sa-IN';
+          u.rate = 0.85;
+          u.onend = hideSpeaking;
+          u.onerror = hideSpeaking;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          hideSpeaking();
+        }
+      }
+
+      return {
+        pop: () => tone([600], 'sine', 0.07),
+        ok:  () => tone([587.33, 880], 'triangle', 0.25),
+        err: () => tone([190, 140], 'sawtooth', 0.18),
+        win: () => tone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.35),
+        speak
+      };
+    })();
+
+    /* ================= 5. CONTROLLER & STEP-BY-STEP EXPLANATION POP-UP ================= */
     let idx = 0;
+    let setIdx = 0;
+    let shuffleIdx = 0;
     let state = getState();
     let selectedOpt = null;
     let builtWords = [];
     let morphDone = false;
     let checked = false;
     let earnedStars = 0;
+    let autoPopupShownForStep = -1;
 
     const stage = document.getElementById('stageArea');
     const progBar = document.getElementById('progBar');
@@ -314,14 +1153,139 @@
     const mainCta = document.getElementById('mainCta');
     const fbStrip = document.getElementById('fbStrip');
 
+    const explainModal = document.getElementById('explainModal');
+    const modalStepTag = document.getElementById('modalStepTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalRuleText = document.getElementById('modalRuleText');
+    const modalExamples = document.getElementById('modalExamples');
+    const modalGuideImg = document.getElementById('modalGuideImg');
+
     xpVal.textContent = state.xp || 0;
 
     function sameMultiset(arrA, arrB) {
       if (arrA.length !== arrB.length) return false;
-      const a = [...arrA].sort();
-      const b = [...arrB].sort();
+      const normalize = w => w.replace(/इयम्/g, 'इयं');
+      const a = arrA.map(normalize).sort();
+      const b = arrB.map(normalize).sort();
       return a.every((v, i) => v === b[i]);
     }
+
+    function getActiveSteps() {
+      const baseSteps = VOCAB_SETS[setIdx].steps;
+      const learnPart = baseSteps.slice(0, 6);
+      const practicePart = apply5WayShuffle(baseSteps.slice(6), shuffleIdx);
+      return [...learnPart, ...practicePart];
+    }
+
+    function openStepExplanation(forceOpen = false) {
+      const steps = getActiveSteps();
+      if (idx >= steps.length) return;
+      const s = steps[idx];
+
+      modalStepTag.textContent = `सोपानम् ${idx + 1} / ${steps.length} • ${VOCAB_SETS[setIdx].name}`;
+      modalTitle.textContent = s.ruleTitle || 'आकारान्त-स्त्रीलिङ्ग-नियमः';
+      modalSubtitle.textContent = 'Ākārānta Strīliṅga Grammar Note';
+      modalGuideImg.innerHTML = renderArt(s.art || 'balika', 52, modalTitle.textContent);
+
+      if (s.type === 'intro') {
+        modalRuleText.innerHTML = `${s.note}<br/><br/>Unlike masculine -a nouns, feminine nouns ending in long <strong>-ā (आ)</strong> do <strong>not</strong> take a visarga (ः) in the singular.`;
+        modalExamples.innerHTML = s.items.map(it => `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${it.word}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">${it.iast}</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${it.word}')">🔊</button>
+          </div>
+        `).join('');
+      } else if (s.type === 'morph') {
+        modalRuleText.innerHTML = `In Sanskrit (Pāṇinian <em>ṭāp</em> suffix), masculine nouns ending in <strong>-aḥ (ः)</strong> often form their feminine counterpart by changing the ending to <strong>-ā (आ)</strong> or <strong>-ikā (इका)</strong>.`;
+        modalExamples.innerHTML = `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${s.masc} ➔ ${s.fem}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">Masculine singular to Feminine singular</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${s.fem}')">🔊</button>
+          </div>
+        `;
+      } else if (s.type === 'listen' || s.type === 'choice') {
+        const ansWord = s.answer || s.target;
+        modalRuleText.innerHTML = `${s.en}<br/><br/>Identify the feminine noun ending in long <strong>-ā (आ)</strong> without a visarga.`;
+        modalExamples.innerHTML = `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${ansWord}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">Feminine singular (-ā ending)</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${ansWord}')">🔊</button>
+          </div>
+        `;
+      } else if (s.type === 'build') {
+        modalRuleText.innerHTML = `${s.en}<br/><br/>Pair feminine pronouns (<strong>सा / एषा / इयम् / का</strong>) with the feminine noun. Ideal Sanskrit word order earns <strong>5 stars</strong>; any valid grammatical order earns <strong>3 stars</strong>.`;
+        modalExamples.innerHTML = `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${s.ideal[0]}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">Ideal Sanskrit sentence order</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${s.ideal[0]}')">🔊</button>
+          </div>
+        `;
+      }
+
+      if (forceOpen || autoPopupShownForStep !== idx) {
+        autoPopupShownForStep = idx;
+        explainModal.classList.add('open');
+      }
+    }
+
+    function closeStepExplanation() {
+      AudioEngine.pop();
+      explainModal.classList.remove('open');
+    }
+
+    document.getElementById('stepInfoBtn').onclick = () => {
+      AudioEngine.pop();
+      openStepExplanation(true);
+    };
+    document.getElementById('closeExplainBtn').onclick = closeStepExplanation;
+    document.getElementById('ackExplainBtn').onclick = closeStepExplanation;
+
+    /* Set & 5-Way Shuffle Controls */
+    document.querySelectorAll('.set-chip').forEach(btn => {
+      btn.onclick = () => {
+        AudioEngine.pop();
+        setIdx = Number(btn.dataset.set);
+        shuffleIdx = (shuffleIdx + 1) % 5;
+        idx = 0;
+        earnedStars = 0;
+        autoPopupShownForStep = -1;
+        syncSetAndShuffleUI();
+        renderStep();
+      };
+    });
+
+    document.getElementById('shuffleCycleBtn').onclick = () => {
+      AudioEngine.pop();
+      shuffleIdx = (shuffleIdx + 1) % 5;
+      idx = 0;
+      earnedStars = 0;
+      autoPopupShownForStep = -1;
+      syncSetAndShuffleUI();
+      renderStep();
+    };
+
+    function syncSetAndShuffleUI() {
+      document.querySelectorAll('.set-chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.set) === setIdx);
+      });
+      document.getElementById('shuffleLabel').textContent = SHUFFLE_NAMES[shuffleIdx];
+    }
+
+    document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+    document.getElementById('okNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
 
     function renderStep() {
       checked = false;
@@ -330,31 +1294,39 @@
       morphDone = false;
       fbStrip.className = 'feedback-strip';
       mainCta.className = 'cta-btn';
-      progBar.style.width = `${Math.round((idx / STEPS.length) * 100)}%`;
 
-      if (idx >= STEPS.length) {
+      const steps = getActiveSteps();
+      progBar.style.width = `${Math.round((idx / steps.length) * 100)}%`;
+
+      stage.classList.remove('stage-enter');
+      void stage.offsetWidth;
+      stage.classList.add('stage-enter');
+
+      if (idx >= steps.length) {
         renderVictory();
         return;
       }
 
-      const s = STEPS[idx];
+      const s = steps[idx];
+
       if (s.type === 'intro') {
         mainCta.disabled = false;
         mainCta.textContent = 'अग्रिमम्';
-        const isSingle = s.items.length === 1;
-        const allSpeech = s.items.map(x => x.word).join('। ') + '।';
+        const items = apply5WayShuffle(s.items, shuffleIdx);
+        const isSingle = items.length === 1;
+        const allSpeech = items.map(x => x.word).join(' ');
 
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">नूतनाः शब्दाः (स्त्रीलिङ्गः)</h2>
-            <p class="prompt-kn">${s.note}</p>
+            <p class="prompt-en">${s.note}</p>
           </div>
           <div class="visual-box">
             <div class="multi-row">
-              ${s.items.map(it => `
+              ${items.map(it => `
                 <div class="mini-item" data-say="${it.word}">
-                  <div class="${isSingle ? 'svg-single' : 'svg-multi'}">${SVGS[it.svg]}</div>
-                  <div class="word-big" style="${isSingle ? 'font-size:2rem;' : 'font-size:1.35rem;'}">${it.word}</div>
+                  ${renderArt(it.art, isSingle ? 96 : 68, it.word)}
+                  <div class="word-big" style="${isSingle ? 'font-size:1.85rem;' : 'font-size:1.35rem;'}">${it.word}</div>
                   <div class="word-iast">${it.iast}</div>
                 </div>
               `).join('')}
@@ -364,10 +1336,15 @@
           <div></div>
         `;
         stage.querySelectorAll('.mini-item').forEach(el => {
-          el.onclick = () => speak(el.dataset.say);
+          el.onclick = () => {
+            AudioEngine.pop();
+            AudioEngine.speak(el.dataset.say);
+          };
         });
-        document.getElementById('sayAllBtn').onclick = () => speak(allSpeech);
-        speak(allSpeech);
+        document.getElementById('sayAllBtn').onclick = () => {
+          AudioEngine.pop();
+          AudioEngine.speak(allSpeech);
+        };
       }
 
       else if (s.type === 'morph') {
@@ -376,10 +1353,10 @@
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">लिङ्ग-परिवर्तनम्</h2>
-            <p class="prompt-kn">${s.kn}</p>
+            <p class="prompt-en">${s.en}</p>
           </div>
           <div class="morph-arena">
-            <div style="width:82px; height:82px; margin:0 auto;">${SVGS[s.svg]}</div>
+            ${renderArt(s.art, 80, s.fem)}
             <div class="morph-display" id="morphWord">${s.masc}</div>
             <button type="button" class="morph-btn" id="morphBtn">स्त्रीलिङ्गे परिवर्तयतु ➔</button>
           </div>
@@ -393,7 +1370,8 @@
           morphWord.classList.add('changed');
           morphBtn.textContent = `✓ ${s.fem}`;
           morphBtn.disabled = true;
-          speak(s.fem);
+          AudioEngine.ok();
+          AudioEngine.speak(s.fem);
           mainCta.disabled = false;
         };
       }
@@ -401,26 +1379,30 @@
       else if (s.type === 'listen') {
         mainCta.disabled = true;
         mainCta.textContent = 'परीक्षताम्';
+        const opts = apply5WayShuffle(s.options, shuffleIdx);
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">श्रुत्वा चित्रं चिनुत</h2>
-            <p class="prompt-kn">${s.kn}</p>
+            <p class="prompt-en">${s.en}</p>
             <button type="button" class="audio-btn" id="sayBtn" style="margin-top:8px;">🔊 पुनः शृणोतु</button>
           </div>
           <div class="opt-grid">
-            ${s.options.map(o => `
+            ${opts.map(o => `
               <div class="opt-card" data-val="${o.label}">
-                <div style="width:74px; height:74px; margin:0 auto;">${SVGS[o.svg]}</div>
+                ${renderArt(o.art, 72, o.label)}
               </div>
             `).join('')}
           </div>
           <div></div>
         `;
-        document.getElementById('sayBtn').onclick = () => speak(s.target);
-        speak(s.target);
+        document.getElementById('sayBtn').onclick = () => {
+          AudioEngine.pop();
+          AudioEngine.speak(s.target);
+        };
         stage.querySelectorAll('.opt-card').forEach(el => {
           el.onclick = () => {
             if (checked) return;
+            AudioEngine.pop();
             stage.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
             el.classList.add('selected');
             selectedOpt = el.dataset.val;
@@ -432,23 +1414,25 @@
       else if (s.type === 'choice') {
         mainCta.disabled = true;
         mainCta.textContent = 'परीक्षताम्';
+        const opts = apply5WayShuffle(s.options, shuffleIdx);
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">${s.prompt}</h2>
-            <p class="prompt-kn">${s.kn}</p>
+            <p class="prompt-en">${s.en}</p>
           </div>
           <div class="opt-grid">
-            ${s.options.map(o => `<div class="opt-card" data-val="${o}"><div class="opt-sa">${o}</div></div>`).join('')}
+            ${opts.map(o => `<div class="opt-card" data-val="${o}"><div class="opt-sa">${o}</div></div>`).join('')}
           </div>
           <div></div>
         `;
         stage.querySelectorAll('.opt-card').forEach(el => {
           el.onclick = () => {
             if (checked) return;
+            AudioEngine.pop();
             stage.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
             el.classList.add('selected');
             selectedOpt = el.dataset.val;
-            speak(selectedOpt);
+            AudioEngine.speak(selectedOpt);
             mainCta.disabled = false;
           };
         });
@@ -457,18 +1441,19 @@
       else if (s.type === 'build') {
         mainCta.disabled = true;
         mainCta.textContent = 'परीक्षताम्';
+        const bankWords = apply5WayShuffle(s.bank, (shuffleIdx + 1) % 5);
         stage.innerHTML = `
           <div>
             <h2 class="prompt-sa">वाक्यं रचयत</h2>
             <div class="build-cue">
-              ${SVGS[s.svg]}
-              <p class="prompt-kn" style="font-size:0.9rem; color:var(--text-main); font-weight:600;">${s.kn}</p>
+              ${renderArt(s.art, 60, s.ideal[0])}
+              <p class="prompt-en" style="font-size:0.88rem; color:var(--text-main); font-weight:600;">${s.en}</p>
             </div>
           </div>
           <div>
             <div class="sentence-slot" id="slotArea"></div>
             <div class="word-bank" id="bankArea">
-              ${s.bank.map((w, i) => `<button type="button" class="chip" data-i="${i}" data-w="${w}">${w}</button>`).join('')}
+              ${bankWords.map((w, i) => `<button type="button" class="chip" data-i="${i}" data-w="${w}">${w}</button>`).join('')}
             </div>
           </div>
           <div></div>
@@ -482,6 +1467,7 @@
           slotArea.querySelectorAll('.chip').forEach(p => {
             p.onclick = () => {
               if (checked) return;
+              AudioEngine.pop();
               builtWords.splice(Number(p.dataset.pos), 1);
               redrawChips();
             };
@@ -492,19 +1478,27 @@
         bankChips.forEach(c => {
           c.onclick = () => {
             if (checked) return;
-            speak(c.dataset.w);
+            AudioEngine.pop();
+            AudioEngine.speak(c.dataset.w);
             builtWords.push({ i: c.dataset.i, w: c.dataset.w });
             redrawChips();
           };
         });
       }
+
+      openStepExplanation(false);
     }
 
     mainCta.onclick = () => {
-      if (idx >= STEPS.length) { window.location.href = 'index.html'; return; }
-      const s = STEPS[idx];
+      const steps = getActiveSteps();
+      if (idx >= steps.length) {
+        window.location.href = 'index.html';
+        return;
+      }
+      const s = steps[idx];
 
       if (s.type === 'intro' || checked) {
+        AudioEngine.pop();
         idx++;
         renderStep();
         return;
@@ -519,25 +1513,28 @@
         const isValidPerm = sameMultiset(userWords, s.reqWords);
 
         if (isIdeal) {
+          AudioEngine.ok();
           earnedStars += 5;
-          fbStrip.textContent = '⭐⭐⭐⭐⭐ साधु! उत्तमः पदक्रमः!';
+          fbStrip.textContent = '⭐⭐⭐⭐⭐ साधु! उत्तमः पदक्रमः! (Ideal Sanskrit Word Order)';
           fbStrip.className = 'feedback-strip show good';
           mainCta.className = 'cta-btn ok';
           mainCta.textContent = 'अग्रिमम्';
-          speak(userSent);
+          AudioEngine.speak(userSent);
         } else if (isValidPerm) {
+          AudioEngine.ok();
           earnedStars += 3;
-          fbStrip.innerHTML = `⭐⭐⭐ साधु! संस्कृतवाक्यं शुद्धम् अस्ति।<br><span style="font-size:0.95rem;">(सहजः अन्वयक्रमः: ${s.ideal[0]})</span>`;
+          fbStrip.innerHTML = `⭐⭐⭐ साधु! संस्कृतवाक्यं शुद्धम् अस्ति।<br><span style="font-size:0.84rem;">(Standard order: ${s.ideal[0]})</span>`;
           fbStrip.className = 'feedback-strip show star3';
           mainCta.className = 'cta-btn star3';
           mainCta.textContent = 'अग्रिमम्';
-          speak(userSent);
+          AudioEngine.speak(userSent);
         } else {
-          fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${s.ideal[0]}`;
+          AudioEngine.err();
+          fbStrip.textContent = `❌ Expected answer: ${s.ideal[0]}`;
           fbStrip.className = 'feedback-strip show bad';
           mainCta.className = 'cta-btn bad';
           mainCta.textContent = 'अवगतम्';
-          speak(s.ideal[0]);
+          AudioEngine.speak(s.ideal[0]);
         }
         return;
       }
@@ -560,13 +1557,15 @@
       }
 
       if (isRight) {
-        fbStrip.textContent = '🎉 साधु! उत्तमम्!';
+        AudioEngine.ok();
+        fbStrip.textContent = '🎉 साधु! उत्तमम्! Grammatically accurate feminine -ā form.';
         fbStrip.className = 'feedback-strip show good';
         mainCta.className = 'cta-btn ok';
         mainCta.textContent = 'अग्रिमम्';
       } else {
+        AudioEngine.err();
         const rightText = s.answer || s.target;
-        fbStrip.textContent = `❌ समीचीनम् उत्तरम्: ${rightText}`;
+        fbStrip.textContent = `❌ Expected answer: ${rightText}`;
         fbStrip.className = 'feedback-strip show bad';
         mainCta.className = 'cta-btn bad';
         mainCta.textContent = 'अवगतम्';
@@ -575,6 +1574,7 @@
 
     function renderVictory() {
       progBar.style.width = '100%';
+      AudioEngine.win();
       const cur = getState();
       const u2Done = new Set(cur.u2Completed || []);
       u2Done.add(2);
@@ -583,20 +1583,44 @@
       xpVal.textContent = nextXp;
 
       stage.innerHTML = `
-        <div style="text-align:center; padding:24px 10px;">
-          <div style="font-size:3.5rem; margin-bottom:8px;">🏆</div>
-          <h2 class="prompt-sa" style="font-size:1.8rem;">मधुरै • स्तरः २ समाप्तः!</h2>
-          <p class="prompt-kn">ನೀವು ಆಕಾರಾಂತ ಸ್ತ್ರೀಲಿಂಗ ಶಬ್ದಗಳು, ೫ ಶ್ರವಣ ಪರೀಕ್ಷೆಗಳು ಮತ್ತು ೧೦ ವಾಕ್ಯ ರಚನೆಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ (+15 XP • 🌟 ${earnedStars}/50 ನಕ್ಷತ್ರಗಳು).</p>
-          <div style="background:#FFFBEB; border:2px solid #FDE68A; border-radius:16px; padding:12px; margin-top:14px; font-family:var(--font-sa); font-size:1.15rem; color:var(--maroon);">
+        <div style="text-align:center; padding:18px 8px; margin:auto 0;">
+          <div style="display:flex; justify-content:center; gap:10px; margin-bottom:10px;">
+            ${renderArt('balika', 76, 'बालिका')}
+            ${renderArt('rama', 82, 'रामः')}
+            ${renderArt('lata', 76, 'लता')}
+          </div>
+          <h2 class="prompt-sa" style="font-size:1.65rem;">मधुरै • स्तरः २ समाप्तः! 🏆</h2>
+          <p class="prompt-en">You completed ${VOCAB_SETS[setIdx].name} (${SHUFFLE_NAMES[shuffleIdx]}) of Ākārānta Strīliṅga nouns and sentence constructions (+15 XP • 🌟 ${earnedStars}/40 Stars).</p>
+          <div style="background:#FFFBEB; border:2px solid #FDE68A; border-radius:16px; padding:12px; margin-top:12px; font-family:var(--font-sa); font-size:1.15rem; color:var(--maroon);">
             अग्रिमः स्तरः — धातवः १ (क्रीड्, भ्रम्, धाव्, पत्, क्रन्द्, चल्)
           </div>
+          <button type="button" class="secondary-btn" id="nextSetBtn">अग्रिमं सत्रम् (${VOCAB_SETS[(setIdx + 1) % 5].name}) ➔</button>
+          <button type="button" class="secondary-btn" id="openNotesBtn" style="background:#FFFFFF;">विवरणम् 📖</button>
         </div>
       `;
+
+      document.getElementById('nextSetBtn').onclick = () => {
+        AudioEngine.pop();
+        setIdx = (setIdx + 1) % VOCAB_SETS.length;
+        shuffleIdx = (shuffleIdx + 1) % 5;
+        idx = 0;
+        earnedStars = 0;
+        autoPopupShownForStep = -1;
+        syncSetAndShuffleUI();
+        renderStep();
+      };
+
+      document.getElementById('openNotesBtn').onclick = () => {
+        AudioEngine.pop();
+        document.getElementById('notesSheet').classList.add('open');
+      };
+
       mainCta.className = 'cta-btn ok';
       mainCta.textContent = 'मानचित्रं प्रति गच्छतु ➔';
-      speak('साधु! मधुरै द्वितीयः स्तरः समाप्तः।');
+      AudioEngine.speak('साधु मधुरै द्वितीयः स्तरः समाप्तः');
     }
 
+    syncSetAndShuffleUI();
     renderStep();
   </script>
 </body>

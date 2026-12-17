@@ -34,12 +34,20 @@ window.AudioEngine = (() => {
     } catch (e) {}
   }
 
+  function getAudioMap() {
+    if (window.VAGDHENU_AUDIO_MAP) return window.VAGDHENU_AUDIO_MAP;
+    if (window.AUDIO_MAP) return window.AUDIO_MAP;
+    try {
+      if (typeof AUDIO_MAP !== 'undefined') return AUDIO_MAP;
+    } catch (e) {}
+    return null;
+  }
+
   function findVagdhenuClip(text) {
-    const map = window.VAGDHENU_AUDIO_MAP;
+    const map = getAudioMap();
     if (!map || !text) return null;
     const clean = text.trim();
     if (map[clean]) return map[clean];
-    // Try matching with or without trailing danda (।)
     const noDanda = clean.replace(/।$/, '').trim();
     if (map[noDanda]) return map[noDanda];
     if (map[noDanda + '।']) return map[noDanda + '।'];
@@ -118,9 +126,7 @@ window.AudioEngine = (() => {
   const win = () => tone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.35);
 
   return {
-    // Short names (used in level2.html)
     pop, ok, err, win, speak,
-    // Full names (used in level1.html)
     playPop: pop,
     playCorrect: ok,
     playWrong: err,

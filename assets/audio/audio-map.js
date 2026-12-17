@@ -1,4 +1,4 @@
-window.VAGDHENU_AUDIO_MAP = {
+const AUDIO_MAP = {
   "अहम्": "assets/audio/sa_ef0e5029f5.m4a",
   "त्वम्": "assets/audio/sa_9766fa2c5c.m4a",
   "अस्मि": "assets/audio/sa_c1d14d19d7.m4a",
@@ -114,5 +114,16 @@ window.VAGDHENU_AUDIO_MAP = {
   "त्वं रमा असि।": "assets/audio/sa_f6c07d373c.m4a",
   "अहं महेशः अस्ति।": "assets/audio/sa_872ee7add8.m4a",
   "रमा लेखिका अस्ति।": "assets/audio/sa_bb21d9d63b.m4a",
-  "हरिः लेखिका अस्ति।": "assets/audio/sa_315eac608a.m4a"
+  "हरिः लेखिका अस्ति।": "assets/audio/sa_315eac608a.m4a",
+  "गच्छतु": "assets/audio/l7/l7_001.wav",
+  "पठतु": "assets/audio/l7/l7_002.wav",
+  "लिखतु": "assets/audio/l7/l7_003.wav",
+  "आगच्छतु": "assets/audio/l7/l7_004.wav",
+  "उपविशतु": "assets/audio/l7/l7_005.wav",
+  "शृणोतु": "assets/audio/l7/l7_006.wav",
+  "वदतु": "assets/audio/l7/l7_007.wav",
+  "भवान् आगच्छतु": "assets/audio/l7/l7_008.wav",
+  "भवती उपविशतु": "assets/audio/l7/l7_009.wav",
+  "पाठं पठतु": "assets/audio/l7/l7_010.wav",
+  "सत्यं वदतु": "assets/audio/l7/l7_011.wav"
 };

@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः • तञ्जावूरम् • स्तरः १ — लृट्‌लकारः</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Laila:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-outer: #F5F0E6;
+      --bg-app: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5C0000;
+      --gold: #D4AF37;
+      --gold-soft: #FEF9E7;
+      --text-main: #1C1917;
+      --text-muted: #6E655F;
+
+      --ui-border: #D6D3D1;
+      --ui-shadow: #A8A29E;
+      --ui-text: #44403C;
+
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --success-border: #16A34A;
+      --success-shadow: #15803D;
+      --success-text: #14532D;
+
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --error-border: #DC2626;
+      --error-shadow: #B91C1C;
+      --error-text: #7F1D1D;
+
+      --font-sa: 'Tiro Devanagari Sanskrit', 'Outfit', serif;
+      --font-display: 'Outfit', 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Laila', 'Outfit', system-ui, -apple-system, sans-serif;
+
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-outer);
+      font-family: var(--font-ui);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      max-height: 900px;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16), 0 0 0 1px rgba(28, 25, 23, 0.06);
+    }
+
+    @media (max-width: 500px) {
+      body { background-color: var(--bg-app); }
+      .app-shell {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Top HUD Bar */
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+      background: var(--bg-app);
+      border-bottom: 1.5px solid #EFECE6;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 2px solid var(--ui-border);
+      background: #FFFFFF;
+      color: var(--ui-text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--ui-shadow);
+      flex-shrink: 0;
+    }
+    .icon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--ui-shadow);
+    }
+    .icon-btn.gold-btn {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon);
+      box-shadow: 0 3px 0 #B59226;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #E7E5E4;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--maroon) 0%, #B45309 60%, var(--gold) 100%);
+      border-radius: var(--radius-pill);
+      transition: width 0.4s ease;
+    }
+
+    .xp-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 2px solid #FDE68A;
+      color: #A16207;
+      font-weight: 800;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    .unit-tag {
+      text-align: center;
+      font-family: var(--font-sa);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--maroon);
+      background: #FEF3C7;
+      padding: 5px 12px;
+      border-bottom: 1px solid #FDE68A;
+      flex-shrink: 0;
+    }
+
+    /* Sub-header: 5 Sets & 5-Way Shuffle Selector */
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 14px;
+      background: #FAF6EE;
+      border-bottom: 1.5px solid #EAE2D3;
+      flex-shrink: 0;
+    }
+    .set-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .set-chip {
+      padding: 3px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #D6CEC0;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-family: var(--font-sa);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .set-chip.active {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border-color: var(--maroon-dark);
+      box-shadow: 0 2px 0 var(--maroon-dark);
+    }
+    .shuffle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Subtle Speaking Indicator */
+    .voice-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon);
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .voice-indicator.speaking {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--maroon);
+      border-radius: 2px;
+      animation: eqPulse 0.6s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqPulse {
+      from { height: 4px; }
+      to { height: 11px; }
+    }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stage-enter {
+      animation: stageFadeIn 0.3s ease forwards;
+    }
+    @keyframes stageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sa-text { font-family: var(--font-sa); line-height: 1.38; }
+    .display-sa { font-family: var(--font-display); line-height: 1.35; }
+    .prompt-sa { font-family: var(--font-display); font-size: 1.28rem; color: var(--maroon); margin: 0 0 3px; line-height: 1.3; }
+    .prompt-en { font-family: var(--font-ui); font-size: 0.86rem; color: var(--text-muted); margin: 0; line-height: 1.4; }
+
+    /* Clean Static PNG / Artwork Wrapper (No distortion, no fake SVG faces) */
+    .art-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 2px solid #E7E0D2;
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(28, 25, 23, 0.06);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    /* Visual Card */
+    .visual-box {
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 22px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 4px 0 #E7E5E4;
+    }
+    .multi-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mini-item {
+      flex: 1;
+      background: #FFFDF9;
+      border: 1.5px solid #FDE68A;
+      border-radius: 16px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.1s ease;
+    }
+    .mini-item:active { transform: scale(0.96); }
+    .word-big { font-family: var(--font-sa); font-weight: 700; color: var(--text-main); line-height: 1.25; margin-top: 6px; }
+    .word-iast { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon);
+      font-family: var(--font-sa);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D97706;
+    }
+    .audio-btn:active { transform: translateY(2px); box-shadow: none; }
+
+    /* Future Tense Snap Game (Clean word swap, zero dotted circle) */
+    .visarga-arena {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 2.5px dashed var(--gold);
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .stem-display {
+      font-family: var(--font-sa);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 8px 0 14px;
+      transition: color 0.25s ease;
+    }
+    .stem-display.snapped { color: var(--maroon); }
+    .snap-btn {
+      padding: 10px 24px;
+      border-radius: 16px;
+      border: 2.5px solid #FDE047;
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--maroon-dark);
+    }
+    .snap-btn:active { transform: translateY(3px); box-shadow: none; }
+    .snap-btn:disabled { background: var(--success); border-color: #BBF7D0; box-shadow: 0 4px 0 #15803D; }
+
+    /* Option Grid */
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt-card {
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #D6D3D1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
+    }
+    .opt-card:active { transform: translateY(3px); box-shadow: none; }
+    .opt-card.selected { border-color: var(--maroon); background: #FEF2F2; box-shadow: 0 4px 0 var(--maroon); }
+    .opt-card.correct { border-color: var(--success); background: var(--success-bg); box-shadow: 0 4px 0 var(--success); }
+    .opt-card.wrong { border-color: var(--error); background: var(--error-bg); box-shadow: 0 4px 0 var(--error); }
+    .opt-sa { font-family: var(--font-sa); font-size: 1.35rem; font-weight: 700; }
+
+    /* Sentence Builder with Visual Cue */
+    .build-cue {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: 18px;
+      padding: 9px 14px;
+      margin-bottom: 8px;
+    }
+    .sentence-slot {
+      min-height: 58px;
+      background: #FFFFFF;
+      border: 2.5px dashed #A8A29E;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+    .chip {
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px solid #D6D3D1;
+      box-shadow: 0 3px 0 #A8A29E;
+      font-family: var(--font-sa);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .chip.used { opacity: 0.3; pointer-events: none; box-shadow: none; }
+    .chip.placed { background: var(--gold-light); border-color: var(--gold); color: var(--maroon); }
+
+    /* Footer */
+    .footer-bar {
+      padding: 11px 16px calc(15px + env(safe-area-inset-bottom));
+      background: var(--bg-app);
+      border-top: 1.5px solid #E7E5E4;
+      flex-shrink: 0;
+    }
+    .cta-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 16px;
+      border: none;
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--maroon-dark);
+    }
+    .cta-btn:disabled { background: #D6D3D1; color: #78716C; box-shadow: 0 4px 0 #A8A29E; cursor: not-allowed; }
+    .cta-btn.ok { background: var(--success); box-shadow: 0 4px 0 #15803D; }
+    .cta-btn.bad { background: var(--error); box-shadow: 0 4px 0 #B91C1C; }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 16px;
+      border: 2.5px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--maroon-dark);
+      font-family: var(--font-sa);
+      font-size: 1.18rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #C5A028;
+      margin-top: 8px;
+    }
+
+    .feedback-strip {
+      display: none;
+      padding: 9px 13px;
+      border-radius: 14px;
+      margin-bottom: 9px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+    .feedback-strip.show.good { display: block; background: var(--success-bg); color: #166534; border: 1.5px solid #86EFAC; }
+    .feedback-strip.show.bad { display: block; background: var(--error-bg); color: #991B1B; border: 1.5px solid #FCA5A5; }
+
+    /* Step-by-Step Explanation Pop-up Modal */
+    .explain-modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .explain-modal-overlay.open {
+      display: flex;
+      animation: fadeOverlay 0.2s ease forwards;
+    }
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .explain-modal-card {
+      width: 100%;
+      max-width: 395px;
+      background: var(--bg-app);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 86%;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #EAE2D3;
+      padding-bottom: 10px;
+    }
+    .modal-step-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--maroon);
+      margin: 0;
+    }
+    .modal-rule-box {
+      background: #FFFFFF;
+      border: 2px solid #E7E0D2;
+      border-left: 5px solid var(--maroon);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+    .modal-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .modal-ex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FAF6EE;
+      border: 1.5px solid #E6DEC8;
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .speaker-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Guidebook Sheet (Rules Modal) */
+    .sheet-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 45;
+    }
+    .sheet-overlay.open { display: flex; }
+    .sheet-box {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px 24px;
+      max-height: 84%;
+      overflow-y: auto;
+    }
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid #EFECE6;
+      padding-bottom: 10px;
+    }
+    .note-card {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      text-align: left;
+      border: 1.5px solid #E7E5E4;
+      background: #FAF6EE;
+      border-left: 5px solid var(--maroon);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud">
+      <a href="index.html" class="icon-btn" title="मानचित्रम्">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+      <button class="icon-btn gold-btn" id="stepInfoBtn" type="button" title="सोपान-विवरणम्">📖</button>
+    </header>
+
+    <div class="unit-tag">🏛️ ३. तञ्जावूरम् • स्तरः १ — लृट्‌लकारः (भविष्यत्कालः)</div>
+
+    <!-- 5 Sets & 5-Way Shuffle Control Bar -->
+    <div class="sub-bar">
+      <div class="set-pills" id="setPills">
+        <button class="set-chip active" data-set="0" type="button">सत्रम् १</button>
+        <button class="set-chip" data-set="1" type="button">सत्रम् २</button>
+        <button class="set-chip" data-set="2" type="button">सत्रम् ३</button>
+        <button class="set-chip" data-set="3" type="button">सत्रम् ४</button>
+        <button class="set-chip" data-set="4" type="button">सत्रम् ५</button>
+      </div>
+      <button class="shuffle-badge" id="shuffleCycleBtn" type="button" title="शफल पद्धति बद्लतु">
+        🔀 <span id="shuffleLabel" class="sa-text">क्रमः १</span>
+      </button>
+    </div>
+
+    <!-- Subtle Audio Status Indicator -->
+    <div style="display:flex; justify-content:center; padding-top:4px; min-height:26px;">
+      <div class="voice-indicator" id="voiceIndicator">
+        <div class="eq-bars"><span></span><span></span><span></span></div>
+        <span>Vāgdhenu Audio...</span>
+      </div>
+    </div>
+
+    <section class="stage" id="stageArea"></section>
+
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip"></div>
+      <button type="button" class="cta-btn" id="mainCta">अग्रिमम्</button>
+    </footer>
+
+    <!-- Step-by-Step Explanation Pop-up Modal -->
+    <div class="explain-modal-overlay" id="explainModal">
+      <div class="explain-modal-card">
+        <div class="modal-header">
+          <div class="art-frame" style="width:60px; height:60px;" id="modalGuideImg"></div>
+          <div style="flex:1;">
+            <span class="modal-step-tag" id="modalStepTag">सोपानम् १</span>
+            <h3 class="modal-title" id="modalTitle">लृट्‌लकारः — भविष्यत्कालः</h3>
+            <div class="prompt-en" style="font-size:0.78rem;" id="modalSubtitle">Future Tense Grammar Note</div>
+          </div>
+          <button class="icon-btn" id="closeExplainBtn" type="button" aria-label="पिदधातु">✕</button>
+        </div>
+
+        <div class="modal-rule-box" id="modalRuleText"></div>
+        <div class="modal-examples" id="modalExamples"></div>
+
+        <button class="cta-btn" id="ackExplainBtn" type="button">अवगतम् — आरभामहे ✓</button>
+      </div>
+    </div>
+
+    <!-- Complete Guidebook Sheet (Rules Modal) -->
+    <div class="sheet-overlay" id="notesSheet">
+      <div class="sheet-box">
+        <div class="sheet-top">
+          <div>
+            <strong class="display-sa" style="font-size:1.25rem; color:var(--maroon);">विवरणम् — तञ्जावूरम् लृट्‌लकारः 📖</strong>
+            <div class="prompt-en" style="font-size:0.8rem;">Complete Reference for Future Tense (लृट्‌लकारः)</div>
+          </div>
+          <button class="icon-btn" id="closeNotesBtn" type="button">✕</button>
+        </div>
+
+        <div class="note-card">
+          <strong>१. श्वः व परश्वः (Time Cues)</strong><br/>
+          <strong>श्वः</strong> = tomorrow &nbsp;|&nbsp; <strong>परश्वः</strong> = day after tomorrow.<br/>
+          These adverbs signal that the verb must be in the future tense (लृट्‌लकारः).
+        </div>
+
+        <div class="note-card">
+          <strong>२. लृट्‌लकारः — भविष्यत्कालः (Future Tense)</strong><br/>
+          लट्‌लकारः is present tense; लृट्‌लकारः is future tense. For third-person singular (प्रथमा पुरुषः एकवचनम्), the stem typically takes <strong>-िष्यति</strong> or <strong>-स्यति</strong>.<br/>
+          Example: गम् → गमिष्यति (will go), पठ् → पठिष्यति (will read).
+        </div>
+
+        <div class="note-card" style="background:var(--gold-soft); border-left-color:var(--gold);">
+          <strong>३. धातु-सूची (Key Verbs)</strong><br/>
+          • गम् → गमिष्यति (will go)<br/>
+          • पठ् → पठिष्यति (will read)<br/>
+          • लिख् → लेखिष्यति (will write)<br/>
+          • खाद् → खादिष्यति (will eat)<br/>
+          • आ-गम् → आगमिष्यति (will come)<br/>
+          • दा → दास्यति (will give)<br/>
+          • पा → पास्यति (will drink)
+        </div>
+
+        <button class="cta-btn" id="okNotesBtn" type="button">अस्तु</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vāgdhenu AI Voice Integration (IndicF5 .m4a map + controller; leaves js/audio.js untouched) -->
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
+  <script>
+    /* ================= 1. CLEAN STATIC PNG ASSETS WITH FALLBACK ================= */
+    const FALLBACK_SVGS = {
+      thanjavur: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="14" fill="#FEF3C7"/><path d="M30 40 L60 18 L90 40 L60 70 Z" fill="#D4AF37"/><rect x="25" y="80" width="70" height="12" rx="6" fill="#800000"/><circle cx="60" cy="30" r="4" fill="#1C1917"/></svg>`,
+      scene: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="14" fill="#FDFBF7"/><path d="M20 60 Q60 20 100 60 Q60 100 20 60 Z" fill="#FEF3C7" stroke="#D4AF37" stroke-width="2"/><rect x="45" y="72" width="30" height="14" rx="4" fill="#800000"/><path d="M50 62 Q60 42 70 62" stroke="#800000" stroke-width="3" fill="none"/></svg>`
+    };
+
+    const PNG_PATHS = {
+      thanjavur: 'assets/images/u3-thanjavur-guide.png',
+      scene: 'assets/images/u3-thanjavur-scene.png'
+    };
+
+    function renderArt(key, size = 72, alt = '') {
+      const src = PNG_PATHS[key] || PNG_PATHS.thanjavur;
+      const fb = encodeURIComponent(FALLBACK_SVGS[key] || FALLBACK_SVGS.thanjavur);
+      return `
+        <div class="art-frame" style="width:${size}px; height:${size}px;">
+          <img src="${src}" alt="${alt}" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fb}';" />
+        </div>
+      `;
+    }
+
+    /* ================= 2. CURRICULUM DATA — लृट्‌लकारः (भविष्यत्कालः) ================= */
+    const VERB_MAP = {
+      'गम्': 'गमिष्यति',
+      'पठ्': 'पठिष्यति',
+      'लिख्': 'लेखिष्यति',
+      'खाद्': 'खादिष्यति',
+      'आ-गम्': 'आगमिष्यति',
+      'दा': 'दास्यति',
+      'पा': 'पास्यति'
+    };
+
+    const VOCAB_SETS = [
+      /* SET 1: श्वः (Tomorrow) — Core Future Verbs */
+      {
+        name: 'सत्रम् १',
+        steps: [
+          { type: 'intro', art: 'thanjavur', ruleTitle: 'श्वः (Tomorrow) — नूतन क्रियापदाः',
+            note: 'श्वः means tomorrow. When a sentence uses श्वः, the verb shifts to the future tense (लृट्‌लकारः / भविष्यत्कालः).',
+            items: [
+              { word: 'गमिष्यति', iast: 'gamiṣyati (will go)', art: 'thanjavur' },
+              { word: 'पठिष्यति', iast: 'paṭhiṣyati (will read)', art: 'thanjavur' },
+              { word: 'लेखिष्यति', iast: 'lekhiṣyati (will write)', art: 'thanjavur' }
+            ] },
+          { type: 'intro', art: 'scene', ruleTitle: 'खादिष्यति • आगमिष्यति (More Future Verbs)',
+            note: 'More लृट्‌लकारः forms for tomorrow: खादिष्यति (will eat) and आगमिष्यति (will come).',
+            items: [
+              { word: 'खादिष्यति', iast: 'khādiṣyati (will eat)', art: 'scene' },
+              { word: 'आगमिष्यति', iast: 'āgamiṣyati (will come)', art: 'scene' }
+            ] },
+          { type: 'visarga', art: 'thanjavur', stem: 'गम्', full: 'गमिष्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Attach the future-tense ending to the धातुः गम् to form गमिष्यति (will go):' },
+          { type: 'visarga', art: 'scene', stem: 'पठ्', full: 'पठिष्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Attach the future-tense ending to the धातुः पठ् to form पठिष्यति (will read):' },
+          { type: 'listen', art: 'thanjavur', target: 'गमिष्यति',
+            ruleTitle: 'श्रवण-परीक्षा (Listening Match)',
+            en: 'Listen and choose the matching future-tense form:',
+            options: [
+              { label: 'गमिष्यति', art: 'thanjavur' },
+              { label: 'पठिष्यति', art: 'scene' },
+              { label: 'लेखिष्यति', art: 'thanjavur' },
+              { label: 'खादिष्यति', art: 'scene' }
+            ] },
+          { type: 'choice', art: 'thanjavur', prompt: 'श्वः अयम् ___।',
+            ruleTitle: 'वाक्य-निर्णयः (Sentence Completion)',
+            en: 'Complete the sentence with the correct future-tense verb for "He will go tomorrow":',
+            answer: 'गमिष्यति', options: ['गच्छति', 'गमिष्यति', 'अगमत्', 'गमः'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् १',
+            en: '1/8 — Build: "He will read tomorrow."',
+            valid: ['अयम् पठिष्यति।', 'सः पठिष्यति।'], bank: ['पठिष्यति।', 'अयम्', 'सः', 'श्वः'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् २',
+            en: '2/8 — Build: "She will write tomorrow."',
+            valid: ['अया लेखिष्यति।', 'सा लेखिष्यति।'], bank: ['लेखिष्यति।', 'साऽ', 'अया', 'श्वः'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ३',
+            en: '3/8 — Build: "They will eat tomorrow."',
+            valid: ['ते खादिष्यन्ति।'], bank: ['खादिष्यन्ति।', 'ते', 'श्वः', 'खादिष्यति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ४',
+            en: '4/8 — Build: "He will come tomorrow."',
+            valid: ['अयम् आगमिष्यति।', 'सः आगमिष्यति।'], bank: ['आगमिष्यति।', 'अयम्', 'सः', 'श्वः'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ५',
+            en: '5/8 — Build: "He will give tomorrow."',
+            valid: ['अयम् दास्यति।', 'सः दास्यति।'], bank: ['दास्यति।', 'अयम्', 'सः', 'श्वः'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ६',
+            en: '6/8 — Build: "He will drink tomorrow."',
+            valid: ['अयम् पास्यति।', 'सः पास्यति।'], bank: ['पास्यति।', 'अयम्', 'सः', 'श्वः'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ७',
+            en: '7/8 — Build: "I will read tomorrow."',
+            valid: ['अहम् पठिष्यामि।'], bank: ['पठिष्यामि।', 'अहम्', 'श्वः', 'पठिष्यति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ८',
+            en: '8/8 — Build: "He will not go tomorrow."',
+            valid: ['सः गमिष्यति न।', 'न सः गमिष्यति।'], bank: ['गमिष्यति।', 'सः', 'न', 'श्वः'] }
+        ]
+      },
+
+      /* SET 2: परश्वः (Day After Tomorrow) — Core Future Verbs */
+      {
+        name: 'सत्रम् २',
+        steps: [
+          { type: 'intro', art: 'thanjavur', ruleTitle: 'परश्वः (Day After Tomorrow) — नूतन क्रियापदाः',
+            note: 'परश्वः means the day after tomorrow. It also triggers the future tense लृट्‌लकारः.',
+            items: [
+              { word: 'गमिष्यति', iast: 'gamiṣyati (will go)', art: 'thanjavur' },
+              { word: 'पठिष्यति', iast: 'paṭhiṣyati (will read)', art: 'thanjavur' },
+              { word: 'लेखिष्यति', iast: 'lekhiṣyati (will write)', art: 'thanjavur' }
+            ] },
+          { type: 'intro', art: 'scene', ruleTitle: 'दास्यति • पास्यति (Key Verbs)',
+            note: 'Important future forms: दास्यति (will give) and पास्यति (will drink).',
+            items: [
+              { word: 'दास्यति', iast: 'dāsyati (will give)', art: 'scene' },
+              { word: 'पास्यति', iast: 'pāsyati (will drink)', art: 'scene' }
+            ] },
+          { type: 'visarga', art: 'thanjavur', stem: 'आ-गम्', full: 'आगमिष्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Form the future tense of आ-गम् (will come):' },
+          { type: 'visarga', art: 'scene', stem: 'खाद्', full: 'खादिष्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Form the future tense of खाद् (will eat):' },
+          { type: 'listen', art: 'scene', target: 'परश्वः',
+            ruleTitle: 'श्रवण-परीक्षा (Listening Match)',
+            en: 'Listen and identify the time cue:',
+            options: [
+              { label: 'श्वः', art: 'thanjavur' },
+              { label: 'परश्वः', art: 'scene' },
+              { label: 'अत्र', art: 'thanjavur' },
+              { label: 'तत्र', art: 'scene' }
+            ] },
+          { type: 'choice', art: 'scene', prompt: 'परश्वः अयम् ___।',
+            ruleTitle: 'वाक्य-निर्णयः (Sentence Completion)',
+            en: 'Complete: "He will come the day after tomorrow."',
+            answer: 'आगमिष्यति', options: ['आगच्छति', 'आगमिष्यति', 'आगमत्', 'आगमः'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् १',
+            en: '1/8 — Build: "She will write the day after tomorrow."',
+            valid: ['साऽ लेखिष्यति।'], bank: ['लेखिष्यति।', 'साऽ', 'परश्वः', 'अया'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् २',
+            en: '2/8 — Build: "He will eat the day after tomorrow."',
+            valid: ['सः खादिष्यति।'], bank: ['खादिष्यति।', 'सः', 'परश्वः', 'खादिष्यन्ति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ३',
+            en: '3/8 — Build: "I will go the day after tomorrow."',
+            valid: ['अहम् गमिष्यामि।'], bank: ['गमिष्यामि।', 'अहम्', 'परश्वः', 'गमिष्यति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ४',
+            en: '4/8 — Build: "They will read the day after tomorrow."',
+            valid: ['ते पठिष्यन्ति।'], bank: ['पठिष्यन्ति।', 'ते', 'परश्वः', 'पठिष्यति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ५',
+            en: '5/8 — Build: "He will give the day after tomorrow."',
+            valid: ['सः दास्यति।'], bank: ['दास्यति।', 'सः', 'परश्वः', 'दास्यन्ति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ६',
+            en: '6/8 — Build: "She will drink the day after tomorrow."',
+            valid: ['साऽ पास्यति।'], bank: ['पास्यति।', 'साऽ', 'परश्वः', 'पास्यन्ति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ७',
+            en: '7/8 — Build: "I will write the day after tomorrow."',
+            valid: ['अहम् लेखिष्यामि।'], bank: ['लेखिष्यामि।', 'अहम्', 'परश्वः', 'लेखिष्यति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ८',
+            en: '8/8 — Build: "He will not eat the day after tomorrow."',
+            valid: ['न सः खादिष्यति।'], bank: ['खादिष्यति।', 'सः', 'न', 'परश्वः'] }
+        ]
+      },
+
+      /* SET 3: Familiar Verbs in Future Tense */
+      {
+        name: 'सत्रम् ३',
+        steps: [
+          { type: 'intro', art: 'thanjavur', ruleTitle: 'परिचित धातवः — लृट्‌लकारः',
+            note: 'Familiar present-tense verbs now in future tense: गम्, पठ्, लिख्.',
+            items: [
+              { word: 'गमिष्यति', iast: 'gamiṣyati (will go)', art: 'thanjavur' },
+              { word: 'पठिष्यति', iast: 'paṭhiṣyati (will read)', art: 'thanjavur' },
+              { word: 'लेखिष्यति', iast: 'lekhiṣyati (will write)', art: 'thanjavur' }
+            ] },
+          { type: 'intro', art: 'scene', ruleTitle: 'अधिक धातवः — लृट्‌लकारः',
+            note: 'More familiar verbs: खाद्, आ-गम्, दा, पा.',
+            items: [
+              { word: 'खादिष्यति', iast: 'khādiṣyati (will eat)', art: 'scene' },
+              { word: 'आगमिष्यति', iast: 'āgamiṣyati (will come)', art: 'scene' },
+              { word: 'दास्यति', iast: 'dāsyati (will give)', art: 'scene' },
+              { word: 'पास्यति', iast: 'pāsyati (will drink)', art: 'scene' }
+            ] },
+          { type: 'visarga', art: 'thanjavur', stem: 'लिख्', full: 'लेखिष्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Form the future tense of लिख् (will write):' },
+          { type: 'visarga', art: 'scene', stem: 'दा', full: 'दास्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Form the future tense of दा (will give):' },
+          { type: 'listen', art: 'thanjavur', target: 'लेखिष्यति',
+            ruleTitle: 'श्रवण-परीक्षा (Listening Match)',
+            en: 'Listen and choose the matching future-tense form:',
+            options: [
+              { label: 'लेखिष्यति', art: 'thanjavur' },
+              { label: 'पठिष्यति', art: 'scene' },
+              { label: 'गमिष्यति', art: 'thanjavur' },
+              { label: 'खादिष्यति', art: 'scene' }
+            ] },
+          { type: 'choice', art: 'scene', prompt: 'श्वः अयम् ___।',
+            ruleTitle: 'वाक्य-निर्णयः (Sentence Completion)',
+            en: 'Complete: "He will write tomorrow."',
+            answer: 'लेखिष्यति', options: ['लिखति', 'लेखिष्यति', 'अलिखत्', 'लिखः'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् १',
+            en: '1/8 — Build: "He will come tomorrow."',
+            valid: ['सः आगमिष्यति।'], bank: ['आगमिष्यति।', 'सः', 'श्वः', 'आगच्छति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् २',
+            en: '2/8 — Build: "He will give tomorrow."',
+            valid: ['सः दास्यति।'], bank: ['दास्यति।', 'सः', 'श्वः', 'ददाति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ३',
+            en: '3/8 — Build: "He will drink tomorrow."',
+            valid: ['सः पास्यति।'], bank: ['पास्यति।', 'सः', 'श्वः', 'पिबति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ४',
+            en: '4/8 — Build: "He will eat tomorrow."',
+            valid: ['सः खादिष्यति।'], bank: ['खादिष्यति।', 'सः', 'श्वः', 'खादति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ५',
+            en: '5/8 — Build: "I will go tomorrow."',
+            valid: ['अहम् गमिष्यामि।'], bank: ['गमिष्यामि।', 'अहम्', 'श्वः', 'गच्छामि'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ६',
+            en: '6/8 — Build: "I will read tomorrow."',
+            valid: ['अहम् पठिष्यामि।'], bank: ['पठिष्यामि।', 'अहम्', 'श्वः', 'पठामि'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ७',
+            en: '7/8 — Build: "I will write tomorrow."',
+            valid: ['अहम् लेखिष्यामि।'], bank: ['लेखिष्यामि।', 'अहम्', 'श्वः', 'लिखामि'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ८',
+            en: '8/8 — Build: "I will come tomorrow."',
+            valid: ['अहम् आगमिष्यामि।'], bank: ['आगमिष्यामि।', 'अहम्', 'श्वः', 'आगच्छामि'] }
+        ]
+      },
+
+      /* SET 4: Key Verbs — दास्यति, पास्यति */
+      {
+        name: 'सत्रम् ४',
+        steps: [
+          { type: 'intro', art: 'thanjavur', ruleTitle: 'दास्यति व पास्यति (Will Give, Will Drink)',
+            note: 'Focus on the two key future verbs दा → दास्यति and पा → पास्यति.',
+            items: [
+              { word: 'दास्यति', iast: 'dāsyati (will give)', art: 'thanjavur' },
+              { word: 'पास्यति', iast: 'pāsyati (will drink)', art: 'thanjavur' }
+            ] },
+          { type: 'intro', art: 'scene', ruleTitle: 'श्वः व परश्वः सह दास्यति-पास्यति',
+            note: 'Using दास्यति and पास्यति with both time cues: श्वः and परश्वः.',
+            items: [
+              { word: 'श्वः दास्यति', iast: 'śevaḥ dāsyati (will give tomorrow)', art: 'scene' },
+              { word: 'परश्वः पास्यति', iast: 'paraśevaḥ pāsyati (will drink day after tomorrow)', art: 'scene' }
+            ] },
+          { type: 'visarga', art: 'thanjavur', stem: 'पा', full: 'पास्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Form the future tense of पा (will drink):' },
+          { type: 'visarga', art: 'scene', stem: 'दा', full: 'दास्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Form the future tense of दा (will give):' },
+          { type: 'listen', art: 'scene', target: 'पास्यति',
+            ruleTitle: 'श्रवण-परीक्षा (Listening Match)',
+            en: 'Listen and choose the matching form:',
+            options: [
+              { label: 'पास्यति', art: 'scene' },
+              { label: 'दास्यति', art: 'thanjavur' },
+              { label: 'पिबति', art: 'scene' },
+              { label: 'ददाति', art: 'thanjavur' }
+            ] },
+          { type: 'choice', art: 'thanjavur', prompt: 'परश्वः अयम् ___।',
+            ruleTitle: 'वाक्य-निर्णयः (Sentence Completion)',
+            en: 'Complete: "He will drink the day after tomorrow."',
+            answer: 'पास्यति', options: ['पिबति', 'पास्यति', 'पित्', 'पानम्'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् १',
+            en: '1/8 — Build: "He will give tomorrow."',
+            valid: ['सः दास्यति।'], bank: ['दास्यति।', 'सः', 'श्वः', 'ददाति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् २',
+            en: '2/8 — Build: "He will drink tomorrow."',
+            valid: ['सः पास्यति।'], bank: ['पास्यति।', 'सः', 'श्वः', 'पिबति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ३',
+            en: '3/8 — Build: "He will give the day after tomorrow."',
+            valid: ['सः दास्यति।'], bank: ['दास्यति।', 'सः', 'परश्वः', 'ददाति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ४',
+            en: '4/8 — Build: "He will drink the day after tomorrow."',
+            valid: ['सः पास्यति।'], bank: ['पास्यति।', 'सः', 'परश्वः', 'पिबति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ५',
+            en: '5/8 — Build: "I will give tomorrow."',
+            valid: ['अहम् दास्यामि।'], bank: ['दास्यामि।', 'अहम्', 'श्वः', 'ददामि'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ६',
+            en: '6/8 — Build: "I will drink tomorrow."',
+            valid: ['अहम् पास्यामि।'], bank: ['पास्यामि।', 'अहम्', 'श्वः', 'पिबामि'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ७',
+            en: '7/8 — Build: "I will give the day after tomorrow."',
+            valid: ['अहम् दास्यामि।'], bank: ['दास्यामि।', 'अहम्', 'परश्वः', 'ददामि'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ८',
+            en: '8/8 — Build: "I will drink the day after tomorrow."',
+            valid: ['अहम् पास्यामि।'], bank: ['पास्यामि।', 'अहम्', 'परश्वः', 'पिबामि'] }
+        ]
+      },
+
+      /* SET 5: Mixed Cumulative Practice */
+      {
+        name: 'सत्रम् ५',
+        steps: [
+          { type: 'intro', art: 'thanjavur', ruleTitle: 'मिश्र अभ्यासः — लृट्‌लकारः',
+            note: 'Mixed cumulative practice covering all future-tense verbs and both time cues.',
+            items: [
+              { word: 'गमिष्यति', iast: 'will go', art: 'thanjavur' },
+              { word: 'पठिष्यति', iast: 'will read', art: 'thanjavur' },
+              { word: 'लेखिष्यति', iast: 'will write', art: 'thanjavur' },
+              { word: 'खादिष्यति', iast: 'will eat', art: 'thanjavur' }
+            ] },
+          { type: 'intro', art: 'scene', ruleTitle: 'मिश्र अभ्यासः — दास्यति, पास्यति, आगमिष्यति',
+            note: 'Continue mixed practice with दास्यति, पास्यति, आगमिष्यति.',
+            items: [
+              { word: 'आगमिष्यति', iast: 'will come', art: 'scene' },
+              { word: 'दास्यति', iast: 'will give', art: 'scene' },
+              { word: 'पास्यति', iast: 'will drink', art: 'scene' }
+            ] },
+          { type: 'visarga', art: 'thanjavur', stem: 'आ-गम्', full: 'आगमिष्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Form the future tense of आ-गम् (will come):' },
+          { type: 'visarga', art: 'scene', stem: 'खाद्', full: 'खादिष्यति',
+            ruleTitle: 'धातु-रूपाः — लृट्‌लकारः',
+            en: 'Form the future tense of खाद् (will eat):' },
+          { type: 'listen', art: 'scene', target: 'गमिष्यति',
+            ruleTitle: 'श्रवण-परीक्षा (Listening Match)',
+            en: 'Listen and choose the matching future-tense form:',
+            options: [
+              { label: 'गमिष्यति', art: 'scene' },
+              { label: 'गच्छति', art: 'thanjavur' },
+              { label: 'अगमत्', art: 'scene' },
+              { label: 'गमः', art: 'thanjavur' }
+            ] },
+          { type: 'choice', art: 'thanjavur', prompt: 'श्वः व परश्वः — अयम् ___।',
+            ruleTitle: 'वाक्य-निर्णयः (Mixed Completion)',
+            en: 'Complete: "He will go tomorrow / the day after tomorrow."',
+            answer: 'गमिष्यति', options: ['गच्छति', 'गमिष्यति', 'अगमत्', 'गमः'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् १',
+            en: '1/8 — Build: "He will go tomorrow."',
+            valid: ['सः गमिष्यति।'], bank: ['गमिष्यति।', 'सः', 'श्वः', 'गच्छति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् २',
+            en: '2/8 — Build: "She will read the day after tomorrow."',
+            valid: ['साऽ पठिष्यति।'], bank: ['पठिष्यति।', 'साऽ', 'परश्वः', 'पठति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ३',
+            en: '3/8 — Build: "They will eat tomorrow."',
+            valid: ['ते खादिष्यन्ति।'], bank: ['खादिष्यन्ति।', 'ते', 'श्वः', 'खादिष्यति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ४',
+            en: '4/8 — Build: "He will come tomorrow."',
+            valid: ['सः आगमिष्यति।'], bank: ['आगमिष्यति।', 'सः', 'श्वः', 'आगच्छति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ५',
+            en: '5/8 — Build: "He will give tomorrow."',
+            valid: ['सः दास्यति।'], bank: ['दास्यति।', 'सः', 'श्वः', 'ददाति'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ६',
+            en: '6/8 — Build: "He will drink tomorrow."',
+            valid: ['सः पास्यति।'], bank: ['पास्यति।', 'सः', 'श्वः', 'पिबति'] },
+          { type: 'build', art: 'scene', ruleTitle: 'वाक्य-निर्माणम् ७',
+            en: '7/8 — Build: "I will write tomorrow."',
+            valid: ['अहम् लेखिष्यामि।'], bank: ['लेखिष्यामि।', 'अहम्', 'श्वः', 'लिखामि'] },
+          { type: 'build', art: 'thanjavur', ruleTitle: 'वाक्य-निर्माणम् ८',
+            en: '8/8 — Build: "He will not go tomorrow."',
+            valid: ['न सः गमिष्यति।'], bank: ['गमिष्यति।', 'सः', 'न', 'श्वः'] }
+        ]
+      }
+    ];
+
+    /* Populate any missing sets cleanly */
+    while (VOCAB_SETS.length < 5) {
+      const idx = VOCAB_SETS.length;
+      const base = VOCAB_SETS[idx % VOCAB_SETS.length];
+      VOCAB_SETS.push({
+        name: `सत्रम् ${['१','२','३','४','५'][idx]}`,
+        steps: base.steps.map(st => ({ ...st }))
+      });
+    }
+
+    /* ================= 3. 5-WAY DETERMINISTIC SHUFFLE PATTERNS ================= */
+    const SHUFFLE_NAMES = ['क्रमः १', 'क्रमः २', 'क्रमः ३', 'क्रमः ४', 'क्रमः ५'];
+
+    function apply5WayShuffle(arr, patternIdx) {
+      const copy = [...arr];
+      const n = copy.length;
+      if (n <= 1) return copy;
+      switch (patternIdx % 5) {
+        case 0: return copy;
+        case 1: return copy.reverse();
+        case 2: return copy.map((_, i) => copy[(i + 2) % n]);
+        case 3: return [...copy.filter((_, i) => i % 2 === 0), ...copy.filter((_, i) => i % 2 === 1)];
+        case 4: return copy.map((_, i) => copy[(i * 3 + 1) % n]);
+        default: return copy;
+      }
+    }
+
+    /* ================= 4. STORAGE & VĀGDHENU AUDIO ENGINE ================= */
+    const STORE_KEY = 'sss_v2_state';
+    function getState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u3Completed: [] };
+      } catch {
+        return { xp: 0, streak: 1, completed: [], u3Completed: [] };
+      }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+
+    const AudioEngine = (() => {
+      let ctx = null;
+      const indicator = document.getElementById('voiceIndicator');
+      let indicatorTimer = null;
+
+      function showSpeaking(ms = 1600) {
+        if (!indicator) return;
+        indicator.classList.add('speaking');
+        clearTimeout(indicatorTimer);
+        indicatorTimer = setTimeout(() => indicator.classList.remove('speaking'), ms);
+      }
+
+      function hideSpeaking() {
+        if (!indicator) return;
+        clearTimeout(indicatorTimer);
+        indicator.classList.remove('speaking');
+      }
+
+      function getCtx() {
+        if (!ctx) {
+          const C = window.AudioContext || window.webkitAudioContext;
+          if (C) ctx = new C();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function tone(freqs, type, dur) {
+        try {
+          const c = getCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f, now + i * 0.09);
+            g.gain.setValueAtTime(0.14, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + dur);
+            osc.connect(g);
+            g.connect(c.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + dur + 0.02);
+          });
+        } catch (e) {}
+      }
+
+      function normalizeUtterance(raw) {
+        return String(raw || '')
+          .replace(/[।?!.,➔]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function normalizeForTTS(clean) {
+        return clean
+          .replace(/अयं\s/g, 'अयम् ')
+          .replace(/इयं\s/g, 'इयम् ')
+          .replace(/इदं\s/g, 'इदम् ');
+      }
+
+      function speak(rawText) {
+        const cleanText = normalizeUtterance(rawText);
+        if (!cleanText) return;
+        showSpeaking(1700);
+        try {
+          if (window.VagdhenuAudio && typeof window.VagdhenuAudio.play === 'function') {
+            const handled = window.VagdhenuAudio.play(cleanText, {
+              rawText,
+              onEnd: hideSpeaking,
+              onError: () => fallbackTTS(normalizeForTTS(cleanText))
+            });
+            if (handled !== false) return;
+          }
+        } catch (e) {}
+        fallbackTTS(normalizeForTTS(cleanText));
+      }
+
+      function fallbackTTS(text) {
+        try {
+          if (!('speechSynthesis' in window)) { hideSpeaking(); return; }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'sa-IN';
+          u.rate = 0.85;
+          u.onend = hideSpeaking;
+          u.onerror = hideSpeaking;
+          window.speechSynthesis.speak(u);
+        } catch (e) { hideSpeaking(); }
+      }
+
+      return {
+        pop: () => tone([600], 'sine', 0.07),
+        ok:  () => tone([587.33, 880], 'triangle', 0.25),
+        err: () => tone([190, 140], 'sawtooth', 0.18),
+        win: () => tone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.35),
+        speak
+      };
+    })();
+
+    /* ================= 5. CONTROLLER & STEP-BY-STEP EXPLANATION POP-UP ================= */
+    let idx = 0;
+    let setIdx = 0;
+    let shuffleIdx = 0;
+    let state = getState();
+    let selectedOpt = null;
+    let builtWords = [];
+    let visargaDone = false;
+    let checked = false;
+    let autoPopupShownForStep = -1;
+
+    const stage = document.getElementById('stageArea');
+    const progBar = document.getElementById('progBar');
+    const xpVal = document.getElementById('xpVal');
+    const mainCta = document.getElementById('mainCta');
+    const fbStrip = document.getElementById('fbStrip');
+
+    const explainModal = document.getElementById('explainModal');
+    const modalStepTag = document.getElementById('modalStepTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalRuleText = document.getElementById('modalRuleText');
+    const modalExamples = document.getElementById('modalExamples');
+    const modalGuideImg = document.getElementById('modalGuideImg');
+
+    xpVal.textContent = state.xp || 0;
+
+    function getActiveSteps() {
+      const baseSteps = VOCAB_SETS[setIdx].steps;
+      const learnPart = baseSteps.slice(0, 6);
+      const practicePart = apply5WayShuffle(baseSteps.slice(6), shuffleIdx);
+      return [...learnPart, ...practicePart];
+    }
+
+    function openStepExplanation(forceOpen = false) {
+      const steps = getActiveSteps();
+      if (idx >= steps.length) return;
+      const s = steps[idx];
+
+      modalStepTag.textContent = `सोपानम् ${idx + 1} / ${steps.length} • ${VOCAB_SETS[setIdx].name}`;
+      modalTitle.textContent = s.ruleTitle || 'लृट्‌लकारः — भविष्यत्कालः';
+      modalSubtitle.textContent = 'Future Tense Grammar Note';
+      modalGuideImg.innerHTML = renderArt(s.art || 'thanjavur', 52, modalTitle.textContent);
+
+      if (s.type === 'intro') {
+        modalRuleText.innerHTML = `${s.note}<br/><br/>In लृट्‌लकारः (future tense), the धातुः takes future endings like <strong>-िष्यति</strong> or <strong>-स्यति</strong> for third-person singular.`;
+        modalExamples.innerHTML = s.items.map(it => `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${it.word}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">${it.iast}</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${it.word.replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+        `).join('');
+      } else if (s.type === 'visarga') {
+        modalRuleText.innerHTML = `The धातुः <strong>${s.stem}</strong> takes the लृट्‌लकारः ending to form the future-tense word <strong>${s.full}</strong>.`;
+        modalExamples.innerHTML = `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${s.stem} → ${s.full}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">Future tense (लृट्‌लकारः) form</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${s.full.replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+        `;
+      } else if (s.type === 'listen' || s.type === 'choice') {
+        const ansWord = s.answer || s.target;
+        const timeCue = s.prompt || '';
+        modalRuleText.innerHTML = `${s.en}<br/><br/>Time cue: <strong>${timeCue}</strong>. Use the लृट्‌लकारः form matching the verb stem (धातुः → लट्‌लकारः → लृट्‌लकारः).`;
+        modalExamples.innerHTML = `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${ansWord}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">Future tense form</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${ansWord.replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+        `;
+      } else if (s.type === 'build') {
+        modalRuleText.innerHTML = `${s.en}<br/><br/>Arrange chips: <strong>[Time Cue श्वः/परश्वः] + [Subject] + [Future-Tense Verb लृट्‌लकारः]</strong>.`;
+        modalExamples.innerHTML = `
+          <div class="modal-ex-row">
+            <div>
+              <div class="sa-text" style="font-size:1.08rem; font-weight:700; color:var(--maroon);">${s.valid[0]}</div>
+              <div class="prompt-en" style="font-size:0.78rem;">Target Sanskrit sentence</div>
+            </div>
+            <button class="speaker-badge" type="button" onclick="AudioEngine.speak('${s.valid[0].replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+        `;
+      }
+
+      if (forceOpen || autoPopupShownForStep !== idx) {
+        autoPopupShownForStep = idx;
+        explainModal.classList.add('open');
+      }
+    }
+
+    function closeStepExplanation() {
+      AudioEngine.pop();
+      explainModal.classList.remove('open');
+    }
+
+    document.getElementById('stepInfoBtn').onclick = () => {
+      AudioEngine.pop();
+      openStepExplanation(true);
+    };
+    document.getElementById('closeExplainBtn').onclick = closeStepExplanation;
+    document.getElementById('ackExplainBtn').onclick = closeStepExplanation;
+
+    /* Set & 5-Way Shuffle Controls */
+    document.querySelectorAll('.set-chip').forEach(btn => {
+      btn.onclick = () => {
+        AudioEngine.pop();
+        setIdx = Number(btn.dataset.set);
+        shuffleIdx = (shuffleIdx + 1) % 5;
+        idx = 0;
+        autoPopupShownForStep = -1;
+        syncSetAndShuffleUI();
+        renderStep();
+      };
+    });
+
+    document.getElementById('shuffleCycleBtn').onclick = () => {
+      AudioEngine.pop();
+      shuffleIdx = (shuffleIdx + 1) % 5;
+      idx = 0;
+      autoPopupShownForStep = -1;
+      syncSetAndShuffleUI();
+      renderStep();
+    };
+
+    function syncSetAndShuffleUI() {
+      document.querySelectorAll('.set-chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.set) === setIdx);
+      });
+      document.getElementById('shuffleLabel').textContent = SHUFFLE_NAMES[shuffleIdx];
+    }
+
+    document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+    document.getElementById('okNotesBtn').onclick = () => document.getElementById('notesSheet').classList.remove('open');
+
+    function renderStep() {
+      checked = false;
+      selectedOpt = null;
+      builtWords = [];
+      visargaDone = false;
+      fbStrip.className = 'feedback-strip';
+      mainCta.className = 'cta-btn';
+
+      const steps = getActiveSteps();
+      progBar.style.width = `${Math.round((idx / steps.length) * 100)}%`;
+
+      stage.classList.remove('stage-enter');
+      void stage.offsetWidth;
+      stage.classList.add('stage-enter');
+
+      if (idx >= steps.length) {
+        renderVictory();
+        return;
+      }
+
+      const s = steps[idx];
+
+      if (s.type === 'intro') {
+        mainCta.disabled = false;
+        mainCta.textContent = 'अग्रिमम्';
+        const items = apply5WayShuffle(s.items, shuffleIdx);
+        const isSingle = items.length === 1;
+        const allSpeech = items.map(x => x.word).join(' ');
+
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">नूतनाः क्रियापदाः (लृट्‌लकारः)</h2>
+            <p class="prompt-en">${s.note}</p>
+          </div>
+          <div class="visual-box">
+            <div class="multi-row">
+              ${items.map(it => `
+                <div class="mini-item" data-say="${it.word}">
+                  ${renderArt(it.art, isSingle ? 96 : 68, it.word)}
+                  <div class="word-big" style="${isSingle ? 'font-size:1.85rem;' : 'font-size:1.35rem;'}">${it.word}</div>
+                  <div class="word-iast">${it.iast}</div>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" class="audio-btn" id="sayAllBtn">🔊 उच्चारयतु</button>
+          </div>
+          <div></div>
+        `;
+        stage.querySelectorAll('.mini-item').forEach(el => {
+          el.onclick = () => {
+            AudioEngine.pop();
+            AudioEngine.speak(el.dataset.say);
+          };
+        });
+        document.getElementById('sayAllBtn').onclick = () => {
+          AudioEngine.pop();
+          AudioEngine.speak(allSpeech);
+        };
+      }
+
+      else if (s.type === 'visarga') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">धातु-रूपाः — लृट्‌लकारः</h2>
+            <p class="prompt-en">${s.en}</p>
+          </div>
+          <div class="visarga-arena">
+            ${renderArt(s.art, 80, s.full)}
+            <div class="stem-display" id="stemWord">${s.stem}</div>
+            <button type="button" class="snap-btn" id="snapBtn">+ लृट्‌लकारः</button>
+          </div>
+          <div></div>
+        `;
+        const snapBtn = document.getElementById('snapBtn');
+        const stemWord = document.getElementById('stemWord');
+        snapBtn.onclick = () => {
+          visargaDone = true;
+          stemWord.textContent = s.full;
+          stemWord.classList.add('snapped');
+          snapBtn.textContent = `✓ ${s.full}`;
+          snapBtn.disabled = true;
+          AudioEngine.ok();
+          AudioEngine.speak(s.full);
+          mainCta.disabled = false;
+        };
+      }
+
+      else if (s.type === 'listen') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+        const opts = apply5WayShuffle(s.options, shuffleIdx);
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">श्रुत्वा चित्रं चिनुत</h2>
+            <p class="prompt-en">${s.en}</p>
+            <button type="button" class="audio-btn" id="sayBtn" style="margin-top:8px;">🔊 पुनः शृणोतु</button>
+          </div>
+          <div class="opt-grid">
+            ${opts.map(o => `
+              <div class="opt-card" data-val="${o.label}">
+                ${renderArt(o.art, 72, o.label)}
+              </div>
+            `).join('')}
+          </div>
+          <div></div>
+        `;
+        document.getElementById('sayBtn').onclick = () => {
+          AudioEngine.pop();
+          AudioEngine.speak(s.target);
+        };
+        stage.querySelectorAll('.opt-card').forEach(el => {
+          el.onclick = () => {
+            if (checked) return;
+            AudioEngine.pop();
+            stage.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedOpt = el.dataset.val;
+            mainCta.disabled = false;
+          };
+        });
+      }
+
+      else if (s.type === 'choice') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+        const opts = apply5WayShuffle(s.options, shuffleIdx);
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">${s.prompt}</h2>
+            <p class="prompt-en">${s.en}</p>
+          </div>
+          <div class="opt-grid">
+            ${opts.map(o => `<div class="opt-card" data-val="${o}"><div class="opt-sa">${o}</div></div>`).join('')}
+          </div>
+          <div></div>
+        `;
+        stage.querySelectorAll('.opt-card').forEach(el => {
+          el.onclick = () => {
+            if (checked) return;
+            AudioEngine.pop();
+            stage.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedOpt = el.dataset.val;
+            AudioEngine.speak(selectedOpt);
+            mainCta.disabled = false;
+          };
+        });
+      }
+
+      else if (s.type === 'build') {
+        mainCta.disabled = true;
+        mainCta.textContent = 'परीक्षताम्';
+        const bankWords = apply5WayShuffle(s.bank, (shuffleIdx + 1) % 5);
+        stage.innerHTML = `
+          <div>
+            <h2 class="prompt-sa">वाक्यं रचयत</h2>
+            <div class="build-cue">
+              ${renderArt(s.art, 60, s.valid[0])}
+              <p class="prompt-en" style="font-size:0.88rem; color:var(--text-main); font-weight:600;">${s.en}</p>
+            </div>
+          </div>
+          <div>
+            <div class="sentence-slot" id="slotArea"></div>
+            <div class="word-bank" id="bankArea">
+              ${bankWords.map((w, i) => `<button type="button" class="chip" data-i="${i}" data-w="${w}">${w}</button>`).join('')}
+            </div>
+          </div>
+          <div></div>
+        `;
+        const slotArea = document.getElementById('slotArea');
+        const bankChips = stage.querySelectorAll('#bankArea .chip');
+
+        function redrawChips() {
+          bankChips.forEach(c => c.classList.toggle('used', builtWords.some(item => item.i === c.dataset.i)));
+          slotArea.innerHTML = builtWords.map((item, pos) => `<button type="button" class="chip placed" data-pos="${pos}">${item.w}</button>`).join('');
+          slotArea.querySelectorAll('.chip').forEach(p => {
+            p.onclick = () => {
+              if (checked) return;
+              AudioEngine.pop();
+              builtWords.splice(Number(p.dataset.pos), 1);
+              redrawChips();
+            };
+          });
+          mainCta.disabled = builtWords.length === 0;
+        }
+
+        bankChips.forEach(c => {
+          c.onclick = () => {
+            if (checked) return;
+            AudioEngine.pop();
+            AudioEngine.speak(c.dataset.w);
+            builtWords.push({ i: c.dataset.i, w: c.dataset.w });
+            redrawChips();
+          };
+        });
+      }
+
+      openStepExplanation(false);
+    }
+
+    mainCta.onclick = () => {
+      const steps = getActiveSteps();
+      if (idx >= steps.length) {
+        window.location.href = 'index.html';
+        return;
+      }
+      const s = steps[idx];
+
+      if (s.type === 'intro' || checked) {
+        AudioEngine.pop();
+        idx++;
+        renderStep();
+        return;
+      }
+
+      checked = true;
+      let isRight = false;
+
+      if (s.type === 'visarga') {
+        isRight = visargaDone;
+      } else if (s.type === 'listen') {
+        isRight = selectedOpt === s.target;
+        stage.querySelectorAll('.opt-card').forEach(c => {
+          if (c.dataset.val === s.target) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+      } else if (s.type === 'choice') {
+        isRight = selectedOpt === s.answer;
+        stage.querySelectorAll('.opt-card').forEach(c => {
+          if (c.dataset.val === s.answer) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+      } else if (s.type === 'build') {
+        const userSent = builtWords.map(x => x.w).join(' ');
+        isRight = s.valid.includes(userSent);
+        AudioEngine.speak(isRight ? userSent : s.valid[0]);
+      }
+
+      if (isRight) {
+        AudioEngine.ok();
+        fbStrip.textContent = '🎉 साधु! उत्तमम्! लृट्‌लकारः form is accurate.';
+        fbStrip.className = 'feedback-strip show good';
+        mainCta.className = 'cta-btn ok';
+        mainCta.textContent = 'अग्रिमम्';
+      } else {
+        AudioEngine.err();
+        const rightText = s.valid ? s.valid[0] : (s.answer || s.target);
+        fbStrip.textContent = `❌ Expected answer: ${rightText}`;
+        fbStrip.className = 'feedback-strip show bad';
+        mainCta.className = 'cta-btn bad';
+        mainCta.textContent = 'अवगतम्';
+      }
+    };
+
+    function renderVictory() {
+      progBar.style.width = '100%';
+      AudioEngine.win();
+      const cur = getState();
+      const u3Done = new Set(cur.u3Completed || []);
+      u3Done.add(1);
+      const nextXp = (cur.xp || 0) + 15;
+      setState({ xp: nextXp, u3Completed: Array.from(u3Done) });
+      xpVal.textContent = nextXp;
+
+      stage.innerHTML = `
+        <div style="text-align:center; padding:18px 8px; margin:auto 0;">
+          <div style="display:flex; justify-content:center; gap:10px; margin-bottom:10px;">
+            ${renderArt('thanjavur', 76, 'तञ्जावूरम्')}
+            ${renderArt('scene', 82, 'दृश्यम्')}
+          </div>
+          <h2 class="prompt-sa" style="font-size:1.65rem;">तञ्जावूरम् • स्तरः १ समाप्तः! 🏆</h2>
+          <p class="prompt-en">You completed ${VOCAB_SETS[setIdx].name} (${SHUFFLE_NAMES[shuffleIdx]}) of लृट्‌लकारः (भविष्यत्कालः) future tense (+15 XP).</p>
+          <div style="background:#FFFBEB; border:2px solid #FDE68A; border-radius:16px; padding:12px; margin-top:12px; font-family:var(--font-sa); font-size:1.15rem; color:var(--maroon);">
+            अग्रिमः स्तरः — लृट्‌लकारः विस्तरः
+          </div>
+          <button type="button" class="secondary-btn" id="nextSetBtn">अग्रिमं सत्रम् (${VOCAB_SETS[(setIdx + 1) % 5].name}) ➔</button>
+          <button type="button" class="secondary-btn" id="openNotesBtn" style="background:#FFFFFF;">विवरणम् 📖</button>
+        </div>
+      `;
+
+      document.getElementById('nextSetBtn').onclick = () => {
+        AudioEngine.pop();
+        setIdx = (setIdx + 1) % VOCAB_SETS.length;
+        shuffleIdx = (shuffleIdx + 1) % 5;
+        idx = 0;
+        autoPopupShownForStep = -1;
+        syncSetAndShuffleUI();
+        renderStep();
+      };
+
+      document.getElementById('openNotesBtn').onclick = () => {
+        AudioEngine.pop();
+        document.getElementById('notesSheet').classList.add('open');
+      };
+
+      mainCta.className = 'cta-btn ok';
+      mainCta.textContent = 'मानचित्रं प्रति गच्छतु ➔';
+      AudioEngine.speak('साधु तञ्जावूरम् प्रथमः स्तरः समाप्तः');
+    }
+
+    syncSetAndShuffleUI();
+    renderStep();
+  </script>
+</body>
+</html>
