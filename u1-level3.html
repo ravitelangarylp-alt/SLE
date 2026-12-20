@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=Inknut+Antiqua:wght@500;600;700&family=Laila:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="css/profile-drawer.css" />
+
   <style>
     :root {
       --bg-outer: #EFECE6;
@@ -1309,132 +1311,8 @@
       }
     }
 
-    const AudioEngine = (() => {
-      let ctx = null;
-      let activeAudioEl = null;
-      const indicator = document.getElementById('voiceIndicator');
-      let indicatorTimer = null;
-
-      function showSpeaking(ms = 1800) {
-        if (!indicator) return;
-        indicator.classList.add('speaking');
-        clearTimeout(indicatorTimer);
-        indicatorTimer = setTimeout(() => indicator.classList.remove('speaking'), ms);
-      }
-
-      function hideSpeaking() {
-        if (!indicator) return;
-        clearTimeout(indicatorTimer);
-        indicator.classList.remove('speaking');
-      }
-
-      function getCtx() {
-        if (!ctx) {
-          const C = window.AudioContext || window.webkitAudioContext;
-          if (C) ctx = new C();
-        }
-        if (ctx && ctx.state === 'suspended') ctx.resume();
-        return ctx;
-      }
-
-      function tone(freqs, type, dur) {
-        try {
-          const c = getCtx();
-          if (!c) return;
-          const now = c.currentTime;
-          freqs.forEach((f, i) => {
-            const osc = c.createOscillator(), g = c.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(f, now + i * 0.09);
-            g.gain.setValueAtTime(0.14, now + i * 0.09);
-            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + dur);
-            osc.connect(g);
-            g.connect(c.destination);
-            osc.start(now + i * 0.09);
-            osc.stop(now + i * 0.09 + dur + 0.02);
-          });
-        } catch (e) {}
-      }
-
-      function playM4aSrc(src) {
-        try {
-          if (activeAudioEl) {
-            activeAudioEl.pause();
-            activeAudioEl.currentTime = 0;
-          }
-          const audio = new Audio(src);
-          activeAudioEl = audio;
-          audio.onended = hideSpeaking;
-          audio.onerror = hideSpeaking;
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => hideSpeaking());
-          }
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
-
-      function speak(text) {
-        if (!text) return;
-        const cleanText = String(text).replace(/[।॥?!]/g, '').trim();
-        showSpeaking(1800);
-
-        /* 1. Try VagdhenuAudio / vagdhenuAudio helper if available */
-        try {
-          const vg = window.VagdhenuAudio || window.vagdhenuAudio;
-          if (vg && typeof vg.play === 'function') {
-            const handled = vg.play(cleanText, { onEnd: hideSpeaking, onError: hideSpeaking });
-            if (handled !== false) return;
-          }
-          if (vg && typeof vg.speak === 'function') {
-            const handled = vg.speak(cleanText);
-            if (handled !== false) return;
-          }
-        } catch (e) {}
-
-        /* 2. Check AUDIO_MAP / audioMap for .m4a file */
-        try {
-          const map = window.AUDIO_MAP || window.audioMap;
-          if (map && typeof map === 'object') {
-            const mapped = map[text] || map[cleanText];
-            if (mapped) {
-              const path = mapped.endsWith('.m4a') || mapped.includes('/')
-                ? mapped
-                : `assets/audio/${mapped}.m4a`;
-              if (playM4aSrc(path)) return;
-            }
-          }
-        } catch (e) {}
-
-        /* 3. Fallback to Web Speech API */
-        try {
-          if (!('speechSynthesis' in window)) {
-            hideSpeaking();
-            return;
-          }
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(cleanText);
-          u.lang = 'sa-IN';
-          u.rate = 0.86;
-          u.onend = hideSpeaking;
-          u.onerror = hideSpeaking;
-          window.speechSynthesis.speak(u);
-        } catch (e) {
-          hideSpeaking();
-        }
-      }
-
-      return {
-        pop: () => tone([600], 'sine', 0.07),
-        ok:  () => tone([587.33, 880], 'triangle', 0.25),
-        err: () => tone([190, 140], 'sawtooth', 0.18),
-        win: () => tone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.35),
-        speak
-      };
-    })();
-    window.AudioEngine = AudioEngine;
+    // Use the shared Vāgdhenu Audio Engine (loads recorded .wav from AUDIO_MAP)
+    const AudioEngine = window.AudioEngine;
 
     /* ================= 6. APP CONTROLLER & STEP POP-UP LOGIC ================= */
     const TOTAL_STAGES = 7;
@@ -2101,5 +1979,6 @@
     syncSetAndShuffleUI();
     render();
   </script>
+  <script src="js/profile-drawer.js"></script>
 </body>
 </html>

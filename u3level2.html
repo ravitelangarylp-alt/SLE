@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः • तञ्जावूरम् • स्तरः २ — लट् vs लृट् (श्वः, परश्वः)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/profile-drawer.css" />
+
+  <style>
+    :root {
+      --maroon: #800000;
+      --maroon-dark: #5C0000;
+      --gold: #D4AF37;
+      --gold-light: #FEF9E7;
+      --parchment: #FDFBF7;
+      --outer-bg: #F5F0E6;
+      --text-main: #1C1917;
+      --text-muted: #78716C;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --present-color: #1D4ED8;
+      --present-bg: #EFF6FF;
+      --present-border: #BFDBFE;
+      --future-color: #B45309;
+      --future-bg: #FFFBEB;
+      --future-border: #FDE68A;
+      --contrast-color: #5B21B6;
+      --contrast-bg: #F5F3FF;
+      --contrast-border: #DDD6FE;
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #F5F0E6;
+      font-family: var(--font-ui);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      max-height: 900px;
+      background: #FDFBF7;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16);
+    }
+
+    @media (max-width: 500px) {
+      .app-shell {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Compact Top HUD */
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+      background: var(--parchment);
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #E7E5E4;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #E7E5E4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--maroon), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .xp-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      border: 2px solid #FDE68A;
+      color: #A16207;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Unit Banner Strip */
+    .unit-tag {
+      text-align: center;
+      font-family: var(--font-sa);
+      font-size: 0.92rem;
+      color: var(--maroon);
+      background: #FEF3C7;
+      padding: 5px 12px;
+      border-top: 1px solid #FDE68A;
+      border-bottom: 1px solid #FDE68A;
+      flex-shrink: 0;
+    }
+
+    /* Controls Strip (No Shuffle Dropdown) */
+    .controls-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 7px 12px;
+      background: #FAF6EE;
+      border-bottom: 1px solid #E7E5E4;
+      flex-shrink: 0;
+    }
+
+    .set-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .set-pill {
+      flex: 1;
+      min-width: 48px;
+      padding: 4px 5px;
+      border-radius: 999px;
+      border: 1.5px solid #D6D3D1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .set-pill.active {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border-color: var(--maroon);
+    }
+
+    .set-pill.exam-pill {
+      border-color: var(--gold);
+      color: var(--maroon-dark);
+      background: var(--gold-light);
+    }
+
+    .set-pill.exam-pill.active {
+      background: var(--maroon-dark);
+      color: #FDE68A;
+      border-color: var(--gold);
+    }
+
+    .tools-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .mini-rule-btn {
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--maroon);
+      background: var(--gold-light);
+      color: var(--maroon);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Scrollable Middle Stage */
+    .stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 11px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+
+    /* Static Guide & Scene Header */
+    .thanjavur-banner {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 7px 9px;
+    }
+
+    .static-guide-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: var(--outer-bg);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .static-scene-img {
+      width: 60px;
+      height: 48px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: var(--outer-bg);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .banner-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .banner-title {
+      font-family: var(--font-sa);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.25;
+    }
+
+    .banner-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .speaking-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 1px solid var(--gold);
+      color: var(--maroon);
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+
+    .speaking-pill.active {
+      opacity: 1;
+    }
+
+    .prompt-sa {
+      font-family: var(--font-sa);
+      font-size: 1.34rem;
+      color: var(--maroon);
+      margin: 0 0 2px;
+      line-height: 1.28;
+    }
+
+    .prompt-sub {
+      font-family: var(--font-ui);
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.32;
+    }
+
+    /* Main Sanskrit Prompt Box */
+    .visual-box {
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 20px;
+      padding: 13px 12px;
+      text-align: center;
+      box-shadow: 0 4px 0 #E7E5E4;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .time-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
+      color: var(--maroon-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .tense-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .tense-badge.present {
+      background: var(--present-bg);
+      color: var(--present-color);
+      border: 1px solid var(--present-border);
+    }
+
+    .tense-badge.future {
+      background: var(--future-bg);
+      color: var(--future-color);
+      border: 1px solid var(--future-border);
+    }
+
+    .tense-badge.contrast {
+      background: var(--contrast-bg);
+      color: var(--contrast-color);
+      border: 1px solid var(--contrast-border);
+    }
+
+    .word-big {
+      font-family: var(--font-sa);
+      font-size: 1.54rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 9px;
+    }
+
+    .audio-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: var(--gold-light);
+      color: var(--maroon);
+      font-family: var(--font-sa);
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D97706;
+    }
+
+    .audio-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .explain-inline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 2px solid #D6D3D1;
+      background: #FFFFFF;
+      color: var(--maroon-dark);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #A8A29E;
+    }
+
+    .explain-inline-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    /* Options Grid */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .opt-card {
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 15px;
+      padding: 10px 13px;
+      min-height: 45px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D6D3D1;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .opt-card:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .opt-card.selected {
+      border-color: var(--maroon);
+      background: #FEF2F2;
+      box-shadow: 0 3px 0 var(--maroon);
+    }
+
+    .opt-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #166534;
+      box-shadow: 0 3px 0 var(--success);
+    }
+
+    .opt-card.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #991B1B;
+      box-shadow: 0 3px 0 var(--error);
+    }
+
+    /* Footer Bar */
+    .footer-bar {
+      padding: 10px 15px calc(14px + env(safe-area-inset-bottom));
+      background: var(--parchment);
+      border-top: 1.5px solid #E7E5E4;
+      flex-shrink: 0;
+    }
+
+    .feedback-strip {
+      display: none;
+      padding: 8px 11px;
+      border-radius: 13px;
+      margin-bottom: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.35;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-strip.show.good {
+      display: flex;
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .feedback-strip.show.bad {
+      display: flex;
+      background: var(--error-bg);
+      color: #991B1B;
+    }
+
+    .strip-detail-btn {
+      background: #FFFFFF;
+      border: 1.5px solid currentColor;
+      color: inherit;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 15px;
+      border: none;
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 1.24rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--maroon-dark);
+    }
+
+    .cta-btn:disabled {
+      background: #D6D3D1;
+      box-shadow: 0 4px 0 #A8A29E;
+      cursor: not-allowed;
+    }
+
+    .cta-btn.ok {
+      background: var(--success);
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    .cta-btn.bad {
+      background: var(--error);
+      box-shadow: 0 4px 0 #B91C1C;
+    }
+
+    /* Step-by-Step Explanation Modal */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 405px;
+      background: var(--parchment);
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      background: var(--maroon);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-family: var(--font-sa);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-x {
+      background: transparent;
+      border: none;
+      color: #FDE68A;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .modal-content {
+      padding: 13px 14px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+      background: #FEF3C7;
+      color: var(--maroon-dark);
+      border: 1px solid var(--gold);
+    }
+
+    .modal-badge.good {
+      background: var(--success-bg);
+      color: #166534;
+      border-color: var(--success);
+    }
+
+    .breakdown-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E7E5E4;
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-top: 8px;
+    }
+
+    .breakdown-row {
+      padding: 5px 0;
+      border-bottom: 1px dashed #E7E5E4;
+    }
+
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    .b-key {
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .modal-actions {
+      padding: 8px 14px 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-m-sec {
+      background: #FFFFFF;
+      border: 2px solid #D6D3D1;
+      color: var(--maroon);
+    }
+
+    .btn-m-pri {
+      background: var(--maroon);
+      border: 2px solid var(--maroon);
+      color: #FFFFFF;
+    }
+
+    /* Exam Score Card */
+    .exam-score-panel {
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .exam-grade {
+      font-family: var(--font-sa);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud">
+      <a href="index.html" class="close-btn" title="Home">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <!-- Unit Banner -->
+    <div class="unit-tag">🏛️ ३. तञ्जावूरम् • स्तरः २ — लट् vs लृट् (श्वः, परश्वः)</div>
+
+    <!-- 5 Sets + Exam Mode + Rules (Questions auto-shuffle automatically) -->
+    <div class="controls-strip">
+      <div class="set-row" id="setPills"></div>
+      <div class="tools-row">
+        <button type="button" class="mini-rule-btn" id="rulesBtn">Rules</button>
+      </div>
+    </div>
+
+    <!-- Scrollable Middle Stage -->
+    <section class="stage" id="stageArea"></section>
+
+    <!-- Bottom Footer Bar -->
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip">
+        <span id="fbText"></span>
+        <button type="button" class="strip-detail-btn" id="fbExplainBtn">Details</button>
+      </div>
+      <button type="button" class="cta-btn" id="mainCta">परीक्षताम्</button>
+    </footer>
+
+    <!-- Step-by-Step Explanation Pop-Up Modal -->
+    <div class="modal-overlay" id="explainModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modalTitle">विवरणम् • Breakdown</h3>
+          <button type="button" class="modal-x" id="modalCloseBtn" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-content">
+          <div class="modal-badge" id="modalStatusBadge">Tense Breakdown</div>
+          <div id="modalMeaningText"></div>
+          <div class="breakdown-card" id="modalBreakdownCard"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-m-sec" id="modalListenBtn">🔊 Listen</button>
+          <button type="button" class="btn-m-pri" id="modalContinueBtn">Continue →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vāgdhenu Audio Integration (Leaves js/audio.js untouched) -->
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
+  <script>
+    /* Clean text-pill indicator for audio playback without touching image elements */
+    window.RamaHost = {
+      startTalking() {
+        const pill = document.getElementById('speakingPill');
+        if (pill) pill.classList.add('active');
+      },
+      stopTalking() {
+        const pill = document.getElementById('speakingPill');
+        if (pill) pill.classList.remove('active');
+      }
+    };
+
+    /* Ensure AudioEngine.speak works cleanly via Vāgdhenu or Web Speech API fallback */
+    (function ensureAudioFallback() {
+      const existing = window.AudioEngine || {};
+      const origSpeak = typeof existing.speak === 'function' ? existing.speak.bind(existing) : null;
+
+      window.AudioEngine = {
+        ok: typeof existing.ok === 'function' ? existing.ok.bind(existing) : function () {},
+        err: typeof existing.err === 'function' ? existing.err.bind(existing) : function () {},
+        win: typeof existing.win === 'function' ? existing.win.bind(existing) : function () {},
+        pop: typeof existing.pop === 'function' ? existing.pop.bind(existing) : function () {},
+        speak(text) {
+          if (!text) return;
+          if (origSpeak) {
+            try {
+              origSpeak(text);
+              return;
+            } catch (e) {}
+          }
+          if ('speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(text);
+              u.lang = 'sa-IN';
+              u.rate = 0.88;
+              u.onstart = () => window.RamaHost.startTalking();
+              u.onend = () => window.RamaHost.stopTalking();
+              u.onerror = () => window.RamaHost.stopTalking();
+              window.speechSynthesis.speak(u);
+            } catch (e) {
+              window.RamaHost.stopTalking();
+            }
+          }
+        }
+      };
+    })();
+
+    const STORE_KEY = 'sss_v2_state';
+    function getState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [] };
+      } catch {
+        return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [] };
+      }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+
+    /* ================= 5 REQUIRED SETS + PRESENT vs FUTURE EXAM ================= */
+    const MODULES = [
+      {
+        id: 1,
+        label: "Set 1",
+        isExam: false,
+        saTitle: "अद्य • श्वः • परश्वः",
+        subtitle: "Time comparison & plural intro (गमिष्यामः / गमिष्यन्ति)",
+        items: [
+          {
+            sanskrit: "अद्य सः गच्छति।",
+            audioKey: "अद्य सः गच्छति।",
+            cue: "अद्य = Today",
+            tenseType: "present",
+            tenseLabel: "लट्‌लकारः (Present)",
+            instruction: "Identify the English meaning and tense:",
+            correct: "Today he goes (लट्‌लकारः — Present)",
+            options: [
+              "Today he goes (लट्‌लकारः — Present)",
+              "Tomorrow he will go (लृट्‌लकारः — Future)",
+              "Day after tomorrow she will read (लृट्‌लकारः)",
+              "Tomorrow we will go (लृट्‌लकारः)"
+            ],
+            contrast: "लट्‌लकारः (अद्य गच्छति) vs लृट्‌लकारः (श्वः गमिष्यति)",
+            dhatu: "गम् (लट्: गच्छति → लृट्: गमिष्यति)",
+            meaning: "अद्य (Today) + सः (he) + गच्छति (goes).",
+            rule: "अद्य pairs with Present Tense (लट्‌लकारः) ending in -ति."
+          },
+          {
+            sanskrit: "श्वः सः गमिष्यति।",
+            audioKey: "श्वः सः गमिष्यति।",
+            cue: "श्वः = Tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Identify the English meaning and tense:",
+            correct: "Tomorrow he will go (लृट्‌लकारः — Future)",
+            options: [
+              "Tomorrow he will go (लृट्‌लकारः — Future)",
+              "Today he goes (लट्‌लकारः — Present)",
+              "Day after tomorrow the student will come",
+              "Today she reads (लट्‌लकारः)"
+            ],
+            contrast: "लट्‌लकारः (गच्छति) → लृट्‌लकारः (गमिष्यति)",
+            dhatu: "गम् (गच्छति → गमिष्यति)",
+            meaning: "श्वः (Tomorrow) + सः (he) + गमिष्यति (will go).",
+            rule: "श्वः (tomorrow) pairs with Future Tense (लृट्‌लकारः) ending in -ष्यति."
+          },
+          {
+            sanskrit: "परश्वः सा पठिष्यति।",
+            audioKey: "परश्वः सा पठिष्यति।",
+            cue: "परश्वः = Day after tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Day after tomorrow she will read",
+            options: [
+              "Day after tomorrow she will read",
+              "Today she reads",
+              "Tomorrow he will go",
+              "Day after tomorrow the student will come"
+            ],
+            contrast: "लट्‌लकारः (पठति) → लृट्‌लकारः (पठिष्यति)",
+            dhatu: "पठ् (पठति → पठिष्यति)",
+            meaning: "परश्वः (Day after tomorrow) + सा (she) + पठिष्यति (will read).",
+            rule: "परश्वः marks two days ahead and takes Future Tense (लृट्)."
+          },
+          {
+            sanskrit: "श्वः वयं गमिष्यामः। / ते गमिष्यन्ति।",
+            audioKey: "श्वः वयं गमिष्यामः।",
+            cue: "श्वः = Tomorrow (Plural)",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future Plural)",
+            instruction: "Choose the English meaning of these plural sentences:",
+            correct: "Tomorrow we will go / They will go",
+            options: [
+              "Tomorrow we will go / They will go",
+              "Today we go / They go",
+              "Day after tomorrow the student will come",
+              "Today he goes / She reads"
+            ],
+            contrast: "लट् Plural (गच्छामः / गच्छन्ति) → लृट् Plural (गमिष्यामः / गमिष्यन्ति)",
+            dhatu: "गम् (गमिष्यामः = 1st pl., गमिष्यन्ति = 3rd pl.)",
+            meaning: "श्वः वयं गमिष्यामः (Tomorrow we will go) / ते गमिष्यन्ति (They will go).",
+            rule: "वयं takes -इष्यामः (we will) and ते takes -इष्यन्ति (they will)."
+          },
+          {
+            sanskrit: "परश्वः छात्रः आगमिष्यति।",
+            audioKey: "परश्वः छात्रः आगमिष्यति।",
+            cue: "परश्वः = Day after tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Day after tomorrow the student will come",
+            options: [
+              "Day after tomorrow the student will come",
+              "Today the student comes",
+              "Tomorrow the student will go",
+              "Day after tomorrow she will read"
+            ],
+            contrast: "लट्‌लकारः (आगच्छति) → लृट्‌लकारः (आगमिष्यति)",
+            dhatu: "आ + गम् (आगच्छति → आगमिष्यति)",
+            meaning: "परश्वः (Day after tomorrow) + छात्रः (the student) + आगमिष्यति (will come).",
+            rule: "Prefix आ- + गम् gives arrival in future tense: आगमिष्यति."
+          }
+        ]
+      },
+      {
+        id: 2,
+        label: "Set 2",
+        isExam: false,
+        saTitle: "अतिरिक्त-धातवः",
+        subtitle: "Additional future verbs: स्था, दृश्, श्रु, वद्, दा",
+        items: [
+          {
+            sanskrit: "स्थास्यति (स्था)",
+            audioKey: "स्थास्यति",
+            cue: "Root : स्था",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Select the English meaning of 'स्थास्यति':",
+            correct: "Will stay / stand",
+            options: [
+              "Will stay / stand",
+              "Will see",
+              "Will listen / hear",
+              "Will speak / tell"
+            ],
+            contrast: "लट्: तिष्ठति (stays) → लृट्: स्थास्यति (will stay)",
+            dhatu: "स्था (तिष्ठति → स्थास्यति)",
+            meaning: "स्थास्यति = Will stay / stand.",
+            rule: "Present uses तिष्ठ-, while future uses root स्था + स्यति → स्थास्यति."
+          },
+          {
+            sanskrit: "द्रक्ष्यति (दृश्)",
+            audioKey: "द्रक्ष्यति",
+            cue: "Root : दृश्",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Select the English meaning of 'द्रक्ष्यति':",
+            correct: "Will see",
+            options: [
+              "Will see",
+              "Will stay / stand",
+              "Will give",
+              "Will listen / hear"
+            ],
+            contrast: "लट्: पश्यति (sees) → लृट्: द्रक्ष्यति (will see)",
+            dhatu: "दृश् (पश्यति → द्रक्ष्यति)",
+            meaning: "द्रक्ष्यति = Will see.",
+            rule: "Present uses पश्यति, while future derives from root दृश् → द्रक्ष्यति."
+          },
+          {
+            sanskrit: "श्रोष्यति (श्रु)",
+            audioKey: "श्रोष्यति",
+            cue: "Root : श्रु",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Select the English meaning of 'श्रोष्यति':",
+            correct: "Will listen / hear",
+            options: [
+              "Will listen / hear",
+              "Will speak / tell",
+              "Will see",
+              "Will give"
+            ],
+            contrast: "लट्: शृणोति (hears) → लृट्: श्रोष्यति (will hear)",
+            dhatu: "श्रु (शृणोति → श्रोष्यति)",
+            meaning: "श्रोष्यति = Will listen / hear.",
+            rule: "Root श्रु strengthens उ → ओ in future tense to form श्रोष्यति."
+          },
+          {
+            sanskrit: "वदिष्यति (वद्)",
+            audioKey: "वदिष्यति",
+            cue: "Root : वद्",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Select the English meaning of 'वदिष्यति':",
+            correct: "Will speak / tell",
+            options: [
+              "Will speak / tell",
+              "Will listen / hear",
+              "Will stay / stand",
+              "Will see"
+            ],
+            contrast: "लट्: वदति (speaks) → लृट्: वदिष्यति (will speak)",
+            dhatu: "वद् (वदति → वदिष्यति)",
+            meaning: "वदिष्यति = Will speak / tell.",
+            rule: "Root वद् adds -इष्यति directly to form वदिष्यति."
+          },
+          {
+            sanskrit: "दास्यति (दा)",
+            audioKey: "दास्यति",
+            cue: "Root : दा",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Select the English meaning of 'दास्यति':",
+            correct: "Will give",
+            options: [
+              "Will give",
+              "Will stay / stand",
+              "Will speak / tell",
+              "Will listen / hear"
+            ],
+            contrast: "लट्: ददाति / यच्छति (gives) → लृट्: दास्यति (will give)",
+            dhatu: "दा (ददाति / यच्छति → दास्यति)",
+            meaning: "दास्यति = Will give.",
+            rule: "Both ददाति and यच्छति share the future form दास्यति."
+          }
+        ]
+      },
+      {
+        id: 3,
+        label: "Set 3",
+        isExam: false,
+        saTitle: "तञ्जावूर-उत्सवः",
+        subtitle: "Festival & action sentences with श्वः and परश्वः",
+        items: [
+          {
+            sanskrit: "श्वः बालकः पाठं पठिष्यति।",
+            audioKey: "श्वः बालकः पाठं पठिष्यति।",
+            cue: "श्वः = Tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Tomorrow the boy will read the lesson",
+            options: [
+              "Tomorrow the boy will read the lesson",
+              "Day after tomorrow the girl will listen to a song",
+              "Today the boy reads the lesson",
+              "Tomorrow the guest will speak the truth"
+            ],
+            contrast: "लट्: पाठं पठति → लृट्: पाठं पठिष्यति",
+            dhatu: "पठ् (पठति → पठिष्यति)",
+            meaning: "श्वः (Tomorrow) + बालकः (the boy) + पाठम् (the lesson) + पठिष्यति (will read).",
+            rule: "पाठम् is the object (द्वितीया विभक्तिः) of future verb पठिष्यति."
+          },
+          {
+            sanskrit: "परश्वः बालिका गीतं श्रोष्यति।",
+            audioKey: "परश्वः बालिका गीतं श्रोष्यति।",
+            cue: "परश्वः = Day after tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Day after tomorrow the girl will listen to a song",
+            options: [
+              "Day after tomorrow the girl will listen to a song",
+              "Tomorrow the girl listens to a song",
+              "Day after tomorrow he will see a picture",
+              "Tomorrow she will stay here"
+            ],
+            contrast: "लट्: गीतं शृणोति → लृट्: गीतं श्रोष्यति",
+            dhatu: "श्रु (शृणोति → श्रोष्यति)",
+            meaning: "परश्वः (Day after tomorrow) + बालिका (the girl) + गीतम् (a song) + श्रोष्यति (will listen).",
+            rule: "परश्वः + श्रोष्यति expresses listening two days ahead."
+          },
+          {
+            sanskrit: "श्वः अतिथिः सत्यं वदिष्यति।",
+            audioKey: "श्वः अतिथिः सत्यं वदिष्यति।",
+            cue: "श्वः = Tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Tomorrow the guest will speak the truth",
+            options: [
+              "Tomorrow the guest will speak the truth",
+              "Today the guest speaks the truth",
+              "Day after tomorrow the girl will give a fruit",
+              "Tomorrow the boy will read the lesson"
+            ],
+            contrast: "लट्: सत्यं वदति → लृट्: सत्यं वदिष्यति",
+            dhatu: "वद् (वदति → वदिष्यति)",
+            meaning: "श्वः (Tomorrow) + अतिथिः (the guest) + सत्यम् (the truth) + वदिष्यति (will speak).",
+            rule: "सत्यम् is the object of future verb वदिष्यति."
+          },
+          {
+            sanskrit: "परश्वः सः चित्रं द्रक्ष्यति।",
+            audioKey: "परश्वः सः चित्रं द्रक्ष्यति।",
+            cue: "परश्वः = Day after tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Day after tomorrow he will see a picture",
+            options: [
+              "Day after tomorrow he will see a picture",
+              "Today he sees a picture",
+              "Tomorrow she will stay here",
+              "Day after tomorrow the girl will listen to a song"
+            ],
+            contrast: "लट्: चित्रं पश्यति → लृट्: चित्रं द्रक्ष्यति",
+            dhatu: "दृश् (पश्यति → द्रक्ष्यति)",
+            meaning: "परश्वः (Day after tomorrow) + सः (he) + चित्रम् (a picture) + द्रक्ष्यति (will see).",
+            rule: "चित्रम् is the object of future verb द्रक्ष्यति."
+          },
+          {
+            sanskrit: "श्वः सा अत्र स्थास्यति।",
+            audioKey: "श्वः सा अत्र स्थास्यति।",
+            cue: "श्वः = Tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Tomorrow she will stay here",
+            options: [
+              "Tomorrow she will stay here",
+              "Today she stays here",
+              "Day after tomorrow he will see a picture",
+              "Tomorrow the guest will speak the truth"
+            ],
+            contrast: "लट्: अत्र तिष्ठति → लृट्: अत्र स्थास्यति",
+            dhatu: "स्था (तिष्ठति → स्थास्यति)",
+            meaning: "श्वः (Tomorrow) + सा (she) + अत्र (here) + स्थास्यति (will stay).",
+            rule: "अत्र (here) + स्थास्यति expresses staying here tomorrow."
+          }
+        ]
+      },
+      {
+        id: 4,
+        label: "Set 4",
+        isExam: false,
+        saTitle: "लट् → लृट् परिवर्तनम्",
+        subtitle: "Present (लट्) to Future (लृट्) verb transformation",
+        items: [
+          {
+            sanskrit: "पश्यति → ?",
+            audioKey: "पश्यति द्रक्ष्यति",
+            cue: "Root : दृश्",
+            tenseType: "contrast",
+            tenseLabel: "लट् → लृट् Shift",
+            instruction: "Select the Future Tense (लृट्‌लकारः) form of 'पश्यति':",
+            correct: "द्रक्ष्यति",
+            options: [
+              "द्रक्ष्यति",
+              "श्रोष्यति",
+              "स्थास्यति",
+              "वदिष्यति"
+            ],
+            contrast: "लट्: पश्यति (sees) → लृट्: द्रक्ष्यति (will see)",
+            dhatu: "दृश् (पश्यति → द्रक्ष्यति)",
+            meaning: "पश्यति (Present: sees) → द्रक्ष्यति (Future: will see).",
+            rule: "दृश् uses पश्य- in present tense and द्रक्ष्यति in future tense."
+          },
+          {
+            sanskrit: "शृणोति → ?",
+            audioKey: "शृणोति श्रोष्यति",
+            cue: "Root : श्रु",
+            tenseType: "contrast",
+            tenseLabel: "लट् → लृट् Shift",
+            instruction: "Select the Future Tense (लृट्‌लकारः) form of 'शृणोति':",
+            correct: "श्रोष्यति",
+            options: [
+              "श्रोष्यति",
+              "द्रक्ष्यति",
+              "दास्यति",
+              "वदिष्यति"
+            ],
+            contrast: "लट्: शृणोति (hears) → लृट्: श्रोष्यति (will hear)",
+            dhatu: "श्रु (शृणोति → श्रोष्यति)",
+            meaning: "शृणोति (Present: hears) → श्रोष्यति (Future: will hear).",
+            rule: "Root श्रु becomes श्रो- before -ष्यति to yield श्रोष्यति."
+          },
+          {
+            sanskrit: "वदति → ?",
+            audioKey: "वदति वदिष्यति",
+            cue: "Root : वद्",
+            tenseType: "contrast",
+            tenseLabel: "लट् → लृट् Shift",
+            instruction: "Select the Future Tense (लृट्‌लकारः) form of 'वदति':",
+            correct: "वदिष्यति",
+            options: [
+              "वदिष्यति",
+              "स्थास्यति",
+              "दास्यति",
+              "द्रक्ष्यति"
+            ],
+            contrast: "लट्: वदति (speaks) → लृट्: वदिष्यति (will speak)",
+            dhatu: "वद् (वदति → वदिष्यति)",
+            meaning: "वदति (Present: speaks) → वदिष्यति (Future: will speak).",
+            rule: "वद् adds -इष्यति directly to form वदिष्यति."
+          },
+          {
+            sanskrit: "तिष्ठति → ?",
+            audioKey: "तिष्ठति स्थास्यति",
+            cue: "Root : स्था",
+            tenseType: "contrast",
+            tenseLabel: "लट् → लृट् Shift",
+            instruction: "Select the Future Tense (लृट्‌लकारः) form of 'तिष्ठति':",
+            correct: "स्थास्यति",
+            options: [
+              "स्थास्यति",
+              "वदिष्यति",
+              "श्रोष्यति",
+              "द्रक्ष्यति"
+            ],
+            contrast: "लट्: तिष्ठति (stays) → लृट्: स्थास्यति (will stay)",
+            dhatu: "स्था (तिष्ठति → स्थास्यति)",
+            meaning: "तिष्ठति (Present: stays) → स्थास्यति (Future: will stay).",
+            rule: "Root स्था drops the present stem तिष्ठ- and forms स्थास्यति."
+          },
+          {
+            sanskrit: "ददाति / यच्छति → ?",
+            audioKey: "ददाति यच्छति दास्यति",
+            cue: "Root : दा",
+            tenseType: "contrast",
+            tenseLabel: "लट् → लृट् Shift",
+            instruction: "Select the Future Tense (लृट्‌लकारः) form of 'ददाति / यच्छति':",
+            correct: "दास्यति",
+            options: [
+              "दास्यति",
+              "स्थास्यति",
+              "द्रक्ष्यति",
+              "श्रोष्यति"
+            ],
+            contrast: "लट्: ददाति / यच्छति (gives) → लृट्: दास्यति (will give)",
+            dhatu: "दा (ददाति / यच्छति → दास्यति)",
+            meaning: "ददाति / यच्छति (Present: gives) → दास्यति (Future: will give).",
+            rule: "In future tense, root दा adds -स्यति directly to form दास्यति."
+          }
+        ]
+      },
+      {
+        id: 5,
+        label: "Set 5",
+        isExam: false,
+        saTitle: "मिश्र-सङ्ग्रहः",
+        subtitle: "Mixed cumulative review of future sentences",
+        items: [
+          {
+            sanskrit: "श्वः सः चित्रं द्रक्ष्यति।",
+            audioKey: "श्वः सः चित्रं द्रक्ष्यति।",
+            cue: "श्वः = Tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Tomorrow he will see a picture",
+            options: [
+              "Tomorrow he will see a picture",
+              "Today he sees a picture",
+              "Day after tomorrow she will speak the truth",
+              "Tomorrow the boy will drink water"
+            ],
+            contrast: "लट्: पश्यति → लृट्: द्रक्ष्यति",
+            dhatu: "दृश् (पश्यति → द्रक्ष्यति)",
+            meaning: "श्वः (Tomorrow) + सः (he) + चित्रम् (a picture) + द्रक्ष्यति (will see).",
+            rule: "श्वः + द्रक्ष्यति expresses seeing a picture tomorrow."
+          },
+          {
+            sanskrit: "परश्वः सा सत्यं वदिष्यति।",
+            audioKey: "परश्वः सा सत्यं वदिष्यति।",
+            cue: "परश्वः = Day after tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Day after tomorrow she will speak the truth",
+            options: [
+              "Day after tomorrow she will speak the truth",
+              "Tomorrow she speaks the truth",
+              "Day after tomorrow the girl will give a fruit",
+              "Tomorrow he will see a picture"
+            ],
+            contrast: "लट्: वदति → लृट्: वदिष्यति",
+            dhatu: "वद् (वदति → वदिष्यति)",
+            meaning: "परश्वः (Day after tomorrow) + सा (she) + सत्यम् (the truth) + वदिष्यति (will speak).",
+            rule: "परश्वः + वदिष्यति expresses speaking the truth two days ahead."
+          },
+          {
+            sanskrit: "श्वः बालकः जलं पास्यति।",
+            audioKey: "श्वः बालकः जलं पास्यति।",
+            cue: "श्वः = Tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Tomorrow the boy will drink water",
+            options: [
+              "Tomorrow the boy will drink water",
+              "Today the boy drinks water",
+              "Day after tomorrow the girl will give a fruit",
+              "Tomorrow the guest will come"
+            ],
+            contrast: "लट्: पिबति → लृट्: पास्यति",
+            dhatu: "पा (पिबति → पास्यति)",
+            meaning: "श्वः (Tomorrow) + बालकः (the boy) + जलम् (water) + पास्यति (will drink).",
+            rule: "पिबति (present) shifts to पास्यति (future) from root पा."
+          },
+          {
+            sanskrit: "परश्वः बालिका फलं दास्यति।",
+            audioKey: "परश्वः बालिका फलं दास्यति।",
+            cue: "परश्वः = Day after tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Day after tomorrow the girl will give a fruit",
+            options: [
+              "Day after tomorrow the girl will give a fruit",
+              "Tomorrow the girl gives a fruit",
+              "Tomorrow the boy will drink water",
+              "Day after tomorrow she will speak the truth"
+            ],
+            contrast: "लट्: ददाति / यच्छति → लृट्: दास्यति",
+            dhatu: "दा (ददाति / यच्छति → दास्यति)",
+            meaning: "परश्वः (Day after tomorrow) + बालिका (the girl) + फलम् (a fruit) + दास्यति (will give).",
+            rule: "परश्वः + दास्यति denotes giving a fruit day after tomorrow."
+          },
+          {
+            sanskrit: "श्वः अतिथिः आगमिष्यति।",
+            audioKey: "श्वः अतिथिः आगमिष्यति।",
+            cue: "श्वः = Tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the English translation:",
+            correct: "Tomorrow the guest will come",
+            options: [
+              "Tomorrow the guest will come",
+              "Today the guest comes",
+              "Tomorrow the guest will go",
+              "Day after tomorrow he will see a picture"
+            ],
+            contrast: "लट्: आगच्छति → लृट्: आगमिष्यति",
+            dhatu: "आ + गम् (आगच्छति → आगमिष्यति)",
+            meaning: "श्वः (Tomorrow) + अतिथिः (the guest) + आगमिष्यति (will come).",
+            rule: "श्वः + आगमिष्यति expresses arrival tomorrow."
+          }
+        ]
+      },
+      {
+        id: 6,
+        label: "Exam",
+        isExam: true,
+        saTitle: "लट् vs लृट् परीक्षा",
+        subtitle: "Time-Marker Match • Spot Tense Bug • Direct Tense Quiz",
+        items: [
+          {
+            sanskrit: "Spot the Tense Bug:  “श्वः सः गच्छति।”",
+            audioKey: "श्वः सः गमिष्यति।",
+            cue: "Spot the Tense Bug",
+            tenseType: "contrast",
+            tenseLabel: "Exam • Bug Fix",
+            instruction: "Because the sentence starts with 'श्वः' (tomorrow), replace 'गच्छति' with:",
+            correct: "गमिष्यति (Future — will go)",
+            options: [
+              "गमिष्यति (Future — will go)",
+              "गच्छति (Present — goes)",
+              "तिष्ठति (Present — stays)",
+              "पश्यति (Present — sees)"
+            ],
+            contrast: "Bug: श्वः सः गच्छति। (लट्) → Fix: श्वः सः गमिष्यति। (लृट्)",
+            dhatu: "गम् (गच्छति → गमिष्यति)",
+            meaning: "श्वः सः गमिष्यति। = Tomorrow he will go.",
+            rule: "Time marker श्वः requires Future Tense (लृट्‌लकारः)."
+          },
+          {
+            sanskrit: "Time-Marker Match:  “___ बालिका गीतं शृणोति।”",
+            audioKey: "अद्य बालिका गीतं शृणोति।",
+            cue: "Time-Marker Match",
+            tenseType: "present",
+            tenseLabel: "Exam • अद्य ↔ लट्",
+            instruction: "The verb 'शृणोति' is Present Tense (लट्‌लकारः). Pick the matching time marker:",
+            correct: "अद्य (Today)",
+            options: [
+              "अद्य (Today)",
+              "श्वः (Tomorrow)",
+              "परश्वः (Day after tomorrow)",
+              "परश्वः श्वः च (Future days)"
+            ],
+            contrast: "अद्य ↔ लट् (शृणोति)  |  श्वः / परश्वः ↔ लृट् (श्रोष्यति)",
+            dhatu: "श्रु (लट्: शृणोति vs लृट्: श्रोष्यति)",
+            meaning: "अद्य बालिका गीतं शृणोति। = Today the girl listens to a song.",
+            rule: "Present tense verb शृणोति pairs with अद्य (today)."
+          },
+          {
+            sanskrit: "Direct Tense Quiz:  “परश्वः सः चित्रं द्रक्ष्यति।”",
+            audioKey: "परश्वः सः चित्रं द्रक्ष्यति।",
+            cue: "Direct Tense Quiz",
+            tenseType: "future",
+            tenseLabel: "Exam • Identify Tense",
+            instruction: "Identify the tense (लकारः) of the verb 'द्रक्ष्यति':",
+            correct: "Future Tense (लृट्‌लकारः)",
+            options: [
+              "Future Tense (लृट्‌लकारः)",
+              "Present Tense (लट्‌लकारः)",
+              "Past Tense (लङ्‌लकारः)",
+              "Imperative (लोट्‌लकारः)"
+            ],
+            contrast: "लट्: पश्यति (sees)  vs  लृट्: द्रक्ष्यति (will see)",
+            dhatu: "दृश् (पश्यति → द्रक्ष्यति)",
+            meaning: "परश्वः सः चित्रं द्रक्ष्यति। = Day after tomorrow he will see a picture.",
+            rule: "परश्वः and the -ष्यति ending confirm Future Tense (लृट्‌लकारः)."
+          },
+          {
+            sanskrit: "Spot the Tense Bug:  “परश्वः अतिथिः फलं ददाति।”",
+            audioKey: "परश्वः अतिथिः फलं दास्यति।",
+            cue: "Spot the Tense Bug",
+            tenseType: "contrast",
+            tenseLabel: "Exam • Bug Fix",
+            instruction: "With 'परश्वः' (day after tomorrow), replace present 'ददाति' with:",
+            correct: "दास्यति (Future — will give)",
+            options: [
+              "दास्यति (Future — will give)",
+              "ददाति (Present — gives)",
+              "यच्छति (Present — gives)",
+              "वदति (Present — speaks)"
+            ],
+            contrast: "Bug: परश्वः ... ददाति। (लट्) → Fix: परश्वः ... दास्यति। (लृट्)",
+            dhatu: "दा (ददाति / यच्छति → दास्यति)",
+            meaning: "परश्वः अतिथिः फलं दास्यति। = Day after tomorrow the guest will give a fruit.",
+            rule: "Future time adverb परश्वः requires Future Tense दास्यति."
+          },
+          {
+            sanskrit: "Time-Marker Match:  “___ सा अत्र स्थास्यति।”",
+            audioKey: "श्वः सा अत्र स्थास्यति।",
+            cue: "Time-Marker Match",
+            tenseType: "future",
+            tenseLabel: "Exam • श्वः/परश्वः ↔ लृट्",
+            instruction: "Which time marker matches the Future Tense verb 'स्थास्यति'?",
+            correct: "श्वः / परश्वः (Tomorrow / Day after)",
+            options: [
+              "श्वः / परश्वः (Tomorrow / Day after)",
+              "अद्य (Today only)",
+              "ह्यः (Yesterday)",
+              "परह्यः (Day before yesterday)"
+            ],
+            contrast: "अद्य ↔ तिष्ठति (लट्)  |  श्वः / परश्वः ↔ स्थास्यति (लृट्)",
+            dhatu: "स्था (तिष्ठति → स्थास्यति)",
+            meaning: "श्वः सा अत्र स्थास्यति। = Tomorrow she will stay here.",
+            rule: "Future tense verbs pair with future time adverbs श्वः or परश्वः."
+          },
+          {
+            sanskrit: "Direct Tense Quiz:  “अद्य सः गच्छति।”",
+            audioKey: "अद्य सः गच्छति।",
+            cue: "Direct Tense Quiz",
+            tenseType: "present",
+            tenseLabel: "Exam • Identify Tense",
+            instruction: "Identify the tense (लकारः) of 'गच्छति' in 'अद्य सः गच्छति।':",
+            correct: "Present Tense (लट्‌लकारः)",
+            options: [
+              "Present Tense (लट्‌लकारः)",
+              "Future Tense (लृट्‌लकारः)",
+              "Past Tense (लङ्‌लकारः)",
+              "Potential (विधिलिङ्)"
+            ],
+            contrast: "लट्: अद्य सः गच्छति।  vs  लृट्: श्वः सः गमिष्यति।",
+            dhatu: "गम् (लट्: गच्छति → लृट्: गमिष्यति)",
+            meaning: "अद्य सः गच्छति। = Today he goes.",
+            rule: "अद्य (today) and the -ति ending confirm Present Tense (लट्‌लकारः)."
+          }
+        ]
+      }
+    ];
+
+    /* Automatic Fisher-Yates Shuffle (used internally — no user dropdown) */
+    function autoShuffle(items) {
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let state = getState();
+    let currentModuleIdx = 0;
+    let activeQuestions = [];
+    let qIndex = 0;
+    let selectedOpt = null;
+    let checked = false;
+    let sessionScore = 0;
+
+    const setPillsEl = document.getElementById('setPills');
+    const stageAreaEl = document.getElementById('stageArea');
+    const progBarEl = document.getElementById('progBar');
+    const xpValEl = document.getElementById('xpVal');
+    const mainCtaEl = document.getElementById('mainCta');
+    const fbStripEl = document.getElementById('fbStrip');
+    const fbTextEl = document.getElementById('fbText');
+
+    const explainModalEl = document.getElementById('explainModal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const modalStatusBadgeEl = document.getElementById('modalStatusBadge');
+    const modalMeaningTextEl = document.getElementById('modalMeaningText');
+    const modalBreakdownCardEl = document.getElementById('modalBreakdownCard');
+    const modalListenBtnEl = document.getElementById('modalListenBtn');
+
+    xpValEl.textContent = state.xp || 0;
+
+    function speakText(text) {
+      if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') {
+        window.AudioEngine.speak(text);
+      }
+    }
+
+    function renderModulePills() {
+      setPillsEl.innerHTML = MODULES.map((m, idx) => `
+        <button type="button" class="set-pill ${m.isExam ? 'exam-pill' : ''} ${idx === currentModuleIdx ? 'active' : ''}" data-mod="${idx}">${m.label}</button>
+      `).join('');
+
+      setPillsEl.querySelectorAll('.set-pill').forEach(btn => {
+        btn.onclick = () => {
+          window.AudioEngine.pop();
+          currentModuleIdx = Number(btn.dataset.mod);
+          startModule();
+        };
+      });
+    }
+
+    function openExplanationModal(item, isCorrect = null) {
+      modalTitleEl.textContent = item.sanskrit;
+      modalListenBtnEl.style.display = 'inline-block';
+
+      if (isCorrect === true) {
+        modalStatusBadgeEl.className = 'modal-badge good';
+        modalStatusBadgeEl.textContent = 'साधु! Correct Answer Breakdown';
+      } else {
+        modalStatusBadgeEl.className = 'modal-badge';
+        modalStatusBadgeEl.textContent = 'Step-by-Step Tense Breakdown';
+      }
+
+      modalMeaningTextEl.innerHTML = `<strong>Meaning:</strong> ${item.meaning}`;
+      modalBreakdownCardEl.innerHTML = `
+        <div class="breakdown-row"><span class="b-key">Tense Tag:</span> ${item.tenseLabel}</div>
+        <div class="breakdown-row"><span class="b-key">Time Cue:</span> ${item.cue}</div>
+        <div class="breakdown-row"><span class="b-key">Tense Contrast (लट् vs लृट्):</span> ${item.contrast}</div>
+        <div class="breakdown-row"><span class="b-key">Root धातुः (लट् → लृट्):</span> ${item.dhatu}</div>
+        <div class="breakdown-row"><span class="b-key">Rule:</span> ${item.rule}</div>
+      `;
+
+      explainModalEl.classList.add('open');
+    }
+
+    function openRulesOverview() {
+      modalTitleEl.textContent = 'तञ्जावूरम् (U3L2) : लट् vs लृट् Rules';
+      modalListenBtnEl.style.display = 'none';
+      modalStatusBadgeEl.className = 'modal-badge';
+      modalStatusBadgeEl.textContent = 'Present (लट्‌लकारः) vs Future (लृट्‌लकारः)';
+      modalMeaningTextEl.innerHTML = 'Match the Sanskrit time adverb with its proper tense ending:';
+      modalBreakdownCardEl.innerHTML = `
+        <div class="breakdown-row"><span class="b-key">अद्य (Today) ↔ लट्‌लकारः:</span> गच्छति, पठति, पश्यति, शृणोति, वदति, तिष्ठति, ददाति / यच्छति, पिबति.</div>
+        <div class="breakdown-row"><span class="b-key">श्वः (Tomorrow) / परश्वः (Day after) ↔ लृट्‌लकारः:</span> गमिष्यति, पठिष्यति, द्रक्ष्यति, श्रोष्यति, वदिष्यति, स्थास्यति, दास्यति, पास्यति.</div>
+        <div class="breakdown-row"><span class="b-key">Plural Future:</span> वयं गमिष्यामः (we will go) &bull; ते गमिष्यन्ति (they will go).</div>
+      `;
+      explainModalEl.classList.add('open');
+    }
+
+    function closeExplanationModal() {
+      explainModalEl.classList.remove('open');
+    }
+
+    function startModule() {
+      renderModulePills();
+      const modObj = MODULES[currentModuleIdx];
+      activeQuestions = autoShuffle(modObj.items);
+      qIndex = 0;
+      sessionScore = 0;
+      renderStep();
+    }
+
+    function renderStep() {
+      checked = false;
+      selectedOpt = null;
+      fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn';
+
+      const modObj = MODULES[currentModuleIdx];
+      const total = activeQuestions.length;
+      progBarEl.style.width = `${Math.round((qIndex / total) * 100)}%`;
+
+      if (qIndex >= total) {
+        renderVictory();
+        return;
+      }
+
+      const item = activeQuestions[qIndex];
+      const shuffledOpts = autoShuffle(item.options);
+
+      mainCtaEl.disabled = true;
+      mainCtaEl.textContent = modObj.isExam ? 'उत्तरं चिनुत (Verify)' : 'परीक्षताम्';
+
+      stageAreaEl.innerHTML = `
+        <div class="thanjavur-banner">
+          <img src="assets/images/u3-thanjavur-guide.png" alt="Thanjavur Guide" class="static-guide-img" onerror="this.style.display='none'" />
+          <div class="banner-copy">
+            <div class="banner-title">${modObj.label}: ${modObj.saTitle} (${qIndex + 1}/${total})</div>
+            <div class="banner-desc">${modObj.subtitle}</div>
+          </div>
+          <img src="assets/images/u3-thanjavur-scene.png" alt="Thanjavur Scene" class="static-scene-img" onerror="this.style.display='none'" />
+          <span class="speaking-pill" id="speakingPill">Audio</span>
+        </div>
+
+        <div>
+          <h2 class="prompt-sa">${item.instruction}</h2>
+          <p class="prompt-sub">${modObj.isExam ? 'Contrast Exam: Match time cues, spot tense bugs, and identify tense.' : 'Tap an option below, then verify or inspect the step-by-step rule.'}</p>
+        </div>
+
+        <div class="visual-box">
+          <div class="badge-row">
+            <span class="time-badge">${item.cue}</span>
+            <span class="tense-badge ${item.tenseType}">${item.tenseLabel}</span>
+          </div>
+          <div class="word-big">${item.sanskrit}</div>
+          <div class="audio-row">
+            <button type="button" class="audio-btn" id="sayBtn">🔊 Listen</button>
+            <button type="button" class="explain-inline-btn" id="inlineExplainBtn">Explain</button>
+          </div>
+        </div>
+
+        <div class="opt-grid" id="optGrid">
+          ${shuffledOpts.map(opt => `
+            <button type="button" class="option-btn opt-card" data-val="${opt.replace(/"/g, '&quot;')}">${opt}</button>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('sayBtn').onclick = () => speakText(item.audioKey);
+      document.getElementById('inlineExplainBtn').onclick = () => openExplanationModal(item, null);
+
+      stageAreaEl.querySelectorAll('.opt-card').forEach(btn => {
+        btn.onclick = () => {
+          if (checked) return;
+          window.AudioEngine.pop();
+          stageAreaEl.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedOpt = btn.dataset.val;
+          mainCtaEl.disabled = false;
+        };
+      });
+
+      speakText(item.audioKey);
+    }
+
+    mainCtaEl.onclick = () => {
+      if (qIndex >= activeQuestions.length) {
+        currentModuleIdx = (currentModuleIdx + 1) % MODULES.length;
+        startModule();
+        return;
+      }
+
+      const item = activeQuestions[qIndex];
+
+      if (checked) {
+        qIndex += 1;
+        renderStep();
+        return;
+      }
+
+      checked = true;
+      const isRight = selectedOpt === item.correct;
+
+      stageAreaEl.querySelectorAll('.opt-card').forEach(c => {
+        c.disabled = true;
+        if (c.dataset.val === item.correct) c.classList.add('correct');
+        else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+      });
+
+      if (isRight) {
+        sessionScore += 1;
+        const pointsEarned = MODULES[currentModuleIdx].isExam ? 10 : 5;
+        const nextXp = (getState().xp || 0) + pointsEarned;
+        state = setState({ xp: nextXp });
+        xpValEl.textContent = nextXp;
+        window.AudioEngine.ok();
+
+        fbTextEl.textContent = `साधु! ${item.correct}`;
+        fbStripEl.className = 'feedback-strip show good';
+        mainCtaEl.className = 'cta-btn ok';
+        mainCtaEl.textContent = 'अग्रिमम् →';
+        openExplanationModal(item, true);
+      } else {
+        window.AudioEngine.err();
+        fbTextEl.textContent = `Correct: ${item.correct}`;
+        fbStripEl.className = 'feedback-strip show bad';
+        mainCtaEl.className = 'cta-btn bad';
+        mainCtaEl.textContent = 'अवगतम् →';
+        openExplanationModal(item, false);
+      }
+    };
+
+    function renderVictory() {
+      progBarEl.style.width = '100%';
+      const cur = getState();
+      const u3Done = new Set(cur.u3Completed || []);
+      u3Done.add(2);
+      const bonusXp = MODULES[currentModuleIdx].isExam ? 25 : 15;
+      const nextXp = (cur.xp || 0) + bonusXp;
+      setState({ xp: nextXp, u3Completed: Array.from(u3Done) });
+      xpValEl.textContent = nextXp;
+      window.AudioEngine.win();
+
+      const modObj = MODULES[currentModuleIdx];
+      const total = activeQuestions.length;
+      const pct = Math.round((sessionScore / total) * 100);
+      const nextMod = MODULES[(currentModuleIdx + 1) % MODULES.length];
+
+      let gradeText = 'साधु! Well Done';
+      if (pct === 100) gradeText = 'उत्तमम्! Mastery Score (100%)';
+      else if (pct >= 80) gradeText = 'अतिशोभनम्! Strong Command';
+
+      stageAreaEl.innerHTML = `
+        <div style="text-align:center; padding:14px 8px; margin:auto 0;">
+          <div style="display:flex; justify-content:center; gap:10px; margin-bottom:10px;">
+            <img src="assets/images/u3-thanjavur-guide.png" alt="Thanjavur Guide" class="static-guide-img" style="width:70px; height:70px;" onerror="this.style.display='none'" />
+            <img src="assets/images/u3-thanjavur-scene.png" alt="Thanjavur Scene" class="static-scene-img" style="width:90px; height:70px;" onerror="this.style.display='none'" />
+          </div>
+          <h2 class="prompt-sa" style="font-size:1.58rem;">तञ्जावूरम् • ${modObj.label} समाप्तः!</h2>
+          <p class="prompt-sub" style="margin-top:4px;">
+            ${modObj.saTitle} &bull; Score: <strong>${sessionScore}/${total} (${pct}%)</strong> &bull; +${bonusXp} XP
+          </p>
+          ${modObj.isExam ? `
+            <div class="exam-score-panel">
+              <div class="exam-grade">${gradeText}</div>
+              <p class="prompt-sub">You contrasted Present Tense (<strong>लट्‌लकारः</strong> with <strong>अद्य</strong>) and Future Tense (<strong>लृट्‌लकारः</strong> with <strong>श्वः / परश्वः</strong>).</p>
+            </div>
+          ` : `
+            <div style="background:#FFFBEB; border:2px solid #FDE68A; border-radius:15px; padding:11px; margin-top:12px; font-family:var(--font-sa); font-size:1.05rem; color:var(--maroon);">
+              लट्‌लकारः (अद्य) vs लृट्‌लकारः (श्वः, परश्वः)
+            </div>
+          `}
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:8px;">
+            <button type="button" class="explain-inline-btn" id="replayModBtn">Replay ${modObj.label}</button>
+            ${!modObj.isExam ? `<button type="button" class="explain-inline-btn" id="jumpExamBtn" style="border-color:var(--gold); background:var(--gold-light);">Take Exam</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('replayModBtn').onclick = startModule;
+      const jumpExamBtn = document.getElementById('jumpExamBtn');
+      if (jumpExamBtn) {
+        jumpExamBtn.onclick = () => {
+          currentModuleIdx = MODULES.length - 1;
+          startModule();
+        };
+      }
+
+      mainCtaEl.disabled = false;
+      mainCtaEl.className = 'cta-btn ok';
+      mainCtaEl.textContent = `Continue to ${nextMod.label} →`;
+      speakText('साधु तञ्जावूरम् द्वितीयः स्तरः समाप्तः');
+    }
+
+    document.getElementById('fbExplainBtn').onclick = () => {
+      if (activeQuestions[qIndex]) openExplanationModal(activeQuestions[qIndex], null);
+    };
+
+    document.getElementById('rulesBtn').onclick = openRulesOverview;
+    document.getElementById('modalCloseBtn').onclick = closeExplanationModal;
+    document.getElementById('modalListenBtn').onclick = () => {
+      if (activeQuestions[qIndex]) speakText(activeQuestions[qIndex].audioKey);
+    };
+    document.getElementById('modalContinueBtn').onclick = () => {
+      closeExplanationModal();
+      if (checked && qIndex < activeQuestions.length) {
+        qIndex += 1;
+        renderStep();
+      }
+    };
+
+    explainModalEl.onclick = (e) => {
+      if (e.target === explainModalEl) closeExplanationModal();
+    };
+
+    startModule();
+  </script>
+  <script src="js/profile-drawer.js"></script>
+</body>
+</html>

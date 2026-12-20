@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः • तञ्जावूरम् • स्तरः ३ — लङ्‌लकारः (ह्यः)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/profile-drawer.css" />
+
+  <style>
+    :root {
+      --maroon: #800000;
+      --maroon-dark: #5C0000;
+      --gold: #D4AF37;
+      --gold-light: #FEF9E7;
+      --parchment: #FDFBF7;
+      --outer-bg: #F5F0E6;
+      --text-main: #1C1917;
+      --text-muted: #78716C;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --past-color: #6D28D9;
+      --past-bg: #F5F3FF;
+      --past-border: #DDD6FE;
+      --present-color: #1D4ED8;
+      --present-bg: #EFF6FF;
+      --present-border: #BFDBFE;
+      --future-color: #B45309;
+      --future-bg: #FFFBEB;
+      --future-border: #FDE68A;
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--outer-bg);
+      font-family: var(--font-ui);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      max-height: 900px;
+      background: var(--parchment);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.16);
+    }
+
+    @media (max-width: 500px) {
+      .app-shell {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+      background: var(--parchment);
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #E7E5E4;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #E7E5E4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--maroon), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .xp-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      border: 2px solid #FDE68A;
+      color: #A16207;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .unit-tag {
+      text-align: center;
+      font-family: var(--font-sa);
+      font-size: 0.92rem;
+      color: var(--maroon);
+      background: #FEF3C7;
+      padding: 5px 12px;
+      border-top: 1px solid #FDE68A;
+      border-bottom: 1px solid #FDE68A;
+      flex-shrink: 0;
+    }
+
+    .controls-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 7px 12px;
+      background: #FAF6EE;
+      border-bottom: 1px solid #E7E5E4;
+      flex-shrink: 0;
+    }
+
+    .set-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .set-pill {
+      flex: 1;
+      min-width: 48px;
+      padding: 4px 5px;
+      border-radius: 999px;
+      border: 1.5px solid #D6D3D1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .set-pill.active {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border-color: var(--maroon);
+    }
+
+    .set-pill.exam-pill {
+      border-color: var(--gold);
+      color: var(--maroon-dark);
+      background: var(--gold-light);
+    }
+
+    .set-pill.exam-pill.active {
+      background: var(--maroon-dark);
+      color: #FDE68A;
+      border-color: var(--gold);
+    }
+
+    .tools-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .mini-rule-btn {
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--maroon);
+      background: var(--gold-light);
+      color: var(--maroon);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .thanjavur-banner {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 6px 9px;
+    }
+
+    .static-guide-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: var(--outer-bg);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .static-scene-img {
+      width: 58px;
+      height: 46px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: var(--outer-bg);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .banner-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .banner-title {
+      font-family: var(--font-sa);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.25;
+    }
+
+    .banner-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .speaking-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 1px solid var(--gold);
+      color: var(--maroon);
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+
+    .speaking-pill.active {
+      opacity: 1;
+    }
+
+    .prompt-sa {
+      font-family: var(--font-sa);
+      font-size: 1.26rem;
+      color: var(--maroon);
+      margin: 0 0 2px;
+      line-height: 1.28;
+    }
+
+    .prompt-sub {
+      font-family: var(--font-ui);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .visual-box {
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 20px;
+      padding: 11px 12px;
+      text-align: center;
+      box-shadow: 0 4px 0 #E7E5E4;
+    }
+
+    /* Inline SVG Timeline & Concept Icon */
+    .timeline-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .concept-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .time-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
+      color: var(--maroon-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .tense-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .tense-badge.past {
+      background: var(--past-bg);
+      color: var(--past-color);
+      border: 1px solid var(--past-border);
+    }
+
+    .tense-badge.present {
+      background: var(--present-bg);
+      color: var(--present-color);
+      border: 1px solid var(--present-border);
+    }
+
+    .tense-badge.future {
+      background: var(--future-bg);
+      color: var(--future-color);
+      border: 1px solid var(--future-border);
+    }
+
+    .word-big {
+      font-family: var(--font-sa);
+      font-size: 1.44rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.32;
+      text-align: left;
+    }
+
+    .audio-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: var(--gold-light);
+      color: var(--maroon);
+      font-family: var(--font-sa);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D97706;
+    }
+
+    .audio-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .explain-inline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 2px solid #D6D3D1;
+      background: #FFFFFF;
+      color: var(--maroon-dark);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #A8A29E;
+    }
+
+    .explain-inline-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    /* Options Grid */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .opt-card {
+      background: #FFFFFF;
+      border: 2.5px solid #E7E5E4;
+      border-radius: 14px;
+      padding: 9px 13px;
+      min-height: 43px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D6D3D1;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .opt-card:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .opt-card.selected {
+      border-color: var(--maroon);
+      background: #FEF2F2;
+      box-shadow: 0 3px 0 var(--maroon);
+    }
+
+    .opt-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #166534;
+      box-shadow: 0 3px 0 var(--success);
+    }
+
+    .opt-card.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #991B1B;
+      box-shadow: 0 3px 0 var(--error);
+    }
+
+    /* Sentence Builder (Set 3) */
+    .builder-zone {
+      min-height: 52px;
+      background: #FFFDF7;
+      border: 2px dashed var(--gold);
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 9px;
+    }
+
+    .builder-placeholder {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+    }
+
+    .word-tile {
+      font-family: var(--font-sa);
+      font-size: 1.12rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 12px;
+      border: 2px solid #D6D3D1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #A8A29E;
+    }
+
+    .word-tile:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .word-tile.used {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .word-tile.placed {
+      border-color: var(--maroon);
+      background: #FEF2F2;
+      color: var(--maroon);
+      box-shadow: 0 2px 0 var(--maroon);
+    }
+
+    /* Footer */
+    .footer-bar {
+      padding: 10px 15px calc(14px + env(safe-area-inset-bottom));
+      background: var(--parchment);
+      border-top: 1.5px solid #E7E5E4;
+      flex-shrink: 0;
+    }
+
+    .feedback-strip {
+      display: none;
+      padding: 8px 11px;
+      border-radius: 13px;
+      margin-bottom: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.35;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-strip.show.good {
+      display: flex;
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .feedback-strip.show.bad {
+      display: flex;
+      background: var(--error-bg);
+      color: #991B1B;
+    }
+
+    .strip-detail-btn {
+      background: #FFFFFF;
+      border: 1.5px solid currentColor;
+      color: inherit;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 15px;
+      border: none;
+      background: var(--maroon);
+      color: #FFFFFF;
+      font-family: var(--font-sa);
+      font-size: 1.22rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--maroon-dark);
+    }
+
+    .cta-btn:disabled {
+      background: #D6D3D1;
+      box-shadow: 0 4px 0 #A8A29E;
+      cursor: not-allowed;
+    }
+
+    .cta-btn.ok {
+      background: var(--success);
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    .cta-btn.bad {
+      background: var(--error);
+      box-shadow: 0 4px 0 #B91C1C;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 405px;
+      background: var(--parchment);
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      background: var(--maroon);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-family: var(--font-sa);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-x {
+      background: transparent;
+      border: none;
+      color: #FDE68A;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .modal-content {
+      padding: 13px 14px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+      background: #FEF3C7;
+      color: var(--maroon-dark);
+      border: 1px solid var(--gold);
+    }
+
+    .modal-badge.good {
+      background: var(--success-bg);
+      color: #166534;
+      border-color: var(--success);
+    }
+
+    .breakdown-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E7E5E4;
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-top: 8px;
+    }
+
+    .breakdown-row {
+      padding: 5px 0;
+      border-bottom: 1px dashed #E7E5E4;
+    }
+
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    .b-key {
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .modal-actions {
+      padding: 8px 14px 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-m-sec {
+      background: #FFFFFF;
+      border: 2px solid #D6D3D1;
+      color: var(--maroon);
+    }
+
+    .btn-m-pri {
+      background: var(--maroon);
+      border: 2px solid var(--maroon);
+      color: #FFFFFF;
+    }
+
+    .exam-score-panel {
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .exam-grade {
+      font-family: var(--font-sa);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud">
+      <a href="index.html" class="close-btn" title="Home">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <div class="unit-tag">🏛️ ३. तञ्जावूरम् • स्तरः ३ — लङ्‌लकारः (ह्यः)</div>
+
+    <div class="controls-strip">
+      <div class="set-row" id="setPills"></div>
+      <div class="tools-row">
+        <button type="button" class="mini-rule-btn" id="rulesBtn">Rules</button>
+      </div>
+    </div>
+
+    <section class="stage" id="stageArea"></section>
+
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip">
+        <span id="fbText"></span>
+        <button type="button" class="strip-detail-btn" id="fbExplainBtn">Details</button>
+      </div>
+      <button type="button" class="cta-btn" id="mainCta">परीक्षताम्</button>
+    </footer>
+
+    <div class="modal-overlay" id="explainModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modalTitle">विवरणम् • Breakdown</h3>
+          <button type="button" class="modal-x" id="modalCloseBtn" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-content">
+          <div class="modal-badge" id="modalStatusBadge">Grammar Breakdown</div>
+          <div id="modalMeaningText"></div>
+          <div class="breakdown-card" id="modalBreakdownCard"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-m-sec" id="modalListenBtn">🔊 Listen</button>
+          <button type="button" class="btn-m-pri" id="modalContinueBtn">Continue →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
+  <script>
+    /* Minimalist Inline SVG Icons (No human faces) */
+    const CONCEPT_SVGS = {
+      school: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>`,
+      temple: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 4h-4l2-4z"/><path d="M7 11l5-4 5 4"/><path d="M6 11v9h12v-9"/><path d="M10 20v-4h4v4"/></svg>`,
+      book: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>`,
+      letter: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>`,
+      fruit: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-4 0-6.5 3-6.5 7 0 4 2.8 6.5 6.5 6.5s6.5-2.5 6.5-6.5c0-4-2.5-7-6.5-7z"/><path d="M12 7V4"/><path d="M12 5c2-2 4-1 4-1"/></svg>`,
+      picture: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-8 8"/></svg>`,
+      speech: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1-4.8A8.5 8.5 0 1 1 21 11.5z"/></svg>`,
+      clock: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+      walk: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>`,
+      stay: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>`
+    };
+
+    function getTimelineSvg(activeTense) {
+      const cPast = activeTense === 'past' ? '#6D28D9' : '#D6D3D1';
+      const cPres = activeTense === 'present' ? '#1D4ED8' : '#D6D3D1';
+      const cFut  = activeTense === 'future' ? '#B45309' : '#D6D3D1';
+      const tPast = activeTense === 'past' ? '#6D28D9' : '#78716C';
+      const tPres = activeTense === 'present' ? '#1D4ED8' : '#78716C';
+      const tFut  = activeTense === 'future' ? '#B45309' : '#78716C';
+      const rPast = activeTense === 'past' ? 7 : 4.5;
+      const rPres = activeTense === 'present' ? 7 : 4.5;
+      const rFut  = activeTense === 'future' ? 7 : 4.5;
+
+      return `
+        <svg viewBox="0 0 260 44" width="240" height="40" aria-label="Tense Timeline">
+          <line x1="40" y1="16" x2="220" y2="16" stroke="#E7E5E4" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="40" cy="16" r="${rPast}" fill="${cPast}" />
+          <circle cx="130" cy="16" r="${rPres}" fill="${cPres}" />
+          <circle cx="220" cy="16" r="${rFut}" fill="${cFut}" />
+          <text x="40" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="${tPast}" font-family="'Tiro Devanagari Sanskrit', serif">ह्यः (Past)</text>
+          <text x="130" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="${tPres}" font-family="'Tiro Devanagari Sanskrit', serif">अद्य (Now)</text>
+          <text x="220" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="${tFut}" font-family="'Tiro Devanagari Sanskrit', serif">श्वः (Future)</text>
+        </svg>
+      `;
+    }
+
+    window.RamaHost = {
+      startTalking() {
+        const pill = document.getElementById('speakingPill');
+        if (pill) pill.classList.add('active');
+      },
+      stopTalking() {
+        const pill = document.getElementById('speakingPill');
+        if (pill) pill.classList.remove('active');
+      }
+    };
+
+    (function ensureAudioFallback() {
+      const existing = window.AudioEngine || {};
+      const origSpeak = typeof existing.speak === 'function' ? existing.speak.bind(existing) : null;
+
+      window.AudioEngine = {
+        ok: typeof existing.ok === 'function' ? existing.ok.bind(existing) : function () {},
+        err: typeof existing.err === 'function' ? existing.err.bind(existing) : function () {},
+        win: typeof existing.win === 'function' ? existing.win.bind(existing) : function () {},
+        pop: typeof existing.pop === 'function' ? existing.pop.bind(existing) : function () {},
+        speak(text) {
+          if (!text) return;
+          if (origSpeak) {
+            try { origSpeak(text); return; } catch (e) {}
+          }
+          if ('speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(text);
+              u.lang = 'sa-IN';
+              u.rate = 0.88;
+              u.onstart = () => window.RamaHost.startTalking();
+              u.onend = () => window.RamaHost.stopTalking();
+              u.onerror = () => window.RamaHost.stopTalking();
+              window.speechSynthesis.speak(u);
+            } catch (e) {
+              window.RamaHost.stopTalking();
+            }
+          }
+        }
+      };
+    })();
+
+    const STORE_KEY = 'sss_v2_state';
+    function getState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [] };
+      } catch {
+        return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [] };
+      }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+
+    const MODULES = [
+      {
+        id: 1,
+        label: "Set 1",
+        isExam: false,
+        type: "mcq",
+        saTitle: "ह्यः — लङ्‌लकारः",
+        subtitle: "Meet the Past Tense (अ- + धातु + -त्)",
+        items: [
+          {
+            sanskrit: "ह्यः बालकः अगच्छत्।",
+            audioKey: "ह्यः बालकः अगच्छत्।",
+            icon: "walk",
+            cue: "ह्यः = Yesterday",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Identify the English meaning:",
+            correct: "Yesterday the boy went",
+            options: [
+              "Yesterday the boy went",
+              "Today the boy goes",
+              "Tomorrow the boy will go",
+              "Yesterday the girl read"
+            ],
+            trio: "ह्यः अगच्छत् | अद्य गच्छति | श्वः गमिष्यति",
+            dhatu: "गम् (अ + गच्छ + त् → अगच्छत्)",
+            meaning: "ह्यः (Yesterday) + बालकः (the boy) + अगच्छत् (went).",
+            rule: "In लङ्‌लकारः (past), add prefix अ- before the verb stem and end with -त्."
+          },
+          {
+            sanskrit: "ह्यः बालिका अपठत्।",
+            audioKey: "ह्यः बालिका अपठत्।",
+            icon: "book",
+            cue: "ह्यः = Yesterday",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Identify the English meaning:",
+            correct: "Yesterday the girl read",
+            options: [
+              "Yesterday the girl read",
+              "Today the girl reads",
+              "Tomorrow the girl will read",
+              "Yesterday the boy wrote"
+            ],
+            trio: "ह्यः अपठत् | अद्य पठति | श्वः पठिष्यति",
+            dhatu: "पठ् (अ + पठ + त् → अपठत्)",
+            meaning: "ह्यः (Yesterday) + बालिका (the girl) + अपठत् (read).",
+            rule: "बालिका is आकारान्त स्त्रीलिङ्ग; the verb अगच्छत् / अपठत् stays the same for masculine and feminine!"
+          },
+          {
+            sanskrit: "ह्यः छात्रः अलिखत्।",
+            audioKey: "ह्यः छात्रः अलिखत्।",
+            icon: "letter",
+            cue: "ह्यः = Yesterday",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Identify the English meaning:",
+            correct: "Yesterday the student wrote",
+            options: [
+              "Yesterday the student wrote",
+              "Today the student writes",
+              "Tomorrow the student will write",
+              "Yesterday the student ate"
+            ],
+            trio: "ह्यः अलिखत् | अद्य लिखति | श्वः लेखिष्यति",
+            dhatu: "लिख् (अ + लिख + त् → अलिखत्)",
+            meaning: "ह्यः (Yesterday) + छात्रः (the student) + अलिखत् (wrote).",
+            rule: "ह्यः pairs with Past Tense (लङ्‌लकारः): अलिखत्."
+          },
+          {
+            sanskrit: "ह्यः छात्रा अखादत्।",
+            audioKey: "ह्यः छात्रा अखादत्।",
+            icon: "fruit",
+            cue: "ह्यः = Yesterday",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Identify the English meaning:",
+            correct: "Yesterday the female student ate",
+            options: [
+              "Yesterday the female student ate",
+              "Today the female student eats",
+              "Tomorrow the female student will eat",
+              "Yesterday the boy went"
+            ],
+            trio: "ह्यः अखादत् | अद्य खादति | श्वः खादिष्यति",
+            dhatu: "खाद् (अ + खाद + त् → अखादत्)",
+            meaning: "ह्यः (Yesterday) + छात्रा (the female student) + अखादत् (ate).",
+            rule: "छात्रा (आकारान्त स्त्री.) takes the exact same past verb form अखादत्."
+          },
+          {
+            sanskrit: "ह्यः रामः अवदत्।",
+            audioKey: "ह्यः रामः अवदत्।",
+            icon: "speech",
+            cue: "ह्यः = Yesterday",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Identify the English meaning:",
+            correct: "Yesterday Rama spoke",
+            options: [
+              "Yesterday Rama spoke",
+              "Today Rama speaks",
+              "Tomorrow Rama will speak",
+              "Yesterday Rama stayed"
+            ],
+            trio: "ह्यः अवदत् | अद्य वदति | श्वः वदिष्यति",
+            dhatu: "वद् (अ + वद + त् → अवदत्)",
+            meaning: "ह्यः (Yesterday) + रामः (Rama) + अवदत् (spoke).",
+            rule: "Past tense of वद् is अवदत् (अ + वद + त्)."
+          }
+        ]
+      },
+      {
+        id: 2,
+        label: "Set 2",
+        isExam: false,
+        type: "mcq",
+        saTitle: "ह्यः • अद्य • श्वः",
+        subtitle: "Tri-tense verb comparison (familiar roots)",
+        items: [
+          {
+            sanskrit: "___ बालकः पाठम् अपठत्।",
+            audioKey: "ह्यः बालकः पाठम् अपठत्।",
+            icon: "book",
+            cue: "Time Cue Match",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Choose the matching time marker for 'अपठत्':",
+            correct: "ह्यः (Yesterday)",
+            options: [
+              "ह्यः (Yesterday)",
+              "अद्य (Today)",
+              "श्वः (Tomorrow)",
+              "परश्वः (Day after tomorrow)"
+            ],
+            trio: "ह्यः अपठत् | अद्य पठति | श्वः पठिष्यति",
+            dhatu: "पठ् (Past: अपठत्)",
+            meaning: "ह्यः बालकः पाठम् अपठत्। = Yesterday the boy read the lesson.",
+            rule: "The prefix अ- and ending -त् show Past Tense, so it matches ह्यः."
+          },
+          {
+            sanskrit: "ह्यः सीता चित्रम् ___।",
+            audioKey: "ह्यः सीता चित्रम् अपश्यत्।",
+            icon: "picture",
+            cue: "ह्यः = Yesterday",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Choose the Past Tense verb of 'पश्यति' (sees):",
+            correct: "अपश्यत् (saw)",
+            options: [
+              "अपश्यत् (saw)",
+              "पश्यति (sees)",
+              "द्रक्ष्यति (will see)",
+              "गच्छति (goes)"
+            ],
+            trio: "ह्यः अपश्यत् | अद्य पश्यति | श्वः द्रक्ष्यति",
+            dhatu: "दृश् (Present: पश्यति → Past: अपश्यत्)",
+            meaning: "ह्यः सीता चित्रम् अपश्यत्। = Yesterday Sita saw a picture.",
+            rule: "Both Present and Past use the stem पश्य-, so Past is simply अ + पश्य + त् → अपश्यत्."
+          },
+          {
+            sanskrit: "ह्यः लता अत्र ___।",
+            audioKey: "ह्यः लता अत्र अतिष्ठत्।",
+            icon: "stay",
+            cue: "ह्यः = Yesterday",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Choose the Past Tense verb of 'तिष्ठति' (stays):",
+            correct: "अतिष्ठत् (stayed)",
+            options: [
+              "अतिष्ठत् (stayed)",
+              "तिष्ठति (stays)",
+              "स्थास्यति (will stay)",
+              "वदति (speaks)"
+            ],
+            trio: "ह्यः अतिष्ठत् | अद्य तिष्ठति | श्वः स्थास्यति",
+            dhatu: "स्था (Present: तिष्ठति → Past: अतिष्ठत्)",
+            meaning: "ह्यः लता अत्र अतिष्ठत्। = Yesterday Lata stayed here.",
+            rule: "Past tense uses the same stem तिष्ठ- as present: अ + तिष्ठ + त् → अतिष्ठत्."
+          },
+          {
+            sanskrit: "अद्य छात्रः पत्रं ___।",
+            audioKey: "अद्य छात्रः पत्रं लिखति।",
+            icon: "letter",
+            cue: "अद्य = Today",
+            tenseType: "present",
+            tenseLabel: "लट्‌लकारः (Present)",
+            instruction: "Choose the Present Tense verb for 'अद्य':",
+            correct: "लिखति (writes)",
+            options: [
+              "लिखति (writes)",
+              "अलिखत् (wrote)",
+              "लेखिष्यति (will write)",
+              "अगच्छत् (went)"
+            ],
+            trio: "ह्यः अलिखत् | अद्य लिखति | श्वः लेखिष्यति",
+            dhatu: "लिख् (Present: लिखति)",
+            meaning: "अद्य छात्रः पत्रं लिखति। = Today the student writes a letter.",
+            rule: "अद्य (today) pairs with Present Tense (-ति): लिखति."
+          },
+          {
+            sanskrit: "श्वः बालकः विद्यालयं ___।",
+            audioKey: "श्वः बालकः विद्यालयं गमिष्यति।",
+            icon: "school",
+            cue: "श्वः = Tomorrow",
+            tenseType: "future",
+            tenseLabel: "लृट्‌लकारः (Future)",
+            instruction: "Choose the Future Tense verb for 'श्वः':",
+            correct: "गमिष्यति (will go)",
+            options: [
+              "गमिष्यति (will go)",
+              "अगच्छत् (went)",
+              "गच्छति (goes)",
+              "अपठत् (read)"
+            ],
+            trio: "ह्यः अगच्छत् | अद्य गच्छति | श्वः गमिष्यति",
+            dhatu: "गम् (Future: गमिष्यति)",
+            meaning: "श्वः बालकः विद्यालयं गमिष्यति। = Tomorrow the boy will go to school.",
+            rule: "श्वः (tomorrow) pairs with Future Tense (-ष्यति): गमिष्यति."
+          }
+        ]
+      },
+      {
+        id: 3,
+        label: "Set 3",
+        isExam: false,
+        type: "builder",
+        saTitle: "वाक्य-निर्माणम्",
+        subtitle: "Tap the tiles to build a Past Tense sentence!",
+        items: [
+          {
+            sanskrit: "ह्यः बालकः विद्यालयम् अगच्छत्।",
+            audioKey: "ह्यः बालकः विद्यालयम् अगच्छत्।",
+            icon: "school",
+            cue: "Sentence Builder",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Build: “Yesterday the boy went to school.”",
+            tokens: ["ह्यः", "बालकः", "विद्यालयम्", "अगच्छत्"],
+            correct: "ह्यः बालकः विद्यालयम् अगच्छत्",
+            trio: "ह्यः अगच्छत् | अद्य गच्छति | श्वः गमिष्यति",
+            dhatu: "गम् (अगच्छत् = went)",
+            meaning: "ह्यः बालकः विद्यालयम् अगच्छत्। = Yesterday the boy went to school.",
+            rule: "Order: Time (ह्यः) + Subject (बालकः) + Place (विद्यालयम्) + Past Verb (अगच्छत्)."
+          },
+          {
+            sanskrit: "ह्यः बालिका पाठम् अपठत्।",
+            audioKey: "ह्यः बालिका पाठम् अपठत्।",
+            icon: "book",
+            cue: "Sentence Builder",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Build: “Yesterday the girl read the lesson.”",
+            tokens: ["ह्यः", "बालिका", "पाठम्", "अपठत्"],
+            correct: "ह्यः बालिका पाठम् अपठत्",
+            trio: "ह्यः अपठत् | अद्य पठति | श्वः पठिष्यति",
+            dhatu: "पठ् (अपठत् = read)",
+            meaning: "ह्यः बालिका पाठम् अपठत्। = Yesterday the girl read the lesson.",
+            rule: "Order: Time (ह्यः) + Subject (बालिका) + Object (पाठम्) + Past Verb (अपठत्)."
+          },
+          {
+            sanskrit: "ह्यः अम्बा फलम् अखादत्।",
+            audioKey: "ह्यः अम्बा फलम् अखादत्।",
+            icon: "fruit",
+            cue: "Sentence Builder",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Build: “Yesterday mother ate a fruit.”",
+            tokens: ["ह्यः", "अम्बा", "फलम्", "अखादत्"],
+            correct: "ह्यः अम्बा फलम् अखादत्",
+            trio: "ह्यः अखादत् | अद्य खादति | श्वः खादिष्यति",
+            dhatu: "खाद् (अखादत् = ate)",
+            meaning: "ह्यः अम्बा फलम् अखादत्। = Yesterday mother ate a fruit.",
+            rule: "अम्बा (आकारान्त स्त्री.) = mother. Verb अखादत् sits at the end."
+          },
+          {
+            sanskrit: "ह्यः रामः सत्यम् अवदत्।",
+            audioKey: "ह्यः रामः सत्यम् अवदत्।",
+            icon: "speech",
+            cue: "Sentence Builder",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः (Past)",
+            instruction: "Build: “Yesterday Rama spoke the truth.”",
+            tokens: ["ह्यः", "रामः", "सत्यम्", "अवदत्"],
+            correct: "ह्यः रामः सत्यम् अवदत्",
+            trio: "ह्यः अवदत् | अद्य वदति | श्वः वदिष्यति",
+            dhatu: "वद् (अवदत् = spoke)",
+            meaning: "ह्यः रामः सत्यम् अवदत्। = Yesterday Rama spoke the truth.",
+            rule: "Order: Time (ह्यः) + Subject (रामः) + Object (सत्यम्) + Past Verb (अवदत्)."
+          }
+        ]
+      },
+      {
+        id: 4,
+        label: "Set 4",
+        isExam: false,
+        type: "mcq",
+        saTitle: "बहुवचनं • संवादः",
+        subtitle: "Past Tense Plural (-न्) & short dialogue",
+        items: [
+          {
+            sanskrit: "ह्यः बालकाः अपठन्।",
+            audioKey: "ह्यः बालकाः अपठन्।",
+            icon: "book",
+            cue: "Plural (बहुवचनम्)",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः Plural",
+            instruction: "Choose the English meaning:",
+            correct: "Yesterday the boys read",
+            options: [
+              "Yesterday the boys read",
+              "Yesterday the boy read",
+              "Today the boys read",
+              "Tomorrow the boys will read"
+            ],
+            trio: "Singular: बालकः अपठत् | Plural: बालकाः अपठन्",
+            dhatu: "पठ् (3rd pl. past: अपठन्)",
+            meaning: "ह्यः बालकाः अपठन्। = Yesterday the boys read.",
+            rule: "In लङ्‌लकारः, plural subjects (बालकाः / बालिकाः) take ending -न् instead of -त्."
+          },
+          {
+            sanskrit: "ह्यः बालिकाः विद्यालयम् अगच्छन्।",
+            audioKey: "ह्यः बालिकाः विद्यालयम् अगच्छन्।",
+            icon: "school",
+            cue: "Plural (बहुवचनम्)",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः Plural",
+            instruction: "Choose the English meaning:",
+            correct: "Yesterday the girls went to school",
+            options: [
+              "Yesterday the girls went to school",
+              "Yesterday the girl went to school",
+              "Tomorrow the girls will go to school",
+              "Today the girls go to school"
+            ],
+            trio: "Singular: बालिका अगच्छत् | Plural: बालिकाः अगच्छन्",
+            dhatu: "गम् (3rd pl. past: अगच्छन्)",
+            meaning: "ह्यः बालिकाः विद्यालयम् अगच्छन्। = Yesterday the girls went to school.",
+            rule: "बालिकाः (plural) + अगच्छन् (-न् ending)."
+          },
+          {
+            sanskrit: "“ह्यः रामः कुत्र अगच्छत्?”",
+            audioKey: "ह्यः रामः कुत्र अगच्छत्",
+            icon: "temple",
+            cue: "Mini-Dialogue",
+            tenseType: "past",
+            tenseLabel: "Q & A (लङ्)",
+            instruction: "Pick the best Sanskrit reply:",
+            correct: "ह्यः रामः देवालयम् अगच्छत्।",
+            options: [
+              "ह्यः रामः देवालयम् अगच्छत्।",
+              "श्वः रामः देवालयं गमिष्यति।",
+              "अद्य रामः देवालयं गच्छति।",
+              "ह्यः रामः फलम् अखादत्।"
+            ],
+            trio: "Question: कुत्र अगच्छत्? → Reply: देवालयम् अगच्छत्।",
+            dhatu: "गम् (अगच्छत् = went)",
+            meaning: "Where did Rama go yesterday? — Yesterday Rama went to the temple.",
+            rule: "A question in ह्यः + अगच्छत् is answered using ह्यः + अगच्छत्."
+          },
+          {
+            sanskrit: "ह्यः छात्राः पत्रम् अलिखन्।",
+            audioKey: "ह्यः छात्राः पत्रम् अलिखन्।",
+            icon: "letter",
+            cue: "Plural (बहुवचनम्)",
+            tenseType: "past",
+            tenseLabel: "लङ्‌लकारः Plural",
+            instruction: "Choose the English meaning:",
+            correct: "Yesterday the students wrote a letter",
+            options: [
+              "Yesterday the students wrote a letter",
+              "Yesterday the student wrote a letter",
+              "Tomorrow the students will write a letter",
+              "Yesterday the students ate a fruit"
+            ],
+            trio: "Singular: छात्रः अलिखत् | Plural: छात्राः अलिखन्",
+            dhatu: "लिख् (3rd pl. past: अलिखन्)",
+            meaning: "ह्यः छात्राः पत्रम् अलिखन्। = Yesterday the students wrote a letter.",
+            rule: "छात्राः (plural) takes -न् ending: अलिखन्."
+          }
+        ]
+      },
+      {
+        id: 5,
+        label: "Exam",
+        isExam: true,
+        type: "mcq",
+        saTitle: "त्रिकाल-परीक्षा",
+        subtitle: "ह्यः • अद्य • श्वः — Past vs Present vs Future",
+        items: [
+          {
+            sanskrit: "Spot the Tense Bug: “ह्यः बालिका पठिष्यति।”",
+            audioKey: "ह्यः बालिका अपठत्।",
+            icon: "book",
+            cue: "Bug Fix",
+            tenseType: "past",
+            tenseLabel: "Exam • Bug Fix",
+            instruction: "Since it starts with 'ह्यः' (yesterday), replace 'पठिष्यति' with:",
+            correct: "अपठत् (Past — read)",
+            options: [
+              "अपठत् (Past — read)",
+              "पठिष्यति (Future — will read)",
+              "पठति (Present — reads)",
+              "अपठन् (Plural past)"
+            ],
+            trio: "Bug: ह्यः ... पठिष्यति। → Fix: ह्यः ... अपठत्।",
+            dhatu: "पठ् (Past sg.: अपठत्)",
+            meaning: "ह्यः बालिका अपठत्। = Yesterday the girl read.",
+            rule: "ह्यः (yesterday) + singular बालिका requires Past Tense अपठत्."
+          },
+          {
+            sanskrit: "Identify Tense: “ह्यः छात्रः अलिखत्।”",
+            audioKey: "ह्यः छात्रः अलिखत्।",
+            icon: "letter",
+            cue: "Direct Quiz",
+            tenseType: "past",
+            tenseLabel: "Exam • Identify",
+            instruction: "Which tense (लकारः) is 'अलिखत्'?",
+            correct: "Past Tense (लङ्‌लकारः)",
+            options: [
+              "Past Tense (लङ्‌लकारः)",
+              "Present Tense (लट्‌लकारः)",
+              "Future Tense (लृट्‌लकारः)",
+              "Imperative (लोट्‌लकारः)"
+            ],
+            trio: "ह्यः अलिखत् | अद्य लिखति | श्वः लेखिष्यति",
+            dhatu: "लिख् (अ + लिख + त् → अलिखत्)",
+            meaning: "ह्यः छात्रः अलिखत्। = Yesterday the student wrote.",
+            rule: "The prefix अ- and ending -त् identify लङ्‌लकारः (Past Tense)."
+          },
+          {
+            sanskrit: "Plural Check: “ह्यः बालकाः ___।”",
+            audioKey: "ह्यः बालकाः अगच्छन्।",
+            icon: "walk",
+            cue: "Plural Check",
+            tenseType: "past",
+            tenseLabel: "Exam • Plural",
+            instruction: "Choose the correct Past Tense plural verb for 'बालकाः':",
+            correct: "अगच्छन् (went — plural)",
+            options: [
+              "अगच्छन् (went — plural)",
+              "अगच्छत् (went — singular)",
+              "गच्छति (goes — singular)",
+              "गमिष्यति (will go — singular)"
+            ],
+            trio: "Singular: बालकः अगच्छत् | Plural: बालकाः अगच्छन्",
+            dhatu: "गम् (3rd pl. past: अगच्छन्)",
+            meaning: "ह्यः बालकाः अगच्छन्। = Yesterday the boys went.",
+            rule: "Plural subject बालकाः takes the plural past verb ending -न्."
+          },
+          {
+            sanskrit: "Time-Marker Match: “___ लता चित्रम् अपश्यत्।”",
+            audioKey: "ह्यः लता चित्रम् अपश्यत्।",
+            icon: "picture",
+            cue: "Time Cue",
+            tenseType: "past",
+            tenseLabel: "Exam • Match",
+            instruction: "Pick the matching time adverb for 'अपश्यत्':",
+            correct: "ह्यः (Yesterday)",
+            options: [
+              "ह्यः (Yesterday)",
+              "अद्य (Today)",
+              "श्वः (Tomorrow)",
+              "परश्वः (Day after tomorrow)"
+            ],
+            trio: "ह्यः अपश्यत् | अद्य पश्यति | श्वः द्रक्ष्यति",
+            dhatu: "दृश् (Past: अपश्यत्)",
+            meaning: "ह्यः लता चित्रम् अपश्यत्। = Yesterday Lata saw a picture.",
+            rule: "Past tense verb अपश्यत् pairs with ह्यः (yesterday)."
+          },
+          {
+            sanskrit: "Spot the Tense Bug: “श्वः रामः अवदत्।”",
+            audioKey: "श्वः रामः वदिष्यति।",
+            icon: "clock",
+            cue: "Bug Fix",
+            tenseType: "future",
+            tenseLabel: "Exam • Bug Fix",
+            instruction: "Since it starts with 'श्वः' (tomorrow), replace 'अवदत्' with:",
+            correct: "वदिष्यति (Future — will speak)",
+            options: [
+              "वदिष्यति (Future — will speak)",
+              "अवदत् (Past — spoke)",
+              "वदति (Present — speaks)",
+              "अवदन् (Plural past)"
+            ],
+            trio: "Bug: श्वः ... अवदत्। → Fix: श्वः ... वदिष्यति।",
+            dhatu: "वद् (Future: वदिष्यति)",
+            meaning: "श्वः रामः वदिष्यति। = Tomorrow Rama will speak.",
+            rule: "श्वः (tomorrow) requires Future Tense (लृट्‌लकारः): वदिष्यति."
+          }
+        ]
+      }
+    ];
+
+    function autoShuffle(items) {
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let state = getState();
+    let currentModuleIdx = 0;
+    let activeQuestions = [];
+    let qIndex = 0;
+    let selectedOpt = null;
+    let builtTokens = [];
+    let checked = false;
+    let sessionScore = 0;
+
+    const setPillsEl = document.getElementById('setPills');
+    const stageAreaEl = document.getElementById('stageArea');
+    const progBarEl = document.getElementById('progBar');
+    const xpValEl = document.getElementById('xpVal');
+    const mainCtaEl = document.getElementById('mainCta');
+    const fbStripEl = document.getElementById('fbStrip');
+    const fbTextEl = document.getElementById('fbText');
+
+    const explainModalEl = document.getElementById('explainModal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const modalStatusBadgeEl = document.getElementById('modalStatusBadge');
+    const modalMeaningTextEl = document.getElementById('modalMeaningText');
+    const modalBreakdownCardEl = document.getElementById('modalBreakdownCard');
+    const modalListenBtnEl = document.getElementById('modalListenBtn');
+
+    xpValEl.textContent = state.xp || 0;
+
+    function speakText(text) {
+      if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') {
+        window.AudioEngine.speak(text);
+      }
+    }
+
+    function renderModulePills() {
+      setPillsEl.innerHTML = MODULES.map((m, idx) => `
+        <button type="button" class="set-pill ${m.isExam ? 'exam-pill' : ''} ${idx === currentModuleIdx ? 'active' : ''}" data-mod="${idx}">${m.label}</button>
+      `).join('');
+
+      setPillsEl.querySelectorAll('.set-pill').forEach(btn => {
+        btn.onclick = () => {
+          window.AudioEngine.pop();
+          currentModuleIdx = Number(btn.dataset.mod);
+          startModule();
+        };
+      });
+    }
+
+    function openExplanationModal(item, isCorrect = null) {
+      modalTitleEl.textContent = item.sanskrit;
+      modalListenBtnEl.style.display = 'inline-block';
+
+      if (isCorrect === true) {
+        modalStatusBadgeEl.className = 'modal-badge good';
+        modalStatusBadgeEl.textContent = 'साधु! Correct Answer Breakdown';
+      } else {
+        modalStatusBadgeEl.className = 'modal-badge';
+        modalStatusBadgeEl.textContent = 'Step-by-Step Tense Breakdown';
+      }
+
+      modalMeaningTextEl.innerHTML = `<strong>Meaning:</strong> ${item.meaning}`;
+      modalBreakdownCardEl.innerHTML = `
+        <div class="breakdown-row"><span class="b-key">Tense Tag:</span> ${item.tenseLabel}</div>
+        <div class="breakdown-row"><span class="b-key">Time Cue:</span> ${item.cue}</div>
+        <div class="breakdown-row"><span class="b-key">3-Tense Trio (ह्यः | अद्य | श्वः):</span> ${item.trio}</div>
+        <div class="breakdown-row"><span class="b-key">Root धातुः:</span> ${item.dhatu}</div>
+        <div class="breakdown-row"><span class="b-key">Rule:</span> ${item.rule}</div>
+      `;
+      explainModalEl.classList.add('open');
+    }
+
+    function openRulesOverview() {
+      modalTitleEl.textContent = 'तञ्जावूरम् (U3L3) : लङ्‌लकारः Rules';
+      modalListenBtnEl.style.display = 'none';
+      modalStatusBadgeEl.className = 'modal-badge';
+      modalStatusBadgeEl.textContent = 'ह्यः (Past) • अद्य (Present) • श्वः (Future)';
+      modalMeaningTextEl.innerHTML = 'Past tense (लङ्‌लकारः) adds prefix <strong>अ-</strong> before the verb stem:';
+      modalBreakdownCardEl.innerHTML = `
+        <div class="breakdown-row"><span class="b-key">Singular (-त्):</span> ह्यः बालकः अगच्छत्। / बालिका अपठत्। / छात्रः अलिखत्।</div>
+        <div class="breakdown-row"><span class="b-key">Plural (-न्):</span> ह्यः बालकाः अगच्छन्। / बालिकाः अपठन्। / छात्राः अलिखन्।</div>
+        <div class="breakdown-row"><span class="b-key">Gender Note:</span> Same past verb for both अकारान्त पुं. (बालकः) and आकारान्त स्त्री. (बालिका)!</div>
+      `;
+      explainModalEl.classList.add('open');
+    }
+
+    function closeExplanationModal() {
+      explainModalEl.classList.remove('open');
+    }
+
+    function startModule() {
+      renderModulePills();
+      const modObj = MODULES[currentModuleIdx];
+      activeQuestions = autoShuffle(modObj.items);
+      qIndex = 0;
+      sessionScore = 0;
+      renderStep();
+    }
+
+    function renderBuilderUI(item) {
+      const shuffledTiles = autoShuffle(item.tokens.map((t, i) => ({ word: t, id: i })));
+      builtTokens = [];
+
+      const zoneEl = document.getElementById('builderZone');
+      const bankEl = document.getElementById('tileBank');
+
+      function syncBuilder() {
+        if (builtTokens.length === 0) {
+          zoneEl.innerHTML = `<span class="builder-placeholder">Tap words below in order...</span>`;
+          mainCtaEl.disabled = true;
+        } else {
+          zoneEl.innerHTML = builtTokens.map((obj, pos) => `
+            <button type="button" class="word-tile placed" data-pos="${pos}">${obj.word}</button>
+          `).join('');
+          mainCtaEl.disabled = builtTokens.length < item.tokens.length;
+
+          zoneEl.querySelectorAll('.word-tile.placed').forEach(btn => {
+            btn.onclick = () => {
+              if (checked) return;
+              window.AudioEngine.pop();
+              const pos = Number(btn.dataset.pos);
+              builtTokens.splice(pos, 1);
+              syncBuilder();
+            };
+          });
+        }
+
+        const usedIds = new Set(builtTokens.map(o => o.id));
+        bankEl.innerHTML = shuffledTiles.map(obj => `
+          <button type="button" class="word-tile ${usedIds.has(obj.id) ? 'used' : ''}" data-id="${obj.id}" data-word="${obj.word}">${obj.word}</button>
+        `).join('');
+
+        bankEl.querySelectorAll('.word-tile:not(.used)').forEach(btn => {
+          btn.onclick = () => {
+            if (checked) return;
+            window.AudioEngine.pop();
+            builtTokens.push({ id: Number(btn.dataset.id), word: btn.dataset.word });
+            speakText(btn.dataset.word);
+            syncBuilder();
+          };
+        });
+      }
+
+      syncBuilder();
+    }
+
+    function renderStep() {
+      checked = false;
+      selectedOpt = null;
+      fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn';
+
+      const modObj = MODULES[currentModuleIdx];
+      const total = activeQuestions.length;
+      progBarEl.style.width = `${Math.round((qIndex / total) * 100)}%`;
+
+      if (qIndex >= total) {
+        renderVictory();
+        return;
+      }
+
+      const item = activeQuestions[qIndex];
+      const iconSvg = CONCEPT_SVGS[item.icon] || CONCEPT_SVGS.clock;
+      const timelineSvg = getTimelineSvg(item.tenseType);
+
+      mainCtaEl.disabled = true;
+      mainCtaEl.textContent = modObj.isExam ? 'उत्तरं चिनुत (Verify)' : 'परीक्षताम्';
+
+      if (modObj.type === 'builder') {
+        stageAreaEl.innerHTML = `
+          <div class="thanjavur-banner">
+            <img src="assets/images/u3-thanjavur-guide.png" alt="Thanjavur Guide" class="static-guide-img" onerror="this.style.display='none'" />
+            <div class="banner-copy">
+              <div class="banner-title">${modObj.label}: ${modObj.saTitle} (${qIndex + 1}/${total})</div>
+              <div class="banner-desc">${modObj.subtitle}</div>
+            </div>
+            <img src="assets/images/u3-thanjavur-scene.png" alt="Thanjavur Scene" class="static-scene-img" onerror="this.style.display='none'" />
+            <span class="speaking-pill" id="speakingPill">Audio</span>
+          </div>
+
+          <div>
+            <h2 class="prompt-sa">${item.instruction}</h2>
+            <p class="prompt-sub">Tap a placed word to remove it if you want to reorder.</p>
+          </div>
+
+          <div class="visual-box">
+            <div class="timeline-wrap">${timelineSvg}</div>
+            <div class="badge-row">
+              <span class="time-badge">${item.cue}</span>
+              <span class="tense-badge ${item.tenseType}">${item.tenseLabel}</span>
+            </div>
+            <div class="icon-row" style="justify-content:center;">
+              <div class="concept-icon-box">${iconSvg}</div>
+            </div>
+            <div class="builder-zone" id="builderZone"></div>
+            <div class="tile-bank" id="tileBank"></div>
+            <div class="audio-row" style="margin-top:9px;">
+              <button type="button" class="audio-btn" id="sayBtn">🔊 Listen</button>
+              <button type="button" class="explain-inline-btn" id="inlineExplainBtn">Hint / Rule</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('sayBtn').onclick = () => speakText(item.audioKey);
+        document.getElementById('inlineExplainBtn').onclick = () => openExplanationModal(item, null);
+        renderBuilderUI(item);
+        return;
+      }
+
+      const shuffledOpts = autoShuffle(item.options);
+      stageAreaEl.innerHTML = `
+        <div class="thanjavur-banner">
+          <img src="assets/images/u3-thanjavur-guide.png" alt="Thanjavur Guide" class="static-guide-img" onerror="this.style.display='none'" />
+          <div class="banner-copy">
+            <div class="banner-title">${modObj.label}: ${modObj.saTitle} (${qIndex + 1}/${total})</div>
+            <div class="banner-desc">${modObj.subtitle}</div>
+          </div>
+          <img src="assets/images/u3-thanjavur-scene.png" alt="Thanjavur Scene" class="static-scene-img" onerror="this.style.display='none'" />
+          <span class="speaking-pill" id="speakingPill">Audio</span>
+        </div>
+
+        <div>
+          <h2 class="prompt-sa">${item.instruction}</h2>
+          <p class="prompt-sub">${modObj.isExam ? 'Tri-Tense Exam: Past (ह्यः) vs Present (अद्य) vs Future (श्वः).' : 'Tap an option below, then verify.'}</p>
+        </div>
+
+        <div class="visual-box">
+          <div class="timeline-wrap">${timelineSvg}</div>
+          <div class="badge-row">
+            <span class="time-badge">${item.cue}</span>
+            <span class="tense-badge ${item.tenseType}">${item.tenseLabel}</span>
+          </div>
+          <div class="icon-row">
+            <div class="concept-icon-box">${iconSvg}</div>
+            <div class="word-big">${item.sanskrit}</div>
+          </div>
+          <div class="audio-row">
+            <button type="button" class="audio-btn" id="sayBtn">🔊 Listen</button>
+            <button type="button" class="explain-inline-btn" id="inlineExplainBtn">Explain</button>
+          </div>
+        </div>
+
+        <div class="opt-grid" id="optGrid">
+          ${shuffledOpts.map(opt => `
+            <button type="button" class="option-btn opt-card" data-val="${opt.replace(/"/g, '&quot;')}">${opt}</button>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('sayBtn').onclick = () => speakText(item.audioKey);
+      document.getElementById('inlineExplainBtn').onclick = () => openExplanationModal(item, null);
+
+      stageAreaEl.querySelectorAll('.opt-card').forEach(btn => {
+        btn.onclick = () => {
+          if (checked) return;
+          window.AudioEngine.pop();
+          stageAreaEl.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedOpt = btn.dataset.val;
+          mainCtaEl.disabled = false;
+        };
+      });
+
+      speakText(item.audioKey);
+    }
+
+    mainCtaEl.onclick = () => {
+      if (qIndex >= activeQuestions.length) {
+        currentModuleIdx = (currentModuleIdx + 1) % MODULES.length;
+        startModule();
+        return;
+      }
+
+      const modObj = MODULES[currentModuleIdx];
+      const item = activeQuestions[qIndex];
+
+      if (checked) {
+        qIndex += 1;
+        renderStep();
+        return;
+      }
+
+      checked = true;
+      let isRight = false;
+
+      if (modObj.type === 'builder') {
+        const userSentence = builtTokens.map(o => o.word).join(' ');
+        isRight = userSentence === item.correct;
+      } else {
+        isRight = selectedOpt === item.correct;
+        stageAreaEl.querySelectorAll('.opt-card').forEach(c => {
+          c.disabled = true;
+          if (c.dataset.val === item.correct) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+      }
+
+      if (isRight) {
+        sessionScore += 1;
+        const pointsEarned = modObj.isExam ? 10 : 5;
+        const nextXp = (getState().xp || 0) + pointsEarned;
+        state = setState({ xp: nextXp });
+        xpValEl.textContent = nextXp;
+        window.AudioEngine.ok();
+
+        fbTextEl.textContent = `साधु! ${item.correct}`;
+        fbStripEl.className = 'feedback-strip show good';
+        mainCtaEl.className = 'cta-btn ok';
+        mainCtaEl.textContent = 'अग्रिमम् →';
+        openExplanationModal(item, true);
+      } else {
+        window.AudioEngine.err();
+        fbTextEl.textContent = `Correct: ${item.correct}`;
+        fbStripEl.className = 'feedback-strip show bad';
+        mainCtaEl.className = 'cta-btn bad';
+        mainCtaEl.textContent = 'अवगतम् →';
+        openExplanationModal(item, false);
+      }
+    };
+
+    function renderVictory() {
+      progBarEl.style.width = '100%';
+      const cur = getState();
+      const u3Done = new Set(cur.u3Completed || []);
+      u3Done.add(3);
+      const bonusXp = MODULES[currentModuleIdx].isExam ? 25 : 15;
+      const nextXp = (cur.xp || 0) + bonusXp;
+      setState({ xp: nextXp, u3Completed: Array.from(u3Done) });
+      xpValEl.textContent = nextXp;
+      window.AudioEngine.win();
+
+      const modObj = MODULES[currentModuleIdx];
+      const total = activeQuestions.length;
+      const pct = Math.round((sessionScore / total) * 100);
+      const nextMod = MODULES[(currentModuleIdx + 1) % MODULES.length];
+
+      let gradeText = 'साधु! Well Done';
+      if (pct === 100) gradeText = 'उत्तमम्! Mastery Score (100%)';
+      else if (pct >= 80) gradeText = 'अतिशोभनम्! Strong Command';
+
+      stageAreaEl.innerHTML = `
+        <div style="text-align:center; padding:14px 8px; margin:auto 0;">
+          <div style="display:flex; justify-content:center; gap:10px; margin-bottom:10px;">
+            <img src="assets/images/u3-thanjavur-guide.png" alt="Thanjavur Guide" class="static-guide-img" style="width:70px; height:70px;" onerror="this.style.display='none'" />
+            <img src="assets/images/u3-thanjavur-scene.png" alt="Thanjavur Scene" class="static-scene-img" style="width:90px; height:70px;" onerror="this.style.display='none'" />
+          </div>
+          <h2 class="prompt-sa" style="font-size:1.56rem;">तञ्जावूरम् • ${modObj.label} समाप्तः!</h2>
+          <p class="prompt-sub" style="margin-top:4px;">
+            ${modObj.saTitle} &bull; Score: <strong>${sessionScore}/${total} (${pct}%)</strong> &bull; +${bonusXp} XP
+          </p>
+          ${modObj.isExam ? `
+            <div class="exam-score-panel">
+              <div class="exam-grade">${gradeText}</div>
+              <p class="prompt-sub">You mastered <strong>लङ्‌लकारः</strong> (ह्यः) alongside <strong>लट्</strong> (अद्य) and <strong>लृट्</strong> (श्वः).</p>
+            </div>
+          ` : `
+            <div style="background:#F5F3FF; border:2px solid #DDD6FE; border-radius:15px; padding:11px; margin-top:12px; font-family:var(--font-sa); font-size:1.05rem; color:var(--past-color);">
+              ह्यः अगच्छत् &bull; अद्य गच्छति &bull; श्वः गमिष्यति
+            </div>
+          `}
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:8px;">
+            <button type="button" class="explain-inline-btn" id="replayModBtn">Replay ${modObj.label}</button>
+            ${!modObj.isExam ? `<button type="button" class="explain-inline-btn" id="jumpExamBtn" style="border-color:var(--gold); background:var(--gold-light);">Take Exam</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('replayModBtn').onclick = startModule;
+      const jumpExamBtn = document.getElementById('jumpExamBtn');
+      if (jumpExamBtn) {
+        jumpExamBtn.onclick = () => {
+          currentModuleIdx = MODULES.length - 1;
+          startModule();
+        };
+      }
+
+      mainCtaEl.disabled = false;
+      mainCtaEl.className = 'cta-btn ok';
+      mainCtaEl.textContent = `Continue to ${nextMod.label} →`;
+      speakText('साधु तञ्जावूरम् तृतीयः स्तरः समाप्तः');
+    }
+
+    document.getElementById('fbExplainBtn').onclick = () => {
+      if (activeQuestions[qIndex]) openExplanationModal(activeQuestions[qIndex], null);
+    };
+
+    document.getElementById('rulesBtn').onclick = openRulesOverview;
+    document.getElementById('modalCloseBtn').onclick = closeExplanationModal;
+    document.getElementById('modalListenBtn').onclick = () => {
+      if (activeQuestions[qIndex]) speakText(activeQuestions[qIndex].audioKey);
+    };
+    document.getElementById('modalContinueBtn').onclick = () => {
+      closeExplanationModal();
+      if (checked && qIndex < activeQuestions.length) {
+        qIndex += 1;
+        renderStep();
+      }
+    };
+
+    explainModalEl.onclick = (e) => {
+      if (e.target === explainModalEl) closeExplanationModal();
+    };
+
+    startModule();
+  </script>
+  <script src="js/profile-drawer.js"></script>
+</body>
+</html>
