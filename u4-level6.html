@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः • स्तरः ४.६ — कथा-सङ्गमः</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/profile-drawer.css" />
+
+  <style>
+    :root {
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --teal-deep: #093E3B;
+      --teal-soft: #CCFBF1;
+      --gold: #D4AF37;
+      --cream: #FDFBF5;
+      --text: #1C1917;
+      --muted: #57534E;
+      --ok: #16A34A;
+      --ok-bg: #DCFCE7;
+      --err: #DC2626;
+      --err-bg: #FEE2E2;
+
+      /* Varna-Suchi (Color Codes) */
+      --m-bg: #E0F2FE; --m-bd: #0284C7; --m-tx: #0369A1;
+      --f-bg: #FCE7F3; --f-bd: #DB2777; --f-tx: #BE185D;
+      --n-bg: #FEF9C3; --n-bd: #CA8A04; --n-tx: #A16207;
+      --v-bg: #FFE4E6; --v-bd: #9F1239; --v-tx: #881337;
+
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: linear-gradient(145deg, #DCEAE7 0%, #E7DCC6 100%);
+      font-family: var(--font-ui); color: var(--text); overflow: hidden;
+    }
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative; width: 100%; max-width: 450px; height: 100dvh; max-height: 900px;
+      background: linear-gradient(180deg, #FEFCF7 0%, #EEF6F4 100%);
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 32px; border: 2.5px solid #B7D5D0;
+      box-shadow: 0 26px 65px rgba(15, 76, 70, 0.22);
+    }
+    @media (max-width: 500px) {
+      .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; border: none; box-shadow: none; }
+    }
+
+    .hud {
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(11px + env(safe-area-inset-top)) 14px 9px;
+      background: #FFFFFF; flex-shrink: 0; border-bottom: 1px solid #D9EBE7;
+    }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 12px; border: 2px solid #CBE0DC;
+      background: #F4FAF9; color: var(--teal); font-weight: 800; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; text-decoration: none; flex-shrink: 0;
+    }
+    .progress-track { flex: 1; height: 11px; background: #E1EFEA; border-radius: 999px; overflow: hidden; border: 1px solid #C2DDD7; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal-dark), var(--teal), var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
+    .xp-pill { padding: 4px 10px; border-radius: 12px; background: #FEF3C7; border: 2px solid #D97706; color: #78350F; font-weight: 800; font-size: 0.82rem; flex-shrink: 0; }
+
+    .studio-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 14px;
+      background: linear-gradient(90deg, var(--teal-deep), var(--teal-dark), var(--teal));
+      color: #FFFBEB; border-bottom: 2px solid var(--gold); flex-shrink: 0;
+    }
+    .studio-title { font-family: var(--font-sa); font-size: 1rem; font-weight: 700; }
+    .studio-badge { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 3px 8px; border-radius: 999px; background: rgba(254, 243, 199, 0.2); border: 1px solid var(--gold); color: #FDE68A; }
+
+    .set-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 12px; background: #EAF3F1; border-bottom: 1.5px solid #CBE0DC; flex-shrink: 0; }
+    .set-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .set-row::-webkit-scrollbar { display: none; }
+    .set-pill { flex: 0 0 auto; padding: 5px 11px; border-radius: 10px; border: 1.5px solid #B5D3CE; background: #FFFFFF; color: var(--text); font-family: var(--font-sa); font-size: 0.86rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .set-pill.done { border-color: var(--ok); background: #ECFDF5; color: #166534; }
+    .set-pill.active { background: var(--teal); color: #FFFFFF; border-color: var(--teal-dark); }
+    .chart-btn { padding: 4px 9px; border-radius: 9px; border: 1.5px solid var(--teal); background: #FFFBEB; color: var(--teal-dark); font-size: 0.7rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+    .chart-btn.on { background: var(--teal); color: #FFFFFF; }
+
+    .stage { flex: 1; overflow-y: auto; padding: 12px 14px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .iast-sub { display: block; font-family: var(--font-ui); font-size: 0.74rem; font-weight: 500; font-style: italic; color: var(--muted); margin-top: 2px; }
+
+    .story-card {
+      background: #FFFFFF; border: 2.5px solid #CBE0DC; border-radius: 22px;
+      padding: 13px; text-align: center; box-shadow: 0 6px 0 #CBE0DC;
+      display: flex; flex-direction: column; align-items: center; gap: 9px; margin: auto 0;
+    }
+
+    /* Rich Emoji Stage */
+    .emoji-stage {
+      width: 100%; min-height: 112px; border-radius: 18px; padding: 14px 10px;
+      border: 2px solid #D9EBE7;
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+    .em-item {
+      font-size: 2.8rem; line-height: 1;
+      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.14));
+      transition: transform 0.2s ease;
+    }
+    .em-arrow { font-size: 1.3rem; color: var(--teal); font-weight: 800; opacity: 0.75; }
+
+    .scene-tag { font-size: 0.72rem; font-weight: 800; color: var(--teal-dark); background: var(--teal-soft); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--teal); }
+    .story-lines { display: flex; flex-direction: column; gap: 7px; width: 100%; text-align: left; }
+    .story-line {
+      padding: 8px 11px; border-radius: 13px; background: #FDFBF5; border: 1.5px solid #E6DEC8;
+      font-family: var(--font-sa); font-size: 1.18rem; font-weight: 700; color: var(--text); line-height: 1.38;
+    }
+    .story-line.colored-line { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding: 7px 9px; }
+    .listen-btn { padding: 4px 13px; border-radius: 999px; border: 1.5px solid #D97706; background: #FEF3C7; color: #78350F; font-family: var(--font-sa); font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+
+    /* Self-check comprehension */
+    .pct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 6px; }
+    .pct-btn {
+      padding: 14px 10px; border-radius: 16px; border: 2px solid #CBE0DC; background: #FFFFFF;
+      font-size: 1.15rem; font-weight: 800; color: var(--teal-dark); cursor: pointer;
+      box-shadow: 0 4px 0 #B5D3CE; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .pct-btn span { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+
+    /* Varna-Suchi Legend & Interactive Color-Coded Words */
+    .legend-bar {
+      display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; width: 100%;
+      padding: 6px; border-radius: 11px; background: #F8FAFC; border: 1.5px solid #E2E8F0;
+    }
+    .leg-chip { font-family: var(--font-sa); font-size: 0.76rem; font-weight: 700; padding: 2px 7px; border-radius: 7px; border: 1.5px solid; }
+    .leg-m { background: var(--m-bg); border-color: var(--m-bd); color: var(--m-tx); }
+    .leg-f { background: var(--f-bg); border-color: var(--f-bd); color: var(--f-tx); }
+    .leg-n { background: var(--n-bg); border-color: var(--n-bd); color: var(--n-tx); }
+    .leg-v { background: var(--v-bg); border-color: var(--v-bd); color: var(--v-tx); }
+
+    .tap-word {
+      font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 9px; border: 1.5px solid #D6C7A8;
+      background: #FFFDF7; color: var(--text); cursor: pointer;
+    }
+    .tap-word.w-m { background: var(--m-bg); border-color: var(--m-bd); color: var(--m-tx); }
+    .tap-word.w-f { background: var(--f-bg); border-color: var(--f-bd); color: var(--f-tx); }
+    .tap-word.w-n { background: var(--n-bg); border-color: var(--n-bd); color: var(--n-tx); }
+    .tap-word.w-v { background: var(--v-bg); border-color: var(--v-bd); color: var(--v-tx); }
+    .tap-word.active { outline: 2.5px solid var(--teal-deep); transform: scale(1.04); }
+
+    .word-info-box {
+      width: 100%; padding: 8px 11px; border-radius: 12px;
+      background: #FEF3C7; border: 2px solid #D97706; text-align: left;
+      font-size: 0.82rem; line-height: 1.38; color: #78350F; min-height: 54px;
+    }
+    .word-info-box strong { font-family: var(--font-sa); font-size: 1.06rem; color: #92400E; }
+
+    /* Chat Simulator */
+    .chat-phone {
+      width: 100%; background: #F8FAFC; border-radius: 20px; border: 3px solid #1E293B;
+      overflow: hidden; display: flex; flex-direction: column; height: 390px;
+    }
+    .chat-hdr { background: var(--teal); color: #FFF; padding: 9px 13px; display: flex; align-items: center; gap: 10px; font-family: var(--font-sa); font-size: 1.04rem; font-weight: 700; }
+    .chat-av { width: 34px; height: 34px; background: #FFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+    .chat-log { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #F1F5F9; }
+    .c-row { display: flex; width: 100%; }
+    .c-bot { justify-content: flex-start; }
+    .c-usr { justify-content: flex-end; }
+    .c-bub { max-width: 84%; padding: 9px 13px; border-radius: 14px; font-family: var(--font-sa); font-size: 1.08rem; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+    .c-bub.bot { background: #FFF; color: var(--text); border-bottom-left-radius: 4px; text-align: left; }
+    .c-bub.usr { background: #D1FAE5; color: #064E3B; border-bottom-right-radius: 4px; text-align: right; }
+    .chat-replies { background: #FFF; padding: 10px; border-top: 1.5px solid #E2E8F0; display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+    .c-btn { background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 14px; padding: 7px 13px; font-family: var(--font-sa); font-size: 1.06rem; font-weight: 700; color: var(--teal-dark); cursor: pointer; box-shadow: 0 3px 0 #CBD5E1; }
+
+    /* Quiz */
+    .opt-grid-1x3 { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
+    .opt-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #FFFFFF; border: 2px solid #CBE0DC; border-radius: 15px;
+      padding: 11px 10px; min-height: 52px; cursor: pointer;
+      box-shadow: 0 4px 0 #B5D3CE; font-family: var(--font-sa);
+      font-size: 1.12rem; font-weight: 700; color: var(--text); text-align: center;
+    }
+    .opt-tile.selected { border-color: var(--teal); background: #F0FDFA; color: var(--teal-dark); box-shadow: 0 4px 0 var(--teal); }
+    .opt-tile.correct { border-color: var(--ok); background: var(--ok-bg); color: #166534; box-shadow: 0 4px 0 var(--ok); }
+    .opt-tile.wrong { border-color: var(--err); background: var(--err-bg); color: #991B1B; box-shadow: 0 4px 0 var(--err); }
+
+    .replay-box {
+      margin-top: 12px; padding: 12px; border-radius: 16px;
+      background: #FFFBEB; border: 2px dashed #D97706; text-align: center; width: 100%;
+    }
+    .replay-btn {
+      width: 100%; padding: 11px 12px; border-radius: 13px; border: 2px solid var(--teal);
+      background: #FFFFFF; color: var(--teal-dark); font-family: var(--font-sa);
+      font-size: 1.12rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #B5D3CE;
+    }
+
+    .footer-bar { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); background: #EAF3F1; border-top: 1.5px solid #CBE0DC; flex-shrink: 0; }
+    .feedback-strip { display: none; padding: 8px 11px; border-radius: 12px; margin-bottom: 8px; font-family: var(--font-sa); font-size: 0.98rem; font-weight: 700; justify-content: space-between; align-items: center; gap: 8px; }
+    .feedback-strip.show.good { display: flex; background: var(--ok-bg); color: #166534; border: 1.5px solid #86EFAC; }
+    .feedback-strip.show.bad { display: flex; background: var(--err-bg); color: #991B1B; border: 1.5px solid #FCA5A5; }
+
+    .cta-btn { width: 100%; padding: 12px; border-radius: 15px; border: none; background: linear-gradient(180deg, var(--teal), var(--teal-dark)); color: #FFFFFF; font-family: var(--font-sa); font-size: 1.22rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--teal-deep); }
+    .cta-btn:disabled { background: #B5D3CE; color: #F0FDFA; box-shadow: 0 4px 0 #94B8B2; cursor: not-allowed; }
+    .cta-btn.ok { background: linear-gradient(180deg, #16A34A, #15803D); box-shadow: 0 4px 0 #14532D; }
+    .cta-btn.bad { background: linear-gradient(180deg, #DC2626, #B91C1C); box-shadow: 0 4px 0 #7F1D1D; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud">
+      <a href="index.html" class="close-btn" title="Home">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <div class="studio-banner">
+      <span class="studio-title">४.६ • कथा-सङ्गमः (Unit 4 Finale)</span>
+      <span class="studio-badge">Story Studio</span>
+    </div>
+
+    <div class="set-strip">
+      <div class="set-row" id="storyPills"></div>
+      <button type="button" class="chart-btn" id="iastBtn" title="Toggle IAST Transliteration">IAST</button>
+    </div>
+
+    <section class="stage" id="stageArea"></section>
+
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip"><span id="fbText"></span></div>
+      <button type="button" class="cta-btn" id="mainCta">अग्रिमम् →</button>
+    </footer>
+  </main>
+
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
+  <script>
+    /* IAST Transliteration */
+    const IAST_V = { 'अ':'a','आ':'ā','इ':'i','ई':'ī','उ':'u','ऊ':'ū','ऋ':'ṛ','ए':'e','ऐ':'ai','ओ':'o','औ':'au' };
+    const IAST_C = {
+      'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ','च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ',
+      'ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+      'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'ś','ष':'ṣ','स':'s','ह':'h'
+    };
+    const IAST_M = { 'ा':'ā','ि':'i','ी':'ī','ु':'u','ू':'ū','ृ':'ṛ','े':'e','ै':'ai','ो':'o','ौ':'au' };
+    function toIAST(str) {
+      if (!str || !/[\u0900-\u097F]/.test(str)) return '';
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i], nx = str[i + 1];
+        if (IAST_C[ch]) {
+          out += IAST_C[ch];
+          if (nx === '्') i++;
+          else if (IAST_M[nx]) { out += IAST_M[nx]; i++; }
+          else out += 'a';
+        } else if (IAST_V[ch]) out += IAST_V[ch];
+        else if (ch === 'ं') out += 'ṃ';
+        else if (ch === 'ः') out += 'ḥ';
+        else if (ch === '।') out += '.';
+        else out += ch;
+      }
+      return out;
+    }
+    let showIAST = localStorage.getItem('sss_show_iast') === '1';
+    function iastSpan(t) { return showIAST && toIAST(t) ? `<span class="iast-sub">${toIAST(t)}</span>` : ''; }
+
+    function renderEmojiStage(emojis, bg) {
+      return `<div class="emoji-stage" style="background:${bg};">
+        ${emojis.map((e, i) => `<span class="em-item">${e}</span>${i < emojis.length - 1 ? '<span class="em-arrow">•</span>' : ''}`).join('')}
+      </div>`;
+    }
+
+    /* Sanskrit-first Tap Glossary */
+    const GLOSS = {
+      'एकः': { cat: 'm', gr: 'पुल्लिङ्गः (Sg)', hint: 'one' },
+      'काकः': { cat: 'm', gr: 'कर्ता • पुल्लिङ्गः (Sg)', hint: 'crow' },
+      'अस्ति': { cat: 'v', gr: 'क्रियापदम् • लट् (Present)', hint: 'is' },
+      'सः': { cat: 'm', gr: 'सर्वनाम • पुल्लिङ्गः', hint: 'he' },
+      'पिपासितः': { cat: 'm', gr: 'विशेषणम् • पुल्लिङ्गः', hint: 'thirsty' },
+      'जलार्थं': { cat: 'o', gr: 'अव्ययम्', hint: 'for water' },
+      'भ्रमणम्': { cat: 'n', gr: 'कार्यम् (-म्)', hint: 'roaming' },
+      'अकरोत्': { cat: 'v', gr: 'क्रियापदम् • कृ-लङ् (Past)', hint: 'did' },
+      'तत्र': { cat: 'o', gr: 'अव्ययम्', hint: 'there' },
+      'घटः': { cat: 'm', gr: 'पुल्लिङ्गः (Sg)', hint: 'pot' },
+      'घटे': { cat: 'o', gr: 'सप्तमी (location)', hint: 'in pot' },
+      'अल्पं': { cat: 'n', gr: 'नपुंसकलिङ्गः', hint: 'little' },
+      'जलम्': { cat: 'n', gr: 'नपुंसकलिङ्गः (Sg)', hint: 'water' },
+      'चिन्तनम्': { cat: 'n', gr: 'कार्यम् (-म्)', hint: 'thinking' },
+      'अहं': { cat: 'm', gr: 'कर्ता • उत्तमः (Sg)', hint: 'I' },
+      'प्रयत्नं': { cat: 'n', gr: 'कार्यम्', hint: 'effort' },
+      'करिष्यामि': { cat: 'v', gr: 'क्रियापदम् • कृ-लृट् (Future)', hint: 'will do' },
+      'जलपानं': { cat: 'n', gr: 'कार्यम्', hint: 'drinking' },
+      'पाषाण-दर्शनम्': { cat: 'n', gr: 'कार्यम् (-म्)', hint: 'seeing stones' },
+      'पाषाण-आनयनम्': { cat: 'n', gr: 'कार्यम् (-म्)', hint: 'bringing stones' },
+      'प्रक्षेपणम्': { cat: 'n', gr: 'कार्यम् (-म्)', hint: 'dropping' },
+      'उपरि': { cat: 'o', gr: 'अव्ययम्', hint: 'up' },
+      'अधुना': { cat: 'o', gr: 'अव्ययम् (time)', hint: 'now' },
+      'करोति': { cat: 'v', gr: 'क्रियापदम् • कृ-लट् (Present)', hint: 'does' },
+      'सन्तुष्टः': { cat: 'm', gr: 'विशेषणम् • पुल्लिङ्गः', hint: 'happy' },
+      'आनन्देन': { cat: 'o', gr: 'तृतीया', hint: 'happily' },
+      'गानं': { cat: 'n', gr: 'कार्यम्', hint: 'singing' },
+      'त्वम्': { cat: 'm', gr: 'कर्ता • मध्यमः (Sg)', hint: 'you' },
+      'अपि': { cat: 'o', gr: 'अव्ययम्', hint: 'also' },
+      'कुरु': { cat: 'v', gr: 'क्रियापदम् • कृ-लोट् (Command)', hint: 'do!' },
+      'सम्यक्': { cat: 'o', gr: 'अव्ययम्', hint: 'well' },
+      'चिन्तनं': { cat: 'n', gr: 'कार्यम्', hint: 'thinking' },
+      'वयं': { cat: 'm', gr: 'कर्ता • उत्तमः (Pl)', hint: 'we' },
+      'सदैव': { cat: 'o', gr: 'अव्ययम्', hint: 'always' },
+      'करवाम': { cat: 'v', gr: 'क्रियापदम् • कृ-लोट् (Pl)', hint: 'let us do' },
+      /* Story 2: चतुरः शशः */
+      'वने': { cat: 'o', gr: 'सप्तमी (location)', hint: 'in forest' },
+      'सिंहः': { cat: 'm', gr: 'कर्ता • पुल्लिङ्गः (Sg)', hint: 'lion' },
+      'क्रूरः': { cat: 'm', gr: 'विशेषणम् • पुल्लिङ्गः', hint: 'cruel' },
+      'पशु-भक्षणम्': { cat: 'n', gr: 'कार्यम् (-म्)', hint: 'eating animals' },
+      'एकदा': { cat: 'o', gr: 'अव्ययम् (time)', hint: 'once' },
+      'चतुरः': { cat: 'm', gr: 'विशेषणम् • पुल्लिङ्गः', hint: 'clever' },
+      'शशः': { cat: 'm', gr: 'कर्ता • पुल्लिङ्गः (Sg)', hint: 'hare' },
+      'सिंह-नाशं': { cat: 'n', gr: 'कार्यम्', hint: 'ending lion' },
+      'सिंहस्य': { cat: 'm', gr: 'षष्ठी', hint: 'lion’s' },
+      'समीपे': { cat: 'o', gr: 'सप्तमी', hint: 'near' },
+      'गमनम्': { cat: 'n', gr: 'कार्यम् (-म्)', hint: 'going' },
+      'अन्यः': { cat: 'm', gr: 'पुल्लिङ्गः', hint: 'another' },
+      'कृपया': { cat: 'o', gr: 'अव्ययम्', hint: 'please' },
+      'तस्य': { cat: 'm', gr: 'सर्वनाम • षष्ठी', hint: 'his' },
+      'दर्शनं': { cat: 'n', gr: 'कार्यम्', hint: 'seeing' },
+      'कोपेन': { cat: 'o', gr: 'तृतीया', hint: 'angrily' },
+      'गर्जनम्': { cat: 'n', gr: 'कार्यम् (-म्)', hint: 'roaring' },
+      'कूपस्य': { cat: 'm', gr: 'षष्ठी', hint: 'well’s' },
+      'कूपे': { cat: 'o', gr: 'सप्तमी', hint: 'in well' },
+      'जले': { cat: 'o', gr: 'सप्तमी', hint: 'in water' },
+      'प्रतिबिम्बम्': { cat: 'n', gr: 'नपुंसकलिङ्गः', hint: 'reflection' },
+      'कूर्दनम्': { cat: 'n', gr: 'कार्यम् (-म्)', hint: 'jumping' },
+      'नष्टः': { cat: 'm', gr: 'पुल्लिङ्गः', hint: 'gone' },
+      'नर्तनं': { cat: 'n', gr: 'कार्यम्', hint: 'dancing' },
+      'बुद्धिः': { cat: 'f', gr: 'स्त्रीलिङ्गः (Sg)', hint: 'wisdom' },
+      'एव': { cat: 'o', gr: 'अव्ययम्', hint: 'only' },
+      'बलम्': { cat: 'n', gr: 'नपुंसकलिङ्गः', hint: 'strength' },
+      'धैर्येण': { cat: 'o', gr: 'तृतीया', hint: 'with courage' },
+      'कार्यं': { cat: 'n', gr: 'कार्यम्', hint: 'work' }
+    };
+
+    const STORIES = [
+      {
+        id: 1, title: '१. पिपासितः काकः', avatar: '🐦‍⬛', charName: 'काकः (Mitra)',
+        scenes: [
+          { emojis: ['☀️', '🐦‍⬛', '💧', '❓'], bg: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', lines: ['एकः काकः अस्ति।', 'सः पिपासितः अस्ति।', 'सः जलार्थं भ्रमणम् अकरोत्।'] },
+          { emojis: ['🏺', '💧', '🐦‍⬛', '🤔'], bg: 'linear-gradient(135deg,#E0F2FE,#DBEAFE)', lines: ['तत्र एकः घटः अस्ति।', 'घटे अल्पं जलम् अस्ति।', 'काकः चिन्तनम् अकरोत्।'] },
+          { emojis: ['🐦‍⬛', '💡', '🪨', '🪨'], bg: 'linear-gradient(135deg,#F0FDFA,#CCFBF1)', lines: ['अहं प्रयत्नं करिष्यामि।', 'अहं जलपानं करिष्यामि।', 'सः पाषाण-दर्शनम् अकरोत्।'] },
+          { emojis: ['🐦‍⬛', '🪨', '🏺', '⬆️'], bg: 'linear-gradient(135deg,#E0F2FE,#CCFBF1)', lines: ['सः पाषाण-आनयनम् अकरोत्।', 'सः घटे प्रक्षेपणम् अकरोत्।', 'जलम् उपरि अस्ति।'] },
+          { emojis: ['🐦‍⬛', '💧', '😊', '🎵'], bg: 'linear-gradient(135deg,#DCFCE7,#BBF7D0)', lines: ['अधुना काकः जलपानं करोति।', 'सः सन्तुष्टः अस्ति।', 'सः आनन्देन गानं करोति।'] },
+          { emojis: ['💪', '🧠', '✨', '🏆'], bg: 'linear-gradient(135deg,#FEF9C3,#FDE68A)', lines: ['त्वम् अपि प्रयत्नं कुरु।', 'सम्यक् चिन्तनं कुरु।', 'वयं सदैव प्रयत्नं करवाम।'] }
+        ],
+        chat: [
+          { bot: 'नमस्ते! अहं पिपासितः अस्मि। अहं जलार्थं किम् अकरवम्?', opts: ['भ्रमणम् अकरोः', 'शयनम् अकरोः'], ans: 'भ्रमणम् अकरोः' },
+          { bot: 'उत्तमम्! घटे अल्पं जलम् अस्ति। अधुना अहं किं करिष्यामि?', opts: ['प्रयत्नं करिष्यसि', 'रोदनं करिष्यसि'], ans: 'प्रयत्नं करिष्यसि' },
+          { bot: 'साधु! अधुना जलम् उपरि अस्ति। वयं सदैव किं करवाम?', opts: ['प्रयत्नं करवाम', 'भयं करवाम'], ans: 'प्रयत्नं करवाम' }
+        ],
+        quiz: [
+          { q: 'कः पिपासितः अस्ति?', opts: ['काकः', 'शशः', 'सिंहः'], ans: 'काकः' },
+          { q: 'घटे किम् अस्ति?', opts: ['अल्पं जलम्', 'भोजनम्', 'पुस्तकम्'], ans: 'अल्पं जलम्' },
+          { q: '“अकरोत्” — कः लकारः?', opts: ['लङ् (Past)', 'लट् (Present)', 'लृट् (Future)'], ans: 'लङ् (Past)' },
+          { q: '“अहं प्रयत्नं ___।”', opts: ['करिष्यामि', 'करोमि', 'अकरवम्'], ans: 'करिष्यामि' },
+          { q: 'अधुना काकः आनन्देन किं करोति?', opts: ['गानं करोति', 'शयनं करोति', 'लेखनं करोति'], ans: 'गानं करोति' },
+          { q: '“त्वम् अपि प्रयत्नं ___।”', opts: ['कुरु', 'करोतु', 'करवाम'], ans: 'कुरु' }
+        ]
+      },
+      {
+        id: 2, title: '२. चतुरः शशः', avatar: '🐇', charName: 'चतुरः शशः',
+        scenes: [
+          { emojis: ['🌲', '🦁', '😠', '🐾'], bg: 'linear-gradient(135deg,#FEE2E2,#FECACA)', lines: ['वने एकः सिंहः अस्ति।', 'सः क्रूरः अस्ति।', 'सः पशु-भक्षणम् अकरोत्।'] },
+          { emojis: ['🐇', '🤔', '💡', '✨'], bg: 'linear-gradient(135deg,#F0FDFA,#CCFBF1)', lines: ['एकदा एकः चतुरः शशः अस्ति।', 'सः सम्यक् चिन्तनम् अकरोत्।', 'अहं सिंह-नाशं करिष्यामि।'] },
+          { emojis: ['🐇', '🗣️', '🦁', '❓'], bg: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', lines: ['शशः सिंहस्य समीपे गमनम् अकरोत्।', 'तत्र अन्यः सिंहः अस्ति।', 'कृपया तस्य दर्शनं कुरु।'] },
+          { emojis: ['🦁', '😡', '🕳️', '💧'], bg: 'linear-gradient(135deg,#E0F2FE,#BAE6FD)', lines: ['सिंहः कोपेन गर्जनम् अकरोत्।', 'सः कूपस्य समीपे गमनम् अकरोत्।', 'कूपे जले तस्य प्रतिबिम्बम् अस्ति।'] },
+          { emojis: ['🦁', '💦', '🐇', '💃'], bg: 'linear-gradient(135deg,#DCFCE7,#BBF7D0)', lines: ['सिंहः कूपे कूर्दनम् अकरोत्।', 'क्रूरः सिंहः नष्टः अस्ति।', 'शशः आनन्देन नर्तनं करोति।'] },
+          { emojis: ['🧠', '💪', '🌟', '🏆'], bg: 'linear-gradient(135deg,#FEF9C3,#FDE68A)', lines: ['बुद्धिः एव बलम् अस्ति।', 'त्वम् अपि सम्यक् चिन्तनं कुरु।', 'वयं सदैव धैर्येण कार्यं करवाम।'] }
+        ],
+        chat: [
+          { bot: 'नमस्ते! अहं चतुरः शशः अस्मि। वने कः क्रूरः अस्ति?', opts: ['सिंहः क्रूरः अस्ति', 'काकः क्रूरः अस्ति'], ans: 'सिंहः क्रूरः अस्ति' },
+          { bot: 'सत्यम्! कूपे जले किम् अस्ति?', opts: ['सिंहस्य प्रतिबिम्बम्', 'अल्पं भोजनम्'], ans: 'सिंहस्य प्रतिबिम्बम्' },
+          { bot: 'साधु! बुद्धिः एव बलम् अस्ति। वयं धैर्येण किं करवाम?', opts: ['कार्यं करवाम', 'शयनं करवाम'], ans: 'कार्यं करवाम' }
+        ],
+        quiz: [
+          { q: 'कः चतुरः अस्ति?', opts: ['शशः', 'सिंहः', 'घटः'], ans: 'शशः' },
+          { q: 'सिंहः कोपेन किम् अकरोत्?', opts: ['गर्जनम् अकरोत्', 'गानम् अकरोत्', 'पठनम् अकरोत्'], ans: 'गर्जनम् अकरोत्' },
+          { q: 'सिंहः कुत्र कूर्दनम् अकरोत्?', opts: ['कूपे', 'घटे', 'गृहे'], ans: 'कूपे' },
+          { q: '“करिष्यामि” — कः लकारः?', opts: ['लृट् (Future)', 'लङ् (Past)', 'लोट् (Command)'], ans: 'लृट् (Future)' },
+          { q: 'का एव बलम् अस्ति?', opts: ['बुद्धिः', 'क्रोधः', 'भोजनम्'], ans: 'बुद्धिः' },
+          { q: '“वयं सदैव धैर्येण कार्यं ___।”', opts: ['करवाम', 'करोति', 'अकरोत्'], ans: 'करवाम' }
+        ]
+      }
+    ];
+
+    const STORE_KEY = 'sss_v2_state';
+    const DONE_STORIES_KEY = 'sss_u4l6_done';
+
+    function getState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [] }; }
+      catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [] }; }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+    function getDoneStories() {
+      try { return new Set(JSON.parse(localStorage.getItem(DONE_STORIES_KEY)) || []); } catch { return new Set(); }
+    }
+    function markStoryDone(id) {
+      const s = getDoneStories(); s.add(id);
+      try { localStorage.setItem(DONE_STORIES_KEY, JSON.stringify(Array.from(s))); } catch {}
+    }
+
+    function speakText(text) { if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') window.AudioEngine.speak(text); }
+    function playFx(name) { if (window.AudioEngine && typeof window.AudioEngine[name] === 'function') { try { window.AudioEngine[name](); } catch {} } }
+
+    let storyIdx = 0;
+    let phase = 'read'; // 'read' | 'selfcheck' | 'reader' | 'chat' | 'quiz' | 'victory'
+    let sceneIdx = 0;
+    let readerSceneIdx = 0;
+    let selfPct = null;
+    let chatIdx = 0;
+    let quizIdx = 0;
+    let selectedOpt = null;
+    let checked = false;
+    let quizScore = 0;
+
+    const storyPillsEl = document.getElementById('storyPills');
+    const stageAreaEl = document.getElementById('stageArea');
+    const progBarEl = document.getElementById('progBar');
+    const xpValEl = document.getElementById('xpVal');
+    const mainCtaEl = document.getElementById('mainCta');
+    const fbStripEl = document.getElementById('fbStrip');
+    const fbTextEl = document.getElementById('fbText');
+    const iastBtnEl = document.getElementById('iastBtn');
+
+    xpValEl.textContent = getState().xp || 0;
+    iastBtnEl.classList.toggle('on', showIAST);
+
+    iastBtnEl.onclick = () => {
+      showIAST = !showIAST;
+      localStorage.setItem('sss_show_iast', showIAST ? '1' : '0');
+      iastBtnEl.classList.toggle('on', showIAST);
+      render();
+    };
+
+    function renderStoryPills() {
+      const done = getDoneStories();
+      storyPillsEl.innerHTML = STORIES.map((s, i) => `
+        <button type="button" class="set-pill ${done.has(s.id) ? 'done' : ''} ${i === storyIdx ? 'active' : ''}" data-idx="${i}">${done.has(s.id) ? '✓ ' : ''}${s.title}</button>
+      `).join('');
+      storyPillsEl.querySelectorAll('.set-pill').forEach((b) => {
+        b.onclick = () => { playFx('pop'); startStory(Number(b.dataset.idx)); };
+      });
+    }
+
+    function startStory(idx) {
+      storyIdx = idx; phase = 'read'; sceneIdx = 0; readerSceneIdx = 0; selfPct = null; chatIdx = 0; quizIdx = 0; quizScore = 0;
+      renderStoryPills(); render();
+    }
+
+    function render() {
+      const story = STORIES[storyIdx];
+      fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn';
+      mainCtaEl.disabled = false;
+
+      if (phase === 'read') {
+        const sc = story.scenes[sceneIdx];
+        progBarEl.style.width = `${Math.round(((sceneIdx + 1) / story.scenes.length) * 30)}%`;
+        const fullText = sc.lines.join(' ');
+        stageAreaEl.innerHTML = `
+          <div class="story-card">
+            <span class="scene-tag">${story.title} • ${sceneIdx + 1} / ${story.scenes.length}</span>
+            ${renderEmojiStage(sc.emojis, sc.bg)}
+            <button type="button" class="listen-btn" id="sayBtn">🔊 शृणु</button>
+            <div class="story-lines">
+              ${sc.lines.map((l) => `<div class="story-line">${l}${iastSpan(l)}</div>`).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('sayBtn').onclick = () => speakText(fullText);
+        mainCtaEl.textContent = sceneIdx < story.scenes.length - 1 ? 'अग्रिमम् →' : 'कथा समाप्ता →';
+        speakText(fullText);
+        return;
+      }
+
+      if (phase === 'selfcheck') {
+        progBarEl.style.width = '35%';
+        mainCtaEl.disabled = true;
+        mainCtaEl.textContent = 'चयनं कुरु...';
+        stageAreaEl.innerHTML = `
+          <div class="story-card">
+            <span class="scene-tag">स्व-मूल्याङ्कनम्</span>
+            <h2 style="font-family:var(--font-sa); font-size:1.45rem; color:var(--teal-dark); margin:4px 0;">कथा कियत् अवगता?</h2>
+            <p style="font-size:0.82rem; color:var(--muted); margin:0;">Tap how much you understood — the same scenes will open with colour-coding!</p>
+            <div class="pct-grid">
+              ${[['25%', 'किञ्चित्'], ['50%', 'अर्धम्'], ['75%', 'अधिकम्'], ['100%', 'सम्पूर्णम्']].map(([p, lbl]) => `
+                <button type="button" class="pct-btn" data-pct="${p}">${p}<span>${lbl}</span></button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        stageAreaEl.querySelectorAll('.pct-btn').forEach((b) => {
+          b.onclick = () => {
+            playFx('ok'); selfPct = b.dataset.pct;
+            readerSceneIdx = 0; phase = 'reader'; render();
+          };
+        });
+        return;
+      }
+
+      /* Phase 3: Same Scene-by-Scene Card, now Color-Coded & Tappable! */
+      if (phase === 'reader') {
+        const sc = story.scenes[readerSceneIdx];
+        progBarEl.style.width = `${35 + Math.round(((readerSceneIdx + 1) / story.scenes.length) * 25)}%`;
+        const fullText = sc.lines.join(' ');
+        stageAreaEl.innerHTML = `
+          <div class="story-card">
+            <span class="scene-tag">वर्ण-सहिता कथा • ${readerSceneIdx + 1} / ${story.scenes.length}</span>
+            ${renderEmojiStage(sc.emojis, sc.bg)}
+            <div class="legend-bar">
+              <span class="leg-chip leg-m">पुल्लिङ्गः</span>
+              <span class="leg-chip leg-f">स्त्रीलिङ्गः</span>
+              <span class="leg-chip leg-n">कार्यम् / नपुं.</span>
+              <span class="leg-chip leg-v">क्रियापदम्</span>
+            </div>
+            <div class="word-info-box" id="wordInfoBox">
+              Tap any coloured word below for its <strong>Sanskrit grammar</strong> &amp; quick hint!
+            </div>
+            <div class="story-lines">
+              ${sc.lines.map((line) => `
+                <div class="story-line colored-line">
+                  ${line.split(/\s+/).map((raw) => {
+                    const clean = raw.replace(/[।,!?]/g, '');
+                    const info = GLOSS[clean];
+                    const cls = info && info.cat !== 'o' ? `w-${info.cat}` : '';
+                    return `<button type="button" class="tap-word ${cls}" data-w="${clean}">${raw}</button>`;
+                  }).join('')}
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" class="listen-btn" id="sayBtn">🔊 शृणु</button>
+          </div>
+        `;
+        document.getElementById('sayBtn').onclick = () => speakText(fullText);
+        stageAreaEl.querySelectorAll('.tap-word').forEach((b) => {
+          b.onclick = () => {
+            playFx('pop');
+            stageAreaEl.querySelectorAll('.tap-word').forEach((x) => x.classList.remove('active'));
+            b.classList.add('active');
+            const w = b.dataset.w;
+            const info = GLOSS[w] || { gr: 'संस्कृत-पदम्', hint: w };
+            speakText(w);
+            document.getElementById('wordInfoBox').innerHTML = `
+              <strong>${w}</strong> ${toIAST(w) ? `<em>(${toIAST(w)})</em>` : ''}<br/>
+              <strong>विशेषः:</strong> ${info.gr} &bull; <em>(${info.hint})</em>
+            `;
+          };
+        });
+        mainCtaEl.textContent = readerSceneIdx < story.scenes.length - 1 ? 'अग्रिमम् →' : 'कथा-सम्भाषणम् (Chat) →';
+        return;
+      }
+
+      if (phase === 'chat') {
+        progBarEl.style.width = `${60 + Math.round((chatIdx / story.chat.length) * 15)}%`;
+        mainCtaEl.disabled = chatIdx < story.chat.length;
+        mainCtaEl.textContent = chatIdx < story.chat.length ? 'Reply in Chat...' : 'शुद्धं किम्? (Quiz) →';
+        stageAreaEl.innerHTML = `
+          <div class="chat-phone">
+            <div class="chat-hdr"><div class="chat-av">${story.avatar}</div><span>${story.charName}</span></div>
+            <div class="chat-log" id="chatLog"></div>
+            <div class="chat-replies" id="chatReplies"></div>
+          </div>
+        `;
+        renderChatStep();
+        return;
+      }
+
+      if (phase === 'quiz') {
+        checked = false; selectedOpt = null;
+        const qObj = story.quiz[quizIdx];
+        progBarEl.style.width = `${75 + Math.round((quizIdx / story.quiz.length) * 25)}%`;
+        mainCtaEl.disabled = true; mainCtaEl.textContent = 'परीक्षां कुरु';
+        stageAreaEl.innerHTML = `
+          <div class="story-card">
+            <span class="scene-tag">शुद्धं किम्? • ${quizIdx + 1} / ${story.quiz.length}</span>
+            <h2 style="font-family:var(--font-sa); font-size:1.34rem; color:var(--teal-dark); margin:4px 0;">${qObj.q}${iastSpan(qObj.q)}</h2>
+            <div class="opt-grid-1x3">
+              ${qObj.opts.map((o) => `<button type="button" class="opt-tile" data-val="${o}">${o}${iastSpan(o)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((b) => {
+          b.onclick = () => {
+            if (checked) return; playFx('pop');
+            stageAreaEl.querySelectorAll('.opt-tile').forEach((x) => x.classList.remove('selected'));
+            b.classList.add('selected'); selectedOpt = b.dataset.val; mainCtaEl.disabled = false;
+          };
+        });
+        return;
+      }
+
+      if (phase === 'victory') {
+        progBarEl.style.width = '100%';
+        markStoryDone(story.id); renderStoryPills();
+        const cur = getState();
+        const u4Done = new Set(cur.u4Completed || []);
+        u4Done.add(6);
+        const nextXp = (cur.xp || 0) + 30;
+        setState({ xp: nextXp, u4Completed: Array.from(u4Done) });
+        xpValEl.textContent = nextXp; playFx('win');
+
+        const otherIdx = storyIdx === 0 ? 1 : 0;
+        const otherStory = STORIES[otherIdx];
+        const stars = '★'.repeat(Math.min(5, Math.max(1, Math.round((quizScore / story.quiz.length) * 5))));
+
+        stageAreaEl.innerHTML = `
+          <div class="story-card">
+            <div style="font-size:2.6rem; color:var(--gold); letter-spacing:4px;">${stars}</div>
+            <h2 style="font-family:var(--font-sa); font-size:1.52rem; color:var(--teal-dark); margin:0;">${story.title} समाप्ता!</h2>
+            <p style="font-size:0.86rem; color:var(--muted); margin:2px 0;">First Read: <strong>${selfPct || '100%'}</strong> &bull; Quiz: <strong>${quizScore}/${story.quiz.length}</strong> &bull; +30 XP</p>
+            <div class="replay-box">
+              <button type="button" class="replay-btn" id="nextStoryBtn">📖 इतोऽप्येकां कथां पठ (${otherStory.title})</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('nextStoryBtn').onclick = () => { playFx('pop'); startStory(otherIdx); };
+        mainCtaEl.className = 'cta-btn ok';
+        mainCtaEl.textContent = 'स्तर-सूचीं प्रति (Back to Levels) →';
+      }
+    }
+
+    function renderChatStep() {
+      const story = STORIES[storyIdx];
+      const log = document.getElementById('chatLog');
+      const rep = document.getElementById('chatReplies');
+      if (!log || !rep) return;
+
+      log.innerHTML = '';
+      for (let i = 0; i < chatIdx; i++) {
+        log.innerHTML += `<div class="c-row c-bot"><div class="c-bub bot">${story.chat[i].bot}</div></div>`;
+        log.innerHTML += `<div class="c-row c-usr"><div class="c-bub usr">${story.chat[i].ans}</div></div>`;
+      }
+
+      if (chatIdx >= story.chat.length) {
+        log.innerHTML += `<div class="c-row c-bot"><div class="c-bub bot" style="color:var(--ok);">उत्तमम्! साधु! 👍</div></div>`;
+        rep.innerHTML = '';
+        mainCtaEl.disabled = false;
+        mainCtaEl.className = 'cta-btn ok';
+        mainCtaEl.textContent = 'शुद्धं किम्? (Quiz) →';
+        log.scrollTop = log.scrollHeight;
+        return;
+      }
+
+      const cur = story.chat[chatIdx];
+      log.innerHTML += `<div class="c-row c-bot"><div class="c-bub bot">${cur.bot}${iastSpan(cur.bot)}</div></div>`;
+      log.scrollTop = log.scrollHeight;
+      speakText(cur.bot);
+
+      rep.innerHTML = cur.opts.map((o) => `<button type="button" class="c-btn" data-v="${o}">${o}</button>`).join('');
+      rep.querySelectorAll('.c-btn').forEach((b) => {
+        b.onclick = () => {
+          if (b.dataset.v === cur.ans) {
+            playFx('ok');
+            fbTextEl.textContent = 'साधु!'; fbStripEl.className = 'feedback-strip show good';
+            chatIdx += 1;
+            progBarEl.style.width = `${60 + Math.round((chatIdx / story.chat.length) * 15)}%`;
+            renderChatStep();
+          } else {
+            playFx('err');
+            fbTextEl.textContent = 'पुनः प्रयतस्व!'; fbStripEl.className = 'feedback-strip show bad';
+          }
+        };
+      });
+    }
+
+    mainCtaEl.onclick = () => {
+      const story = STORIES[storyIdx];
+      if (phase === 'read') {
+        if (sceneIdx < story.scenes.length - 1) { sceneIdx += 1; render(); }
+        else { phase = 'selfcheck'; render(); }
+        return;
+      }
+      if (phase === 'reader') {
+        if (readerSceneIdx < story.scenes.length - 1) { readerSceneIdx += 1; render(); }
+        else { phase = 'chat'; chatIdx = 0; render(); }
+        return;
+      }
+      if (phase === 'chat') { phase = 'quiz'; quizIdx = 0; quizScore = 0; render(); return; }
+      if (phase === 'victory') { window.location.href = 'index.html'; return; }
+
+      if (phase === 'quiz') {
+        const qObj = story.quiz[quizIdx];
+        if (checked) {
+          quizIdx += 1;
+          if (quizIdx < story.quiz.length) render();
+          else { phase = 'victory'; render(); }
+          return;
+        }
+        checked = true;
+        const isRight = selectedOpt === qObj.ans;
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => {
+          c.disabled = true;
+          if (c.dataset.val === qObj.ans) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+        if (isRight) {
+          quizScore += 1;
+          const nx = (getState().xp || 0) + 5;
+          setState({ xp: nx }); xpValEl.textContent = nx;
+          playFx('ok');
+          fbTextEl.textContent = 'साधु!'; fbStripEl.className = 'feedback-strip show good';
+          mainCtaEl.className = 'cta-btn ok';
+        } else {
+          playFx('err');
+          fbTextEl.textContent = `उत्तरम्: ${qObj.ans}`; fbStripEl.className = 'feedback-strip show bad';
+          mainCtaEl.className = 'cta-btn bad';
+        }
+        mainCtaEl.textContent = quizIdx < story.quiz.length - 1 ? 'अग्रिमम् →' : 'परिणामः →';
+      }
+    };
+
+    startStory(0);
+  </script>
+  <script src="js/profile-drawer.js"></script>
+</body>
+</html>

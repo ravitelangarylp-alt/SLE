@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः • स्तरः ४.३ — कृ-धातुः (लङ्‌लकारः)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/profile-drawer.css" />
+
+  <style>
+    :root {
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --teal-deep: #093E3B;
+      --teal-soft: #CCFBF1;
+      --gold: #D4AF37;
+      --cream: #FDFBF5;
+      --text: #1C1917;
+      --muted: #57534E;
+      --ok: #16A34A;
+      --ok-bg: #DCFCE7;
+      --err: #DC2626;
+      --err-bg: #FEE2E2;
+
+      --p3: #1E40AF; --p3-bg: #EFF6FF; --p3-bd: #93C5FD;
+      --p2: #C2410C; --p2-bg: #FFF7ED; --p2-bd: #FDBA74;
+      --p1: #0F766E; --p1-bg: #F0FDFA; --p1-bd: #5EEAD4;
+
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: linear-gradient(145deg, #DCEAE7 0%, #E7DCC6 100%);
+      font-family: var(--font-ui); color: var(--text); overflow: hidden;
+    }
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative; width: 100%; max-width: 450px; height: 100dvh; max-height: 900px;
+      background: linear-gradient(180deg, #FEFCF7 0%, #EEF6F4 100%);
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 32px; border: 2.5px solid #B7D5D0;
+      box-shadow: 0 26px 65px rgba(15, 76, 70, 0.22);
+    }
+    @media (max-width: 500px) {
+      .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; border: none; box-shadow: none; }
+    }
+
+    .hud {
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(11px + env(safe-area-inset-top)) 14px 9px;
+      background: #FFFFFF; flex-shrink: 0; border-bottom: 1px solid #D9EBE7;
+    }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 12px; border: 2px solid #CBE0DC;
+      background: #F4FAF9; color: var(--teal); font-weight: 800; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; text-decoration: none; flex-shrink: 0;
+    }
+    .progress-track { flex: 1; height: 11px; background: #E1EFEA; border-radius: 999px; overflow: hidden; border: 1px solid #C2DDD7; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal-dark), var(--teal), var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
+    .xp-pill { padding: 4px 10px; border-radius: 12px; background: #FEF3C7; border: 2px solid #D97706; color: #78350F; font-weight: 800; font-size: 0.82rem; flex-shrink: 0; }
+
+    .studio-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 14px;
+      background: linear-gradient(90deg, var(--teal-deep), var(--teal-dark), var(--teal));
+      color: #FFFBEB; border-bottom: 2px solid var(--gold); flex-shrink: 0;
+    }
+    .studio-title { font-family: var(--font-sa); font-size: 1rem; font-weight: 700; }
+    .studio-badge { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 3px 8px; border-radius: 999px; background: rgba(254, 243, 199, 0.2); border: 1px solid var(--gold); color: #FDE68A; }
+
+    .set-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 12px; background: #EAF3F1; border-bottom: 1.5px solid #CBE0DC; flex-shrink: 0; }
+    .set-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+    .set-row::-webkit-scrollbar { display: none; }
+    .set-pill { flex: 0 0 auto; padding: 5px 10px; border-radius: 10px; border: 1.5px solid #B5D3CE; background: #FFFFFF; color: var(--text); font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .set-pill.done { border-color: var(--ok); background: #ECFDF5; color: #166534; }
+    .set-pill.active { background: var(--teal); color: #FFFFFF; border-color: var(--teal-dark); }
+    .strip-tools { display: flex; gap: 5px; flex-shrink: 0; }
+    .chart-btn { padding: 4px 9px; border-radius: 9px; border: 1.5px solid var(--teal); background: #FFFBEB; color: var(--teal-dark); font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+    .chart-btn.on { background: var(--teal); color: #FFFFFF; }
+
+    .stage { flex: 1; overflow-y: auto; padding: 12px 14px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+
+    .iast-sub { display: block; font-family: var(--font-ui); font-size: 0.74rem; font-weight: 500; font-style: italic; color: var(--muted); margin-top: 2px; }
+
+    .formula-ribbon {
+      display: grid; grid-template-columns: 1fr auto 1.1fr auto 1fr; align-items: center; gap: 4px;
+      background: #FFFFFF; border: 2px solid #CBE0DC; border-radius: 16px;
+      padding: 8px 9px; box-shadow: 0 4px 0 #CBE0DC; flex-shrink: 0;
+    }
+    .f-slot {
+      text-align: center; padding: 5px 3px; border-radius: 10px;
+      background: #F4FAF9; border: 1.5px dashed #94B8B2;
+      font-family: var(--font-sa); font-size: 0.98rem; font-weight: 700; color: var(--text);
+      min-height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .f-slot small { font-family: var(--font-ui); font-size: 0.56rem; font-weight: 800; color: var(--muted); text-transform: uppercase; line-height: 1; margin-bottom: 2px; }
+    .f-slot.blank { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+    .f-slot.filled-ok { background: var(--ok-bg); border: 1.5px solid var(--ok); color: #166534; }
+    .f-plus { font-weight: 800; color: var(--teal); font-size: 0.9rem; }
+
+    .intro-card {
+      background: #FFFFFF; border: 2.5px solid var(--gold); border-radius: 24px;
+      padding: 15px 14px; box-shadow: 0 8px 0 #C5DDD9; margin: auto 0; text-align: center;
+    }
+    .intro-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--teal-soft); border: 1.5px solid var(--teal); color: var(--teal-dark); font-size: 0.72rem; font-weight: 800; margin-bottom: 8px; }
+    .intro-title { font-family: var(--font-sa); font-size: 1.44rem; color: var(--teal-dark); margin: 0 0 6px; }
+    .intro-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 10px; line-height: 1.4; }
+    .formula-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 13px; background: #FEF3C7; border: 2px solid #D97706; font-family: var(--font-sa); font-size: 1rem; font-weight: 700; color: #78350F; margin-bottom: 10px; }
+    .intro-examples { display: flex; flex-direction: column; gap: 7px; text-align: left; }
+    .ex-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-radius: 13px; background: #F0FDFA; border: 1.5px solid #99F6E4; gap: 6px; }
+    .ex-sa { font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700; color: var(--teal-dark); }
+    .ex-en { font-size: 0.74rem; color: var(--muted); font-weight: 600; text-align: right; }
+
+    .scene-card {
+      background: #FFFFFF; border: 2.5px solid #CBE0DC; border-radius: 22px;
+      padding: 12px; text-align: center; box-shadow: 0 6px 0 #CBE0DC;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .scene-card.p3 { border-color: var(--p3-bd); box-shadow: 0 6px 0 var(--p3-bd); }
+    .scene-card.p2 { border-color: var(--p2-bd); box-shadow: 0 6px 0 var(--p2-bd); }
+    .scene-card.p1 { border-color: var(--p1-bd); box-shadow: 0 6px 0 var(--p1-bd); }
+
+    .svg-stage {
+      width: 100%; height: 96px; border-radius: 16px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #EDF7F5 100%);
+      border: 1.5px solid #E2ECE9;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .scene-prompt { font-family: var(--font-sa); font-size: 1.32rem; font-weight: 700; color: var(--text); margin: 0; line-height: 1.3; }
+    .task-label { font-size: 0.78rem; font-weight: 700; color: var(--teal-dark); background: var(--teal-soft); padding: 3px 10px; border-radius: 8px; }
+    .scene-meta { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .p-badge { padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+    .p-badge.p3 { background: var(--p3-bg); color: var(--p3); border: 1px solid var(--p3-bd); }
+    .p-badge.p2 { background: var(--p2-bg); color: var(--p2); border: 1px solid var(--p2-bd); }
+    .p-badge.p1 { background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1-bd); }
+    .time-badge { padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .listen-btn { padding: 4px 13px; border-radius: 999px; border: 1.5px solid #D97706; background: #FEF3C7; color: #78350F; font-family: var(--font-sa); font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+
+    .opt-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .opt-grid-1x3 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .opt-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #FFFFFF; border: 2px solid #CBE0DC; border-radius: 15px;
+      padding: 11px 8px; min-height: 56px; cursor: pointer;
+      box-shadow: 0 4px 0 #B5D3CE; font-family: var(--font-sa);
+      font-size: 1.18rem; font-weight: 700; color: var(--text);
+    }
+    .opt-tile.selected { border-color: var(--teal); background: #F0FDFA; color: var(--teal-dark); box-shadow: 0 4px 0 var(--teal); }
+    .opt-tile.correct { border-color: var(--ok); background: var(--ok-bg); color: #166534; box-shadow: 0 4px 0 var(--ok); }
+    .opt-tile.wrong { border-color: var(--err); background: var(--err-bg); color: #991B1B; box-shadow: 0 4px 0 var(--err); }
+
+    .bug-sentence { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+    .bug-word {
+      font-family: var(--font-sa); font-size: 1.24rem; font-weight: 700;
+      padding: 8px 13px; border-radius: 13px; border: 2px solid #D6C7A8;
+      background: #FDF8EE; color: var(--text); cursor: pointer; box-shadow: 0 3px 0 #CBB68E;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .bug-word.selected { border-color: #DC2626; background: #FEE2E2; color: #991B1B; box-shadow: 0 3px 0 #DC2626; }
+    .bug-word.correct { border-color: var(--ok); background: var(--ok-bg); color: #166534; box-shadow: 0 3px 0 var(--ok); }
+
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-col-title { font-family: var(--font-sa); font-size: 0.9rem; font-weight: 700; color: var(--teal-dark); text-align: center; }
+    .match-tile { font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700; padding: 8px 7px; border-radius: 13px; border: 2px solid #CBE0DC; background: #FFFFFF; color: var(--text); cursor: pointer; box-shadow: 0 3px 0 #B5D3CE; text-align: center; }
+    .match-tile.selected { border-color: var(--teal); background: #F0FDFA; color: var(--teal-dark); box-shadow: 0 3px 0 var(--teal); }
+    .match-tile.matched { border-color: var(--ok); background: var(--ok-bg); color: #166534; opacity: 0.72; pointer-events: none; box-shadow: none; }
+    .match-tile.wrong-shake { border-color: var(--err); background: var(--err-bg); color: #991B1B; }
+
+    .footer-bar { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); background: #EAF3F1; border-top: 1.5px solid #CBE0DC; flex-shrink: 0; }
+    .feedback-strip { display: none; padding: 8px 11px; border-radius: 12px; margin-bottom: 8px; font-family: var(--font-sa); font-size: 1rem; font-weight: 700; justify-content: space-between; align-items: center; gap: 8px; }
+    .feedback-strip.show.good { display: flex; background: var(--ok-bg); color: #166534; border: 1.5px solid #86EFAC; }
+    .feedback-strip.show.bad { display: flex; background: var(--err-bg); color: #991B1B; border: 1.5px solid #FCA5A5; }
+    .strip-detail-btn { font-family: var(--font-ui); background: #FFFFFF; border: 1.5px solid currentColor; color: inherit; border-radius: 8px; padding: 3px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+
+    .cta-btn { width: 100%; padding: 12px; border-radius: 15px; border: none; background: linear-gradient(180deg, var(--teal), var(--teal-dark)); color: #FFFFFF; font-family: var(--font-sa); font-size: 1.24rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--teal-deep); }
+    .cta-btn:disabled { background: #B5D3CE; color: #F0FDFA; box-shadow: 0 4px 0 #94B8B2; cursor: not-allowed; }
+    .cta-btn.ok { background: linear-gradient(180deg, #16A34A, #15803D); box-shadow: 0 4px 0 #14532D; }
+    .cta-btn.bad { background: linear-gradient(180deg, #DC2626, #B91C1C); box-shadow: 0 4px 0 #7F1D1D; }
+
+    .modal-overlay { position: absolute; inset: 0; background: rgba(28, 25, 23, 0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { width: 100%; max-width: 410px; background: var(--cream); border: 2.5px solid var(--gold); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+    .modal-header { background: linear-gradient(90deg, var(--teal-dark), var(--teal)); color: #FFFFFF; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--gold); }
+    .modal-header h3 { margin: 0; font-family: var(--font-sa); font-size: 1.12rem; }
+    .modal-x { background: transparent; border: none; color: #FDE68A; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+    .modal-content { padding: 12px 14px; font-size: 0.85rem; line-height: 1.45; max-height: 62vh; overflow-y: auto; }
+    .modal-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 0.78rem; margin-bottom: 8px; background: #FEF3C7; color: #78350F; border: 1px solid var(--gold); }
+    .modal-badge.good { background: var(--ok-bg); color: #166534; border-color: var(--ok); }
+    .breakdown-card { background: #FFFFFF; border: 1.5px solid #CBE0DC; border-radius: 13px; padding: 9px 11px; margin-top: 8px; }
+    .master-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.82rem; }
+    .master-table th, .master-table td { border: 1px solid #CBE0DC; padding: 6px 5px; text-align: center; }
+    .master-table th { background: #FEF3C7; color: #78350F; }
+    .master-table td.p-sa { font-family: var(--font-sa); font-size: 1rem; font-weight: 700; }
+    .modal-actions { padding: 8px 14px 14px; display: flex; gap: 8px; }
+    .modal-actions button { flex: 1; padding: 10px; border-radius: 12px; font-family: var(--font-sa); font-size: 0.96rem; font-weight: 700; cursor: pointer; }
+    .btn-m-sec { background: #FFFFFF; border: 2px solid #B5D3CE; color: var(--teal-dark); }
+    .btn-m-pri { background: var(--teal); border: 2px solid var(--teal-dark); color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud">
+      <a href="index.html" class="close-btn" title="Home">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <div class="studio-banner">
+      <span class="studio-title">४.३ • कृ-धातुः (लङ् — भूतकालः)</span>
+      <span class="studio-badge">Formula Studio</span>
+    </div>
+
+    <div class="set-strip">
+      <div class="set-row" id="setPills"></div>
+      <div class="strip-tools">
+        <button type="button" class="chart-btn" id="iastBtn" title="Toggle IAST Transliteration">IAST</button>
+        <button type="button" class="chart-btn" id="rulesBtn">Chart</button>
+        <button type="button" class="chart-btn" id="anusvaraBtn" title="Anusvāra vs Makāra Rule">अनुस्वारः</button>
+      </div>
+    </div>
+
+    <section class="stage" id="stageArea"></section>
+
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip">
+        <span id="fbText"></span>
+        <button type="button" class="strip-detail-btn" id="fbExplainBtn">Details</button>
+      </div>
+      <button type="button" class="cta-btn" id="mainCta">आरम्भं कुर्मः →</button>
+    </footer>
+
+    <div class="modal-overlay" id="explainModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modalTitle">विवरणम्</h3>
+          <button type="button" class="modal-x" id="modalCloseBtn">✕</button>
+        </div>
+        <div class="modal-content">
+          <div class="modal-badge" id="modalStatusBadge">विवरणम्</div>
+          <div id="modalMeaningText"></div>
+          <div class="breakdown-card" id="modalBreakdownCard"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-m-sec" id="modalListenBtn">🔊 शृणु</button>
+          <button type="button" class="btn-m-pri" id="modalContinueBtn">अग्रिमम् →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
+  <script>
+    /* Devanagari -> IAST Transliteration Engine */
+    const IAST_VOWELS = { 'अ':'a','आ':'ā','इ':'i','ई':'ī','उ':'u','ऊ':'ū','ऋ':'ṛ','ए':'e','ऐ':'ai','ओ':'o','औ':'au' };
+    const IAST_CONS = {
+      'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ','च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ',
+      'ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+      'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'ś','ष':'ṣ','स':'s','ह':'h'
+    };
+    const IAST_MATRA = { 'ा':'ā','ि':'i','ी':'ī','ु':'u','ू':'ū','ृ':'ṛ','े':'e','ै':'ai','ो':'o','ौ':'au' };
+
+    function toIAST(str) {
+      if (!str || !/[\u0900-\u097F]/.test(str)) return '';
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        const next = str[i + 1];
+        if (IAST_CONS[ch]) {
+          out += IAST_CONS[ch];
+          if (next === '्') { i++; }
+          else if (IAST_MATRA[next]) { out += IAST_MATRA[next]; i++; }
+          else { out += 'a'; }
+        } else if (IAST_VOWELS[ch]) {
+          out += IAST_VOWELS[ch];
+        } else if (ch === 'ं') { out += 'ṃ'; }
+        else if (ch === 'ः') { out += 'ḥ'; }
+        else if (ch === '।') { out += '.'; }
+        else { out += ch; }
+      }
+      return out;
+    }
+
+    let showIAST = localStorage.getItem('sss_show_iast') === '1';
+    function iastSpan(text) {
+      if (!showIAST) return '';
+      const t = toIAST(text);
+      return t ? `<span class="iast-sub">${t}</span>` : '';
+    }
+
+    const SCENES = {
+      reading: `<svg viewBox="0 0 220 100" width="210" height="90">
+        <rect x="0" y="76" width="220" height="24" fill="#E2ECE9"/>
+        <rect x="52" y="54" width="116" height="8" rx="3" fill="#8B5A2B"/>
+        <rect x="64" y="62" width="8" height="22" fill="#6D431E"/><rect x="148" y="62" width="8" height="22" fill="#6D431E"/>
+        <path d="M84 52l24-8 24 8-24 6z" fill="#FEF3C7" stroke="#800000" stroke-width="2"/>
+        <path d="M108 44v14" stroke="#800000" stroke-width="2"/>
+        <circle cx="108" cy="24" r="12" fill="#FDE68A" stroke="#78350F" stroke-width="1.8"/>
+        <path d="M97 22c2-9 20-9 22 0z" fill="#1C1917"/>
+        <path d="M92 52c0-10 32-10 32 0" fill="#0F766E"/>
+      </svg>`,
+      group_study: `<svg viewBox="0 0 220 100" width="210" height="90">
+        <rect x="0" y="76" width="220" height="24" fill="#E2ECE9"/>
+        <g transform="translate(-40,0)"><circle cx="108" cy="26" r="10" fill="#FDE68A" stroke="#78350F" stroke-width="1.6"/><path d="M94 56c0-10 28-10 28 0" fill="#1E40AF"/></g>
+        <g transform="translate(0,0)"><circle cx="108" cy="24" r="11" fill="#FDE68A" stroke="#78350F" stroke-width="1.6"/><path d="M93 56c0-10 30-10 30 0" fill="#0F766E"/></g>
+        <g transform="translate(40,0)"><circle cx="108" cy="26" r="10" fill="#FDE68A" stroke="#78350F" stroke-width="1.6"/><path d="M94 56c0-10 28-10 28 0" fill="#C2410C"/></g>
+        <rect x="44" y="56" width="132" height="10" rx="4" fill="#8B5A2B"/>
+        <path d="M64 56h20l-4-6H68zM100 56h20l-4-6h-12zM136 56h20l-4-6h-12z" fill="#FEF3C7" stroke="#800000" stroke-width="1.5"/>
+      </svg>`,
+      dining: `<svg viewBox="0 0 220 100" width="210" height="90">
+        <rect x="0" y="76" width="220" height="24" fill="#EFE4D2"/>
+        <ellipse cx="110" cy="64" rx="68" ry="20" fill="#D4AF37" stroke="#92400E" stroke-width="2"/>
+        <ellipse cx="110" cy="61" rx="58" ry="15" fill="#FFFBEB"/>
+        <path d="M74 58a22 18 0 0 1 44 0z" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <circle cx="132" cy="54" r="11" fill="#EA580C"/><circle cx="146" cy="62" r="8" fill="#16A34A"/>
+        <path d="M174 34h16l-3 30h-10z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+      </svg>`,
+      sleeping: `<svg viewBox="0 0 220 100" width="210" height="90">
+        <rect width="220" height="100" fill="#1E293B"/>
+        <circle cx="176" cy="24" r="13" fill="#FDE68A"/>
+        <circle cx="182" cy="20" r="11" fill="#1E293B"/>
+        <circle cx="38" cy="22" r="2.2" fill="#FEF3C7"/><circle cx="72" cy="18" r="1.8" fill="#FEF3C7"/><circle cx="128" cy="26" r="2" fill="#FEF3C7"/>
+        <rect x="34" y="64" width="152" height="22" rx="6" fill="#0F766E"/>
+        <rect x="42" y="54" width="32" height="12" rx="5" fill="#FFFBEB"/>
+        <rect x="70" y="58" width="106" height="14" rx="6" fill="#5EEAD4"/>
+        <circle cx="58" cy="52" r="8" fill="#FDE68A"/>
+      </svg>`,
+      going: `<svg viewBox="0 0 220 100" width="210" height="90">
+        <rect width="220" height="72" fill="#E0F2FE"/>
+        <rect y="72" width="220" height="28" fill="#D1FAE5"/>
+        <path d="M0 86h220" stroke="#94A3B8" stroke-width="10" stroke-dasharray="14 8"/>
+        <rect x="148" y="34" width="46" height="38" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+        <polygon points="142,34 171,14 200,34" fill="#B91C1C"/>
+        <rect x="165" y="52" width="12" height="20" fill="#800000"/>
+        <circle cx="62" cy="34" r="9" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M62 43v18M62 48l12 6M62 48l-10 8M62 61l10 14M62 61l-10 14" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+      talking: `<svg viewBox="0 0 220 100" width="210" height="90">
+        <circle cx="66" cy="40" r="12" fill="#FDE68A" stroke="#78350F" stroke-width="1.8"/>
+        <path d="M48 80c2-18 34-18 36 0" fill="#1E40AF"/>
+        <circle cx="154" cy="40" r="12" fill="#FDE68A" stroke="#78350F" stroke-width="1.8"/>
+        <path d="M136 80c2-18 34-18 36 0" fill="#0F766E"/>
+        <rect x="78" y="12" width="64" height="24" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+        <text x="110" y="29" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="13" fill="#0F766E" font-weight="bold">ह्यः!</text>
+      </svg>`,
+      work: `<svg viewBox="0 0 220 100" width="210" height="90">
+        <rect x="64" y="34" width="92" height="50" rx="10" fill="#0F766E" stroke="#115E59" stroke-width="2.5"/>
+        <path d="M90 34v-8a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v8" fill="none" stroke="#115E59" stroke-width="6"/>
+        <rect x="96" y="52" width="28" height="12" rx="4" fill="#FDE68A"/>
+      </svg>`,
+      bug: `<svg viewBox="0 0 220 100" width="210" height="90">
+        <circle cx="110" cy="50" r="34" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+        <circle cx="102" cy="44" r="14" fill="none" stroke="#800000" stroke-width="4"/>
+        <path d="M112 54l16 16" stroke="#800000" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+      trophy: `<svg viewBox="0 0 120 100" width="96" height="80">
+        <path d="M36 16h48v28a24 24 0 0 1-48 0V16z" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+        <rect x="52" y="68" width="16" height="14" fill="#B45309"/>
+        <rect x="34" y="80" width="52" height="10" rx="5" fill="#0F766E"/>
+      </svg>`
+    };
+
+    const STORE_KEY = 'sss_v2_state';
+    const DONE_SETS_KEY = 'sss_u4l3_done';
+    const SEEN_KEY = 'sss_u4l3_seen';
+
+    function getState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [] }; }
+      catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [] }; }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+    function getDoneSets() {
+      try { return new Set(JSON.parse(localStorage.getItem(DONE_SETS_KEY)) || []); } catch { return new Set(); }
+    }
+    function markSetDone(modId) {
+      const s = getDoneSets(); s.add(modId);
+      try { localStorage.setItem(DONE_SETS_KEY, JSON.stringify(Array.from(s))); } catch {}
+    }
+
+    function autoShuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickFreshBatch(modId, pool, count) {
+      let seenMap = {};
+      try { seenMap = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch {}
+      const lastIds = new Set(seenMap[modId] || []);
+      let fresh = pool.filter((q) => !lastIds.has(q.id));
+      if (fresh.length < count) fresh = [...pool];
+      const chosen = autoShuffle(fresh).slice(0, Math.min(count, pool.length));
+      seenMap[modId] = chosen.map((q) => q.id);
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seenMap)); } catch {}
+      return chosen;
+    }
+
+    /* 5 Sets × 20 Unique Items Each = 100 Total Items (लङ्‌लकारः — Past Tense) */
+    const SET1_POOL = [
+      { id: '1a', time: 'ह्यः', subj: 'बालकः', act: 'पठनम्', verb: 'अकरोत्', blank: 'verb', scene: 'reading', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'ह्यः बालकः पठनम् अकरोत्।', options: ['अकरोत्', 'अकुर्वन्', 'अकरोः', 'अकरवम्'], meaning: 'Yesterday the boy read.', rule: 'Past singular uses अकरोत्.' },
+      { id: '1b', time: 'ह्यः', subj: 'बालकाः', act: 'पठनम्', verb: 'अकुर्वन्', blank: 'verb', scene: 'group_study', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'ह्यः बालकाः पठनम् अकुर्वन्।', options: ['अकुर्वन्', 'अकरोत्', 'अकुरुत', 'अकुर्म'], meaning: 'Yesterday the boys read.', rule: 'Plural बालकाः pairs with अकुर्वन्.' },
+      { id: '1c', time: 'परह्यः', subj: 'सा', act: 'भोजनम्', verb: 'अकरोत्', blank: 'verb', scene: 'dining', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'परह्यः सा भोजनम् अकरोत्।', options: ['अकरोत्', 'अकुर्वन्', 'करोति', 'अकरवम्'], meaning: 'Day before yesterday she ate.', rule: 'Past singular uses अकरोत्.' },
+      { id: '1d', time: 'ह्यः', subj: 'बालिकाः', act: 'कार्यम्', verb: 'अकुर्वन्', blank: 'verb', scene: 'work', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'ह्यः बालिकाः कार्यम् अकुर्वन्।', options: ['अकुर्वन्', 'अकरोत्', 'कुर्वन्ति', 'अकुर्म'], meaning: 'Yesterday the girls worked.', rule: 'Plural बालिकाः takes अकुर्वन्.' },
+      { id: '1e', time: 'ह्यः', subj: 'सः', act: 'शयनम्', verb: 'अकरोत्', blank: 'act', scene: 'sleeping', p: 'p3', pLabel: 'म् + स्वरः', audioKey: 'ह्यः सः शयनम् अकरोत्।', options: ['शयनम्', 'शयनः', 'शयने', 'शयना'], meaning: 'Yesterday he slept.', rule: 'Before vowel अ (अकरोत्), keep म्: शयनम्.' },
+      { id: '1f', time: 'परह्यः', subj: 'छात्राः', act: 'लेखनम्', verb: 'अकुर्वन्', blank: 'subj', scene: 'group_study', p: 'p3', pLabel: 'Noun Plural', audioKey: 'परह्यः छात्राः लेखनम् अकुर्वन्।', options: ['छात्राः', 'छात्रः', 'त्वम्', 'अहम्'], meaning: 'Day before yesterday students wrote.', rule: 'अकुर्वन् needs plural subject छात्राः.' },
+      { id: '1g', time: 'प्रातः', subj: 'रामः', act: 'गमनम्', verb: 'अकरोत्', blank: 'verb', scene: 'going', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'प्रातः रामः गमनम् अकरोत्।', options: ['अकरोत्', 'अकुर्वन्', 'अकरोः', 'करोति'], meaning: 'In the morning Rama went.', rule: 'Past singular uses अकरोत्.' },
+      { id: '1h', time: 'ह्यः', subj: 'सीता', act: 'गानम्', verb: 'अकरोत्', blank: 'act', scene: 'talking', p: 'p3', pLabel: 'म् + स्वरः', audioKey: 'ह्यः सीता गानम् अकरोत्।', options: ['गानम्', 'गानः', 'गाने', 'गाना'], meaning: 'Yesterday Sita sang.', rule: 'Before vowel अ, use म्: गानम्.' },
+      { id: '1i', time: 'ह्यः', subj: 'बालकाः', act: 'क्रीडनम्', verb: 'अकुर्वन्', blank: 'verb', scene: 'group_study', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'ह्यः बालकाः क्रीडनम् अकुर्वन्।', options: ['अकुर्वन्', 'अकरोत्', 'अकुरुत', 'अकुर्म'], meaning: 'Yesterday the boys played.', rule: 'Plural past is अकुर्वन्.' },
+      { id: '1j', time: 'परह्यः', subj: 'बालिका', act: 'नर्तनम्', verb: 'अकरोत्', blank: 'verb', scene: 'going', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'परह्यः बालिका नर्तनम् अकरोत्।', options: ['अकरोत्', 'अकुर्वन्', 'करोति', 'अकरोः'], meaning: 'Day before yesterday the girl danced.', rule: 'Singular past is अकरोत्.' },
+      { id: '1k', time: 'प्रातः', subj: 'छात्रः', act: 'स्नानम्', verb: 'अकरोत्', blank: 'act', scene: 'going', p: 'p3', pLabel: 'म् + स्वरः', audioKey: 'प्रातः छात्रः स्नानम् अकरोत्।', options: ['स्नानम्', 'स्नानः', 'स्नाने', 'स्नाना'], meaning: 'In the morning the student bathed.', rule: 'Use म् before vowel अ: स्नानम्.' },
+      { id: '1l', time: 'ह्यः', subj: 'मित्रम्', act: 'सम्भाषणम्', verb: 'अकरोत्', blank: 'verb', scene: 'talking', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'ह्यः मित्रं सम्भाषणम् अकरोत्।', options: ['अकरोत्', 'अकुर्वन्', 'अकरोः', 'अकरवम्'], meaning: 'Yesterday the friend spoke.', rule: 'Past singular uses अकरोत्.' },
+      { id: '1m', time: 'ह्यः', subj: 'छात्राः', act: 'श्रवणम्', verb: 'अकुर्वन्', blank: 'verb', scene: 'group_study', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'ह्यः छात्राः श्रवणम् अकुर्वन्।', options: ['अकुर्वन्', 'अकरोत्', 'अकुरुत', 'अकुर्म'], meaning: 'Yesterday the students listened.', rule: 'Plural past uses अकुर्वन्.' },
+      { id: '1n', time: 'परह्यः', subj: 'सः', act: 'दर्शनम्', verb: 'अकरोत्', blank: 'act', scene: 'going', p: 'p3', pLabel: 'म् + स्वरः', audioKey: 'परह्यः सः दर्शनम् अकरोत्।', options: ['दर्शनम्', 'दर्शनः', 'दर्शने', 'दर्शना'], meaning: 'Day before yesterday he visited.', rule: 'Keep म् before vowel अ.' },
+      { id: '1o', time: 'ह्यः', subj: 'बालिकाः', act: 'पूजनम्', verb: 'अकुर्वन्', blank: 'subj', scene: 'work', p: 'p3', pLabel: 'Noun Plural', audioKey: 'ह्यः बालिकाः पूजनम् अकुर्वन्।', options: ['बालिकाः', 'बालिका', 'सा', 'त्वम्'], meaning: 'Yesterday the girls worshipped.', rule: 'अकुर्वन् takes plural बालिकाः.' },
+      { id: '1p', time: 'ह्यः', subj: 'रामः', act: 'भोजनम्', verb: 'अकरोत्', blank: 'subj', scene: 'dining', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'ह्यः रामः भोजनम् अकरोत्।', options: ['रामः', 'रामाः', 'त्वम्', 'अहम्'], meaning: 'Yesterday Rama ate.', rule: 'अकरोत् takes singular रामः.' },
+      { id: '1q', time: 'परह्यः', subj: 'रामाः', act: 'भोजनम्', verb: 'अकुर्वन्', blank: 'subj', scene: 'dining', p: 'p3', pLabel: 'Noun Plural', audioKey: 'परह्यः रामाः भोजनम् अकुर्वन्।', options: ['रामाः', 'रामः', 'सः', 'अहम्'], meaning: 'Day before yesterday they ate.', rule: 'अकुर्वन् takes plural रामाः.' },
+      { id: '1r', time: 'प्रातः', subj: 'सा', act: 'पठनम्', verb: 'अकरोत्', blank: 'verb', scene: 'reading', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'प्रातः सा पठनम् अकरोत्।', options: ['अकरोत्', 'अकुर्वन्', 'करोति', 'अकरवम्'], meaning: 'In the morning she read.', rule: 'Singular past is अकरोत्.' },
+      { id: '1s', time: 'ह्यः', subj: 'छात्रः', act: 'कार्यम्', verb: 'अकरोत्', blank: 'act', scene: 'work', p: 'p3', pLabel: 'म् + स्वरः', audioKey: 'ह्यः छात्रः कार्यम् अकरोत्।', options: ['कार्यम्', 'कार्यः', 'कार्ये', 'कार्या'], meaning: 'Yesterday the student worked.', rule: 'Use म् before अकरोत्.' },
+      { id: '1t', time: 'ह्यः', subj: 'बालकाः', act: 'सम्भाषणम्', verb: 'अकुर्वन्', blank: 'verb', scene: 'talking', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'ह्यः बालकाः सम्भाषणम् अकुर्वन्।', options: ['अकुर्वन्', 'अकरोत्', 'कुर्वन्ति', 'अकुर्म'], meaning: 'Yesterday the boys conversed.', rule: 'Plural past is अकुर्वन्.' }
+    ];
+
+    const SET2_POOL = [
+      { id: '2a', time: 'ह्यः', subj: 'त्वम्', act: 'कार्यम्', verb: 'अकरोः', blank: 'verb', scene: 'work', p: 'p2', pLabel: 'मध्यमः (Sg)', audioKey: 'ह्यः त्वं कार्यम् अकरोः।', options: ['अकरोः', 'अकुरुत', 'अकरवम्', 'अकरोत्'], meaning: 'Yesterday you worked.', rule: 'त्वम् → अकरोः.' },
+      { id: '2b', time: 'ह्यः', subj: 'यूयम्', act: 'कार्यम्', verb: 'अकुरुत', blank: 'verb', scene: 'group_study', p: 'p2', pLabel: 'मध्यमः (Pl)', audioKey: 'ह्यः यूयं कार्यम् अकुरुत।', options: ['अकुरुत', 'अकरोः', 'अकुर्म', 'अकुर्वन्'], meaning: 'Yesterday you all worked.', rule: 'यूयम् → अकुरुत.' },
+      { id: '2c', time: 'ह्यः', subj: 'अहम्', act: 'पठनम्', verb: 'अकरवम्', blank: 'verb', scene: 'reading', p: 'p1', pLabel: 'उत्तमः (Sg)', audioKey: 'ह्यः अहं पठनम् अकरवम्।', options: ['अकरवम्', 'अकुर्म', 'अकरोः', 'अकरोत्'], meaning: 'Yesterday I read.', rule: 'अहम् → अकरवम्.' },
+      { id: '2d', time: 'ह्यः', subj: 'वयम्', act: 'सम्भाषणम्', verb: 'अकुर्म', blank: 'verb', scene: 'talking', p: 'p1', pLabel: 'उत्तमः (Pl)', audioKey: 'ह्यः वयं सम्भाषणम् अकुर्म।', options: ['अकुर्म', 'अकरवम्', 'अकुरुत', 'अकुर्वन्'], meaning: 'Yesterday we conversed.', rule: 'वयम् → अकुर्म.' },
+      { id: '2e', time: 'परह्यः', subj: 'वयम्', act: 'भोजनम्', verb: 'अकुर्म', blank: 'subj', scene: 'dining', p: 'p1', pLabel: 'उत्तमः (Pl)', audioKey: 'परह्यः वयं भोजनम् अकुर्म।', options: ['वयम्', 'अहम्', 'यूयम्', 'बालकाः'], meaning: 'Day before yesterday we ate.', rule: 'अकुर्म pairs with वयम्.' },
+      { id: '2f', time: 'परह्यः', subj: 'यूयम्', act: 'गमनम्', verb: 'अकुरुत', blank: 'subj', scene: 'going', p: 'p2', pLabel: 'मध्यमः (Pl)', audioKey: 'परह्यः यूयं गमनम् अकुरुत।', options: ['यूयम्', 'त्वम्', 'वयम्', 'बालकाः'], meaning: 'Day before yesterday you all went.', rule: 'अकुरुत pairs with यूयम्.' },
+      { id: '2g', time: 'प्रातः', subj: 'त्वम्', act: 'पठनम्', verb: 'अकरोः', blank: 'act', scene: 'reading', p: 'p2', pLabel: 'म् + स्वरः', audioKey: 'प्रातः त्वं पठनम् अकरोः।', options: ['पठनम्', 'पठनः', 'पठने', 'पठना'], meaning: 'In the morning you read.', rule: 'Use म् before vowel अ.' },
+      { id: '2h', time: 'प्रातः', subj: 'अहम्', act: 'भोजनम्', verb: 'अकरवम्', blank: 'act', scene: 'dining', p: 'p1', pLabel: 'म् + स्वरः', audioKey: 'प्रातः अहं भोजनम् अकरवम्।', options: ['भोजनम्', 'भोजनः', 'भोजने', 'भोजना'], meaning: 'In the morning I ate.', rule: 'Use म् before vowel अ.' },
+      { id: '2i', time: 'ह्यः', subj: 'त्वम्', act: 'स्नानम्', verb: 'अकरोः', blank: 'verb', scene: 'going', p: 'p2', pLabel: 'मध्यमः (Sg)', audioKey: 'ह्यः त्वं स्नानम् अकरोः।', options: ['अकरोः', 'अकुरुत', 'अकरवम्', 'करोषि'], meaning: 'Yesterday you bathed.', rule: 'त्वम् → अकरोः.' },
+      { id: '2j', time: 'ह्यः', subj: 'अहम्', act: 'शयनम्', verb: 'अकरवम्', blank: 'verb', scene: 'sleeping', p: 'p1', pLabel: 'उत्तमः (Sg)', audioKey: 'ह्यः अहं शयनम् अकरवम्।', options: ['अकरवम्', 'अकुर्म', 'अकरोः', 'करोमि'], meaning: 'Yesterday I slept.', rule: 'अहम् → अकरवम्.' },
+      { id: '2k', time: 'परह्यः', subj: 'यूयम्', act: 'क्रीडनम्', verb: 'अकुरुत', blank: 'verb', scene: 'group_study', p: 'p2', pLabel: 'मध्यमः (Pl)', audioKey: 'परह्यः यूयं क्रीडनम् अकुरुत।', options: ['अकुरुत', 'अकरोः', 'कुरुथ', 'अकुर्म'], meaning: 'Day before yesterday you all played.', rule: 'यूयम् → अकुरुत.' },
+      { id: '2l', time: 'परह्यः', subj: 'वयम्', act: 'गानम्', verb: 'अकुर्म', blank: 'verb', scene: 'talking', p: 'p1', pLabel: 'उत्तमः (Pl)', audioKey: 'परह्यः वयं गानम् अकुर्म।', options: ['अकुर्म', 'अकरवम्', 'कुर्मः', 'अकुरुत'], meaning: 'Day before yesterday we sang.', rule: 'वयम् → अकुर्म.' },
+      { id: '2m', time: 'ह्यः', subj: 'त्वम्', act: 'लेखनम्', verb: 'अकरोः', blank: 'subj', scene: 'reading', p: 'p2', pLabel: 'मध्यमः (Sg)', audioKey: 'ह्यः त्वं लेखनम् अकरोः।', options: ['त्वम्', 'यूयम्', 'अहम्', 'सः'], meaning: 'Yesterday you wrote.', rule: 'अकरोः pairs with त्वम्.' },
+      { id: '2n', time: 'ह्यः', subj: 'अहम्', act: 'दर्शनम्', verb: 'अकरवम्', blank: 'subj', scene: 'going', p: 'p1', pLabel: 'उत्तमः (Sg)', audioKey: 'ह्यः अहं दर्शनम् अकरवम्।', options: ['अहम्', 'वयम्', 'त्वम्', 'सा'], meaning: 'Yesterday I visited.', rule: 'अकरवम् pairs with अहम्.' },
+      { id: '2o', time: 'ह्यः', subj: 'यूयम्', act: 'पूजनम्', verb: 'अकुरुत', blank: 'act', scene: 'work', p: 'p2', pLabel: 'म् + स्वरः', audioKey: 'ह्यः यूयं पूजनम् अकुरुत।', options: ['पूजनम्', 'पूजनः', 'पूजने', 'पूजना'], meaning: 'Yesterday you all worshipped.', rule: 'Keep म् before vowel अ.' },
+      { id: '2p', time: 'ह्यः', subj: 'वयम्', act: 'श्रवणम्', verb: 'अकुर्म', blank: 'act', scene: 'group_study', p: 'p1', pLabel: 'म् + स्वरः', audioKey: 'ह्यः वयं श्रवणम् अकुर्म।', options: ['श्रवणम्', 'श्रवणः', 'श्रवणे', 'श्रवणा'], meaning: 'Yesterday we listened.', rule: 'Keep म् before vowel अ.' },
+      { id: '2q', time: 'प्रातः', subj: 'त्वम्', act: 'नर्तनम्', verb: 'अकरोः', blank: 'verb', scene: 'going', p: 'p2', pLabel: 'मध्यमः (Sg)', audioKey: 'प्रातः त्वं नर्तनम् अकरोः।', options: ['अकरोः', 'अकुरुत', 'अकरवम्', 'अकरोत्'], meaning: 'In the morning you danced.', rule: 'त्वम् → अकरोः.' },
+      { id: '2r', time: 'प्रातः', subj: 'अहम्', act: 'सम्भाषणम्', verb: 'अकरवम्', blank: 'verb', scene: 'talking', p: 'p1', pLabel: 'उत्तमः (Sg)', audioKey: 'प्रातः अहं सम्भाषणम् अकरवम्।', options: ['अकरवम्', 'अकुर्म', 'अकरोः', 'अकरोत्'], meaning: 'In the morning I spoke.', rule: 'अहम् → अकरवम्.' },
+      { id: '2s', time: 'ह्यः', subj: 'यूयम्', act: 'भोजनम्', verb: 'अकुरुत', blank: 'subj', scene: 'dining', p: 'p2', pLabel: 'मध्यमः (Pl)', audioKey: 'ह्यः यूयं भोजनम् अकुरुत।', options: ['यूयम्', 'त्वम्', 'वयम्', 'छात्राः'], meaning: 'Yesterday you all ate.', rule: 'अकुरुत pairs with यूयम्.' },
+      { id: '2t', time: 'ह्यः', subj: 'वयम्', act: 'गमनम्', verb: 'अकुर्म', blank: 'subj', scene: 'going', p: 'p1', pLabel: 'उत्तमः (Pl)', audioKey: 'ह्यः वयं गमनम् अकुर्म।', options: ['वयम्', 'अहम्', 'यूयम्', 'बालकाः'], meaning: 'Yesterday we went.', rule: 'अकुर्म pairs with वयम्.' }
+    ];
+
+    const SET3_POOL = [
+      { id: '3a', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य बालकः पठनं करोति।', correct: 'ह्यः बालकः पठनम् अकरोत्।', options: ['ह्यः बालकः पठनम् अकरोत्।', 'ह्यः बालकः पठनं करोति।', 'ह्यः बालकः पठनम् अकुर्वन्।'], meaning: 'Yesterday the boy read.', rule: 'करोति → अकरोत्.', audioKey: 'ह्यः बालकः पठनम् अकरोत्।' },
+      { id: '3b', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य बालकाः कार्यं कुर्वन्ति।', correct: 'ह्यः बालकाः कार्यम् अकुर्वन्।', options: ['ह्यः बालकाः कार्यम् अकुर्वन्।', 'ह्यः बालकाः कार्यम् अकरोत्।', 'ह्यः बालकाः कार्यं कुर्वन्ति।'], meaning: 'Yesterday the boys worked.', rule: 'कुर्वन्ति → अकुर्वन्.', audioKey: 'ह्यः बालकाः कार्यम् अकुर्वन्।' },
+      { id: '3c', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य अहं भोजनं करोमि।', correct: 'ह्यः अहं भोजनम् अकरवम्।', options: ['ह्यः अहं भोजनम् अकरवम्।', 'ह्यः अहं भोजनं करोमि।', 'ह्यः अहं भोजनम् अकुर्म।'], meaning: 'Yesterday I ate.', rule: 'करोमि → अकरवम्.', audioKey: 'ह्यः अहं भोजनम् अकरवम्।' },
+      { id: '3d', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य वयं पठनं कुर्मः।', correct: 'ह्यः वयं पठनम् अकुर्म।', options: ['ह्यः वयं पठनम् अकुर्म।', 'ह्यः वयं पठनम् अकरवम्।', 'ह्यः वयं पठनं कुर्मः।'], meaning: 'Yesterday we read.', rule: 'कुर्मः → अकुर्म.', audioKey: 'ह्यः वयं पठनम् अकुर्म।' },
+      { id: '3e', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य त्वं सम्भाषणं करोषि।', correct: 'ह्यः त्वं सम्भाषणम् अकरोः।', options: ['ह्यः त्वं सम्भाषणम् अकरोः।', 'ह्यः त्वं सम्भाषणं करोषि।', 'ह्यः त्वं सम्भाषणम् अकुरुत।'], meaning: 'Yesterday you spoke.', rule: 'करोषि → अकरोः.', audioKey: 'ह्यः त्वं सम्भाषणम् अकरोः।' },
+      { id: '3f', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य यूयं गमनं कुरुथ।', correct: 'ह्यः यूयं गमनम् अकुरुत।', options: ['ह्यः यूयं गमनम् अकुरुत।', 'ह्यः यूयं गमनम् अकरोः।', 'ह्यः यूयं गमनं कुरुथ।'], meaning: 'Yesterday you all went.', rule: 'कुरुथ → अकुरुत.', audioKey: 'ह्यः यूयं गमनम् अकुरुत।' },
+      { id: '3g', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य सा लेखनं करोति।', correct: 'ह्यः सा लेखनम् अकरोत्।', options: ['ह्यः सा लेखनम् अकरोत्।', 'ह्यः सा लेखनम् अकुर्वन्।', 'ह्यः सा लेखनं करोति।'], meaning: 'Yesterday she wrote.', rule: 'करोति → अकरोत्.', audioKey: 'ह्यः सा लेखनम् अकरोत्।' },
+      { id: '3h', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य बालिकाः गानं कुर्वन्ति।', correct: 'ह्यः बालिकाः गानम् अकुर्वन्।', options: ['ह्यः बालिकाः गानम् अकुर्वन्।', 'ह्यः बालिकाः गानम् अकरोत्।', 'ह्यः बालिकाः गानं कुर्वन्ति।'], meaning: 'Yesterday the girls sang.', rule: 'कुर्वन्ति → अकुर्वन्.', audioKey: 'ह्यः बालिकाः गानम् अकुर्वन्।' },
+      { id: '3i', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य अहं स्नानं करोमि।', correct: 'ह्यः अहं स्नानम् अकरवम्।', options: ['ह्यः अहं स्नानम् अकरवम्।', 'ह्यः अहं स्नानम् अकुर्म।', 'ह्यः अहं स्नानं करोमि।'], meaning: 'Yesterday I bathed.', rule: 'करोमि → अकरवम्.', audioKey: 'ह्यः अहं स्नानम् अकरवम्।' },
+      { id: '3j', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य त्वं दर्शनं करोषि।', correct: 'ह्यः त्वं दर्शनम् अकरोः।', options: ['ह्यः त्वं दर्शनम् अकरोः।', 'ह्यः त्वं दर्शनम् अकुरुत।', 'ह्यः त्वं दर्शनं करोषि।'], meaning: 'Yesterday you visited.', rule: 'करोषि → अकरोः.', audioKey: 'ह्यः त्वं दर्शनम् अकरोः।' },
+      { id: '3k', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य वयं पूजनं कुर्मः।', correct: 'ह्यः वयं पूजनम् अकुर्म।', options: ['ह्यः वयं पूजनम् अकुर्म।', 'ह्यः वयं पूजनम् अकरवम्।', 'ह्यः वयं पूजनं कुर्मः।'], meaning: 'Yesterday we worshipped.', rule: 'कुर्मः → अकुर्म.', audioKey: 'ह्यः वयं पूजनम् अकुर्म।' },
+      { id: '3l', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य यूयं श्रवणं कुरुथ।', correct: 'ह्यः यूयं श्रवणम् अकुरुत।', options: ['ह्यः यूयं श्रवणम् अकुरुत।', 'ह्यः यूयं श्रवणम् अकरोः।', 'ह्यः यूयं श्रवणं कुरुथ।'], meaning: 'Yesterday you all listened.', rule: 'कुरुथ → अकुरुत.', audioKey: 'ह्यः यूयं श्रवणम् अकुरुत।' },
+      { id: '3m', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य रामः शयनं करोति।', correct: 'ह्यः रामः शयनम् अकरोत्।', options: ['ह्यः रामः शयनम् अकरोत्।', 'ह्यः रामः शयनम् अकुर्वन्।', 'ह्यः रामः शयनं करोति।'], meaning: 'Yesterday Rama slept.', rule: 'करोति → अकरोत्.', audioKey: 'ह्यः रामः शयनम् अकरोत्।' },
+      { id: '3n', prompt: 'Convert to PAST (लङ् — ह्यः):', source: 'अद्य छात्राः क्रीडनं कुर्वन्ति।', correct: 'ह्यः छात्राः क्रीडनम् अकुर्वन्।', options: ['ह्यः छात्राः क्रीडनम् अकुर्वन्।', 'ह्यः छात्राः क्रीडनम् अकरोत्।', 'ह्यः छात्राः क्रीडनं कुर्वन्ति।'], meaning: 'Yesterday the students played.', rule: 'कुर्वन्ति → अकुर्वन्.', audioKey: 'ह्यः छात्राः क्रीडनम् अकुर्वन्।' },
+      { id: '3o', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'ह्यः अहं कार्यम् अकरवम्।', correct: 'अद्य अहं कार्यं करोमि।', options: ['अद्य अहं कार्यं करोमि।', 'अद्य अहं कार्यम् अकरवम्।', 'अद्य अहं कार्यं कुर्मः।'], meaning: 'Today I work.', rule: 'अकरवम् → करोमि.', audioKey: 'अद्य अहं कार्यं करोमि।' },
+      { id: '3p', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'ह्यः सः पठनम् अकरोत्।', correct: 'अद्य सः पठनं करोति।', options: ['अद्य सः पठनं करोति।', 'अद्य सः पठनम् अकरोत्।', 'अद्य सः पठनं कुर्वन्ति।'], meaning: 'Today he reads.', rule: 'अकरोत् → करोति.', audioKey: 'अद्य सः पठनं करोति।' },
+      { id: '3q', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'ह्यः वयं गमनम् अकुर्म।', correct: 'अद्य वयं गमनं कुर्मः।', options: ['अद्य वयं गमनं कुर्मः।', 'अद्य वयं गमनम् अकुर्म।', 'अद्य वयं गमनं करोमि।'], meaning: 'Today we go.', rule: 'अकुर्म → कुर्मः.', audioKey: 'अद्य वयं गमनं कुर्मः।' },
+      { id: '3r', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'ह्यः त्वं भोजनम् अकरोः।', correct: 'अद्य त्वं भोजनं करोषि।', options: ['अद्य त्वं भोजनं करोषि।', 'अद्य त्वं भोजनम् अकरोः।', 'अद्य त्वं भोजनं कुरुथ।'], meaning: 'Today you eat.', rule: 'अकरोः → करोषि.', audioKey: 'अद्य त्वं भोजनं करोषि।' },
+      { id: '3s', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'ह्यः यूयं लेखनम् अकुरुत।', correct: 'अद्य यूयं लेखनं कुरुथ।', options: ['अद्य यूयं लेखनं कुरुथ।', 'अद्य यूयं लेखनम् अकुरुत।', 'अद्य यूयं लेखनं करोषि।'], meaning: 'Today you all write.', rule: 'अकुरुत → कुरुथ.', audioKey: 'अद्य यूयं लेखनं कुरुथ।' },
+      { id: '3t', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'ह्यः बालकाः स्नानम् अकुर्वन्।', correct: 'अद्य बालकाः स्नानं कुर्वन्ति।', options: ['अद्य बालकाः स्नानं कुर्वन्ति।', 'अद्य बालकाः स्नानम् अकुर्वन्।', 'अद्य बालकाः स्नानं करोति।'], meaning: 'Today the boys bathe.', rule: 'अकुर्वन् → कुर्वन्ति.', audioKey: 'अद्य बालकाः स्नानं कुर्वन्ति।' }
+    ];
+
+    const SET4_POOL = [
+      { id: '4a', subject: 'करोति', verb: 'अकरोत्' }, { id: '4b', subject: 'कुर्वन्ति', verb: 'अकुर्वन्' },
+      { id: '4c', subject: 'करोषि', verb: 'अकरोः' }, { id: '4d', subject: 'कुरुथ', verb: 'अकुरुत' },
+      { id: '4e', subject: 'करोमि', verb: 'अकरवम्' }, { id: '4f', subject: 'कुर्मः', verb: 'अकुर्म' },
+      { id: '4g', subject: 'सः', verb: 'अकरोत्' }, { id: '4h', subject: 'बालकाः', verb: 'अकुर्वन्' },
+      { id: '4i', subject: 'त्वम्', verb: 'अकरोः' }, { id: '4j', subject: 'यूयम्', verb: 'अकुरुत' },
+      { id: '4k', subject: 'अहम्', verb: 'अकरवम्' }, { id: '4l', subject: 'वयम्', verb: 'अकुर्म' },
+      { id: '4m', subject: 'ह्यः', verb: 'Yesterday' }, { id: '4n', subject: 'परह्यः', verb: 'Day before' },
+      { id: '4o', subject: 'अद्य', verb: 'Today' }, { id: '4p', subject: 'प्रातः', verb: 'Morning' },
+      { id: '4q', subject: 'पठनम्', verb: 'Reading' }, { id: '4r', subject: 'गानम्', verb: 'Singing' },
+      { id: '4s', subject: 'गमनम्', verb: 'Going' }, { id: '4t', subject: 'शयनम्', verb: 'Sleeping' }
+    ];
+
+    /* Dual-Fix Bug Hunt: altFixes allows tapping EITHER subject OR verb on agreement mismatches */
+    const SET5_POOL = [
+      { id: '5a', words: ['ह्यः', 'बालकः', 'पठनम्', 'करोति'], badIdx: 3, fix: 'अकरोत्', meaning: 'ह्यः बालकः पठनम् अकरोत्।', rule: 'With ह्यः (yesterday), use past अकरोत्.', audioKey: 'ह्यः बालकः पठनम् अकरोत्।' },
+      { id: '5b', words: ['ह्यः', 'बालकाः', 'कार्यम्', 'अकरोत्'], badIdx: 3, fix: 'अकुर्वन्', altFixes: { 1: 'बालकः', 3: 'अकुर्वन्' }, meaning: 'ह्यः बालकाः कार्यम् अकुर्वन्।', rule: 'Either बालकाः → बालकः OR अकरोत् → अकुर्वन्.', audioKey: 'ह्यः बालकाः कार्यम् अकुर्वन्।' },
+      { id: '5c', words: ['ह्यः', 'अहम्', 'भोजनम्', 'करोमि'], badIdx: 3, fix: 'अकरवम्', meaning: 'ह्यः अहं भोजनम् अकरवम्।', rule: 'With ह्यः, use past अकरवम्.', audioKey: 'ह्यः अहं भोजनम् अकरवम्।' },
+      { id: '5d', words: ['ह्यः', 'वयम्', 'पठनम्', 'अकरवम्'], badIdx: 3, fix: 'अकुर्म', altFixes: { 1: 'अहम्', 3: 'अकुर्म' }, meaning: 'ह्यः वयं पठनम् अकुर्म।', rule: 'Either वयम् → अहम् OR अकरवम् → अकुर्म.', audioKey: 'ह्यः वयं पठनम् अकुर्म।' },
+      { id: '5e', words: ['ह्यः', 'त्वम्', 'गमनम्', 'अकुरुत'], badIdx: 3, fix: 'अकरोः', altFixes: { 1: 'यूयम्', 3: 'अकरोः' }, meaning: 'ह्यः त्वं गमनम् अकरोः।', rule: 'Either त्वम् → यूयम् OR अकुरुत → अकरोः.', audioKey: 'ह्यः त्वं गमनम् अकरोः।' },
+      { id: '5f', words: ['ह्यः', 'यूयम्', 'कार्यम्', 'अकरोः'], badIdx: 3, fix: 'अकुरुत', altFixes: { 1: 'त्वम्', 3: 'अकुरुत' }, meaning: 'ह्यः यूयं कार्यम् अकुरुत।', rule: 'Either यूयम् → त्वम् OR अकरोः → अकुरुत.', audioKey: 'ह्यः यूयं कार्यम् अकुरुत।' },
+      { id: '5g', words: ['परह्यः', 'सा', 'शयनः', 'अकरोत्'], badIdx: 2, fix: 'शयनम्', meaning: 'परह्यः सा शयनम् अकरोत्।', rule: 'Action word ends in -म्: शयनम्.', audioKey: 'परह्यः सा शयनम् अकरोत्।' },
+      { id: '5h', words: ['ह्यः', 'छात्रः', 'लेखनम्', 'अकुर्वन्'], badIdx: 3, fix: 'अकरोत्', altFixes: { 1: 'छात्राः', 3: 'अकरोत्' }, meaning: 'ह्यः छात्रः लेखनम् अकरोत्।', rule: 'Either छात्रः → छात्राः OR अकुर्वन् → अकरोत्.', audioKey: 'ह्यः छात्रः लेखनम् अकरोत्।' },
+      { id: '5i', words: ['ह्यः', 'बालिकाः', 'गानम्', 'अकरोत्'], badIdx: 3, fix: 'अकुर्वन्', altFixes: { 1: 'बालिका', 3: 'अकुर्वन्' }, meaning: 'ह्यः बालिकाः गानम् अकुर्वन्।', rule: 'Either बालिकाः → बालिका OR अकरोत् → अकुर्वन्.', audioKey: 'ह्यः बालिकाः गानम् अकुर्वन्।' },
+      { id: '5j', words: ['ह्यः', 'अहम्', 'स्नानः', 'अकरवम्'], badIdx: 2, fix: 'स्नानम्', meaning: 'ह्यः अहं स्नानम् अकरवम्।', rule: 'Action word ends in -म्: स्नानम्.', audioKey: 'ह्यः अहं स्नानम् अकरवम्।' },
+      { id: '5k', words: ['ह्यः', 'रामः', 'पूजनम्', 'करोति'], badIdx: 3, fix: 'अकरोत्', meaning: 'ह्यः रामः पूजनम् अकरोत्।', rule: 'With ह्यः, रामः uses past अकरोत्.', audioKey: 'ह्यः रामः पूजनम् अकरोत्।' },
+      { id: '5l', words: ['परह्यः', 'वयम्', 'दर्शनम्', 'कुर्मः'], badIdx: 3, fix: 'अकुर्म', meaning: 'परह्यः वयं दर्शनम् अकुर्म।', rule: 'With परह्यः, वयम् uses past अकुर्म.', audioKey: 'परह्यः वयं दर्शनम् अकुर्म।' },
+      { id: '5m', words: ['ह्यः', 'यूयम्', 'श्रवणम्', 'कुरुथ'], badIdx: 3, fix: 'अकुरुत', meaning: 'ह्यः यूयं श्रवणम् अकुरुत।', rule: 'With ह्यः, यूयम् uses past अकुरुत.', audioKey: 'ह्यः यूयं श्रवणम् अकुरुत।' },
+      { id: '5n', words: ['ह्यः', 'त्वम्', 'भोजनम्', 'करोषि'], badIdx: 3, fix: 'अकरोः', meaning: 'ह्यः त्वं भोजनम् अकरोः।', rule: 'With ह्यः, त्वम् uses past अकरोः.', audioKey: 'ह्यः त्वं भोजनम् अकरोः।' },
+      { id: '5o', words: ['ह्यः', 'सः', 'क्रीडनः', 'अकरोत्'], badIdx: 2, fix: 'क्रीडनम्', meaning: 'ह्यः सः क्रीडनम् अकरोत्।', rule: 'Action word ends in -म्: क्रीडनम्.', audioKey: 'ह्यः सः क्रीडनम् अकरोत्।' },
+      { id: '5p', words: ['परह्यः', 'बालकाः', 'भोजनम्', 'अकरोः'], badIdx: 3, fix: 'अकुर्वन्', altFixes: { 1: 'त्वम्', 3: 'अकुर्वन्' }, meaning: 'परह्यः बालकाः भोजनम् अकुर्वन्।', rule: 'Either बालकाः → त्वम् OR अकरोः → अकुर्वन्.', audioKey: 'परह्यः बालकाः भोजनम् अकुर्वन्।' },
+      { id: '5q', words: ['ह्यः', 'सीता', 'नर्तनम्', 'अकुर्वन्'], badIdx: 3, fix: 'अकरोत्', meaning: 'ह्यः सीता नर्तनम् अकरोत्।', rule: 'Singular सीता uses अकरोत्.', audioKey: 'ह्यः सीता नर्तनम् अकरोत्।' },
+      { id: '5r', words: ['प्रातः', 'अहम्', 'सम्भाषणः', 'अकरवम्'], badIdx: 2, fix: 'सम्भाषणम्', meaning: 'प्रातः अहं सम्भाषणम् अकरवम्।', rule: 'Action word ends in -म्: सम्भाषणम्.', audioKey: 'प्रातः अहं सम्भाषणम् अकरवम्।' },
+      { id: '5s', words: ['ह्यः', 'वयम्', 'कार्यम्', 'अकुरुत'], badIdx: 3, fix: 'अकुर्म', altFixes: { 1: 'यूयम्', 3: 'अकुर्म' }, meaning: 'ह्यः वयं कार्यम् अकुर्म।', rule: 'Either वयम् → यूयम् OR अकुरुत → अकुर्म.', audioKey: 'ह्यः वयं कार्यम् अकुर्म।' },
+      { id: '5t', words: ['ह्यः', 'यूयम्', 'पठनम्', 'अकुर्म'], badIdx: 3, fix: 'अकुरुत', altFixes: { 1: 'वयम्', 3: 'अकुरुत' }, meaning: 'ह्यः यूयं पठनम् अकुरुत।', rule: 'Either यूयम् → वयम् OR अकुर्म → अकुरुत.', audioKey: 'ह्यः यूयं पठनम् अकुरुत।' }
+    ];
+
+    const MODULES = [
+      {
+        id: 1, label: 'Set 1', type: 'mcq', batchSize: 5,
+        saTitle: 'प्रथमपुरुषः (अकरोत् / अकुर्वन्)',
+        intro: {
+          title: 'कृ-धातुः — लङ्‌लकारः (Past)',
+          desc: 'Use ह्यः (yesterday) or परह्यः (day before) with past forms of कृ:',
+          formula: 'ह्यः + [कर्ता] + [कार्यम्] + अकरोत् / अकुर्वन्',
+          rows: [
+            { sa: 'ह्यः बालकः पठनम् अकरोत्', en: 'Boy read (Sg)' },
+            { sa: 'ह्यः बालकाः पठनम् अकुर्वन्', en: 'Boys read (Pl)' },
+            { sa: 'परह्यः सा भोजनम् अकरोत्', en: 'She ate (Day before)' }
+          ]
+        },
+        pool: SET1_POOL
+      },
+      {
+        id: 2, label: 'Set 2', type: 'mcq', batchSize: 5,
+        saTitle: 'मध्यमः & उत्तमः (लङ्)',
+        intro: {
+          title: 'अकरोः / अकुरुत • अकरवम् / अकुर्म',
+          desc: 'Past forms for You (त्वम्/यूयम्) and I/We (अहम्/वयम्):',
+          formula: 'त्वम् → अकरोः | यूयम् → अकुरुत | अहम् → अकरवम् | वयम् → अकुर्म',
+          rows: [
+            { sa: 'ह्यः त्वं कार्यम् अकरोः', en: 'You worked (Sg)' },
+            { sa: 'ह्यः अहं पठनम् अकरवम्', en: 'I read (Sg)' },
+            { sa: 'ह्यः वयं सम्भाषणम् अकुर्म', en: 'We spoke (Pl)' }
+          ]
+        },
+        pool: SET2_POOL
+      },
+      { id: 3, label: 'Set 3: Transform', type: 'transform', batchSize: 5, saTitle: 'काल-परिवर्तनम् (लट् ↔ लङ्)', intro: null, pool: SET3_POOL },
+      { id: 4, label: 'Set 4: Match', type: 'match', batchSize: 6, saTitle: 'मेलयत (Present ↔ Past)', intro: null, pool: SET4_POOL },
+      { id: 5, label: 'Set 5: Bug Hunt', type: 'bug', batchSize: 5, saTitle: 'अशुद्धि-शोधनम् (Spot the Bug!)', intro: null, pool: SET5_POOL }
+    ];
+
+    let state = getState();
+    let currentModuleIdx = 0;
+    let showingIntro = false;
+    let activeQuestions = [];
+    let qIndex = 0;
+    let selectedOpt = null;
+    let selectedBugIdx = null;
+    let checked = false;
+    let sessionScore = 0;
+    let matchSelectedSubj = null;
+    let matchedCount = 0;
+    let setRound = 1;
+
+    const setPillsEl = document.getElementById('setPills');
+    const stageAreaEl = document.getElementById('stageArea');
+    const progBarEl = document.getElementById('progBar');
+    const xpValEl = document.getElementById('xpVal');
+    const mainCtaEl = document.getElementById('mainCta');
+    const fbStripEl = document.getElementById('fbStrip');
+    const fbTextEl = document.getElementById('fbText');
+    const iastBtnEl = document.getElementById('iastBtn');
+    const anusvaraBtnEl = document.getElementById('anusvaraBtn');
+
+    const explainModalEl = document.getElementById('explainModal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const modalStatusBadgeEl = document.getElementById('modalStatusBadge');
+    const modalMeaningTextEl = document.getElementById('modalMeaningText');
+    const modalBreakdownCardEl = document.getElementById('modalBreakdownCard');
+    const modalListenBtnEl = document.getElementById('modalListenBtn');
+
+    xpValEl.textContent = state.xp || 0;
+    iastBtnEl.classList.toggle('on', showIAST);
+
+    iastBtnEl.onclick = () => {
+      showIAST = !showIAST;
+      localStorage.setItem('sss_show_iast', showIAST ? '1' : '0');
+      iastBtnEl.classList.toggle('on', showIAST);
+      const modObj = MODULES[currentModuleIdx];
+      if (showingIntro) renderIntroCard(modObj);
+      else if (modObj.type === 'match') renderMatchGame(modObj, true);
+      else if (qIndex < activeQuestions.length) renderStep();
+    };
+
+    anusvaraBtnEl.onclick = () => {
+      playFx('pop');
+      modalTitleEl.textContent = 'अनुस्वारः vs मकारः';
+      modalListenBtnEl.style.display = 'none';
+      modalStatusBadgeEl.className = 'modal-badge';
+      modalStatusBadgeEl.textContent = 'Sandhi Note';
+      modalMeaningTextEl.innerHTML = `
+        <p style="margin:0 0 10px;"><strong>अनुस्वारः (ं):</strong> Used before a consonant (<em>व्यञ्जनस्य पुरतः</em>) — e.g., <strong>पठनं करोति</strong> (<em>paṭhanaṃ karoti</em>)</p>
+        <p style="margin:0 0 10px;"><strong>मकारः (म्):</strong> Used before a vowel (<em>स्वरस्य पुरतः</em>) — e.g., <strong>पठनम् अकरोत्</strong> (<em>paṭhanam akarot</em>)</p>
+        <p style="margin:0;"><strong>Note:</strong> Since all past tense (लङ्) forms start with the vowel <strong>अ</strong> (<em>अकरोत्</em>, <em>अकुर्वन्</em>, etc.), the action word keeps <strong>म्</strong> (<em>पठनम्</em>).</p>
+      `;
+      modalBreakdownCardEl.innerHTML = '';
+      explainModalEl.classList.add('open');
+    };
+
+    function speakText(text) { if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') window.AudioEngine.speak(text); }
+    function playFx(name) { if (window.AudioEngine && typeof window.AudioEngine[name] === 'function') { try { window.AudioEngine[name](); } catch {} } }
+
+    function renderModulePills() {
+      const doneSets = getDoneSets();
+      setPillsEl.innerHTML = MODULES.map((m, idx) => {
+        const isDone = doneSets.has(m.id);
+        return `<button type="button" class="set-pill ${isDone ? 'done' : ''} ${idx === currentModuleIdx ? 'active' : ''}" data-mod="${idx}">${isDone ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+      setPillsEl.querySelectorAll('.set-pill').forEach((btn) => {
+        btn.onclick = () => { playFx('pop'); currentModuleIdx = Number(btn.dataset.mod); startModule(); };
+      });
+    }
+
+    function openExplanationModal(item, isCorrect = null, customFix = null) {
+      modalTitleEl.textContent = item.meaning || 'विवरणम्';
+      modalListenBtnEl.style.display = item.audioKey ? 'inline-block' : 'none';
+      modalStatusBadgeEl.className = isCorrect === true ? 'modal-badge good' : 'modal-badge';
+      modalStatusBadgeEl.textContent = isCorrect === true ? 'साधु! Correct' : 'Rule';
+      modalMeaningTextEl.innerHTML = customFix ? `<strong>Fix:</strong> ${customFix}` : (item.fix ? `<strong>Fix:</strong> ${item.fix}` : '');
+      modalBreakdownCardEl.innerHTML = `<strong>Rule:</strong> ${item.rule}`;
+      explainModalEl.classList.add('open');
+    }
+
+    function openRulesOverview() {
+      modalTitleEl.textContent = 'कृ-धातुः (लङ् — Past)';
+      modalListenBtnEl.style.display = 'none';
+      modalStatusBadgeEl.className = 'modal-badge';
+      modalStatusBadgeEl.textContent = 'ह्यः / परह्यः + लङ्';
+      modalMeaningTextEl.innerHTML = '<strong>ह्यः</strong> (yesterday) • <strong>परह्यः</strong> (day before yesterday)';
+      modalBreakdownCardEl.innerHTML = `
+        <table class="master-table">
+          <thead><tr><th>पुरुषः</th><th>एकवचनम् (Sg)</th><th>बहुवचनम् (Pl)</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--p3);font-weight:700;">प्रथमः</td><td class="p-sa">सः अकरोत्</td><td class="p-sa">बालकाः अकुर्वन्</td></tr>
+            <tr><td style="color:var(--p2);font-weight:700;">मध्यमः</td><td class="p-sa">त्वम् अकरोः</td><td class="p-sa">यूयम् अकुरुत</td></tr>
+            <tr><td style="color:var(--p1);font-weight:700;">उत्तमः</td><td class="p-sa">अहम् अकरवम्</td><td class="p-sa">वयम् अकुर्म</td></tr>
+          </tbody>
+        </table>
+      `;
+      explainModalEl.classList.add('open');
+    }
+
+    function closeExplanationModal() { explainModalEl.classList.remove('open'); }
+
+    function renderIntroCard(modObj) {
+      showingIntro = true;
+      progBarEl.style.width = '0%';
+      fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn'; mainCtaEl.disabled = false; mainCtaEl.textContent = 'आरम्भं कुर्मः →';
+      stageAreaEl.innerHTML = `
+        <div class="intro-card">
+          <span class="intro-tag">📖 Read First</span>
+          <h2 class="intro-title">${modObj.intro.title}</h2>
+          <p class="intro-sub">${modObj.intro.desc}</p>
+          <div class="formula-pill">${modObj.intro.formula}</div>
+          <div class="intro-examples">
+            ${modObj.intro.rows.map((r) => `<div class="ex-row"><div><span class="ex-sa">${r.sa}</span>${iastSpan(r.sa)}</div><span class="ex-en">${r.en}</span></div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function startModule() {
+      renderModulePills();
+      const modObj = MODULES[currentModuleIdx];
+      qIndex = 0; sessionScore = 0; setRound = 1;
+      if (modObj.intro) renderIntroCard(modObj);
+      else if (modObj.type === 'match') { showingIntro = false; renderMatchGame(modObj); }
+      else { showingIntro = false; activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 5); renderStep(); }
+    }
+
+    function renderMatchGame(modObj, keepBatch = false) {
+      checked = false; matchSelectedSubj = null; matchedCount = 0;
+      if (!keepBatch) activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 6);
+      progBarEl.style.width = '0%'; fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn'; mainCtaEl.disabled = true; mainCtaEl.textContent = 'Match all pairs...';
+
+      const leftItems = autoShuffle(activeQuestions.map((p, i) => ({ text: p.subject, id: i })));
+      const rightItems = autoShuffle(activeQuestions.map((p, i) => ({ text: p.verb, id: i })));
+
+      stageAreaEl.innerHTML = `
+        <div class="scene-card">
+          <h2 class="scene-prompt">${modObj.saTitle}</h2>
+          <div class="match-grid">
+            <div class="match-col"><div class="match-col-title">शब्दः</div>${leftItems.map((s) => `<button type="button" class="match-tile" data-type="subj" data-id="${s.id}">${s.text}${iastSpan(s.text)}</button>`).join('')}</div>
+            <div class="match-col"><div class="match-col-title">मेलः</div>${rightItems.map((v) => `<button type="button" class="match-tile" data-type="verb" data-id="${v.id}">${v.text}${iastSpan(v.text)}</button>`).join('')}</div>
+          </div>
+        </div>
+      `;
+
+      const totalPairs = activeQuestions.length;
+      stageAreaEl.querySelectorAll('[data-type="subj"]').forEach((btn) => {
+        btn.onclick = () => {
+          if (btn.classList.contains('matched')) return;
+          playFx('pop');
+          stageAreaEl.querySelectorAll('[data-type="subj"]').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected'); matchSelectedSubj = btn; speakText(btn.firstChild.textContent);
+        };
+      });
+      stageAreaEl.querySelectorAll('[data-type="verb"]').forEach((btn) => {
+        btn.onclick = () => {
+          if (btn.classList.contains('matched') || !matchSelectedSubj) return;
+          if (matchSelectedSubj.dataset.id === btn.dataset.id) {
+            playFx('ok');
+            matchSelectedSubj.classList.remove('selected'); matchSelectedSubj.classList.add('matched'); btn.classList.add('matched');
+            matchedCount += 1;
+            fbTextEl.textContent = `साधु! ${matchSelectedSubj.firstChild.textContent} → ${btn.firstChild.textContent}`;
+            fbStripEl.className = 'feedback-strip show good';
+            progBarEl.style.width = `${Math.round((matchedCount / totalPairs) * 100)}%`;
+            matchSelectedSubj = null;
+            if (matchedCount === totalPairs) {
+              sessionScore = totalPairs; qIndex = totalPairs;
+              mainCtaEl.disabled = false; mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = 'समाप्तम् →';
+            }
+          } else {
+            playFx('err'); btn.classList.add('wrong-shake'); setTimeout(() => btn.classList.remove('wrong-shake'), 350);
+            fbTextEl.textContent = 'पुनः प्रयतताम्!'; fbStripEl.className = 'feedback-strip show bad';
+          }
+        };
+      });
+    }
+
+    function renderStep() {
+      checked = false; selectedOpt = null; selectedBugIdx = null;
+      fbStripEl.className = 'feedback-strip'; mainCtaEl.className = 'cta-btn';
+      const modObj = MODULES[currentModuleIdx];
+      const total = activeQuestions.length;
+      progBarEl.style.width = `${Math.round((qIndex / total) * 100)}%`;
+      if (qIndex >= total) { renderVictory(); return; }
+
+      const item = activeQuestions[qIndex];
+      mainCtaEl.disabled = true; mainCtaEl.textContent = 'परीक्षां कुरु';
+
+      if (modObj.type === 'transform') {
+        const shuffledOpts = autoShuffle(item.options);
+        stageAreaEl.innerHTML = `
+          <div class="scene-card">
+            <span class="task-label">${item.prompt}</span>
+            <h2 class="scene-prompt" style="font-size:1.36rem; color:var(--teal-dark); margin:6px 0;">${item.source}${iastSpan(item.source)}</h2>
+            <button type="button" class="listen-btn" id="sayBtn">🔊 शृणु</button>
+          </div>
+          <div class="opt-grid-1x3">
+            ${shuffledOpts.map((opt) => `<button type="button" class="opt-tile" data-val="${opt}">${opt}${iastSpan(opt)}</button>`).join('')}
+          </div>
+        `;
+        document.getElementById('sayBtn').onclick = () => speakText(item.source);
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((btn) => {
+          btn.onclick = () => {
+            if (checked) return; playFx('pop');
+            stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => c.classList.remove('selected'));
+            btn.classList.add('selected'); selectedOpt = btn.dataset.val; mainCtaEl.disabled = false;
+          };
+        });
+        return;
+      }
+
+      if (modObj.type === 'bug') {
+        stageAreaEl.innerHTML = `
+          <div class="scene-card">
+            <div class="svg-stage">${SCENES.bug}</div>
+            <span class="task-label">Tap the INCORRECT word!</span>
+            <div class="bug-sentence">
+              ${item.words.map((w, i) => `<button type="button" class="bug-word" data-idx="${i}">${w}${iastSpan(w)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        stageAreaEl.querySelectorAll('.bug-word').forEach((btn) => {
+          btn.onclick = () => {
+            if (checked) return; playFx('pop');
+            stageAreaEl.querySelectorAll('.bug-word').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected'); selectedBugIdx = Number(btn.dataset.idx); mainCtaEl.disabled = false;
+          };
+        });
+        return;
+      }
+
+      const svgArt = SCENES[item.scene] || SCENES.work;
+      const isSubjBlank = item.blank === 'subj';
+      const isActBlank = item.blank === 'act';
+      const isVerbBlank = item.blank === 'verb';
+      const shuffledOpts = autoShuffle(item.options);
+      const sentenceStr = `${item.time} ${isSubjBlank ? '___' : item.subj} ${isActBlank ? '___' : item.act} ${isVerbBlank ? '___' : item.verb}।`;
+
+      stageAreaEl.innerHTML = `
+        <div class="formula-ribbon">
+          <div class="f-slot ${isSubjBlank ? 'blank' : ''}" id="slotSubj"><small>${item.time} • कर्ता</small>${isSubjBlank ? '___' : item.subj}</div>
+          <span class="f-plus">+</span>
+          <div class="f-slot ${isActBlank ? 'blank' : ''}" id="slotAct"><small>कार्यम्</small>${isActBlank ? '___' : item.act}</div>
+          <span class="f-plus">+</span>
+          <div class="f-slot ${isVerbBlank ? 'blank' : ''}" id="slotVerb"><small>कृ-लङ्</small>${isVerbBlank ? '___' : item.verb}</div>
+        </div>
+        <div class="scene-card ${item.p}">
+          <div class="svg-stage">${svgArt}</div>
+          <div class="scene-meta">
+            <span class="time-badge">${item.time}</span>
+            <span class="p-badge ${item.p}">${item.pLabel}</span>
+            <button type="button" class="listen-btn" id="sayBtn">🔊 शृणु</button>
+          </div>
+          <h2 class="scene-prompt">${sentenceStr}${iastSpan(sentenceStr)}</h2>
+        </div>
+        <div class="opt-grid-2x2">
+          ${shuffledOpts.map((opt) => `<button type="button" class="opt-tile" data-val="${opt}">${opt}${iastSpan(opt)}</button>`).join('')}
+        </div>
+      `;
+      document.getElementById('sayBtn').onclick = () => speakText(item.audioKey);
+      stageAreaEl.querySelectorAll('.opt-tile').forEach((btn) => {
+        btn.onclick = () => {
+          if (checked) return; playFx('pop');
+          stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => c.classList.remove('selected'));
+          btn.classList.add('selected'); selectedOpt = btn.dataset.val; mainCtaEl.disabled = false;
+        };
+      });
+      speakText(item.audioKey);
+    }
+
+    mainCtaEl.onclick = () => {
+      const modObj = MODULES[currentModuleIdx];
+      if (showingIntro) { showingIntro = false; activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 5); renderStep(); return; }
+      if (modObj.type === 'match' && matchedCount === activeQuestions.length) { renderVictory(); return; }
+      if (qIndex >= activeQuestions.length) { currentModuleIdx = (currentModuleIdx + 1) % MODULES.length; startModule(); return; }
+
+      const item = activeQuestions[qIndex];
+      if (checked) { qIndex += 1; renderStep(); return; }
+      checked = true;
+
+      let isRight = false;
+      let customFix = null;
+
+      if (modObj.type === 'bug') {
+        const alt = item.altFixes || {};
+        if (alt[selectedBugIdx]) {
+          isRight = true;
+          customFix = `${item.words[selectedBugIdx]} → ${alt[selectedBugIdx]}`;
+          const btn = stageAreaEl.querySelector(`.bug-word[data-idx="${selectedBugIdx}"]`);
+          if (btn) { btn.classList.remove('selected'); btn.classList.add('correct'); btn.textContent = customFix; }
+        } else {
+          isRight = selectedBugIdx === item.badIdx;
+          const badBtn = stageAreaEl.querySelector(`.bug-word[data-idx="${item.badIdx}"]`);
+          if (badBtn) { badBtn.classList.add('correct'); badBtn.textContent = `${item.words[item.badIdx]} → ${item.fix}`; }
+        }
+      } else if (modObj.type === 'transform') {
+        isRight = selectedOpt === item.correct;
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => {
+          c.disabled = true;
+          if (c.dataset.val === item.correct) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+      } else {
+        const correctAns = item.blank === 'subj' ? item.subj : (item.blank === 'act' ? item.act : item.verb);
+        isRight = selectedOpt === correctAns;
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => {
+          c.disabled = true;
+          if (c.dataset.val === correctAns) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+        const slotId = item.blank === 'subj' ? 'slotSubj' : (item.blank === 'act' ? 'slotAct' : 'slotVerb');
+        const slotEl = document.getElementById(slotId);
+        if (slotEl) { slotEl.classList.remove('blank'); slotEl.classList.add('filled-ok'); slotEl.innerHTML = `<small>✓</small>${correctAns}`; }
+      }
+
+      if (isRight) {
+        sessionScore += 1;
+        const nextXp = (getState().xp || 0) + 5;
+        state = setState({ xp: nextXp }); xpValEl.textContent = nextXp;
+        playFx('ok');
+        fbTextEl.textContent = `साधु!`; fbStripEl.className = 'feedback-strip show good';
+        mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = 'अग्रिमम् →';
+        openExplanationModal(item, true, customFix);
+      } else {
+        playFx('err');
+        fbTextEl.textContent = `Check rule!`; fbStripEl.className = 'feedback-strip show bad';
+        mainCtaEl.className = 'cta-btn bad'; mainCtaEl.textContent = 'अग्रिमम् →';
+        openExplanationModal(item, false);
+      }
+    };
+
+    function replaySet() {
+      const modObj = MODULES[currentModuleIdx];
+      setRound = Math.min(setRound + 1, 5);
+      qIndex = 0; sessionScore = 0;
+      showingIntro = false;
+      if (modObj.type === 'match') { renderMatchGame(modObj); }
+      else { activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 5); renderStep(); }
+    }
+
+    function renderVictory() {
+      progBarEl.style.width = '100%';
+      const modObj = MODULES[currentModuleIdx];
+      markSetDone(modObj.id); renderModulePills();
+
+      const cur = getState();
+      const u4Done = new Set(cur.u4Completed || []);
+      u4Done.add(3);
+      const nextXp = (cur.xp || 0) + 15;
+      setState({ xp: nextXp, u4Completed: Array.from(u4Done) });
+      xpValEl.textContent = nextXp; playFx('win');
+
+      const total = activeQuestions.length;
+      const pct = Math.round((sessionScore / total) * 100);
+      const nextMod = MODULES[(currentModuleIdx + 1) % MODULES.length];
+
+      stageAreaEl.innerHTML = `
+        <div style="text-align:center; padding:18px 8px; margin:auto 0;">
+          <div style="margin-bottom:10px;">${SCENES.trophy}</div>
+          <h2 class="scene-prompt" style="font-size:1.55rem; color:var(--teal-dark);">${modObj.label} समाप्तः!</h2>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Score: <strong>${sessionScore}/${total} (${pct}%)</strong> &bull; +15 XP</p>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:6px;">Round <strong>${setRound}</strong>/5</p>
+          <button type="button" id="replaySetBtn" style="width:100%; margin-top:8px; padding:10px 14px; border-radius:12px; border:1.5px solid var(--teal); background:#FFFBEB; color:var(--teal-dark); font-family:var(--font-sa); font-size:0.9rem; font-weight:700; cursor:${setRound >= 5 ? 'not-allowed' : 'pointer'}; opacity:${setRound >= 5 ? 0.6 : 1};">🔄 पुनः अभ्यासं कुर्मः (Fresh Questions)</button>
+          <p style="font-size:0.72rem; color:var(--muted); margin-top:4px;">Need more clarity? Play again with fresh questions!</p>
+        </div>
+      `;
+      mainCtaEl.disabled = false; mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = `Continue to ${nextMod.label} →`;
+
+      const replayBtnEl = document.getElementById('replaySetBtn');
+      if (setRound < 5) {
+        replayBtnEl.onclick = () => { playFx('pop'); replaySet(); };
+      }
+    }
+
+    document.getElementById('fbExplainBtn').onclick = () => { if (MODULES[currentModuleIdx].type !== 'match' && activeQuestions[qIndex]) openExplanationModal(activeQuestions[qIndex], null); else openRulesOverview(); };
+    document.getElementById('rulesBtn').onclick = openRulesOverview;
+    document.getElementById('modalCloseBtn').onclick = closeExplanationModal;
+    document.getElementById('modalListenBtn').onclick = () => { if (activeQuestions[qIndex] && activeQuestions[qIndex].audioKey) speakText(activeQuestions[qIndex].audioKey); };
+    document.getElementById('modalContinueBtn').onclick = () => { closeExplanationModal(); if (checked && MODULES[currentModuleIdx].type !== 'match' && qIndex < activeQuestions.length) { qIndex += 1; renderStep(); } };
+    explainModalEl.onclick = (e) => { if (e.target === explainModalEl) closeExplanationModal(); };
+
+    startModule();
+  </script>
+  <script src="js/profile-drawer.js"></script>
+</body>
+</html>

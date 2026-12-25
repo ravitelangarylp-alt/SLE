@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः • स्तरः ४.२ — कृ-धातुः (लृट्‌लकारः)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/profile-drawer.css" />
+
+  <style>
+    :root {
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --teal-deep: #093E3B;
+      --teal-soft: #CCFBF1;
+      --gold: #D4AF37;
+      --cream: #FDFBF5;
+      --text: #1C1917;
+      --muted: #57534E;
+      --ok: #16A34A;
+      --ok-bg: #DCFCE7;
+      --err: #DC2626;
+      --err-bg: #FEE2E2;
+
+      --p3: #1E40AF; --p3-bg: #EFF6FF; --p3-bd: #93C5FD;
+      --p2: #C2410C; --p2-bg: #FFF7ED; --p2-bd: #FDBA74;
+      --p1: #0F766E; --p1-bg: #F0FDFA; --p1-bd: #5EEAD4;
+
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: linear-gradient(145deg, #DCEAE7 0%, #E7DCC6 100%);
+      font-family: var(--font-ui); color: var(--text); overflow: hidden;
+    }
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative; width: 100%; max-width: 450px; height: 100dvh; max-height: 900px;
+      background: linear-gradient(180deg, #FEFCF7 0%, #EEF6F4 100%);
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 32px; border: 2.5px solid #B7D5D0;
+      box-shadow: 0 26px 65px rgba(15, 76, 70, 0.22);
+    }
+    @media (max-width: 500px) {
+      .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; border: none; box-shadow: none; }
+    }
+
+    .hud {
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(11px + env(safe-area-inset-top)) 14px 9px;
+      background: #FFFFFF; flex-shrink: 0; border-bottom: 1px solid #D9EBE7;
+    }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 12px; border: 2px solid #CBE0DC;
+      background: #F4FAF9; color: var(--teal); font-weight: 800; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; text-decoration: none; flex-shrink: 0;
+    }
+    .progress-track { flex: 1; height: 11px; background: #E1EFEA; border-radius: 999px; overflow: hidden; border: 1px solid #C2DDD7; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal-dark), var(--teal), var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
+    .xp-pill { padding: 4px 10px; border-radius: 12px; background: #FEF3C7; border: 2px solid #D97706; color: #78350F; font-weight: 800; font-size: 0.82rem; flex-shrink: 0; }
+
+    .studio-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 14px;
+      background: linear-gradient(90deg, var(--teal-deep), var(--teal-dark), var(--teal));
+      color: #FFFBEB; border-bottom: 2px solid var(--gold); flex-shrink: 0;
+    }
+    .studio-title { font-family: var(--font-sa); font-size: 1rem; font-weight: 700; }
+    .studio-badge { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 3px 8px; border-radius: 999px; background: rgba(254, 243, 199, 0.2); border: 1px solid var(--gold); color: #FDE68A; }
+
+    .set-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: #EAF3F1; border-bottom: 1.5px solid #CBE0DC; flex-shrink: 0; }
+    .set-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+    .set-row::-webkit-scrollbar { display: none; }
+    .set-pill { flex: 0 0 auto; padding: 5px 10px; border-radius: 10px; border: 1.5px solid #B5D3CE; background: #FFFFFF; color: var(--text); font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .set-pill.done { border-color: var(--ok); background: #ECFDF5; color: #166534; }
+    .set-pill.active { background: var(--teal); color: #FFFFFF; border-color: var(--teal-dark); }
+    .chart-btn { padding: 4px 10px; border-radius: 9px; border: 1.5px solid var(--teal); background: #FFFBEB; color: var(--teal-dark); font-size: 0.72rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+
+    .stage { flex: 1; overflow-y: auto; padding: 12px 14px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+
+    .formula-ribbon {
+      display: grid; grid-template-columns: 1fr auto 1.1fr auto 1fr; align-items: center; gap: 4px;
+      background: #FFFFFF; border: 2px solid #CBE0DC; border-radius: 16px;
+      padding: 8px 9px; box-shadow: 0 4px 0 #CBE0DC; flex-shrink: 0;
+    }
+    .f-slot {
+      text-align: center; padding: 5px 3px; border-radius: 10px;
+      background: #F4FAF9; border: 1.5px dashed #94B8B2;
+      font-family: var(--font-sa); font-size: 0.98rem; font-weight: 700; color: var(--text);
+      min-height: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .f-slot small { font-family: var(--font-ui); font-size: 0.56rem; font-weight: 800; color: var(--muted); text-transform: uppercase; line-height: 1; margin-bottom: 2px; }
+    .f-slot.blank { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+    .f-slot.filled-ok { background: var(--ok-bg); border: 1.5px solid var(--ok); color: #166534; }
+    .f-plus { font-weight: 800; color: var(--teal); font-size: 0.9rem; }
+
+    .intro-card {
+      background: #FFFFFF; border: 2.5px solid var(--gold); border-radius: 24px;
+      padding: 16px 14px; box-shadow: 0 8px 0 #C5DDD9; margin: auto 0; text-align: center;
+    }
+    .intro-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--teal-soft); border: 1.5px solid var(--teal); color: var(--teal-dark); font-size: 0.72rem; font-weight: 800; margin-bottom: 8px; }
+    .intro-title { font-family: var(--font-sa); font-size: 1.48rem; color: var(--teal-dark); margin: 0 0 6px; }
+    .intro-sub { font-size: 0.83rem; color: var(--muted); margin: 0 0 11px; line-height: 1.4; }
+    .formula-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 13px; background: #FEF3C7; border: 2px solid #D97706; font-family: var(--font-sa); font-size: 1.02rem; font-weight: 700; color: #78350F; margin-bottom: 11px; }
+    .intro-examples { display: flex; flex-direction: column; gap: 7px; text-align: left; }
+    .ex-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-radius: 13px; background: #F0FDFA; border: 1.5px solid #99F6E4; gap: 6px; }
+    .ex-sa { font-family: var(--font-sa); font-size: 1.14rem; font-weight: 700; color: var(--teal-dark); }
+    .ex-en { font-size: 0.74rem; color: var(--muted); font-weight: 600; text-align: right; }
+
+    .scene-card {
+      background: #FFFFFF; border: 2.5px solid #CBE0DC; border-radius: 22px;
+      padding: 12px; text-align: center; box-shadow: 0 6px 0 #CBE0DC;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .scene-card.p3 { border-color: var(--p3-bd); box-shadow: 0 6px 0 var(--p3-bd); }
+    .scene-card.p2 { border-color: var(--p2-bd); box-shadow: 0 6px 0 var(--p2-bd); }
+    .scene-card.p1 { border-color: var(--p1-bd); box-shadow: 0 6px 0 var(--p1-bd); }
+
+    .svg-stage {
+      width: 100%; height: 100px; border-radius: 16px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #EDF7F5 100%);
+      border: 1.5px solid #E2ECE9;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .scene-prompt { font-family: var(--font-sa); font-size: 1.32rem; font-weight: 700; color: var(--text); margin: 0; line-height: 1.3; }
+    .task-label { font-size: 0.78rem; font-weight: 700; color: var(--teal-dark); background: var(--teal-soft); padding: 3px 10px; border-radius: 8px; }
+    .scene-meta { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .p-badge { padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+    .p-badge.p3 { background: var(--p3-bg); color: var(--p3); border: 1px solid var(--p3-bd); }
+    .p-badge.p2 { background: var(--p2-bg); color: var(--p2); border: 1px solid var(--p2-bd); }
+    .p-badge.p1 { background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1-bd); }
+    .time-badge { padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .listen-btn { padding: 4px 13px; border-radius: 999px; border: 1.5px solid #D97706; background: #FEF3C7; color: #78350F; font-family: var(--font-sa); font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+
+    .opt-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .opt-grid-1x3 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .opt-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #FFFFFF; border: 2px solid #CBE0DC; border-radius: 15px;
+      padding: 12px 8px; min-height: 56px; cursor: pointer;
+      box-shadow: 0 4px 0 #B5D3CE; font-family: var(--font-sa);
+      font-size: 1.18rem; font-weight: 700; color: var(--text);
+    }
+    .opt-tile.selected { border-color: var(--teal); background: #F0FDFA; color: var(--teal-dark); box-shadow: 0 4px 0 var(--teal); }
+    .opt-tile.correct { border-color: var(--ok); background: var(--ok-bg); color: #166534; box-shadow: 0 4px 0 var(--ok); }
+    .opt-tile.wrong { border-color: var(--err); background: var(--err-bg); color: #991B1B; box-shadow: 0 4px 0 var(--err); }
+
+    .bug-sentence { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+    .bug-word {
+      font-family: var(--font-sa); font-size: 1.28rem; font-weight: 700;
+      padding: 8px 13px; border-radius: 13px; border: 2px solid #D6C7A8;
+      background: #FDF8EE; color: var(--text); cursor: pointer; box-shadow: 0 3px 0 #CBB68E;
+    }
+    .bug-word.selected { border-color: #DC2626; background: #FEE2E2; color: #991B1B; box-shadow: 0 3px 0 #DC2626; }
+    .bug-word.correct { border-color: var(--ok); background: var(--ok-bg); color: #166534; box-shadow: 0 3px 0 var(--ok); }
+
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-col-title { font-family: var(--font-sa); font-size: 0.9rem; font-weight: 700; color: var(--teal-dark); text-align: center; }
+    .match-tile { font-family: var(--font-sa); font-size: 1.14rem; font-weight: 700; padding: 9px 8px; border-radius: 13px; border: 2px solid #CBE0DC; background: #FFFFFF; color: var(--text); cursor: pointer; box-shadow: 0 3px 0 #B5D3CE; text-align: center; }
+    .match-tile.selected { border-color: var(--teal); background: #F0FDFA; color: var(--teal-dark); box-shadow: 0 3px 0 var(--teal); }
+    .match-tile.matched { border-color: var(--ok); background: var(--ok-bg); color: #166534; opacity: 0.72; pointer-events: none; box-shadow: none; }
+    .match-tile.wrong-shake { border-color: var(--err); background: var(--err-bg); color: #991B1B; }
+
+    .footer-bar { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); background: #EAF3F1; border-top: 1.5px solid #CBE0DC; flex-shrink: 0; }
+    .feedback-strip { display: none; padding: 8px 11px; border-radius: 12px; margin-bottom: 8px; font-family: var(--font-sa); font-size: 1rem; font-weight: 700; justify-content: space-between; align-items: center; gap: 8px; }
+    .feedback-strip.show.good { display: flex; background: var(--ok-bg); color: #166534; border: 1.5px solid #86EFAC; }
+    .feedback-strip.show.bad { display: flex; background: var(--err-bg); color: #991B1B; border: 1.5px solid #FCA5A5; }
+    .strip-detail-btn { font-family: var(--font-ui); background: #FFFFFF; border: 1.5px solid currentColor; color: inherit; border-radius: 8px; padding: 3px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+
+    .cta-btn { width: 100%; padding: 12px; border-radius: 15px; border: none; background: linear-gradient(180deg, var(--teal), var(--teal-dark)); color: #FFFFFF; font-family: var(--font-sa); font-size: 1.24rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--teal-deep); }
+    .cta-btn:disabled { background: #B5D3CE; color: #F0FDFA; box-shadow: 0 4px 0 #94B8B2; cursor: not-allowed; }
+    .cta-btn.ok { background: linear-gradient(180deg, #16A34A, #15803D); box-shadow: 0 4px 0 #14532D; }
+    .cta-btn.bad { background: linear-gradient(180deg, #DC2626, #B91C1C); box-shadow: 0 4px 0 #7F1D1D; }
+
+    .modal-overlay { position: absolute; inset: 0; background: rgba(28, 25, 23, 0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { width: 100%; max-width: 410px; background: var(--cream); border: 2.5px solid var(--gold); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+    .modal-header { background: linear-gradient(90deg, var(--teal-dark), var(--teal)); color: #FFFFFF; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--gold); }
+    .modal-header h3 { margin: 0; font-family: var(--font-sa); font-size: 1.12rem; }
+    .modal-x { background: transparent; border: none; color: #FDE68A; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+    .modal-content { padding: 12px 14px; font-size: 0.85rem; line-height: 1.45; max-height: 62vh; overflow-y: auto; }
+    .modal-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 0.78rem; margin-bottom: 8px; background: #FEF3C7; color: #78350F; border: 1px solid var(--gold); }
+    .modal-badge.good { background: var(--ok-bg); color: #166534; border-color: var(--ok); }
+    .breakdown-card { background: #FFFFFF; border: 1.5px solid #CBE0DC; border-radius: 13px; padding: 9px 11px; margin-top: 8px; }
+    .master-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.82rem; }
+    .master-table th, .master-table td { border: 1px solid #CBE0DC; padding: 6px 5px; text-align: center; }
+    .master-table th { background: #FEF3C7; color: #78350F; }
+    .master-table td.p-sa { font-family: var(--font-sa); font-size: 1rem; font-weight: 700; }
+    .modal-actions { padding: 8px 14px 14px; display: flex; gap: 8px; }
+    .modal-actions button { flex: 1; padding: 10px; border-radius: 12px; font-family: var(--font-sa); font-size: 0.96rem; font-weight: 700; cursor: pointer; }
+    .btn-m-sec { background: #FFFFFF; border: 2px solid #B5D3CE; color: var(--teal-dark); }
+    .btn-m-pri { background: var(--teal); border: 2px solid var(--teal-dark); color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud">
+      <a href="index.html" class="close-btn" title="Home">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <div class="studio-banner">
+      <span class="studio-title">४.२ • कृ-धातुः (लृट् — भविष्यत्कालः)</span>
+      <span class="studio-badge">Formula Studio</span>
+    </div>
+
+    <div class="set-strip">
+      <div class="set-row" id="setPills"></div>
+      <button type="button" class="chart-btn" id="rulesBtn">Chart</button>
+    </div>
+
+    <section class="stage" id="stageArea"></section>
+
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip">
+        <span id="fbText"></span>
+        <button type="button" class="strip-detail-btn" id="fbExplainBtn">Details</button>
+      </div>
+      <button type="button" class="cta-btn" id="mainCta">आरम्भं कुर्मः →</button>
+    </footer>
+
+    <div class="modal-overlay" id="explainModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modalTitle">विवरणम्</h3>
+          <button type="button" class="modal-x" id="modalCloseBtn">✕</button>
+        </div>
+        <div class="modal-content">
+          <div class="modal-badge" id="modalStatusBadge">विवरणम्</div>
+          <div id="modalMeaningText"></div>
+          <div class="breakdown-card" id="modalBreakdownCard"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-m-sec" id="modalListenBtn">🔊 शृणु</button>
+          <button type="button" class="btn-m-pri" id="modalContinueBtn">अग्रिमम् →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
+  <script>
+    const SCENES = {
+      reading: `<svg viewBox="0 0 220 100" width="210" height="94">
+        <rect x="0" y="76" width="220" height="24" fill="#E2ECE9"/>
+        <rect x="52" y="54" width="116" height="8" rx="3" fill="#8B5A2B"/>
+        <rect x="64" y="62" width="8" height="22" fill="#6D431E"/><rect x="148" y="62" width="8" height="22" fill="#6D431E"/>
+        <path d="M84 52l24-8 24 8-24 6z" fill="#FEF3C7" stroke="#800000" stroke-width="2"/>
+        <path d="M108 44v14" stroke="#800000" stroke-width="2"/>
+        <circle cx="108" cy="24" r="12" fill="#FDE68A" stroke="#78350F" stroke-width="1.8"/>
+        <path d="M97 22c2-9 20-9 22 0z" fill="#1C1917"/>
+        <path d="M92 52c0-10 32-10 32 0" fill="#0F766E"/>
+      </svg>`,
+      group_study: `<svg viewBox="0 0 220 100" width="210" height="94">
+        <rect x="0" y="76" width="220" height="24" fill="#E2ECE9"/>
+        <g transform="translate(-40,0)"><circle cx="108" cy="26" r="10" fill="#FDE68A" stroke="#78350F" stroke-width="1.6"/><path d="M94 56c0-10 28-10 28 0" fill="#1E40AF"/></g>
+        <g transform="translate(0,0)"><circle cx="108" cy="24" r="11" fill="#FDE68A" stroke="#78350F" stroke-width="1.6"/><path d="M93 56c0-10 30-10 30 0" fill="#0F766E"/></g>
+        <g transform="translate(40,0)"><circle cx="108" cy="26" r="10" fill="#FDE68A" stroke="#78350F" stroke-width="1.6"/><path d="M94 56c0-10 28-10 28 0" fill="#C2410C"/></g>
+        <rect x="44" y="56" width="132" height="10" rx="4" fill="#8B5A2B"/>
+        <path d="M64 56h20l-4-6H68zM100 56h20l-4-6h-12zM136 56h20l-4-6h-12z" fill="#FEF3C7" stroke="#800000" stroke-width="1.5"/>
+      </svg>`,
+      dining: `<svg viewBox="0 0 220 100" width="210" height="94">
+        <rect x="0" y="76" width="220" height="24" fill="#EFE4D2"/>
+        <ellipse cx="110" cy="64" rx="68" ry="20" fill="#D4AF37" stroke="#92400E" stroke-width="2"/>
+        <ellipse cx="110" cy="61" rx="58" ry="15" fill="#FFFBEB"/>
+        <path d="M74 58a22 18 0 0 1 44 0z" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <circle cx="132" cy="54" r="11" fill="#EA580C"/><circle cx="146" cy="62" r="8" fill="#16A34A"/>
+        <path d="M174 34h16l-3 30h-10z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+      </svg>`,
+      sleeping: `<svg viewBox="0 0 220 100" width="210" height="94">
+        <rect width="220" height="100" fill="#1E293B"/>
+        <circle cx="176" cy="24" r="13" fill="#FDE68A"/>
+        <circle cx="182" cy="20" r="11" fill="#1E293B"/>
+        <circle cx="38" cy="22" r="2.2" fill="#FEF3C7"/><circle cx="72" cy="18" r="1.8" fill="#FEF3C7"/><circle cx="128" cy="26" r="2" fill="#FEF3C7"/>
+        <rect x="34" y="64" width="152" height="22" rx="6" fill="#0F766E"/>
+        <rect x="42" y="54" width="32" height="12" rx="5" fill="#FFFBEB"/>
+        <rect x="70" y="58" width="106" height="14" rx="6" fill="#5EEAD4"/>
+        <circle cx="58" cy="52" r="8" fill="#FDE68A"/>
+      </svg>`,
+      going: `<svg viewBox="0 0 220 100" width="210" height="94">
+        <rect width="220" height="72" fill="#E0F2FE"/>
+        <rect y="72" width="220" height="28" fill="#D1FAE5"/>
+        <path d="M0 86h220" stroke="#94A3B8" stroke-width="10" stroke-dasharray="14 8"/>
+        <rect x="148" y="34" width="46" height="38" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+        <polygon points="142,34 171,14 200,34" fill="#B91C1C"/>
+        <rect x="165" y="52" width="12" height="20" fill="#800000"/>
+        <circle cx="62" cy="34" r="9" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M62 43v18M62 48l12 6M62 48l-10 8M62 61l10 14M62 61l-10 14" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+      talking: `<svg viewBox="0 0 220 100" width="210" height="94">
+        <circle cx="66" cy="40" r="12" fill="#FDE68A" stroke="#78350F" stroke-width="1.8"/>
+        <path d="M48 80c2-18 34-18 36 0" fill="#1E40AF"/>
+        <circle cx="154" cy="40" r="12" fill="#FDE68A" stroke="#78350F" stroke-width="1.8"/>
+        <path d="M136 80c2-18 34-18 36 0" fill="#0F766E"/>
+        <rect x="78" y="12" width="64" height="24" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+        <text x="110" y="29" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="13" fill="#0F766E" font-weight="bold">श्वः!</text>
+      </svg>`,
+      work: `<svg viewBox="0 0 220 100" width="210" height="94">
+        <rect x="64" y="34" width="92" height="50" rx="10" fill="#0F766E" stroke="#115E59" stroke-width="2.5"/>
+        <path d="M90 34v-8a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v8" fill="none" stroke="#115E59" stroke-width="6"/>
+        <rect x="96" y="52" width="28" height="12" rx="4" fill="#FDE68A"/>
+      </svg>`,
+      bug: `<svg viewBox="0 0 220 100" width="210" height="94">
+        <circle cx="110" cy="50" r="34" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+        <circle cx="102" cy="44" r="14" fill="none" stroke="#800000" stroke-width="4"/>
+        <path d="M112 54l16 16" stroke="#800000" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+      trophy: `<svg viewBox="0 0 120 100" width="96" height="80">
+        <path d="M36 16h48v28a24 24 0 0 1-48 0V16z" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+        <rect x="52" y="68" width="16" height="14" fill="#B45309"/>
+        <rect x="34" y="80" width="52" height="10" rx="5" fill="#0F766E"/>
+      </svg>`
+    };
+
+    const STORE_KEY = 'sss_v2_state';
+    const DONE_SETS_KEY = 'sss_u4l2_done';
+    const SEEN_KEY = 'sss_u4l2_seen';
+
+    function getState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [] }; }
+      catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [] }; }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+    function getDoneSets() {
+      try { return new Set(JSON.parse(localStorage.getItem(DONE_SETS_KEY)) || []); } catch { return new Set(); }
+    }
+    function markSetDone(modId) {
+      const s = getDoneSets(); s.add(modId);
+      try { localStorage.setItem(DONE_SETS_KEY, JSON.stringify(Array.from(s))); } catch {}
+    }
+
+    function autoShuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickFreshBatch(modId, pool, count) {
+      let seenMap = {};
+      try { seenMap = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch {}
+      const lastIds = new Set(seenMap[modId] || []);
+      let fresh = pool.filter((q) => !lastIds.has(q.id));
+      if (fresh.length < count) fresh = [...pool];
+      const chosen = autoShuffle(fresh).slice(0, Math.min(count, pool.length));
+      seenMap[modId] = chosen.map((q) => q.id);
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seenMap)); } catch {}
+      return chosen;
+    }
+
+    /* 5 Sets × 20 Unique Items Each = 100 Total Items (लृट्‌लकारः — Future Tense) */
+    const SET1_POOL = [
+      { id: '1a', time: 'श्वः', subj: 'बालकः', act: 'पठनम्', verb: 'करिष्यति', blank: 'verb', scene: 'reading', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'श्वः बालकः पठनं करिष्यति।', options: ['करिष्यति', 'करिष्यन्ति', 'करिष्यसि', 'करिष्यामि'], meaning: 'Tomorrow the boy will read.', rule: 'Future singular uses करिष्यति.' },
+      { id: '1b', time: 'श्वः', subj: 'बालकाः', act: 'पठनम्', verb: 'करिष्यन्ति', blank: 'verb', scene: 'group_study', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'श्वः बालकाः पठनं करिष्यन्ति।', options: ['करिष्यन्ति', 'करिष्यति', 'करिष्यथ', 'करिष्यामः'], meaning: 'Tomorrow the boys will read.', rule: 'Plural बालकाः pairs with करिष्यन्ति.' },
+      { id: '1c', time: 'परश्वः', subj: 'सा', act: 'भोजनम्', verb: 'करिष्यति', blank: 'verb', scene: 'dining', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'परश्वः सा भोजनं करिष्यति।', options: ['करिष्यति', 'करिष्यन्ति', 'करोति', 'करिष्यामि'], meaning: 'Day after tomorrow she will eat.', rule: 'Future singular uses करिष्यति.' },
+      { id: '1d', time: 'श्वः', subj: 'बालिकाः', act: 'कार्यम्', verb: 'करिष्यन्ति', blank: 'verb', scene: 'work', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'श्वः बालिकाः कार्यं करिष्यन्ति।', options: ['करिष्यन्ति', 'करिष्यति', 'कुर्वन्ति', 'करिष्यामः'], meaning: 'Tomorrow the girls will work.', rule: 'Plural बालिकाः takes करिष्यन्ति.' },
+      { id: '1e', time: 'श्वः', subj: 'सः', act: 'शयनम्', verb: 'करिष्यति', blank: 'act', scene: 'sleeping', p: 'p3', pLabel: '-म् Rule', audioKey: 'श्वः सः शयनं करिष्यति।', options: ['शयनम्', 'शयनः', 'शयने', 'शयना'], meaning: 'Tomorrow he will sleep.', rule: 'Action words with कृ end in -म्.' },
+      { id: '1f', time: 'परश्वः', subj: 'छात्राः', act: 'लेखनम्', verb: 'करिष्यन्ति', blank: 'subj', scene: 'group_study', p: 'p3', pLabel: 'Noun Plural', audioKey: 'परश्वः छात्राः लेखनं करिष्यन्ति।', options: ['छात्राः', 'छात्रः', 'त्वम्', 'अहम्'], meaning: 'Day after tomorrow students will write.', rule: 'करिष्यन्ति needs plural subject छात्राः.' },
+      { id: '1g', time: 'सायं', subj: 'रामः', act: 'गमनम्', verb: 'करिष्यति', blank: 'verb', scene: 'going', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'सायं रामः गमनं करिष्यति।', options: ['करिष्यति', 'करिष्यन्ति', 'करोषि', 'करोति'], meaning: 'In the evening Rama will go.', rule: 'Future singular uses करिष्यति.' },
+      { id: '1h', time: 'श्वः', subj: 'सीता', act: 'गानम्', verb: 'करिष्यति', blank: 'act', scene: 'talking', p: 'p3', pLabel: '-म् Rule', audioKey: 'श्वः सीता गानं करिष्यति।', options: ['गानम्', 'गानः', 'गाने', 'गाना'], meaning: 'Tomorrow Sita will sing.', rule: 'Action words end in -म्.' },
+      { id: '1i', time: 'श्वः', subj: 'बालकाः', act: 'क्रीडनम्', verb: 'करिष्यन्ति', blank: 'verb', scene: 'group_study', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'श्वः बालकाः क्रीडनं करिष्यन्ति।', options: ['करिष्यन्ति', 'करिष्यति', 'करिष्यथ', 'करिष्यामः'], meaning: 'Tomorrow the boys will play.', rule: 'Plural uses करिष्यन्ति.' },
+      { id: '1j', time: 'परश्वः', subj: 'बालिका', act: 'नर्तनम्', verb: 'करिष्यति', blank: 'verb', scene: 'going', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'परश्वः बालिका नर्तनं करिष्यति।', options: ['करिष्यति', 'करिष्यन्ति', 'करोति', 'करिष्यसि'], meaning: 'Day after tomorrow the girl will dance.', rule: 'Singular uses करिष्यति.' },
+      { id: '1k', time: 'श्वः', subj: 'छात्रः', act: 'स्नानम्', verb: 'करिष्यति', blank: 'act', scene: 'going', p: 'p3', pLabel: '-म् Rule', audioKey: 'श्वः छात्रः स्नानं करिष्यति।', options: ['स्नानम्', 'स्नानः', 'स्नाने', 'स्नाना'], meaning: 'Tomorrow the student will bathe.', rule: 'Add -म् before कृ.' },
+      { id: '1l', time: 'सायं', subj: 'मित्रम्', act: 'सम्भाषणम्', verb: 'करिष्यति', blank: 'verb', scene: 'talking', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'सायं मित्रं सम्भाषणं करिष्यति।', options: ['करिष्यति', 'करिष्यन्ति', 'करिष्यसि', 'करिष्यामि'], meaning: 'In the evening the friend will speak.', rule: 'Future singular uses करिष्यति.' },
+      { id: '1m', time: 'श्वः', subj: 'छात्राः', act: 'श्रवणम्', verb: 'करिष्यन्ति', blank: 'verb', scene: 'group_study', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'श्वः छात्राः श्रवणं करिष्यन्ति।', options: ['करिष्यन्ति', 'करिष्यति', 'करिष्यथ', 'करिष्यामः'], meaning: 'Tomorrow the students will listen.', rule: 'Plural uses करिष्यन्ति.' },
+      { id: '1n', time: 'परश्वः', subj: 'सः', act: 'दर्शनम्', verb: 'करिष्यति', blank: 'act', scene: 'going', p: 'p3', pLabel: '-म् Rule', audioKey: 'परश्वः सः दर्शनं करिष्यति।', options: ['दर्शनम्', 'दर्शनः', 'दर्शने', 'दर्शना'], meaning: 'Day after tomorrow he will visit.', rule: 'Action word ends in -म्.' },
+      { id: '1o', time: 'श्वः', subj: 'बालिकाः', act: 'पूजनम्', verb: 'करिष्यन्ति', blank: 'subj', scene: 'work', p: 'p3', pLabel: 'Noun Plural', audioKey: 'श्वः बालिकाः पूजनं करिष्यन्ति।', options: ['बालिकाः', 'बालिका', 'सा', 'त्वम्'], meaning: 'Tomorrow the girls will worship.', rule: 'करिष्यन्ति takes plural बालिकाः.' },
+      { id: '1p', time: 'श्वः', subj: 'रामः', act: 'भोजनम्', verb: 'करिष्यति', blank: 'subj', scene: 'dining', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'श्वः रामः भोजनं करिष्यति।', options: ['रामः', 'रामाः', 'त्वम्', 'अहम्'], meaning: 'Tomorrow Rama will eat.', rule: 'करिष्यति takes singular रामः.' },
+      { id: '1q', time: 'परश्वः', subj: 'रामाः', act: 'भोजनम्', verb: 'करिष्यन्ति', blank: 'subj', scene: 'dining', p: 'p3', pLabel: 'Noun Plural', audioKey: 'परश्वः रामाः भोजनं करिष्यन्ति।', options: ['रामाः', 'रामः', 'सः', 'अहम्'], meaning: 'Day after tomorrow they will eat.', rule: 'करिष्यन्ति takes plural रामाः.' },
+      { id: '1r', time: 'सायं', subj: 'सा', act: 'पठनम्', verb: 'करिष्यति', blank: 'verb', scene: 'reading', p: 'p3', pLabel: 'प्रथमः (Sg)', audioKey: 'सायं सा पठनं करिष्यति।', options: ['करिष्यति', 'करिष्यन्ति', 'करोति', 'करिष्यामि'], meaning: 'In the evening she will read.', rule: 'Singular future is करिष्यति.' },
+      { id: '1s', time: 'श्वः', subj: 'छात्रः', act: 'कार्यम्', verb: 'करिष्यति', blank: 'act', scene: 'work', p: 'p3', pLabel: '-म् Rule', audioKey: 'श्वः छात्रः कार्यं करिष्यति।', options: ['कार्यम्', 'कार्यः', 'कार्ये', 'कार्या'], meaning: 'Tomorrow the student will work.', rule: 'Use -म् ending: कार्यम्.' },
+      { id: '1t', time: 'श्वः', subj: 'बालकाः', act: 'सम्भाषणम्', verb: 'करिष्यन्ति', blank: 'verb', scene: 'talking', p: 'p3', pLabel: 'प्रथमः (Pl)', audioKey: 'श्वः बालकाः सम्भाषणं करिष्यन्ति।', options: ['करिष्यन्ति', 'करिष्यति', 'कुर्वन्ति', 'करिष्यामः'], meaning: 'Tomorrow the boys will converse.', rule: 'Plural future is करिष्यन्ति.' }
+    ];
+
+    const SET2_POOL = [
+      { id: '2a', time: 'श्वः', subj: 'त्वम्', act: 'कार्यम्', verb: 'करिष्यसि', blank: 'verb', scene: 'work', p: 'p2', pLabel: 'मध्यमः (Sg)', audioKey: 'श्वः त्वं कार्यं करिष्यसि।', options: ['करिष्यसि', 'करिष्यथ', 'करिष्यामि', 'करिष्यति'], meaning: 'Tomorrow you will work.', rule: 'त्वम् → करिष्यसि.' },
+      { id: '2b', time: 'श्वः', subj: 'यूयम्', act: 'कार्यम्', verb: 'करिष्यथ', blank: 'verb', scene: 'group_study', p: 'p2', pLabel: 'मध्यमः (Pl)', audioKey: 'श्वः यूयं कार्यं करिष्यथ।', options: ['करिष्यथ', 'करिष्यसि', 'करिष्यामः', 'करिष्यन्ति'], meaning: 'Tomorrow you all will work.', rule: 'यूयम् → करिष्यथ.' },
+      { id: '2c', time: 'श्वः', subj: 'अहम्', act: 'पठनम्', verb: 'करिष्यामि', blank: 'verb', scene: 'reading', p: 'p1', pLabel: 'उत्तमः (Sg)', audioKey: 'श्वः अहं पठनं करिष्यामि।', options: ['करिष्यामि', 'करिष्यामः', 'करिष्यसि', 'करिष्यति'], meaning: 'Tomorrow I will read.', rule: 'अहम् → करिष्यामि.' },
+      { id: '2d', time: 'श्वः', subj: 'वयम्', act: 'सम्भाषणम्', verb: 'करिष्यामः', blank: 'verb', scene: 'talking', p: 'p1', pLabel: 'उत्तमः (Pl)', audioKey: 'श्वः वयं सम्भाषणं करिष्यामः।', options: ['करिष्यामः', 'करिष्यामि', 'करिष्यथ', 'करिष्यन्ति'], meaning: 'Tomorrow we will converse.', rule: 'वयम् → करिष्यामः.' },
+      { id: '2e', time: 'परश्वः', subj: 'वयम्', act: 'भोजनम्', verb: 'करिष्यामः', blank: 'subj', scene: 'dining', p: 'p1', pLabel: 'उत्तमः (Pl)', audioKey: 'परश्वः वयं भोजनं करिष्यामः।', options: ['वयम्', 'अहम्', 'यूयम्', 'बालकाः'], meaning: 'Day after tomorrow we will eat.', rule: 'करिष्यामः pairs with वयम्.' },
+      { id: '2f', time: 'परश्वः', subj: 'यूयम्', act: 'गमनम्', verb: 'करिष्यथ', blank: 'subj', scene: 'going', p: 'p2', pLabel: 'मध्यमः (Pl)', audioKey: 'परश्वः यूयं गमनं करिष्यथ।', options: ['यूयम्', 'त्वम्', 'वयम्', 'बालकाः'], meaning: 'Day after tomorrow you all will go.', rule: 'करिष्यथ pairs with यूयम्.' },
+      { id: '2g', time: 'सायं', subj: 'त्वम्', act: 'पठनम्', verb: 'करिष्यसि', blank: 'act', scene: 'reading', p: 'p2', pLabel: '-म् Rule', audioKey: 'सायं त्वं पठनं करिष्यसि।', options: ['पठनम्', 'पठनः', 'पठने', 'पठना'], meaning: 'In the evening you will read.', rule: 'Action word ends in -म्.' },
+      { id: '2h', time: 'सायं', subj: 'अहम्', act: 'भोजनम्', verb: 'करिष्यामि', blank: 'act', scene: 'dining', p: 'p1', pLabel: '-म् Rule', audioKey: 'सायं अहं भोजनं करिष्यामि।', options: ['भोजनम्', 'भोजनः', 'भोजने', 'भोजना'], meaning: 'In the evening I will eat.', rule: 'Action word ends in -म्.' },
+      { id: '2i', time: 'श्वः', subj: 'त्वम्', act: 'स्नानम्', verb: 'करिष्यसि', blank: 'verb', scene: 'going', p: 'p2', pLabel: 'मध्यमः (Sg)', audioKey: 'श्वः त्वं स्नानं करिष्यसि।', options: ['करिष्यसि', 'करिष्यथ', 'करिष्यामि', 'करोषि'], meaning: 'Tomorrow you will bathe.', rule: 'त्वम् → करिष्यसि.' },
+      { id: '2j', time: 'श्वः', subj: 'अहम्', act: 'शयनम्', verb: 'करिष्यामि', blank: 'verb', scene: 'sleeping', p: 'p1', pLabel: 'उत्तमः (Sg)', audioKey: 'श्वः अहं शयनं करिष्यामि।', options: ['करिष्यामि', 'करिष्यामः', 'करिष्यसि', 'करोमि'], meaning: 'Tomorrow I will sleep.', rule: 'अहम् → करिष्यामि.' },
+      { id: '2k', time: 'परश्वः', subj: 'यूयम्', act: 'क्रीडनम्', verb: 'करिष्यथ', blank: 'verb', scene: 'group_study', p: 'p2', pLabel: 'मध्यमः (Pl)', audioKey: 'परश्वः यूयं क्रीडनं करिष्यथ।', options: ['करिष्यथ', 'करिष्यसि', 'कुरुथ', 'करिष्यामः'], meaning: 'Day after tomorrow you all will play.', rule: 'यूयम् → करिष्यथ.' },
+      { id: '2l', time: 'परश्वः', subj: 'वयम्', act: 'गानम्', verb: 'करिष्यामः', blank: 'verb', scene: 'talking', p: 'p1', pLabel: 'उत्तमः (Pl)', audioKey: 'परश्वः वयं गानं करिष्यामः।', options: ['करिष्यामः', 'करिष्यामि', 'कुर्मः', 'करिष्यथ'], meaning: 'Day after tomorrow we will sing.', rule: 'वयम् → करिष्यामः.' },
+      { id: '2m', time: 'श्वः', subj: 'त्वम्', act: 'लेखनम्', verb: 'करिष्यसि', blank: 'subj', scene: 'reading', p: 'p2', pLabel: 'मध्यमः (Sg)', audioKey: 'श्वः त्वं लेखनं करिष्यसि।', options: ['त्वम्', 'यूयम्', 'अहम्', 'सः'], meaning: 'Tomorrow you will write.', rule: 'करिष्यसि pairs with त्वम्.' },
+      { id: '2n', time: 'श्वः', subj: 'अहम्', act: 'दर्शनम्', verb: 'करिष्यामि', blank: 'subj', scene: 'going', p: 'p1', pLabel: 'उत्तमः (Sg)', audioKey: 'श्वः अहं दर्शनं करिष्यामि।', options: ['अहम्', 'वयम्', 'त्वम्', 'सा'], meaning: 'Tomorrow I will visit.', rule: 'करिष्यामि pairs with अहम्.' },
+      { id: '2o', time: 'श्वः', subj: 'यूयम्', act: 'पूजनम्', verb: 'करिष्यथ', blank: 'act', scene: 'work', p: 'p2', pLabel: '-म् Rule', audioKey: 'श्वः यूयं पूजनं करिष्यथ।', options: ['पूजनम्', 'पूजनः', 'पूजने', 'पूजना'], meaning: 'Tomorrow you all will worship.', rule: 'Action word ends in -म्.' },
+      { id: '2p', time: 'श्वः', subj: 'वयम्', act: 'श्रवणम्', verb: 'करिष्यामः', blank: 'act', scene: 'group_study', p: 'p1', pLabel: '-म् Rule', audioKey: 'श्वः वयं श्रवणं करिष्यामः।', options: ['श्रवणम्', 'श्रवणः', 'श्रवणे', 'श्रवणा'], meaning: 'Tomorrow we will listen.', rule: 'Action word ends in -म्.' },
+      { id: '2q', time: 'सायं', subj: 'त्वम्', act: 'नर्तनम्', verb: 'करिष्यसि', blank: 'verb', scene: 'going', p: 'p2', pLabel: 'मध्यमः (Sg)', audioKey: 'सायं त्वं नर्तनं करिष्यसि।', options: ['करिष्यसि', 'करिष्यथ', 'करिष्यामि', 'करिष्यति'], meaning: 'In the evening you will dance.', rule: 'त्वम् → करिष्यसि.' },
+      { id: '2r', time: 'सायं', subj: 'अहम्', act: 'सम्भाषणम्', verb: 'करिष्यामि', blank: 'verb', scene: 'talking', p: 'p1', pLabel: 'उत्तमः (Sg)', audioKey: 'सायं अहं सम्भाषणं करिष्यामि।', options: ['करिष्यामि', 'करिष्यामः', 'करिष्यसि', 'करिष्यति'], meaning: 'In the evening I will converse.', rule: 'अहम् → करिष्यामि.' },
+      { id: '2s', time: 'श्वः', subj: 'यूयम्', act: 'भोजनम्', verb: 'करिष्यथ', blank: 'subj', scene: 'dining', p: 'p2', pLabel: 'मध्यमः (Pl)', audioKey: 'श्वः यूयं भोजनं करिष्यथ।', options: ['यूयम्', 'त्वम्', 'वयम्', 'छात्राः'], meaning: 'Tomorrow you all will eat.', rule: 'करिष्यथ pairs with यूयम्.' },
+      { id: '2t', time: 'श्वः', subj: 'वयम्', act: 'गमनम्', verb: 'करिष्यामः', blank: 'subj', scene: 'going', p: 'p1', pLabel: 'उत्तमः (Pl)', audioKey: 'श्वः वयं गमनं करिष्यामः।', options: ['वयम्', 'अहम्', 'यूयम्', 'बालकाः'], meaning: 'Tomorrow we will go.', rule: 'करिष्यामः pairs with वयम्.' }
+    ];
+
+    const SET3_POOL = [
+      { id: '3a', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'बालकः पठनं करोति।', correct: 'श्वः बालकः पठनं करिष्यति।', options: ['श्वः बालकः पठनं करिष्यति।', 'श्वः बालकः पठनं करोति।', 'श्वः बालकः पठनं करिष्यन्ति।'], meaning: 'Tomorrow the boy will read.', rule: 'करोति → करिष्यति.', audioKey: 'श्वः बालकः पठनं करिष्यति।' },
+      { id: '3b', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'बालकाः कार्यं कुर्वन्ति।', correct: 'श्वः बालकाः कार्यं करिष्यन्ति।', options: ['श्वः बालकाः कार्यं करिष्यन्ति।', 'श्वः बालकाः कार्यं करिष्यति।', 'श्वः बालकाः कार्यं कुर्वन्ति।'], meaning: 'Tomorrow the boys will work.', rule: 'कुर्वन्ति → करिष्यन्ति.', audioKey: 'श्वः बालकाः कार्यं करिष्यन्ति।' },
+      { id: '3c', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'अहं भोजनं करोमि।', correct: 'श्वः अहं भोजनं करिष्यामि।', options: ['श्वः अहं भोजनं करिष्यामि।', 'श्वः अहं भोजनं करोमि।', 'श्वः अहं भोजनं करिष्यामः।'], meaning: 'Tomorrow I will eat.', rule: 'करोमि → करिष्यामि.', audioKey: 'श्वः अहं भोजनं करिष्यामि।' },
+      { id: '3d', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'वयं पठनं कुर्मः।', correct: 'श्वः वयं पठनं करिष्यामः।', options: ['श्वः वयं पठनं करिष्यामः।', 'श्वः वयं पठनं करिष्यामि।', 'श्वः वयं पठनं कुर्मः।'], meaning: 'Tomorrow we will read.', rule: 'कुर्मः → करिष्यामः.', audioKey: 'श्वः वयं पठनं करिष्यामः।' },
+      { id: '3e', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'त्वं सम्भाषणं करोषि।', correct: 'श्वः त्वं सम्भाषणं करिष्यसि।', options: ['श्वः त्वं सम्भाषणं करिष्यसि।', 'श्वः त्वं सम्भाषणं करोषि।', 'श्वः त्वं सम्भाषणं करिष्यथ।'], meaning: 'Tomorrow you will speak.', rule: 'करोषि → करिष्यसि.', audioKey: 'श्वः त्वं सम्भाषणं करिष्यसि।' },
+      { id: '3f', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'यूयं गमनं कुरुथ।', correct: 'श्वः यूयं गमनं करिष्यथ।', options: ['श्वः यूयं गमनं करिष्यथ।', 'श्वः यूयं गमनं करिष्यसि।', 'श्वः यूयं गमनं कुरुथ।'], meaning: 'Tomorrow you all will go.', rule: 'कुरुथ → करिष्यथ.', audioKey: 'श्वः यूयं गमनं करिष्यथ।' },
+      { id: '3g', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'सा लेखनं करोति।', correct: 'श्वः सा लेखनं करिष्यति।', options: ['श्वः सा लेखनं करिष्यति।', 'श्वः सा लेखनं करिष्यन्ति।', 'श्वः सा लेखनं करोति।'], meaning: 'Tomorrow she will write.', rule: 'करोति → करिष्यति.', audioKey: 'श्वः सा लेखनं करिष्यति।' },
+      { id: '3h', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'बालिकाः गानं कुर्वन्ति।', correct: 'श्वः बालिकाः गानं करिष्यन्ति।', options: ['श्वः बालिकाः गानं करिष्यन्ति।', 'श्वः बालिकाः गानं करिष्यति।', 'श्वः बालिकाः गानं कुर्वन्ति।'], meaning: 'Tomorrow the girls will sing.', rule: 'कुर्वन्ति → करिष्यन्ति.', audioKey: 'श्वः बालिकाः गानं करिष्यन्ति।' },
+      { id: '3i', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'अहं स्नानं करोमि।', correct: 'श्वः अहं स्नानं करिष्यामि।', options: ['श्वः अहं स्नानं करिष्यामि।', 'श्वः अहं स्नानं करिष्यामः।', 'श्वः अहं स्नानं करोमि।'], meaning: 'Tomorrow I will bathe.', rule: 'करोमि → करिष्यामि.', audioKey: 'श्वः अहं स्नानं करिष्यामि।' },
+      { id: '3j', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'त्वं दर्शनं करोषि।', correct: 'श्वः त्वं दर्शनं करिष्यसि।', options: ['श्वः त्वं दर्शनं करिष्यसि।', 'श्वः त्वं दर्शनं करिष्यथ।', 'श्वः त्वं दर्शनं करोषि।'], meaning: 'Tomorrow you will visit.', rule: 'करोषि → करिष्यसि.', audioKey: 'श्वः त्वं दर्शनं करिष्यसि।' },
+      { id: '3k', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'वयं पूजनं कुर्मः।', correct: 'श्वः वयं पूजनं करिष्यामः।', options: ['श्वः वयं पूजनं करिष्यामः।', 'श्वः वयं पूजनं करिष्यामि।', 'श्वः वयं पूजनं कुर्मः।'], meaning: 'Tomorrow we will worship.', rule: 'कुर्मः → करिष्यामः.', audioKey: 'श्वः वयं पूजनं करिष्यामः।' },
+      { id: '3l', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'यूयं श्रवणं कुरुथ।', correct: 'श्वः यूयं श्रवणं करिष्यथ।', options: ['श्वः यूयं श्रवणं करिष्यथ।', 'श्वः यूयं श्रवणं करिष्यसि।', 'श्वः यूयं श्रवणं कुरुथ।'], meaning: 'Tomorrow you all will listen.', rule: 'कुरुथ → करिष्यथ.', audioKey: 'श्वः यूयं श्रवणं करिष्यथ।' },
+      { id: '3m', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'रामः शयनं करोति।', correct: 'श्वः रामः शयनं करिष्यति।', options: ['श्वः रामः शयनं करिष्यति।', 'श्वः रामः शयनं करिष्यन्ति।', 'श्वः रामः शयनं करोति।'], meaning: 'Tomorrow Rama will sleep.', rule: 'करोति → करिष्यति.', audioKey: 'श्वः रामः शयनं करिष्यति।' },
+      { id: '3n', prompt: 'Convert to FUTURE (लृट् — श्वः):', source: 'छात्राः क्रीडनं कुर्वन्ति।', correct: 'श्वः छात्राः क्रीडनं करिष्यन्ति।', options: ['श्वः छात्राः क्रीडनं करिष्यन्ति।', 'श्वः छात्राः क्रीडनं करिष्यति।', 'श्वः छात्राः क्रीडनं कुर्वन्ति।'], meaning: 'Tomorrow the students will play.', rule: 'कुर्वन्ति → करिष्यन्ति.', audioKey: 'श्वः छात्राः क्रीडनं करिष्यन्ति।' },
+      { id: '3o', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'श्वः अहं कार्यं करिष्यामि।', correct: 'अद्य अहं कार्यं करोमि।', options: ['अद्य अहं कार्यं करोमि।', 'अद्य अहं कार्यं करिष्यामि।', 'अद्य अहं कार्यं कुर्मः।'], meaning: 'Today I do work.', rule: 'करिष्यामि → करोमि.', audioKey: 'अद्य अहं कार्यं करोमि।' },
+      { id: '3p', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'श्वः सः पठनं करिष्यति।', correct: 'अद्य सः पठनं करोति।', options: ['अद्य सः पठनं करोति।', 'अद्य सः पठनं करिष्यति।', 'अद्य सः पठनं कुर्वन्ति।'], meaning: 'Today he reads.', rule: 'करिष्यति → करोति.', audioKey: 'अद्य सः पठनं करोति।' },
+      { id: '3q', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'श्वः वयं गमनं करिष्यामः।', correct: 'अद्य वयं गमनं कुर्मः।', options: ['अद्य वयं गमनं कुर्मः।', 'अद्य वयं गमनं करिष्यामः।', 'अद्य वयं गमनं करोमि।'], meaning: 'Today we go.', rule: 'करिष्यामः → कुर्मः.', audioKey: 'अद्य वयं गमनं कुर्मः।' },
+      { id: '3r', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'श्वः त्वं भोजनं करिष्यसि।', correct: 'अद्य त्वं भोजनं करोषि।', options: ['अद्य त्वं भोजनं करोषि।', 'अद्य त्वं भोजनं करिष्यसि।', 'अद्य त्वं भोजनं कुरुथ।'], meaning: 'Today you eat.', rule: 'करिष्यसि → करोषि.', audioKey: 'अद्य त्वं भोजनं करोषि।' },
+      { id: '3s', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'श्वः यूयं लेखनं करिष्यथ।', correct: 'अद्य यूयं लेखनं कुरुथ।', options: ['अद्य यूयं लेखनं कुरुथ।', 'अद्य यूयं लेखनं करिष्यथ।', 'अद्य यूयं लेखनं करोषि।'], meaning: 'Today you all write.', rule: 'करिष्यथ → कुरुथ.', audioKey: 'अद्य यूयं लेखनं कुरुथ।' },
+      { id: '3t', prompt: 'Convert to PRESENT (लट् — अद्य):', source: 'श्वः बालकाः स्नानं करिष्यन्ति।', correct: 'अद्य बालकाः स्नानं कुर्वन्ति।', options: ['अद्य बालकाः स्नानं कुर्वन्ति।', 'अद्य बालकाः स्नानं करिष्यन्ति।', 'अद्य बालकाः स्नानं करोति।'], meaning: 'Today the boys bathe.', rule: 'करिष्यन्ति → कुर्वन्ति.', audioKey: 'अद्य बालकाः स्नानं कुर्वन्ति।' }
+    ];
+
+    const SET4_POOL = [
+      { id: '4a', subject: 'करोति', verb: 'करिष्यति' }, { id: '4b', subject: 'कुर्वन्ति', verb: 'करिष्यन्ति' },
+      { id: '4c', subject: 'करोषि', verb: 'करिष्यसि' }, { id: '4d', subject: 'कुरुथ', verb: 'करिष्यथ' },
+      { id: '4e', subject: 'करोमि', verb: 'करिष्यामि' }, { id: '4f', subject: 'कुर्मः', verb: 'करिष्यामः' },
+      { id: '4g', subject: 'सः', verb: 'करिष्यति' }, { id: '4h', subject: 'बालकाः', verb: 'करिष्यन्ति' },
+      { id: '4i', subject: 'त्वम्', verb: 'करिष्यसि' }, { id: '4j', subject: 'यूयम्', verb: 'करिष्यथ' },
+      { id: '4k', subject: 'अहम्', verb: 'करिष्यामि' }, { id: '4l', subject: 'वयम्', verb: 'करिष्यामः' },
+      { id: '4m', subject: 'श्वः', verb: 'Tomorrow' }, { id: '4n', subject: 'परश्वः', verb: 'Day after' },
+      { id: '4o', subject: 'अद्य', verb: 'Today' }, { id: '4p', subject: 'सायं', verb: 'Evening' },
+      { id: '4q', subject: 'पठनम्', verb: 'Reading' }, { id: '4r', subject: 'भोजनम्', verb: 'Eating' },
+      { id: '4s', subject: 'गमनम्', verb: 'Going' }, { id: '4t', subject: 'शयनम्', verb: 'Sleeping' }
+    ];
+
+    const SET5_POOL = [
+      { id: '5a', words: ['श्वः', 'बालकः', 'पठनं', 'करोति'], badIdx: 3, fix: 'करिष्यति', meaning: 'श्वः बालकः पठनं करिष्यति।', rule: 'With श्वः (tomorrow), use future करिष्यति.', audioKey: 'श्वः बालकः पठनं करिष्यति।' },
+      { id: '5b', words: ['श्वः', 'बालकाः', 'कार्यं', 'करिष्यति'], badIdx: 3, fix: 'करिष्यन्ति', altFixes: { 1: 'बालकः' }, meaning: 'श्वः बालकाः कार्यं करिष्यन्ति।', rule: 'Plural बालकाः uses करिष्यन्ति.', audioKey: 'श्वः बालकाः कार्यं करिष्यन्ति।' },
+      { id: '5c', words: ['श्वः', 'अहम्', 'भोजनं', 'करोमि'], badIdx: 3, fix: 'करिष्यामि', meaning: 'श्वः अहं भोजनं करिष्यामि।', rule: 'With श्वः, use future करिष्यामि.', audioKey: 'श्वः अहं भोजनं करिष्यामि।' },
+      { id: '5d', words: ['श्वः', 'वयम्', 'पठनं', 'करिष्यामि'], badIdx: 3, fix: 'करिष्यामः', altFixes: { 1: 'अहम्' }, meaning: 'श्वः वयं पठनं करिष्यामः।', rule: 'Plural वयम् uses करिष्यामः.', audioKey: 'श्वः वयं पठनं करिष्यामः।' },
+      { id: '5e', words: ['श्वः', 'त्वम्', 'गमनं', 'करिष्यथ'], badIdx: 3, fix: 'करिष्यसि', altFixes: { 1: 'यूयम्' }, meaning: 'श्वः त्वं गमनं करिष्यसि।', rule: 'Singular त्वम् uses करिष्यसि.', audioKey: 'श्वः त्वं गमनं करिष्यसि।' },
+      { id: '5f', words: ['श्वः', 'यूयम्', 'कार्यं', 'करिष्यसि'], badIdx: 3, fix: 'करिष्यथ', altFixes: { 1: 'त्वम्' }, meaning: 'श्वः यूयं कार्यं करिष्यथ।', rule: 'Plural यूयम् uses करिष्यथ.', audioKey: 'श्वः यूयं कार्यं करिष्यथ।' },
+      { id: '5g', words: ['परश्वः', 'सा', 'शयनः', 'करिष्यति'], badIdx: 2, fix: 'शयनम्', meaning: 'परश्वः सा शयनं करिष्यति।', rule: 'Action word ends in -म्.', audioKey: 'परश्वः सा शयनं करिष्यति।' },
+      { id: '5h', words: ['श्वः', 'छात्रः', 'लेखनं', 'करिष्यन्ति'], badIdx: 3, fix: 'करिष्यति', altFixes: { 1: 'छात्राः' }, meaning: 'श्वः छात्रः लेखनं करिष्यति।', rule: 'Singular छात्रः uses करिष्यति.', audioKey: 'श्वः छात्रः लेखनं करिष्यति।' },
+      { id: '5i', words: ['श्वः', 'बालिकाः', 'गानं', 'करिष्यति'], badIdx: 3, fix: 'करिष्यन्ति', altFixes: { 1: 'बालिका' }, meaning: 'श्वः बालिकाः गानं करिष्यन्ति।', rule: 'Plural बालिकाः uses करिष्यन्ति.', audioKey: 'श्वः बालिकाः गानं करिष्यन्ति।' },
+      { id: '5j', words: ['श्वः', 'अहम्', 'स्नानः', 'करिष्यामि'], badIdx: 2, fix: 'स्नानम्', meaning: 'श्वः अहं स्नानं करिष्यामि।', rule: 'Action word ends in -म्.', audioKey: 'श्वः अहं स्नानं करिष्यामि।' },
+      { id: '5k', words: ['श्वः', 'रामः', 'पूजनं', 'कुर्वन्ति'], badIdx: 3, fix: 'करिष्यति', meaning: 'श्वः रामः पूजनं करिष्यति।', rule: 'With श्वः, रामः uses करिष्यति.', audioKey: 'श्वः रामः पूजनं करिष्यति।' },
+      { id: '5l', words: ['परश्वः', 'वयम्', 'दर्शनं', 'कुर्मः'], badIdx: 3, fix: 'करिष्यामः', meaning: 'परश्वः वयं दर्शनं करिष्यामः।', rule: 'With परश्वः, वयम् uses करिष्यामः.', audioKey: 'परश्वः वयं दर्शनं करिष्यामः।' },
+      { id: '5m', words: ['श्वः', 'यूयम्', 'श्रवणं', 'कुरुथ'], badIdx: 3, fix: 'करिष्यथ', meaning: 'श्वः यूयं श्रवणं करिष्यथ।', rule: 'With श्वः, यूयम् uses करिष्यथ.', audioKey: 'श्वः यूयं श्रवणं करिष्यथ।' },
+      { id: '5n', words: ['श्वः', 'त्वम्', 'भोजनं', 'करोषि'], badIdx: 3, fix: 'करिष्यसि', meaning: 'श्वः त्वं भोजनं करिष्यसि।', rule: 'With श्वः, त्वम् uses करिष्यसि.', audioKey: 'श्वः त्वं भोजनं करिष्यसि।' },
+      { id: '5o', words: ['श्वः', 'सः', 'क्रीडनः', 'करिष्यति'], badIdx: 2, fix: 'क्रीडनम्', meaning: 'श्वः सः क्रीडनं करिष्यति।', rule: 'Action word ends in -म्.', audioKey: 'श्वः सः क्रीडनं करिष्यति।' },
+      { id: '5p', words: ['परश्वः', 'बालकाः', 'भोजनं', 'करिष्यसि'], badIdx: 3, fix: 'करिष्यन्ति', altFixes: { 1: 'बालकः' }, meaning: 'परश्वः बालकाः भोजनं करिष्यन्ति।', rule: 'बालकाः pairs with करिष्यन्ति.', audioKey: 'परश्वः बालकाः भोजनं करिष्यन्ति।' },
+      { id: '5q', words: ['श्वः', 'सीता', 'नर्तनं', 'करिष्यन्ति'], badIdx: 3, fix: 'करिष्यति', altFixes: { 1: 'सीताः' }, meaning: 'श्वः सीता नर्तनं करिष्यति।', rule: 'Singular सीता uses करिष्यति.', audioKey: 'श्वः सीता नर्तनं करिष्यति।' },
+      { id: '5r', words: ['सायं', 'अहम्', 'सम्भाषणः', 'करिष्यामि'], badIdx: 2, fix: 'सम्भाषणम्', meaning: 'सायं अहं सम्भाषणं करिष्यामि।', rule: 'Action word ends in -म्.', audioKey: 'सायं अहं सम्भाषणं करिष्यामि।' },
+      { id: '5s', words: ['श्वः', 'वयम्', 'कार्यं', 'करिष्यथ'], badIdx: 3, fix: 'करिष्यामः', meaning: 'श्वः वयं कार्यं करिष्यामः।', rule: 'वयम् pairs with करिष्यामः.', audioKey: 'श्वः वयं कार्यं करिष्यामः।' },
+      { id: '5t', words: ['श्वः', 'यूयम्', 'पठनं', 'करिष्यामः'], badIdx: 3, fix: 'करिष्यथ', meaning: 'श्वः यूयं पठनं करिष्यथ।', rule: 'यूयम् pairs with करिष्यथ.', audioKey: 'श्वः यूयं पठनं करिष्यथ।' }
+    ];
+
+    const MODULES = [
+      {
+        id: 1, label: 'Set 1', type: 'mcq', batchSize: 5,
+        saTitle: 'प्रथमपुरुषः (करिष्यति / करिष्यन्ति)',
+        intro: {
+          title: 'कृ-धातुः — लृट्‌लकारः (Future)',
+          desc: 'Use श्वः (tomorrow) or परश्वः (day after) with future forms of कृ:',
+          formula: 'श्वः + [कर्ता] + [कार्यम् -म्] + करिष्यति / करिष्यन्ति',
+          rows: [
+            { sa: 'श्वः बालकः पठनं करिष्यति', en: 'Boy will read (Sg)' },
+            { sa: 'श्वः बालकाः पठनं करिष्यन्ति', en: 'Boys will read (Pl)' },
+            { sa: 'परश्वः सा भोजनं करिष्यति', en: 'She will eat (Day after)' }
+          ]
+        },
+        pool: SET1_POOL
+      },
+      {
+        id: 2, label: 'Set 2', type: 'mcq', batchSize: 5,
+        saTitle: 'मध्यमः & उत्तमः (लृट्)',
+        intro: {
+          title: 'करिष्यसि / करिष्यथ • करिष्यामि / करिष्यामः',
+          desc: 'Future forms for You (त्वम्/यूयम्) and I/We (अहम्/वयम्):',
+          formula: 'त्वम् → करिष्यसि | यूयम् → करिष्यथ | अहम् → करिष्यामि | वयम् → करिष्यामः',
+          rows: [
+            { sa: 'श्वः त्वं कार्यं करिष्यसि', en: 'You will work (Sg)' },
+            { sa: 'श्वः अहं पठनं करिष्यामि', en: 'I will read (Sg)' },
+            { sa: 'श्वः वयं सम्भाषणं करिष्यामः', en: 'We will speak (Pl)' }
+          ]
+        },
+        pool: SET2_POOL
+      },
+      { id: 3, label: 'Set 3: Transform', type: 'transform', batchSize: 5, saTitle: 'काल-परिवर्तनम् (लट् ↔ लृट्)', intro: null, pool: SET3_POOL },
+      { id: 4, label: 'Set 4: Match', type: 'match', batchSize: 6, saTitle: 'मेलयत (Present ↔ Future)', intro: null, pool: SET4_POOL },
+      { id: 5, label: 'Set 5: Bug Hunt', type: 'bug', batchSize: 5, saTitle: 'अशुद्धि-शोधनम् (Spot the Bug!)', intro: null, pool: SET5_POOL }
+    ];
+
+    let state = getState();
+    let currentModuleIdx = 0;
+    let showingIntro = false;
+    let activeQuestions = [];
+    let qIndex = 0;
+    let selectedOpt = null;
+    let selectedBugIdx = null;
+    let checked = false;
+    let sessionScore = 0;
+    let matchSelectedSubj = null;
+    let matchedCount = 0;
+    let setRound = 1;
+
+    const setPillsEl = document.getElementById('setPills');
+    const stageAreaEl = document.getElementById('stageArea');
+    const progBarEl = document.getElementById('progBar');
+    const xpValEl = document.getElementById('xpVal');
+    const mainCtaEl = document.getElementById('mainCta');
+    const fbStripEl = document.getElementById('fbStrip');
+    const fbTextEl = document.getElementById('fbText');
+
+    const explainModalEl = document.getElementById('explainModal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const modalStatusBadgeEl = document.getElementById('modalStatusBadge');
+    const modalMeaningTextEl = document.getElementById('modalMeaningText');
+    const modalBreakdownCardEl = document.getElementById('modalBreakdownCard');
+    const modalListenBtnEl = document.getElementById('modalListenBtn');
+
+    xpValEl.textContent = state.xp || 0;
+
+    function speakText(text) { if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') window.AudioEngine.speak(text); }
+    function playFx(name) { if (window.AudioEngine && typeof window.AudioEngine[name] === 'function') { try { window.AudioEngine[name](); } catch {} } }
+
+    function renderModulePills() {
+      const doneSets = getDoneSets();
+      setPillsEl.innerHTML = MODULES.map((m, idx) => {
+        const isDone = doneSets.has(m.id);
+        return `<button type="button" class="set-pill ${isDone ? 'done' : ''} ${idx === currentModuleIdx ? 'active' : ''}" data-mod="${idx}">${isDone ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+      setPillsEl.querySelectorAll('.set-pill').forEach((btn) => {
+        btn.onclick = () => { playFx('pop'); currentModuleIdx = Number(btn.dataset.mod); startModule(); };
+      });
+    }
+
+    function openExplanationModal(item, isCorrect = null) {
+      modalTitleEl.textContent = item.meaning || 'विवरणम्';
+      modalListenBtnEl.style.display = item.audioKey ? 'inline-block' : 'none';
+      modalStatusBadgeEl.className = isCorrect === true ? 'modal-badge good' : 'modal-badge';
+      modalStatusBadgeEl.textContent = isCorrect === true ? 'साधु! Correct' : 'Rule';
+      if (item.altFixes) {
+        const ways = [];
+        Object.keys(item.altFixes).sort((a, b) => Number(a) - Number(b)).forEach((i) => ways.push(`${item.words[i]} → ${item.altFixes[i]}`));
+        if (!Object.prototype.hasOwnProperty.call(item.altFixes, item.badIdx)) { ways.push(`${item.words[item.badIdx]} → ${item.fix}`); }
+        modalMeaningTextEl.innerHTML = `<strong>Either fix:</strong> ${ways.join(' OR ')}`;
+      } else if (item.fix) {
+        modalMeaningTextEl.innerHTML = `<strong>Fix:</strong> ${item.fix}`;
+      } else {
+        modalMeaningTextEl.innerHTML = '';
+      }
+      modalBreakdownCardEl.innerHTML = `<strong>Rule:</strong> ${item.rule}`;
+      explainModalEl.classList.add('open');
+    }
+
+    function openRulesOverview() {
+      modalTitleEl.textContent = 'कृ-धातुः (लृट् — Future)';
+      modalListenBtnEl.style.display = 'none';
+      modalStatusBadgeEl.className = 'modal-badge';
+      modalStatusBadgeEl.textContent = 'श्वः / परश्वः + लृट्';
+      modalMeaningTextEl.innerHTML = '<strong>श्वः</strong> (tomorrow) • <strong>परश्वः</strong> (day after tomorrow)';
+      modalBreakdownCardEl.innerHTML = `
+        <table class="master-table">
+          <thead><tr><th>पुरुषः</th><th>एकवचनम् (Sg)</th><th>बहुवचनम् (Pl)</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--p3);font-weight:700;">प्रथमः</td><td class="p-sa">सः करिष्यति</td><td class="p-sa">बालकाः करिष्यन्ति</td></tr>
+            <tr><td style="color:var(--p2);font-weight:700;">मध्यमः</td><td class="p-sa">त्वं करिष्यसि</td><td class="p-sa">यूयं करिष्यथ</td></tr>
+            <tr><td style="color:var(--p1);font-weight:700;">उत्तमः</td><td class="p-sa">अहं करिष्यामि</td><td class="p-sa">वयं करिष्यामः</td></tr>
+          </tbody>
+        </table>
+      `;
+      explainModalEl.classList.add('open');
+    }
+
+    function closeExplanationModal() { explainModalEl.classList.remove('open'); }
+
+    function renderIntroCard(modObj) {
+      showingIntro = true;
+      progBarEl.style.width = '0%';
+      fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn'; mainCtaEl.disabled = false; mainCtaEl.textContent = 'आरम्भं कुर्मः →';
+      stageAreaEl.innerHTML = `
+        <div class="intro-card">
+          <span class="intro-tag">📖 Read First</span>
+          <h2 class="intro-title">${modObj.intro.title}</h2>
+          <p class="intro-sub">${modObj.intro.desc}</p>
+          <div class="formula-pill">${modObj.intro.formula}</div>
+          <div class="intro-examples">
+            ${modObj.intro.rows.map((r) => `<div class="ex-row"><span class="ex-sa">${r.sa}</span><span class="ex-en">${r.en}</span></div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function startModule() {
+      renderModulePills();
+      const modObj = MODULES[currentModuleIdx];
+      qIndex = 0; sessionScore = 0; setRound = 1;
+      if (modObj.intro) renderIntroCard(modObj);
+      else if (modObj.type === 'match') { showingIntro = false; renderMatchGame(modObj); }
+      else { showingIntro = false; activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 5); renderStep(); }
+    }
+
+    function renderMatchGame(modObj) {
+      checked = false; matchSelectedSubj = null; matchedCount = 0;
+      activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 6);
+      progBarEl.style.width = '0%'; fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn'; mainCtaEl.disabled = true; mainCtaEl.textContent = 'Match all pairs...';
+
+      const leftItems = autoShuffle(activeQuestions.map((p, i) => ({ text: p.subject, id: i })));
+      const rightItems = autoShuffle(activeQuestions.map((p, i) => ({ text: p.verb, id: i })));
+
+      stageAreaEl.innerHTML = `
+        <div class="scene-card">
+          <h2 class="scene-prompt">${modObj.saTitle}</h2>
+          <div class="match-grid">
+            <div class="match-col"><div class="match-col-title">शब्दः</div>${leftItems.map((s) => `<button type="button" class="match-tile" data-type="subj" data-id="${s.id}">${s.text}</button>`).join('')}</div>
+            <div class="match-col"><div class="match-col-title">मेलः</div>${rightItems.map((v) => `<button type="button" class="match-tile" data-type="verb" data-id="${v.id}">${v.text}</button>`).join('')}</div>
+          </div>
+        </div>
+      `;
+
+      const totalPairs = activeQuestions.length;
+      stageAreaEl.querySelectorAll('[data-type="subj"]').forEach((btn) => {
+        btn.onclick = () => {
+          if (btn.classList.contains('matched')) return;
+          playFx('pop');
+          stageAreaEl.querySelectorAll('[data-type="subj"]').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected'); matchSelectedSubj = btn; speakText(btn.textContent);
+        };
+      });
+      stageAreaEl.querySelectorAll('[data-type="verb"]').forEach((btn) => {
+        btn.onclick = () => {
+          if (btn.classList.contains('matched') || !matchSelectedSubj) return;
+          if (matchSelectedSubj.dataset.id === btn.dataset.id) {
+            playFx('ok');
+            matchSelectedSubj.classList.remove('selected'); matchSelectedSubj.classList.add('matched'); btn.classList.add('matched');
+            matchedCount += 1;
+            fbTextEl.textContent = `साधु! ${matchSelectedSubj.textContent} → ${btn.textContent}`;
+            fbStripEl.className = 'feedback-strip show good';
+            progBarEl.style.width = `${Math.round((matchedCount / totalPairs) * 100)}%`;
+            matchSelectedSubj = null;
+            if (matchedCount === totalPairs) {
+              sessionScore = totalPairs; qIndex = totalPairs;
+              mainCtaEl.disabled = false; mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = 'समाप्तम् →';
+            }
+          } else {
+            playFx('err'); btn.classList.add('wrong-shake'); setTimeout(() => btn.classList.remove('wrong-shake'), 350);
+            fbTextEl.textContent = 'पुनः प्रयतताम्!'; fbStripEl.className = 'feedback-strip show bad';
+          }
+        };
+      });
+    }
+
+    function renderStep() {
+      checked = false; selectedOpt = null; selectedBugIdx = null;
+      fbStripEl.className = 'feedback-strip'; mainCtaEl.className = 'cta-btn';
+      const modObj = MODULES[currentModuleIdx];
+      const total = activeQuestions.length;
+      progBarEl.style.width = `${Math.round((qIndex / total) * 100)}%`;
+      if (qIndex >= total) { renderVictory(); return; }
+
+      const item = activeQuestions[qIndex];
+      mainCtaEl.disabled = true; mainCtaEl.textContent = 'परीक्षां कुरु';
+
+      if (modObj.type === 'transform') {
+        const shuffledOpts = autoShuffle(item.options);
+        stageAreaEl.innerHTML = `
+          <div class="scene-card">
+            <span class="task-label">${item.prompt}</span>
+            <h2 class="scene-prompt" style="font-size:1.4rem; color:var(--teal-dark); margin:8px 0;">${item.source}</h2>
+            <button type="button" class="listen-btn" id="sayBtn">🔊 शृणु</button>
+          </div>
+          <div class="opt-grid-1x3">
+            ${shuffledOpts.map((opt) => `<button type="button" class="opt-tile" data-val="${opt}">${opt}</button>`).join('')}
+          </div>
+        `;
+        document.getElementById('sayBtn').onclick = () => speakText(item.source);
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((btn) => {
+          btn.onclick = () => {
+            if (checked) return; playFx('pop');
+            stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => c.classList.remove('selected'));
+            btn.classList.add('selected'); selectedOpt = btn.dataset.val; mainCtaEl.disabled = false;
+          };
+        });
+        return;
+      }
+
+      if (modObj.type === 'bug') {
+        stageAreaEl.innerHTML = `
+          <div class="scene-card">
+            <div class="svg-stage">${SCENES.bug}</div>
+            <span class="task-label">Tap the INCORRECT word!</span>
+            <div class="bug-sentence">
+              ${item.words.map((w, i) => `<button type="button" class="bug-word" data-idx="${i}">${w}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        stageAreaEl.querySelectorAll('.bug-word').forEach((btn) => {
+          btn.onclick = () => {
+            if (checked) return; playFx('pop');
+            stageAreaEl.querySelectorAll('.bug-word').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected'); selectedBugIdx = Number(btn.dataset.idx); mainCtaEl.disabled = false;
+          };
+        });
+        return;
+      }
+
+      const svgArt = SCENES[item.scene] || SCENES.work;
+      const isSubjBlank = item.blank === 'subj';
+      const isActBlank = item.blank === 'act';
+      const isVerbBlank = item.blank === 'verb';
+      const shuffledOpts = autoShuffle(item.options);
+
+      stageAreaEl.innerHTML = `
+        <div class="formula-ribbon">
+          <div class="f-slot ${isSubjBlank ? 'blank' : ''}" id="slotSubj"><small>${item.time} • कर्ता</small>${isSubjBlank ? '___' : item.subj}</div>
+          <span class="f-plus">+</span>
+          <div class="f-slot ${isActBlank ? 'blank' : ''}" id="slotAct"><small>कार्यम्</small>${isActBlank ? '___' : item.act}</div>
+          <span class="f-plus">+</span>
+          <div class="f-slot ${isVerbBlank ? 'blank' : ''}" id="slotVerb"><small>कृ-लृट्</small>${isVerbBlank ? '___' : item.verb}</div>
+        </div>
+        <div class="scene-card ${item.p}">
+          <div class="svg-stage">${svgArt}</div>
+          <div class="scene-meta">
+            <span class="time-badge">${item.time}</span>
+            <span class="p-badge ${item.p}">${item.pLabel}</span>
+            <button type="button" class="listen-btn" id="sayBtn">🔊 शृणु</button>
+          </div>
+          <h2 class="scene-prompt">${item.time} ${isSubjBlank ? '___' : item.subj} ${isActBlank ? '___' : item.act} ${isVerbBlank ? '___' : item.verb}।</h2>
+        </div>
+        <div class="opt-grid-2x2">
+          ${shuffledOpts.map((opt) => `<button type="button" class="opt-tile" data-val="${opt}">${opt}</button>`).join('')}
+        </div>
+      `;
+      document.getElementById('sayBtn').onclick = () => speakText(item.audioKey);
+      stageAreaEl.querySelectorAll('.opt-tile').forEach((btn) => {
+        btn.onclick = () => {
+          if (checked) return; playFx('pop');
+          stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => c.classList.remove('selected'));
+          btn.classList.add('selected'); selectedOpt = btn.dataset.val; mainCtaEl.disabled = false;
+        };
+      });
+      speakText(item.audioKey);
+    }
+
+    mainCtaEl.onclick = () => {
+      const modObj = MODULES[currentModuleIdx];
+      if (showingIntro) { showingIntro = false; activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 5); renderStep(); return; }
+      if (modObj.type === 'match' && matchedCount === activeQuestions.length) { renderVictory(); return; }
+      if (qIndex >= activeQuestions.length) { currentModuleIdx = (currentModuleIdx + 1) % MODULES.length; startModule(); return; }
+
+      const item = activeQuestions[qIndex];
+      if (checked) { qIndex += 1; renderStep(); return; }
+      checked = true;
+
+      let isRight = false;
+      if (modObj.type === 'bug') {
+        const altFixes = item.altFixes || {};
+        isRight = selectedBugIdx === item.badIdx || Object.prototype.hasOwnProperty.call(altFixes, selectedBugIdx);
+        const badBtn = stageAreaEl.querySelector(`.bug-word[data-idx="${item.badIdx}"]`);
+        if (badBtn && selectedBugIdx === item.badIdx) { badBtn.classList.add('correct'); badBtn.textContent = `${item.words[item.badIdx]} → ${item.fix}`; }
+        if (isRight && selectedBugIdx !== item.badIdx && altFixes[selectedBugIdx] !== undefined) {
+          const altBtn = stageAreaEl.querySelector(`.bug-word[data-idx="${selectedBugIdx}"]`);
+          if (altBtn) { altBtn.classList.add('correct'); altBtn.textContent = `${item.words[selectedBugIdx]} → ${altFixes[selectedBugIdx]}`; }
+        }
+      } else if (modObj.type === 'transform') {
+        isRight = selectedOpt === item.correct;
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => {
+          c.disabled = true;
+          if (c.dataset.val === item.correct) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+      } else {
+        const correctAns = item.blank === 'subj' ? item.subj : (item.blank === 'act' ? item.act : item.verb);
+        isRight = selectedOpt === correctAns;
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => {
+          c.disabled = true;
+          if (c.dataset.val === correctAns) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+        const slotId = item.blank === 'subj' ? 'slotSubj' : (item.blank === 'act' ? 'slotAct' : 'slotVerb');
+        const slotEl = document.getElementById(slotId);
+        if (slotEl) { slotEl.classList.remove('blank'); slotEl.classList.add('filled-ok'); slotEl.innerHTML = `<small>✓</small>${correctAns}`; }
+      }
+
+      if (isRight) {
+        sessionScore += 1;
+        const nextXp = (getState().xp || 0) + 5;
+        state = setState({ xp: nextXp }); xpValEl.textContent = nextXp;
+        playFx('ok');
+        fbTextEl.textContent = `साधु!`; fbStripEl.className = 'feedback-strip show good';
+        mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = 'अग्रिमम् →';
+        openExplanationModal(item, true);
+      } else {
+        playFx('err');
+        fbTextEl.textContent = `Check rule!`; fbStripEl.className = 'feedback-strip show bad';
+        mainCtaEl.className = 'cta-btn bad'; mainCtaEl.textContent = 'अग्रिमम् →';
+        openExplanationModal(item, false);
+      }
+    };
+
+    function replaySet() {
+      const modObj = MODULES[currentModuleIdx];
+      setRound = Math.min(setRound + 1, 5);
+      qIndex = 0; sessionScore = 0;
+      showingIntro = false;
+      if (modObj.type === 'match') { renderMatchGame(modObj); }
+      else { activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 5); renderStep(); }
+    }
+
+    function renderVictory() {
+      progBarEl.style.width = '100%';
+      const modObj = MODULES[currentModuleIdx];
+      markSetDone(modObj.id); renderModulePills();
+
+      const cur = getState();
+      const u4Done = new Set(cur.u4Completed || []);
+      u4Done.add(2);
+      const nextXp = (cur.xp || 0) + 15;
+      setState({ xp: nextXp, u4Completed: Array.from(u4Done) });
+      xpValEl.textContent = nextXp; playFx('win');
+
+      const total = activeQuestions.length;
+      const pct = Math.round((sessionScore / total) * 100);
+      const nextMod = MODULES[(currentModuleIdx + 1) % MODULES.length];
+
+      stageAreaEl.innerHTML = `
+        <div style="text-align:center; padding:18px 8px; margin:auto 0;">
+          <div style="margin-bottom:10px;">${SCENES.trophy}</div>
+          <h2 class="scene-prompt" style="font-size:1.55rem; color:var(--teal-dark);">${modObj.label} समाप्तः!</h2>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">Score: <strong>${sessionScore}/${total} (${pct}%)</strong> &bull; +15 XP</p>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:6px;">Round <strong>${setRound}</strong>/5</p>
+          <button type="button" id="replaySetBtn" style="width:100%; margin-top:8px; padding:10px 14px; border-radius:12px; border:1.5px solid var(--teal); background:#FFFBEB; color:var(--teal-dark); font-family:var(--font-sa); font-size:0.9rem; font-weight:700; cursor:${setRound >= 5 ? 'not-allowed' : 'pointer'}; opacity:${setRound >= 5 ? 0.6 : 1};">🔄 पुनः अभ्यासं कुर्मः (Fresh Questions)</button>
+          <p style="font-size:0.72rem; color:var(--muted); margin-top:4px;">Need more clarity? Play again with fresh questions!</p>
+        </div>
+      `;
+      mainCtaEl.disabled = false; mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = `Continue to ${nextMod.label} →`;
+
+      const replayBtnEl = document.getElementById('replaySetBtn');
+      if (setRound < 5) {
+        replayBtnEl.onclick = () => { playFx('pop'); replaySet(); };
+      }
+    }
+
+    document.getElementById('fbExplainBtn').onclick = () => { if (MODULES[currentModuleIdx].type !== 'match' && activeQuestions[qIndex]) openExplanationModal(activeQuestions[qIndex], null); else openRulesOverview(); };
+    document.getElementById('rulesBtn').onclick = openRulesOverview;
+    document.getElementById('modalCloseBtn').onclick = closeExplanationModal;
+    document.getElementById('modalListenBtn').onclick = () => { if (activeQuestions[qIndex] && activeQuestions[qIndex].audioKey) speakText(activeQuestions[qIndex].audioKey); };
+    document.getElementById('modalContinueBtn').onclick = () => { closeExplanationModal(); if (checked && MODULES[currentModuleIdx].type !== 'match' && qIndex < activeQuestions.length) { qIndex += 1; renderStep(); } };
+    explainModalEl.onclick = (e) => { if (e.target === explainModalEl) closeExplanationModal(); };
+
+    startModule();
+  </script>
+  <script src="js/profile-drawer.js"></script>
+</body>
+</html>
