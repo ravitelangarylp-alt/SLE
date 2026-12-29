@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः • स्तरः ६.५ — वाक्य-रचना अभ्यासः १</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/profile-drawer.css" />
+
+  <style>
+    :root {
+      /* Unit 6 Sober Sandalwood (श्रीगन्धः) Theme */
+      --pri: #5C4033;
+      --pri-dark: #442E24;
+      --pri-deep: #2D1D16;
+      --pri-soft: #F5ECE0;
+      --sandal: #B8925A;
+      --sandal-soft: #FAF2E4;
+      --sandal-border: #DECBB0;
+      --cream: #FAF5EC;
+      --paper: #F2E8D5;
+      --text: #2A211C;
+      --muted: #6B5B50;
+      /* 4 Learned Anchor Pastels: कः? (Blue), किम्? (Sage), कस्य? (Lavender), कुत्र?/कदा? (Amber) */
+      --v1-bg: #EBF2FA;
+      --v1-txt: #2B4C7E;
+      --v1-bd: #B8CCE4;
+      --v2-bg: #E8F4EC;
+      --v2-txt: #255C3A;
+      --v2-bd: #B4D7C0;
+      --v6-bg: #F2ECF9;
+      --v6-txt: #5A3E7A;
+      --v6-bd: #D2C2E6;
+      --v7-bg: #FDF1E2;
+      --v7-txt: #8A4B16;
+      --v7-bd: #E5C199;
+      --ok: #2E6F40;
+      --ok-bg: #E3F3E8;
+      --err: #B83A3A;
+      --err-bg: #FBE6E6;
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: linear-gradient(145deg, #EFE5D5 0%, #E3D3BC 100%);
+      font-family: var(--font-ui); color: var(--text); overflow: hidden;
+    }
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative; width: 100%; max-width: 450px; height: 100dvh; max-height: 900px;
+      background: linear-gradient(180deg, var(--cream) 0%, #F5ECDD 100%);
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 32px; border: 2px solid var(--sandal-border);
+      box-shadow: 0 24px 60px rgba(92, 64, 51, 0.14);
+    }
+    @media (max-width: 500px) {
+      .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; border: none; box-shadow: none; }
+    }
+
+    /* Signature Top HUD */
+    .hud {
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(11px + env(safe-area-inset-top)) 14px 9px;
+      background: #FDFBF7; flex-shrink: 0; border-bottom: 1px solid #EAE0CE;
+    }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 12px; border: 1.8px solid var(--sandal-border);
+      background: var(--cream); color: var(--pri); font-weight: 800; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; text-decoration: none;
+      flex-shrink: 0; cursor: pointer;
+    }
+    .progress-track { flex: 1; height: 10px; background: #EBE0CD; border-radius: 999px; overflow: hidden; border: 1px solid var(--sandal-border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pri), var(--sandal)); border-radius: 999px; transition: width 0.35s ease; }
+    .xp-pill { padding: 4px 10px; border-radius: 12px; background: var(--sandal-soft); border: 1.8px solid var(--sandal); color: var(--pri-dark); font-weight: 800; font-size: 0.82rem; flex-shrink: 0; }
+
+    .studio-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 14px;
+      background: linear-gradient(90deg, var(--pri-deep), var(--pri-dark), var(--pri));
+      color: #FAF5EC; border-bottom: 2px solid var(--sandal); flex-shrink: 0;
+    }
+    .studio-title { font-family: var(--font-sa); font-size: 1.02rem; font-weight: 700; }
+    .studio-badge { font-family: var(--font-sa); font-size: 0.8rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(250, 245, 236, 0.14); border: 1px solid var(--sandal); color: #F4DFB8; }
+
+    /* Signature Set Strip */
+    .set-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 12px; background: var(--paper); border-bottom: 1.5px solid var(--sandal-border); flex-shrink: 0; }
+    .set-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+    .set-row::-webkit-scrollbar { display: none; }
+    .set-pill { flex: 0 0 auto; padding: 5px 10px; border-radius: 10px; border: 1.5px solid #D5C0A0; background: #FDFBF7; color: var(--text); font-family: var(--font-sa); font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .set-pill.done { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .set-pill.active { background: var(--pri); color: #FAF5EC; border-color: var(--pri-dark); }
+    .chart-btn { padding: 4px 9px; border-radius: 9px; border: 1.5px solid var(--pri); background: #FDFBF7; color: var(--pri); font-family: var(--font-ui); font-size: 0.72rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+    .chart-btn.on { background: var(--pri); color: #FAF5EC; }
+
+    .stage { flex: 1; overflow-y: auto; padding: 12px 14px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .iast-sub { display: block; font-family: var(--font-ui); font-size: 0.72rem; font-weight: 500; font-style: italic; color: var(--muted); margin-top: 2px; }
+
+    /* Sober Sandalwood Card */
+    .sandal-hero {
+      background: linear-gradient(180deg, #FDF9F1 0%, #F4E9D6 100%);
+      border: 1.8px solid var(--sandal); border-radius: 20px;
+      padding: 14px 13px; text-align: center;
+      box-shadow: 0 6px 18px rgba(92, 64, 51, 0.07); margin: auto 0;
+    }
+    .sandal-title { font-family: var(--font-sa); font-size: 1.38rem; color: var(--pri); margin: 0 0 6px; }
+    .primer-sub { font-family: var(--font-sa); font-size: 0.96rem; color: var(--muted); margin: 0 0 10px; }
+
+    /* Full-syllable highlight spans (zero isolated Devanagari combining marks!) */
+    .hi-1 { display: inline-block; padding: 0 4px; border-radius: 6px; background: var(--v1-bg); color: var(--v1-txt); border: 1px solid var(--v1-bd); }
+    .hi-2 { display: inline-block; padding: 0 4px; border-radius: 6px; background: var(--v2-bg); color: var(--v2-txt); border: 1px solid var(--v2-bd); }
+    .hi-6 { display: inline-block; padding: 0 4px; border-radius: 6px; background: var(--v6-bg); color: var(--v6-txt); border: 1px solid var(--v6-bd); }
+    .hi-7 { display: inline-block; padding: 0 4px; border-radius: 6px; background: var(--v7-bg); color: var(--v7-txt); border: 1px solid var(--v7-bd); }
+
+    .recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .recap-tile {
+      background: #FDFBF7; border: 1.6px solid var(--sandal-border); border-radius: 13px;
+      padding: 8px 8px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; font-family: var(--font-sa);
+    }
+    .recap-q { font-size: 0.84rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+    .recap-q.v1 { background: var(--v1-bg); color: var(--v1-txt); }
+    .recap-q.v2 { background: var(--v2-bg); color: var(--v2-txt); }
+    .recap-q.v6 { background: var(--v6-bg); color: var(--v6-txt); }
+    .recap-q.v7 { background: var(--v7-bg); color: var(--v7-txt); }
+    .recap-word { font-size: 1.08rem; font-weight: 700; color: var(--text); }
+
+    .master-sentence-box {
+      background: #FDFBF7; border: 1.6px solid var(--sandal); border-radius: 14px;
+      padding: 10px 11px; text-align: center; cursor: pointer;
+      font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700; line-height: 1.65;
+    }
+
+    /* Unit 6 Question Card */
+    .q-visual-card {
+      background: #FDFBF7; border: 1.8px solid var(--sandal-border); border-radius: 20px;
+      padding: 14px 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 4px 0 #E3D3BC;
+    }
+    .q-left-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; }
+    .q-anchor-pill {
+      font-family: var(--font-sa); font-size: 0.88rem; font-weight: 700;
+      padding: 2px 10px; border-radius: 999px; background: var(--sandal-soft);
+      color: var(--pri); border: 1px solid var(--sandal);
+    }
+    .q-anchor-pill.v1 { background: var(--v1-bg); color: var(--v1-txt); border-color: var(--v1-bd); }
+    .q-anchor-pill.v2 { background: var(--v2-bg); color: var(--v2-txt); border-color: var(--v2-bd); }
+    .q-anchor-pill.v6 { background: var(--v6-bg); color: var(--v6-txt); border-color: var(--v6-bd); }
+    .q-anchor-pill.v7 { background: var(--v7-bg); color: var(--v7-txt); border-color: var(--v7-bd); }
+    .q-sentence { font-family: var(--font-sa); font-size: 1.22rem; font-weight: 700; color: var(--pri); margin: 0; line-height: 1.4; text-align: left; }
+    .q-right-vis {
+      min-width: 82px; padding: 10px 8px; border-radius: 16px;
+      background: var(--sandal-soft); border: 1.8px dashed var(--sandal);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .big-emoji { font-size: 1.9rem; line-height: 1.1; display: flex; align-items: center; gap: 2px; }
+    .cue-emoji { font-size: 1.2rem; line-height: 1; }
+    .listen-btn { padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--sandal); background: var(--sandal-soft); color: var(--pri-dark); font-family: var(--font-sa); font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+
+    .opt-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .opt-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #FDFBF7; border: 1.8px solid #D9C4A5; border-radius: 15px;
+      padding: 12px 6px; min-height: 58px; cursor: pointer;
+      box-shadow: 0 4px 0 #D9C4A5; font-family: var(--font-sa);
+      font-size: 1.08rem; font-weight: 700; color: var(--text);
+    }
+    .opt-tile.selected { border-color: var(--pri); background: var(--sandal-soft); color: var(--pri-dark); box-shadow: 0 4px 0 var(--pri); }
+    .opt-tile.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); box-shadow: 0 4px 0 var(--ok); }
+    .opt-tile.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); box-shadow: 0 4px 0 var(--err); }
+
+    /* Word-Tile Sentence Builder */
+    .builder-wrap { display: flex; flex-direction: column; gap: 11px; margin: auto 0; }
+    .builder-header {
+      background: #FDFBF7; border: 1.8px solid var(--sandal-border); border-radius: 18px;
+      padding: 12px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .builder-zone {
+      min-height: 76px; background: #FDFBF7; border: 2px dashed var(--sandal);
+      border-radius: 16px; padding: 10px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: center; gap: 7px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .builder-zone.ok { border-style: solid; border-color: var(--ok); background: var(--ok-bg); }
+    .builder-zone.bad { border-style: solid; border-color: var(--err); background: var(--err-bg); }
+    .builder-placeholder { font-family: var(--font-sa); font-size: 0.96rem; color: #9C8A7A; }
+    .builder-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; padding: 6px 2px; }
+    .word-tile {
+      font-family: var(--font-sa); font-size: 1.08rem; font-weight: 700;
+      padding: 8px 11px; border-radius: 13px; border: 1.8px solid #D5C0A0;
+      background: #FDFBF7; color: var(--pri); cursor: pointer;
+      box-shadow: 0 3px 0 #CEB692; display: inline-flex; flex-direction: column; align-items: center;
+    }
+    .word-tile.placed { background: var(--sandal-soft); border-color: var(--sandal); color: var(--pri-dark); box-shadow: 0 2px 0 var(--sandal); }
+    .word-tile.used { opacity: 0.3; pointer-events: none; box-shadow: none; }
+
+    /* Bug Hunt */
+    .bug-card {
+      background: #FDFBF7; border: 2px dashed var(--sandal); border-radius: 22px;
+      padding: 16px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; margin: auto 0;
+    }
+    .task-pill { font-family: var(--font-sa); font-size: 0.96rem; font-weight: 700; color: var(--pri); background: var(--sandal-soft); padding: 4px 13px; border-radius: 999px; border: 1.5px solid var(--sandal-border); }
+    .bug-sentence { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+    .bug-word {
+      font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700;
+      padding: 8px 10px; border-radius: 13px; border: 1.8px solid #D9C4A5;
+      background: var(--cream); color: var(--text); cursor: pointer; box-shadow: 0 3px 0 #CEB692;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .bug-word.selected { border-color: var(--err); background: var(--err-bg); color: var(--err); box-shadow: 0 3px 0 var(--err); }
+    .bug-word.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); box-shadow: 0 3px 0 var(--ok); }
+
+    /* Match Game */
+    .match-card {
+      background: #FDFBF7; border: 1.8px dashed var(--sandal); border-radius: 22px;
+      padding: 12px; text-align: center; display: flex; flex-direction: column; gap: 10px;
+    }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; width: 100%; }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-col-title { font-family: var(--font-sa); font-size: 0.92rem; font-weight: 700; color: var(--pri); text-align: center; }
+    .match-tile {
+      font-family: var(--font-sa); font-size: 1.04rem; font-weight: 700;
+      padding: 7px 5px; min-height: 46px; border-radius: 13px; border: 1.8px solid #D9C4A5;
+      background: var(--cream); color: var(--text); cursor: pointer; box-shadow: 0 3px 0 #CEB692;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .match-tile.selected { border-color: var(--pri); background: var(--sandal-soft); color: var(--pri-dark); box-shadow: 0 3px 0 var(--pri); }
+    .match-tile.matched { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); opacity: 0.68; pointer-events: none; box-shadow: none; }
+    .match-tile.wrong-shake { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+
+    /* Victory Action Buttons (Final Set Only) */
+    .victory-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .suchi-open-btn {
+      width: 100%; padding: 11px 12px; border-radius: 14px; border: 1.8px solid var(--sandal);
+      background: var(--sandal-soft); color: var(--pri-dark); font-family: var(--font-sa);
+      font-size: 1.08rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #D9C4A5;
+    }
+    .replay-btn {
+      width: 100%; padding: 11px 12px; border-radius: 14px; border: 1.8px solid var(--pri);
+      background: #FDFBF7; color: var(--pri); font-family: var(--font-sa);
+      font-size: 1.02rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #D9C4A5;
+    }
+
+    /* शब्द-शेवधिः (3-Column Classical Order Progressive Treasure Table) */
+    .shevadhi-table {
+      width: 100%; border-collapse: collapse; margin: 6px 0 12px;
+      background: #FDFBF7; border-radius: 12px; overflow: hidden;
+      border: 1.5px solid var(--sandal-border); font-family: var(--font-sa); font-size: 0.92rem;
+    }
+    .shevadhi-table th {
+      background: var(--paper); color: var(--pri); padding: 6px 4px;
+      border-bottom: 1.5px solid var(--sandal-border); font-size: 0.84rem;
+    }
+    .shevadhi-table td { padding: 6px 4px; text-align: center; border-bottom: 1px solid #EFE5D5; }
+    .shevadhi-q { font-weight: 700; color: var(--pri); background: #FAF4E8; }
+    .shevadhi-unlocked { background: var(--v1-bg); color: var(--v1-txt); font-weight: 700; cursor: pointer; border-radius: 6px; }
+    .shevadhi-unlocked.done-v2 { background: var(--v2-bg); color: var(--v2-txt); }
+    .shevadhi-unlocked.done-v6 { background: var(--v6-bg); color: var(--v6-txt); }
+    .shevadhi-unlocked.done-v7 { background: var(--v7-bg); color: var(--v7-txt); }
+    .shevadhi-locked { position: relative; color: var(--muted); }
+    .shevadhi-blur { display: inline-block; filter: blur(4.2px); opacity: 0.5; pointer-events: none; }
+    .shevadhi-lock-ic { font-size: 0.68rem; margin-left: 2px; opacity: 0.7; }
+
+    /* Master Sentences List inside Modal */
+    .formula-list { display: flex; flex-direction: column; gap: 7px; margin: 6px 0 4px; }
+    .formula-row {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      padding: 8px 10px; border-radius: 11px; background: #FDFBF7;
+      border: 1.5px solid var(--sandal-border); cursor: pointer; text-align: left; width: 100%;
+    }
+    .formula-sa { font-family: var(--font-sa); font-size: 1rem; font-weight: 700; color: var(--text); }
+    .formula-en { font-family: var(--font-ui); font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+    .footer-bar { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1.5px solid var(--sandal-border); flex-shrink: 0; }
+    .feedback-strip { display: none; padding: 8px 11px; border-radius: 12px; margin-bottom: 8px; font-family: var(--font-sa); font-size: 1.04rem; font-weight: 700; justify-content: space-between; align-items: center; gap: 8px; }
+    .feedback-strip.show.good { display: flex; background: var(--ok-bg); color: var(--ok); border: 1.5px solid #9FD1AE; }
+    .feedback-strip.show.bad { display: flex; background: var(--err-bg); color: var(--err); border: 1.5px solid #E5A7A7; }
+    .strip-detail-btn { font-family: var(--font-sa); background: #FDFBF7; border: 1.5px solid currentColor; color: inherit; border-radius: 8px; padding: 2px 9px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+
+    .cta-btn { width: 100%; padding: 12px; border-radius: 15px; border: none; background: linear-gradient(180deg, var(--pri), var(--pri-dark)); color: #FAF5EC; font-family: var(--font-sa); font-size: 1.24rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--pri-deep); }
+    .cta-btn:disabled { background: #CBB69A; color: #FAF5EC; box-shadow: 0 4px 0 #B39B7C; cursor: not-allowed; }
+    .cta-btn.ok { background: linear-gradient(180deg, #3A824F, var(--ok)); box-shadow: 0 4px 0 #1E4D2B; }
+    .cta-btn.bad { background: linear-gradient(180deg, #C94949, var(--err)); box-shadow: 0 4px 0 #7E2424; }
+
+    .modal-overlay { position: absolute; inset: 0; background: rgba(45, 29, 22, 0.62); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { width: 100%; max-width: 416px; background: var(--cream); border: 2px solid var(--sandal); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(45, 29, 22, 0.35); }
+    .modal-header { background: linear-gradient(90deg, var(--pri-dark), var(--pri)); color: #FAF5EC; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--sandal); gap: 8px; }
+    .modal-header h3 { margin: 0; font-family: var(--font-sa); font-size: 1.08rem; }
+    .modal-head-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Clean Icon-Only SVG Bookmark Button in Modal Header (6.5+ standard) */
+    .bm-icon-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1.5px solid rgba(244, 223, 184, 0.5);
+      background: rgba(250, 245, 236, 0.12); color: #F4DFB8;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .bm-icon-btn:active { transform: scale(0.92); }
+    .bm-icon-btn.saved { background: rgba(244, 223, 184, 0.24); border-color: #F4DFB8; color: #F4DFB8; }
+    .bm-icon-btn svg { width: 18px; height: 18px; display: block; }
+
+    .modal-x { background: transparent; border: none; color: #F4DFB8; font-size: 1.25rem; font-weight: 700; cursor: pointer; padding: 2px 4px; }
+    .modal-content { padding: 12px 13px; font-family: var(--font-sa); font-size: 0.98rem; line-height: 1.45; max-height: 68vh; overflow-y: auto; }
+    .breakdown-card { background: #FDFBF7; border: 1.5px dashed var(--sandal); border-radius: 13px; padding: 9px 11px; margin-top: 8px; }
+    .modal-actions { padding: 8px 14px 14px; display: flex; gap: 8px; }
+    .modal-actions button { flex: 1; padding: 10px; border-radius: 12px; font-family: var(--font-sa); font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+    .btn-m-sec { background: #FDFBF7; border: 1.8px solid var(--sandal-border); color: var(--pri); }
+    .btn-m-pri { background: var(--pri); border: 1.8px solid var(--pri-dark); color: #FAF5EC; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud">
+      <a href="index.html" class="close-btn" title="गृहम्">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <div class="studio-banner">
+      <span class="studio-title">६.५ • वाक्य-रचना अभ्यासः १</span>
+      <span class="studio-badge">कः • कस्य • किम् • कुत्र</span>
+    </div>
+
+    <div class="set-strip">
+      <div class="set-row" id="setPills"></div>
+      <button type="button" class="chart-btn" id="iastBtn">IAST</button>
+    </div>
+
+    <section class="stage" id="stageArea"></section>
+
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip">
+        <span id="fbText"></span>
+        <button type="button" class="strip-detail-btn" id="fbExplainBtn">विवरणम्</button>
+      </div>
+      <button type="button" class="cta-btn" id="mainCta">अग्रिमम् →</button>
+    </footer>
+
+    <!-- Rule Explanation Modal -->
+    <div class="modal-overlay" id="explainModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modalTitle">विवरणम्</h3>
+          <button type="button" class="modal-x" id="modalCloseBtn">✕</button>
+        </div>
+        <div class="modal-content">
+          <div id="modalMeaningText"></div>
+          <div class="breakdown-card" id="modalBreakdownCard"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-m-sec" id="modalListenBtn">🔊 शृणु</button>
+          <button type="button" class="btn-m-pri" id="modalContinueBtn">अग्रिमम् →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- End-of-Level शब्द-शेवधिः (Strict Classical Order) + वाक्य-सूत्राणि & Icon-Only SVG Bookmark -->
+    <div class="modal-overlay" id="suchiModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>🏛️ शब्द-शेवधिः • वाक्य-सूत्राणि</h3>
+          <div class="modal-head-actions">
+            <button type="button" class="bm-icon-btn" id="headerBmBtn" aria-label="Bookmark" title="शब्दकोशे रक्ष">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </button>
+            <button type="button" class="modal-x" id="suchiCloseBtn">✕</button>
+          </div>
+        </div>
+        <div class="modal-content" id="suchiBody"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-m-pri" id="suchiDoneBtn">अस्तु ✓</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
+  <script>
+    /* IAST Transliteration */
+    const IAST_V = { 'अ':'a','आ':'ā','इ':'i','ई':'ī','उ':'u','ऊ':'ū','ऋ':'ṛ','ए':'e','ऐ':'ai','ओ':'o','औ':'au' };
+    const IAST_C = {
+      'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ','च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ',
+      'ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+      'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'ś','ष':'ṣ','स':'s','ह':'h'
+    };
+    const IAST_M = { 'ा':'ā','ि':'i','ी':'ī','ु':'u','ू':'ū','ृ':'ṛ','े':'e','ै':'ai','ो':'o','ौ':'au' };
+    function toIAST(str) {
+      if (!str || !/[\u0900-\u097F]/.test(str)) return '';
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i], nx = str[i + 1];
+        if (IAST_C[ch]) {
+          out += IAST_C[ch];
+          if (nx === '्') i++;
+          else if (IAST_M[nx]) { out += IAST_M[nx]; i++; }
+          else out += 'a';
+        } else if (IAST_V[ch]) out += IAST_V[ch];
+        else if (ch === 'ं') out += 'ṃ';
+        else if (ch === 'ः') out += 'ḥ';
+        else if (ch === '।') out += '.';
+        else out += ch;
+      }
+      return out;
+    }
+    let showIAST = localStorage.getItem('sss_show_iast') === '1';
+    function iastSpan(t) { return showIAST && toIAST(t) ? `<span class="iast-sub">${toIAST(t)}</span>` : ''; }
+
+    /* Milestone Bookmark Entry: 4-Anchor Model Sentences (English ONLY inside Final Modal) */
+    const LEVEL_VOCAB = {
+      id: 'u6_l5_sentences_1',
+      category: 'वाक्य-सूत्राणि १ (4-Anchor Mastery)',
+      items: [
+        { emoji: '🌙', sa: 'सोमवासरे शिष्यः आचार्यस्य ग्रन्थं पठति।', en: 'On Monday, the student reads the teacher’s book.' },
+        { emoji: '🎒', sa: 'स्यूते जनकस्य दीपः अस्ति।', en: 'Father’s lamp is in the bag.' },
+        { emoji: '🪑', sa: 'आसन्दे वैद्यः उपविशति।', en: 'The doctor sits on the chair.' },
+        { emoji: '☀️', sa: 'रविवासरे अनुजः अग्रजस्य कन्दुकं क्षिपति।', en: 'On Sunday, younger brother throws elder brother’s ball.' },
+        { emoji: '🌳', sa: 'मङ्गलवासरे जनकः वृक्षं सिञ्चति।', en: 'On Tuesday, father waters the tree.' }
+      ]
+    };
+
+    /* शब्द-शेवधिः (STRICT Classical Order! 4/8 mastered in 6.5) */
+    const SHEVADHI_ROWS = [
+      { q: 'कः?',      sg: 'बालकः',    du: 'बालकौ',      pl: 'बालकाः',    status: 'done-v1' },
+      { q: 'कम्?',     sg: 'बालकम्',   du: 'बालकौ',      pl: 'बालकान्',   status: 'done-v2' },
+      { q: 'केन?',     sg: 'बालकेन',   du: 'बालकाभ्याम्', pl: 'बालकैः',    status: 'lock' },
+      { q: 'कस्मै?',   sg: 'बालकाय',   du: 'बालकाभ्याम्', pl: 'बालकेभ्यः', status: 'lock' },
+      { q: 'कुतः?',    sg: 'बालकात्',  du: 'बालकाभ्याम्', pl: 'बालकेभ्यः', status: 'lock' },
+      { q: 'कस्य?',    sg: 'बालकस्य',  du: 'बालकयोः',    pl: 'बालकानाम्', status: 'done-v6' },
+      { q: 'कुत्र?',   sg: 'बालके',    du: 'बालकयोः',    pl: 'बालकेषु',   status: 'done-v7' },
+      { q: 'आह्वानम्!', sg: 'हे बालक!', du: 'हे बालकौ!',  pl: 'हे बालकाः!', status: 'lock' }
+    ];
+
+    const STORE_KEY = 'sss_v2_state';
+    const DONE_SETS_KEY = 'sss_u6l5_done';
+    const SEEN_KEY = 'sss_u6l5_seen';
+    const BOOKMARK_KEY = 'sss_vocab_bookmarks';
+
+    function getState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+        return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [], u5Completed: [], u6Completed: [], ...parsed };
+      } catch {
+        return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [], u5Completed: [], u6Completed: [] };
+      }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+    function getDoneSets() { try { return new Set(JSON.parse(localStorage.getItem(DONE_SETS_KEY)) || []); } catch { return new Set(); } }
+    function markSetDone(modId) { const s = getDoneSets(); s.add(modId); try { localStorage.setItem(DONE_SETS_KEY, JSON.stringify(Array.from(s))); } catch {} }
+    function getBookmarks() { try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || []; } catch { return []; } }
+    function isBookmarked(id) { return getBookmarks().some((b) => b.id === id); }
+    function toggleBookmark(entry) {
+      let list = getBookmarks();
+      if (list.some((b) => b.id === entry.id)) list = list.filter((b) => b.id !== entry.id);
+      else list.push({ ...entry, savedAt: new Date().toISOString() });
+      try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list)); } catch {}
+      return list.some((b) => b.id === entry.id);
+    }
+
+    function autoShuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    function pickFreshBatch(modId, pool, count) {
+      let seenMap = {};
+      try { seenMap = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch {}
+      const lastIds = new Set(seenMap[modId] || []);
+      let fresh = pool.filter((q) => !lastIds.has(q.id));
+      if (fresh.length < count) fresh = [...pool];
+      const chosen = autoShuffle(fresh).slice(0, Math.min(count, pool.length));
+      seenMap[modId] = chosen.map((q) => q.id);
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seenMap)); } catch {}
+      return chosen;
+    }
+
+    /* ================= 6 SETS × 20 QUESTIONS EACH = 120 TOTAL POOL =================
+       Milestone Synthesis: कः? (-अः), कस्य? (-स्य), किम्? (-अम्/-ं), कुत्र?/कदा? (-ए) */
+
+    /* SET 1: प्रश्न-चयनम् — Balanced 5 each across all 4 anchors (20 items) */
+    const SET1_POOL = [
+      { id: '1a', anchor: 'कः?', anchorClass: 'v1', emoji: '👨🏺', prompt: '___ घटं नयति।', ans: 'जनकः', opts: ['जनकः', 'जनकस्य', 'जनकं', 'जनके'], audioKey: 'जनकः घटं नयति।', rule: 'कः नयति? → जनकः (-अः)।' },
+      { id: '1b', anchor: 'कः?', anchorClass: 'v1', emoji: '👨‍🏫📖', prompt: '___ ग्रन्थं पठति।', ans: 'आचार्यः', opts: ['आचार्यः', 'आचार्यस्य', 'आचार्यं', 'आचार्ये'], audioKey: 'आचार्यः ग्रन्थं पठति।', rule: 'कः पठति? → आचार्यः (-अः)।' },
+      { id: '1c', anchor: 'कः?', anchorClass: 'v1', emoji: '👨‍⚕️🎒', prompt: '___ स्यूतं धारयति।', ans: 'वैद्यः', opts: ['वैद्यः', 'वैद्यस्य', 'वैद्यं', 'वैद्ये'], audioKey: 'वैद्यः स्यूतं धारयति।', rule: 'कः धारयति? → वैद्यः (-अः)।' },
+      { id: '1d', anchor: 'कः?', anchorClass: 'v1', emoji: '🪔🔥', prompt: 'तत्र ___ ज्वलति।', ans: 'दीपः', opts: ['दीपः', 'दीपस्य', 'दीपं', 'दीपे'], audioKey: 'तत्र दीपः ज्वलति।', rule: 'कः ज्वलति? → दीपः (-अः)।' },
+      { id: '1e', anchor: 'कः?', anchorClass: 'v1', emoji: '🌳🦜', prompt: 'वृक्षे ___ तिष्ठति।', ans: 'शुकः', opts: ['शुकः', 'शुकस्य', 'शुकं', 'शुके'], audioKey: 'वृक्षे शुकः तिष्ठति।', rule: 'कः तिष्ठति? → शुकः (-अः)।' },
+      { id: '1f', anchor: 'कस्य?', anchorClass: 'v6', emoji: '👨🪔', prompt: 'एषः ___ दीपः अस्ति।', ans: 'जनकस्य', opts: ['जनकस्य', 'जनकः', 'जनकं', 'जनके'], audioKey: 'एषः जनकस्य दीपः अस्ति।', rule: 'कस्य दीपः? → जनकस्य (-स्य)।' },
+      { id: '1g', anchor: 'कस्य?', anchorClass: 'v6', emoji: '👨‍🏫📖', prompt: 'स्यूते ___ ग्रन्थः अस्ति।', ans: 'आचार्यस्य', opts: ['आचार्यस्य', 'आचार्यः', 'आचार्यं', 'आचार्ये'], audioKey: 'स्यूते आचार्यस्य ग्रन्थः अस्ति।', rule: 'कस्य ग्रन्थः? → आचार्यस्य (-स्य)।' },
+      { id: '1h', anchor: 'कस्य?', anchorClass: 'v6', emoji: '👦⚽', prompt: 'तत्र ___ कन्दुकः पतति।', ans: 'अनुजस्य', opts: ['अनुजस्य', 'अनुजः', 'अनुजं', 'अनुजे'], audioKey: 'तत्र अनुजस्य कन्दुकः पतति।', rule: 'कस्य कन्दुकः? → अनुजस्य (-स्य)।' },
+      { id: '1i', anchor: 'कस्य?', anchorClass: 'v6', emoji: '👨‍⚕️🪑', prompt: 'एषः ___ आसन्दः अस्ति।', ans: 'वैद्यस्य', opts: ['वैद्यस्य', 'वैद्यः', 'वैद्यं', 'वैद्ये'], audioKey: 'एषः वैद्यस्य आसन्दः अस्ति।', rule: 'कस्य आसन्दः? → वैद्यस्य (-स्य)।' },
+      { id: '1j', anchor: 'कस्य?', anchorClass: 'v6', emoji: '🦁🌲', prompt: 'एतत् ___ वनम् अस्ति।', ans: 'सिंहस्य', opts: ['सिंहस्य', 'सिंहः', 'सिंहं', 'सिंहे'], audioKey: 'एतत् सिंहस्य वनम् अस्ति।', rule: 'कस्य वनम्? → सिंहस्य (-स्य)।' },
+      { id: '1k', anchor: 'किम्?', anchorClass: 'v2', emoji: '🧑🪑', prompt: 'अग्रजः ___ आनयति।', ans: 'आसन्दम्', opts: ['आसन्दम्', 'आसन्दः', 'आसन्दे', 'आसन्दस्य'], audioKey: 'अग्रजः आसन्दम् आनयति।', rule: 'किम् आनयति? → आसन्दम् (-अम्)।' },
+      { id: '1l', anchor: 'किम्?', anchorClass: 'v2', emoji: '🧑‍🎓🌳', prompt: 'शिष्यः ___ सिञ्चति।', ans: 'वृक्षं', opts: ['वृक्षं', 'वृक्षः', 'वृक्षे', 'वृक्षस्य'], audioKey: 'शिष्यः वृक्षं सिञ्चति।', rule: 'किं सिञ्चति? → वृक्षं (-अम्)।' },
+      { id: '1m', anchor: 'किम्?', anchorClass: 'v2', emoji: '👦🌙', prompt: 'बालकः ___ पश्यति।', ans: 'चन्द्रं', opts: ['चन्द्रं', 'चन्द्रः', 'चन्द्रे', 'चन्द्रस्य'], audioKey: 'बालकः चन्द्रं पश्यति।', rule: 'किं पश्यति? → चन्द्रं (-अम्)।' },
+      { id: '1n', anchor: 'किम्?', anchorClass: 'v2', emoji: '👨🥄', prompt: 'जनकः ___ आनयति।', ans: 'चमसम्', opts: ['चमसम्', 'चमसः', 'चमसे', 'चमसस्य'], audioKey: 'जनकः चमसम् आनयति।', rule: 'किम् आनयति? → चमसम् (-अम्)।' },
+      { id: '1o', anchor: 'किम्?', anchorClass: 'v2', emoji: '👨‍🏫☀️', prompt: 'आचार्यः ___ नमति।', ans: 'सूर्यं', opts: ['सूर्यं', 'सूर्यः', 'सूर्ये', 'सूर्यस्य'], audioKey: 'आचार्यः सूर्यं नमति।', rule: 'किं नमति? → सूर्यं (-अम्)।' },
+      { id: '1p', anchor: 'कुत्र?', anchorClass: 'v7', emoji: '🎒📖', prompt: '___ ग्रन्थः अस्ति।', ans: 'स्यूते', opts: ['स्यूते', 'स्यूतः', 'स्यूतं', 'स्यूतस्य'], audioKey: 'स्यूते ग्रन्थः अस्ति।', rule: 'कुत्र? → स्यूते (-ए)।' },
+      { id: '1q', anchor: 'कुत्र?', anchorClass: 'v7', emoji: '🏺💧', prompt: '___ जलम् अस्ति।', ans: 'घटे', opts: ['घटे', 'घटः', 'घटं', 'घटस्य'], audioKey: 'घटे जलम् अस्ति।', rule: 'कुत्र? → घटे (-ए)।' },
+      { id: '1r', anchor: 'कुत्र?', anchorClass: 'v7', emoji: '🪑👨', prompt: '___ जनकः उपविशति।', ans: 'आसन्दे', opts: ['आसन्दे', 'आसन्दः', 'आसन्दं', 'आसन्दस्य'], audioKey: 'आसन्दे जनकः उपविशति।', rule: 'कुत्र? → आसन्दे (-ए)।' },
+      { id: '1s', anchor: 'कदा?', anchorClass: 'v7', emoji: '🌙📖', prompt: '___ शिष्यः ग्रन्थं पठति।', ans: 'सोमवासरे', opts: ['सोमवासरे', 'सोमवासरः', 'सोमवासरं', 'सोमवासरस्य'], audioKey: 'सोमवासरे शिष्यः ग्रन्थं पठति।', rule: 'कदा? → सोमवासरे (-ए)।' },
+      { id: '1t', anchor: 'कदा?', anchorClass: 'v7', emoji: '☀️⚽', prompt: '___ बालकः क्रीडति।', ans: 'रविवासरे', opts: ['रविवासरे', 'रविवासरः', 'रविवासरं', 'रविवासरस्य'], audioKey: 'रविवासरे बालकः क्रीडति।', rule: 'कदा? → रविवासरे (-ए)।' }
+    ];
+
+    /* SET 2: दीर्घ-वाक्यम् — Multi-Anchor Rich Sentences (20 items) */
+    const SET2_POOL = [
+      { id: '2a', anchor: 'किम्?', anchorClass: 'v2', emoji: '🌙📖', prompt: 'सोमवासरे शिष्यः आचार्यस्य ___ पठति।', ans: 'ग्रन्थं', opts: ['ग्रन्थं', 'ग्रन्थः', 'ग्रन्थे', 'ग्रन्थस्य'], audioKey: 'सोमवासरे शिष्यः आचार्यस्य ग्रन्थं पठति।', rule: 'किं पठति? → ग्रन्थं पठति।' },
+      { id: '2b', anchor: 'कस्य?', anchorClass: 'v6', emoji: '☀️⚽', prompt: 'रविवासरे अनुजः ___ कन्दुकं क्षिपति।', ans: 'अग्रजस्य', opts: ['अग्रजस्य', 'अग्रजः', 'अग्रजं', 'अग्रजे'], audioKey: 'रविवासरे अनुजः अग्रजस्य कन्दुकं क्षिपति।', rule: 'कस्य कन्दुकम्? → अग्रजस्य।' },
+      { id: '2c', anchor: 'कदा?', anchorClass: 'v7', emoji: '🔴🌳', prompt: '___ जनकः वृक्षं सिञ्चति।', ans: 'मङ्गलवासरे', opts: ['मङ्गलवासरे', 'मङ्गलवासरः', 'मङ्गलवासरं', 'मङ्गलवासरस्य'], audioKey: 'मङ्गलवासरे जनकः वृक्षं सिञ्चति।', rule: 'कदा सिञ्चति? → मङ्गलवासरे।' },
+      { id: '2d', anchor: 'कुत्र?', anchorClass: 'v7', emoji: '🎒🪔', prompt: '___ जनकस्य दीपः अस्ति।', ans: 'स्यूते', opts: ['स्यूते', 'स्यूतः', 'स्यूतं', 'स्यूतस्य'], audioKey: 'स्यूते जनकस्य दीपः अस्ति।', rule: 'कुत्र अस्ति? → स्यूते।' },
+      { id: '2e', anchor: 'किम्?', anchorClass: 'v2', emoji: '🟢🪑', prompt: 'बुधवासरे अग्रजः वैद्यस्य ___ आनयति।', ans: 'आसन्दम्', opts: ['आसन्दम्', 'आसन्दः', 'आसन्दे', 'आसन्दस्य'], audioKey: 'बुधवासरे अग्रजः वैद्यस्य आसन्दम् आनयति।', rule: 'किम् आनयति? → आसन्दम् आनयति (स्वरात् पूर्वं म्)।' },
+      { id: '2f', anchor: 'कः?', anchorClass: 'v1', emoji: '🟡👨‍🏫', prompt: 'गुरुवासरे आसन्दे ___ उपविशति।', ans: 'आचार्यः', opts: ['आचार्यः', 'आचार्यस्य', 'आचार्यं', 'आचार्ये'], audioKey: 'गुरुवासरे आसन्दे आचार्यः उपविशति।', rule: 'कः उपविशति? → आचार्यः।' },
+      { id: '2g', anchor: 'कस्य?', anchorClass: 'v6', emoji: '🥛🥄', prompt: 'चषके ___ चमसः अस्ति।', ans: 'अनुजस्य', opts: ['अनुजस्य', 'अनुजः', 'अनुजं', 'अनुजे'], audioKey: 'चषके अनुजस्य चमसः अस्ति।', rule: 'कस्य चमसः? → अनुजस्य।' },
+      { id: '2h', anchor: 'किम्?', anchorClass: 'v2', emoji: '⚪☀️', prompt: 'शुक्रवासरे आचार्यः अवश्यं ___ नमति।', ans: 'सूर्यं', opts: ['सूर्यं', 'सूर्यः', 'सूर्ये', 'सूर्यस्य'], audioKey: 'शुक्रवासरे आचार्यः अवश्यं सूर्यं नमति।', rule: 'किं नमति? → सूर्यं नमति।' },
+      { id: '2i', anchor: 'कदा?', anchorClass: 'v7', emoji: '🔵🐘', prompt: '___ बालकः वने गजं पश्यति।', ans: 'शनिवासरे', opts: ['शनिवासरे', 'शनिवासरः', 'शनिवासरं', 'शनिवासरस्य'], audioKey: 'शनिवासरे बालकः वने गजं पश्यति।', rule: 'कदा पश्यति? → शनिवासरे।' },
+      { id: '2j', anchor: 'कुत्र?', anchorClass: 'v7', emoji: '🌳🐒', prompt: '___ वानरः फलम् अत्ति / क्रीडति — ___ वानरः क्रीडति।', ans: 'वृक्षे', opts: ['वृक्षे', 'वृक्षः', 'वृक्षं', 'वृक्षस्य'], audioKey: 'वृक्षे वानरः क्रीडति।', rule: 'कुत्र क्रीडति? → वृक्षे।' },
+      { id: '2k', anchor: 'कस्य?', anchorClass: 'v6', emoji: '🏺💧', prompt: 'अत्र ___ घटः अस्ति।', ans: 'वैद्यस्य', opts: ['वैद्यस्य', 'वैद्यः', 'वैद्यं', 'वैद्ये'], audioKey: 'अत्र वैद्यस्य घटः अस्ति।', rule: 'कस्य घटः? → वैद्यस्य।' },
+      { id: '2l', anchor: 'किम्?', anchorClass: 'v2', emoji: '👦🥛', prompt: 'अनुजः जनकस्य ___ आनयति।', ans: 'चषकम्', opts: ['चषकम्', 'चषकः', 'चषके', 'चषकस्य'], audioKey: 'अनुजः जनकस्य चषकम् आनयति।', rule: 'किम् आनयति? → चषकम् आनयति।' },
+      { id: '2m', anchor: 'कः?', anchorClass: 'v1', emoji: '🪞👦', prompt: 'दर्पणे ___ दृश्यते।', ans: 'बालकः', opts: ['बालकः', 'बालकस्य', 'बालकं', 'बालके'], audioKey: 'दर्पणे बालकः दृश्यते।', rule: 'कः दृश्यते? → बालकः।' },
+      { id: '2n', anchor: 'कुत्र?', anchorClass: 'v7', emoji: '🌊🦢', prompt: '___ सुन्दरः हंसः अस्ति।', ans: 'सरोवरे', opts: ['सरोवरे', 'सरोवरः', 'सरोवरं', 'सरोवरस्य'], audioKey: 'सरोवरे सुन्दरः हंसः अस्ति।', rule: 'कुत्र अस्ति? → सरोवरे।' },
+      { id: '2o', anchor: 'किम्?', anchorClass: 'v2', emoji: '🧑‍🎓🎒', prompt: 'सोमवासरे शिष्यः ___ धारयति।', ans: 'स्यूतं', opts: ['स्यूतं', 'स्यूतः', 'स्यूते', 'स्यूतस्य'], audioKey: 'सोमवासरे शिष्यः स्यूतं धारयति।', rule: 'किं धारयति? → स्यूतं धारयति।' },
+      { id: '2p', anchor: 'कस्य?', anchorClass: 'v6', emoji: '🪑📖', prompt: 'आसन्दे ___ ग्रन्थः अस्ति।', ans: 'शिष्यस्य', opts: ['शिष्यस्य', 'शिष्यः', 'शिष्यं', 'शिष्ये'], audioKey: 'आसन्दे शिष्यस्य ग्रन्थः अस्ति।', rule: 'कस्य ग्रन्थः? → शिष्यस्य।' },
+      { id: '2q', anchor: 'कः?', anchorClass: 'v1', emoji: '🌲🦁', prompt: 'वने ___ गर्जनं करोति।', ans: 'सिंहः', opts: ['सिंहः', 'सिंहस्य', 'सिंहं', 'सिंहे'], audioKey: 'वने सिंहः गर्जनं करोति।', rule: 'कः गर्जनं करोति? → सिंहः।' },
+      { id: '2r', anchor: 'किम्?', anchorClass: 'v2', emoji: '🧑🪞', prompt: 'अग्रजः जनकस्य ___ पश्यति।', ans: 'दर्पणं', opts: ['दर्पणं', 'दर्पणः', 'दर्पणे', 'दर्पणस्य'], audioKey: 'अग्रजः जनकस्य दर्पणं पश्यति।', rule: 'किं पश्यति? → दर्पणं पश्यति।' },
+      { id: '2s', anchor: 'कदा?', anchorClass: 'v7', emoji: '⚪🪔', prompt: '___ अत्र जनकस्य दीपः ज्वलति।', ans: 'शुक्रवासरे', opts: ['शुक्रवासरे', 'शुक्रवासरः', 'शुक्रवासरं', 'शुक्रवासरस्य'], audioKey: 'शुक्रवासरे अत्र जनकस्य दीपः ज्वलति।', rule: 'कदा ज्वलति? → शुक्रवासरे।' },
+      { id: '2t', anchor: 'कुत्र?', anchorClass: 'v7', emoji: '🏺💧', prompt: '___ शीतलं जलम् अस्ति।', ans: 'घटे', opts: ['घटे', 'घटः', 'घटं', 'घटस्य'], audioKey: 'घटे शीतलं जलम् अस्ति।', rule: 'कुत्र अस्ति? → घटे।' }
+    ];
+
+    /* SET 3: वाक्य-निर्माणम् १ — 3–4 Word Multi-Anchor Builder (20 items) */
+    const SET3_POOL = [
+      { id: '3a', emoji: '🎒🪔', cue: '📍🔗', tiles: ['स्यूते', 'जनकस्य', 'दीपः', 'अस्ति'], accept: ['स्यूते जनकस्य दीपः अस्ति', 'जनकस्य दीपः स्यूते अस्ति'], audioKey: 'स्यूते जनकस्य दीपः अस्ति।', rule: 'स्यूते जनकस्य दीपः अस्ति।' },
+      { id: '3b', emoji: '🧑‍🎓📖', cue: '🔗🎯', tiles: ['शिष्यः', 'आचार्यस्य', 'ग्रन्थं', 'पठति'], accept: ['शिष्यः आचार्यस्य ग्रन्थं पठति'], audioKey: 'शिष्यः आचार्यस्य ग्रन्थं पठति।', rule: 'शिष्यः आचार्यस्य ग्रन्थं पठति।' },
+      { id: '3c', emoji: '🌙📖', cue: '📅🎯', tiles: ['सोमवासरे', 'शिष्यः', 'ग्रन्थं', 'पठति'], accept: ['सोमवासरे शिष्यः ग्रन्थं पठति', 'शिष्यः सोमवासरे ग्रन्थं पठति'], audioKey: 'सोमवासरे शिष्यः ग्रन्थं पठति।', rule: 'सोमवासरे शिष्यः ग्रन्थं पठति।' },
+      { id: '3d', emoji: '☀️⚽', cue: '📅🎯', tiles: ['रविवासरे', 'अनुजः', 'कन्दुकं', 'क्षिपति'], accept: ['रविवासरे अनुजः कन्दुकं क्षिपति', 'अनुजः रविवासरे कन्दुकं क्षिपति'], audioKey: 'रविवासरे अनुजः कन्दुकं क्षिपति।', rule: 'रविवासरे अनुजः कन्दुकं क्षिपति।' },
+      { id: '3e', emoji: '🪑📖', cue: '📍🔗', tiles: ['आसन्दे', 'आचार्यस्य', 'ग्रन्थः', 'अस्ति'], accept: ['आसन्दे आचार्यस्य ग्रन्थः अस्ति', 'आचार्यस्य ग्रन्थः आसन्दे अस्ति'], audioKey: 'आसन्दे आचार्यस्य ग्रन्थः अस्ति।', rule: 'आसन्दे आचार्यस्य ग्रन्थः अस्ति।' },
+      { id: '3f', emoji: '👦🥛', cue: '🔗🎯', tiles: ['अनुजः', 'जनकस्य', 'चषकम्', 'आनयति'], accept: ['अनुजः जनकस्य चषकम् आनयति'], audioKey: 'अनुजः जनकस्य चषकम् आनयति।', rule: 'अनुजः जनकस्य चषकम् आनयति।' },
+      { id: '3g', emoji: '🔴🌳', cue: '📅🎯', tiles: ['मङ्गलवासरे', 'जनकः', 'वृक्षं', 'सिञ्चति'], accept: ['मङ्गलवासरे जनकः वृक्षं सिञ्चति', 'जनकः मङ्गलवासरे वृक्षं सिञ्चति'], audioKey: 'मङ्गलवासरे जनकः वृक्षं सिञ्चति।', rule: 'मङ्गलवासरे जनकः वृक्षं सिञ्चति।' },
+      { id: '3h', emoji: '🟢🪑', cue: '📅🎯', tiles: ['बुधवासरे', 'अग्रजः', 'आसन्दम्', 'आनयति'], accept: ['बुधवासरे अग्रजः आसन्दम् आनयति', 'अग्रजः बुधवासरे आसन्दम् आनयति'], audioKey: 'बुधवासरे अग्रजः आसन्दम् आनयति।', rule: 'बुधवासरे अग्रजः आसन्दम् आनयति।' },
+      { id: '3i', emoji: '🟡☀️', cue: '📅🎯', tiles: ['गुरुवासरे', 'आचार्यः', 'सूर्यं', 'नमति'], accept: ['गुरुवासरे आचार्यः सूर्यं नमति', 'आचार्यः गुरुवासरे सूर्यं नमति'], audioKey: 'गुरुवासरे आचार्यः सूर्यं नमति।', rule: 'गुरुवासरे आचार्यः सूर्यं नमति।' },
+      { id: '3j', emoji: '⚪🪔', cue: '📅🎯', tiles: ['शुक्रवासरे', 'जनकः', 'दीपं', 'नयति'], accept: ['शुक्रवासरे जनकः दीपं नयति', 'जनकः शुक्रवासरे दीपं नयति'], audioKey: 'शुक्रवासरे जनकः दीपं नयति।', rule: 'शुक्रवासरे जनकः दीपं नयति।' },
+      { id: '3k', emoji: '🔵🌙', cue: '📅🎯', tiles: ['शनिवासरे', 'बालकः', 'चन्द्रं', 'पश्यति'], accept: ['शनिवासरे बालकः चन्द्रं पश्यति', 'बालकः शनिवासरे चन्द्रं पश्यति'], audioKey: 'शनिवासरे बालकः चन्द्रं पश्यति।', rule: 'शनिवासरे बालकः चन्द्रं पश्यति।' },
+      { id: '3l', emoji: '🥛🥄', cue: '📍🔗', tiles: ['चषके', 'अनुजस्य', 'चमसः', 'अस्ति'], accept: ['चषके अनुजस्य चमसः अस्ति', 'अनुजस्य चमसः चषके अस्ति'], audioKey: 'चषके अनुजस्य चमसः अस्ति।', rule: 'चषके अनुजस्य चमसः अस्ति।' },
+      { id: '3m', emoji: '👨🏺', cue: '🔗🎯', tiles: ['जनकः', 'वैद्यस्य', 'घटम्', 'आनयति'], accept: ['जनकः वैद्यस्य घटम् आनयति'], audioKey: 'जनकः वैद्यस्य घटम् आनयति।', rule: 'जनकः वैद्यस्य घटम् आनयति।' },
+      { id: '3n', emoji: '🧑🪞', cue: '🔗🎯', tiles: ['अग्रजः', 'जनकस्य', 'दर्पणं', 'पश्यति'], accept: ['अग्रजः जनकस्य दर्पणं पश्यति'], audioKey: 'अग्रजः जनकस्य दर्पणं पश्यति।', rule: 'अग्रजः जनकस्य दर्पणं पश्यति।' },
+      { id: '3o', emoji: '🌳🦜', cue: '📍👀', tiles: ['वृक्षे', 'बालकः', 'शुकं', 'पश्यति'], accept: ['वृक्षे बालकः शुकं पश्यति', 'बालकः वृक्षे शुकं पश्यति'], audioKey: 'वृक्षे बालकः शुकं पश्यति।', rule: 'वृक्षे बालकः शुकं पश्यति।' },
+      { id: '3p', emoji: '🌲🐘', cue: '📍👀', tiles: ['वने', 'शिष्यः', 'गजं', 'पश्यति'], accept: ['वने शिष्यः गजं पश्यति', 'शिष्यः वने गजं पश्यति'], audioKey: 'वने शिष्यः गजं पश्यति।', rule: 'वने शिष्यः गजं पश्यति।' },
+      { id: '3q', emoji: '🌊🦢', cue: '📍👀', tiles: ['सरोवरे', 'बालकः', 'हंसं', 'पश्यति'], accept: ['सरोवरे बालकः हंसं पश्यति', 'बालकः सरोवरे हंसं पश्यति'], audioKey: 'सरोवरे बालकः हंसं पश्यति।', rule: 'सरोवरे बालकः हंसं पश्यति।' },
+      { id: '3r', emoji: '🪞👦', cue: '📍👀', tiles: ['दर्पणे', 'बालकः', 'अत्र', 'दृश्यते'], accept: ['दर्पणे बालकः अत्र दृश्यते', 'अत्र दर्पणे बालकः दृश्यते'], audioKey: 'दर्पणे बालकः अत्र दृश्यते।', rule: 'दर्पणे बालकः अत्र दृश्यते।' },
+      { id: '3s', emoji: '🎒⚽', cue: '📍🔗', tiles: ['स्यूते', 'अनुजस्य', 'कन्दुकः', 'अस्ति'], accept: ['स्यूते अनुजस्य कन्दुकः अस्ति', 'अनुजस्य कन्दुकः स्यूते अस्ति'], audioKey: 'स्यूते अनुजस्य कन्दुकः अस्ति।', rule: 'स्यूते अनुजस्य कन्दुकः अस्ति।' },
+      { id: '3t', emoji: '👨‍⚕️🎒', cue: '📅🎯', tiles: ['बुधवासरे', 'वैद्यः', 'स्यूतं', 'नयति'], accept: ['बुधवासरे वैद्यः स्यूतं नयति', 'वैद्यः बुधवासरे स्यूतं नयति'], audioKey: 'बुधवासरे वैद्यः स्यूतं नयति।', rule: 'बुधवासरे वैद्यः स्यूतं नयति।' }
+    ];
+
+    /* SET 4: वाक्य-निर्माणम् २ — Master 4–5 Word Synthesis Builder (20 items) */
+    const SET4_POOL = [
+      { id: '4a', emoji: '🌙📖', cue: '⭐', tiles: ['सोमवासरे', 'शिष्यः', 'आचार्यस्य', 'ग्रन्थं', 'पठति'], accept: ['सोमवासरे शिष्यः आचार्यस्य ग्रन्थं पठति', 'शिष्यः सोमवासरे आचार्यस्य ग्रन्थं पठति'], audioKey: 'सोमवासरे शिष्यः आचार्यस्य ग्रन्थं पठति।', rule: 'सोमवासरे शिष्यः आचार्यस्य ग्रन्थं पठति।' },
+      { id: '4b', emoji: '☀️⚽', cue: '⭐', tiles: ['रविवासरे', 'अनुजः', 'अग्रजस्य', 'कन्दुकं', 'क्षिपति'], accept: ['रविवासरे अनुजः अग्रजस्य कन्दुकं क्षिपति', 'अनुजः रविवासरे अग्रजस्य कन्दुकं क्षिपति'], audioKey: 'रविवासरे अनुजः अग्रजस्य कन्दुकं क्षिपति।', rule: 'रविवासरे अनुजः अग्रजस्य कन्दुकं क्षिपति।' },
+      { id: '4c', emoji: '🟢🪑', cue: '⭐', tiles: ['बुधवासरे', 'अग्रजः', 'वैद्यस्य', 'आसन्दम्', 'आनयति'], accept: ['बुधवासरे अग्रजः वैद्यस्य आसन्दम् आनयति', 'अग्रजः बुधवासरे वैद्यस्य आसन्दम् आनयति'], audioKey: 'बुधवासरे अग्रजः वैद्यस्य आसन्दम् आनयति।', rule: 'बुधवासरे अग्रजः वैद्यस्य आसन्दम् आनयति।' },
+      { id: '4d', emoji: '🔴🏺', cue: '⭐', tiles: ['मङ्गलवासरे', 'जनकः', 'वैद्यस्य', 'घटम्', 'आनयति'], accept: ['मङ्गलवासरे जनकः वैद्यस्य घटम् आनयति', 'जनकः मङ्गलवासरे वैद्यस्य घटम् आनयति'], audioKey: 'मङ्गलवासरे जनकः वैद्यस्य घटम् आनयति।', rule: 'मङ्गलवासरे जनकः वैद्यस्य घटम् आनयति।' },
+      { id: '4e', emoji: '🟡🎒', cue: '⭐', tiles: ['गुरुवासरे', 'शिष्यः', 'आचार्यस्य', 'स्यूतं', 'नयति'], accept: ['गुरुवासरे शिष्यः आचार्यस्य स्यूतं नयति', 'शिष्यः गुरुवासरे आचार्यस्य स्यूतं नयति'], audioKey: 'गुरुवासरे शिष्यः आचार्यस्य स्यूतं नयति।', rule: 'गुरुवासरे शिष्यः आचार्यस्य स्यूतं नयति।' },
+      { id: '4f', emoji: '⚪🪔', cue: '⭐', tiles: ['शुक्रवासरे', 'अत्र', 'जनकस्य', 'दीपः', 'ज्वलति'], accept: ['शुक्रवासरे अत्र जनकस्य दीपः ज्वलति', 'शुक्रवासरे जनकस्य दीपः अत्र ज्वलति'], audioKey: 'शुक्रवासरे अत्र जनकस्य दीपः ज्वलति।', rule: 'शुक्रवासरे अत्र जनकस्य दीपः ज्वलति।' },
+      { id: '4g', emoji: '🔵🌲', cue: '⭐', tiles: ['शनिवासरे', 'बालकः', 'वने', 'मयूरं', 'पश्यति'], accept: ['शनिवासरे बालकः वने मयूरं पश्यति', 'बालकः शनिवासरे वने मयूरं पश्यति'], audioKey: 'शनिवासरे बालकः वने मयूरं पश्यति।', rule: 'शनिवासरे बालकः वने मयूरं पश्यति।' },
+      { id: '4h', emoji: '🪑📖', cue: '⭐', tiles: ['आसन्दे', 'जनकः', 'ग्रन्थं', 'पठति'], accept: ['आसन्दे जनकः ग्रन्थं पठति', 'जनकः आसन्दे ग्रन्थं पठति'], audioKey: 'आसन्दे जनकः ग्रन्थं पठति।', rule: 'आसन्दे जनकः ग्रन्थं पठति।' },
+      { id: '4i', emoji: '☀️🥛', cue: '⭐', tiles: ['रविवासरे', 'अनुजः', 'जनकस्य', 'चषकम्', 'आनयति'], accept: ['रविवासरे अनुजः जनकस्य चषकम् आनयति', 'अनुजः रविवासरे जनकस्य चषकम् आनयति'], audioKey: 'रविवासरे अनुजः जनकस्य चषकम् आनयति।', rule: 'रविवासरे अनुजः जनकस्य चषकम् आनयति।' },
+      { id: '4j', emoji: '🌙🥄', cue: '⭐', tiles: ['सोमवासरे', 'अग्रजः', 'अनुजस्य', 'चमसं', 'नयति'], accept: ['सोमवासरे अग्रजः अनुजस्य चमसं नयति', 'अग्रजः सोमवासरे अनुजस्य चमसं नयति'], audioKey: 'सोमवासरे अग्रजः अनुजस्य चमसं नयति।', rule: 'सोमवासरे अग्रजः अनुजस्य चमसं नयति।' },
+      { id: '4k', emoji: '🔴🌳', cue: '⭐', tiles: ['मङ्गलवासरे', 'शिष्यः', 'आचार्यस्य', 'वृक्षं', 'सिञ्चति'], accept: ['मङ्गलवासरे शिष्यः आचार्यस्य वृक्षं सिञ्चति', 'शिष्यः मङ्गलवासरे आचार्यस्य वृक्षं सिञ्चति'], audioKey: 'मङ्गलवासरे शिष्यः आचार्यस्य वृक्षं सिञ्चति।', rule: 'मङ्गलवासरे शिष्यः आचार्यस्य वृक्षं सिञ्चति।' },
+      { id: '4l', emoji: '🟢🪞', cue: '⭐', tiles: ['बुधवासरे', 'वैद्यः', 'जनकस्य', 'दर्पणं', 'पश्यति'], accept: ['बुधवासरे वैद्यः जनकस्य दर्पणं पश्यति', 'वैद्यः बुधवासरे जनकस्य दर्पणं पश्यति'], audioKey: 'बुधवासरे वैद्यः जनकस्य दर्पणं पश्यति।', rule: 'बुधवासरे वैद्यः जनकस्य दर्पणं पश्यति।' },
+      { id: '4m', emoji: '🟡🪑', cue: '⭐', tiles: ['गुरुवासरे', 'आसन्दे', 'आचार्यः', 'उपविशति'], accept: ['गुरुवासरे आसन्दे आचार्यः उपविशति', 'गुरुवासरे आचार्यः आसन्दे उपविशति'], audioKey: 'गुरुवासरे आसन्दे आचार्यः उपविशति।', rule: 'गुरुवासरे आसन्दे आचार्यः उपविशति।' },
+      { id: '4n', emoji: '⚪☀️', cue: '⭐', tiles: ['शुक्रवासरे', 'बालकः', 'अवश्यं', 'सूर्यं', 'नमति'], accept: ['शुक्रवासरे बालकः अवश्यं सूर्यं नमति', 'बालकः शुक्रवासरे अवश्यं सूर्यं नमति'], audioKey: 'शुक्रवासरे बालकः अवश्यं सूर्यं नमति।', rule: 'शुक्रवासरे बालकः अवश्यं सूर्यं नमति।' },
+      { id: '4o', emoji: '🔵🌊', cue: '⭐', tiles: ['शनिवासरे', 'अग्रजः', 'सरोवरे', 'हंसं', 'पश्यति'], accept: ['शनिवासरे अग्रजः सरोवरे हंसं पश्यति', 'अग्रजः शनिवासरे सरोवरे हंसं पश्यति'], audioKey: 'शनिवासरे अग्रजः सरोवरे हंसं पश्यति।', rule: 'शनिवासरे अग्रजः सरोवरे हंसं पश्यति।' },
+      { id: '4p', emoji: '🎒📖', cue: '❓', tiles: ['स्यूते', 'शिष्यस्य', 'ग्रन्थः', 'अस्ति', 'वा'], accept: ['स्यूते शिष्यस्य ग्रन्थः अस्ति वा', 'शिष्यस्य ग्रन्थः स्यूते अस्ति वा'], audioKey: 'स्यूते शिष्यस्य ग्रन्थः अस्ति वा?', rule: 'स्यूते शिष्यस्य ग्रन्थः अस्ति वा?' },
+      { id: '4q', emoji: '🏺💧', cue: '❌', tiles: ['जनकस्य', 'घटे', 'जलं', 'नास्ति'], accept: ['जनकस्य घटे जलं नास्ति', 'घटे जनकस्य जलं नास्ति'], audioKey: 'जनकस्य घटे जलं नास्ति।', rule: 'जनकस्य घटे जलं नास्ति।' },
+      { id: '4r', emoji: '🌳🐒', cue: '👀', tiles: ['वृक्षे', 'अनुजः', 'वानरं', 'पश्यति'], accept: ['वृक्षे अनुजः वानरं पश्यति', 'अनुजः वृक्षे वानरं पश्यति'], audioKey: 'वृक्षे अनुजः वानरं पश्यति।', rule: 'वृक्षे अनुजः वानरं पश्यति।' },
+      { id: '4s', emoji: '🌲🦁', cue: '⭐', tiles: ['वने', 'गजः', 'सिंहं', 'पश्यति'], accept: ['वने गजः सिंहं पश्यति', 'गजः वने सिंहं पश्यति'], audioKey: 'वने गजः सिंहं पश्यति।', rule: 'वने गजः सिंहं पश्यति।' },
+      { id: '4t', emoji: '☀️🌙', cue: '⭐', tiles: ['रविवासरे', 'जनकः', 'तत्र', 'चन्द्रं', 'पश्यति'], accept: ['रविवासरे जनकः तत्र चन्द्रं पश्यति', 'जनकः रविवासरे तत्र चन्द्रं पश्यति'], audioKey: 'रविवासरे जनकः तत्र चन्द्रं पश्यति।', rule: 'रविवासरे जनकः तत्र चन्द्रं पश्यति।' }
+    ];
+
+    /* SET 5: प्रश्न-मेलयत — 20 Strictly Unique Anchor↔Form Pairs (Zero English & Zero Collision!) */
+    const SET5_POOL = [
+      { id: '5a', left: 'कः? 🪔', right: 'दीपः' },
+      { id: '5b', left: 'कः? 🏺', right: 'घटः' },
+      { id: '5c', left: 'कः? 👨‍🏫', right: 'आचार्यः' },
+      { id: '5d', left: 'कः? 🌳', right: 'वृक्षः' },
+      { id: '5e', left: 'कः? 🌙', right: 'चन्द्रः' },
+      { id: '5f', left: 'कस्य? 👨', right: 'जनकस्य' },
+      { id: '5g', left: 'कस्य? 👨‍🏫', right: 'आचार्यस्य' },
+      { id: '5h', left: 'कस्य? 🧑‍🎓', right: 'शिष्यस्य' },
+      { id: '5i', left: 'कस्य? 👨‍⚕️', right: 'वैद्यस्य' },
+      { id: '5j', left: 'कस्य? 🦁', right: 'सिंहस्य' },
+      { id: '5k', left: 'किम्? 📖', right: 'ग्रन्थम्' },
+      { id: '5l', left: 'किम्? 🪑', right: 'आसन्दम्' },
+      { id: '5m', left: 'किम्? ⚽', right: 'कन्दुकम्' },
+      { id: '5n', left: 'किम्? ☀️', right: 'सूर्यम्' },
+      { id: '5o', left: 'किम्? 🥄', right: 'चमसम्' },
+      { id: '5p', left: 'कुत्र? 🎒', right: 'स्यूते' },
+      { id: '5q', left: 'कुत्र? 🌳', right: 'वृक्षे' },
+      { id: '5r', left: 'कुत्र? 🏺', right: 'घटे' },
+      { id: '5s', left: 'कदा? ☀️', right: 'रविवासरे' },
+      { id: '5t', left: 'कदा? 🌙', right: 'सोमवासरे' }
+    ];
+
+    /* SET 6: महा-शोधनम् — Master Bug Hunt across all 4 Anchors & Sandhi (20 items) */
+    const SET6_POOL = [
+      { id: '6a', words: ['सोमवासरः', 'शिष्यः', 'ग्रन्थं', 'पठति।'], badIdx: 0, fix: 'सोमवासरे', rule: 'कदा? → सोमवासरे शिष्यः ग्रन्थं पठति।', audioKey: 'सोमवासरे शिष्यः ग्रन्थं पठति।' },
+      { id: '6b', words: ['शिष्यः', 'आचार्यः', 'ग्रन्थं', 'पठति।'], badIdx: 1, fix: 'आचार्यस्य', rule: 'कस्य ग्रन्थम्? → आचार्यस्य ग्रन्थं पठति।', audioKey: 'शिष्यः आचार्यस्य ग्रन्थं पठति।' },
+      { id: '6c', words: ['रविवासरे', 'अनुजः', 'कन्दुकः', 'क्षिपति।'], badIdx: 2, fix: 'कन्दुकं', rule: 'किं क्षिपति? → कन्दुकं क्षिपति।', audioKey: 'रविवासरे अनुजः कन्दुकं क्षिपति।' },
+      { id: '6d', words: ['स्यूतः', 'जनकस्य', 'दीपः', 'अस्ति।'], badIdx: 0, fix: 'स्यूते', rule: 'कुत्र अस्ति? → स्यूते जनकस्य दीपः अस्ति।', audioKey: 'स्यूते जनकस्य दीपः अस्ति।' },
+      { id: '6e', words: ['बुधवासरे', 'अग्रजः', 'आसन्दं', 'आनयति।'], badIdx: 2, fix: 'आसन्दम्', rule: 'स्वरात् पूर्वं म् → आसन्दम् आनयति।', audioKey: 'बुधवासरे अग्रजः आसन्दम् आनयति।' },
+      { id: '6f', words: ['मङ्गलवासरे', 'जनकः', 'वृक्षम्', 'सिञ्चति।'], badIdx: 2, fix: 'वृक्षं', rule: 'व्यञ्जनात् पूर्वं ं → वृक्षं सिञ्चति।', audioKey: 'मङ्गलवासरे जनकः वृक्षं सिञ्चति।' },
+      { id: '6g', words: ['आसन्दः', 'आचार्यस्य', 'ग्रन्थः', 'अस्ति।'], badIdx: 0, fix: 'आसन्दे', rule: 'कुत्र अस्ति? → आसन्दे आचार्यस्य ग्रन्थः अस्ति।', audioKey: 'आसन्दे आचार्यस्य ग्रन्थः अस्ति।' },
+      { id: '6h', words: ['गुरुवासरे', 'आचार्यः', 'सूर्यः', 'नमति।'], badIdx: 2, fix: 'सूर्यं', rule: 'किं नमति? → सूर्यं नमति।', audioKey: 'गुरुवासरे आचार्यः सूर्यं नमति।' },
+      { id: '6i', words: ['शुक्रवासरः', 'जनकः', 'दीपं', 'नयति।'], badIdx: 0, fix: 'शुक्रवासरे', rule: 'कदा नयति? → शुक्रवासरे जनकः दीपं नयति।', audioKey: 'शुक्रवासरे जनकः दीपं नयति।' },
+      { id: '6j', words: ['शनिवासरे', 'बालकः', 'चन्द्रम्', 'पश्यति।'], badIdx: 2, fix: 'चन्द्रं', rule: 'व्यञ्जनात् पूर्वं ं → चन्द्रं पश्यति।', audioKey: 'शनिवासरे बालकः चन्द्रं पश्यति।' },
+      { id: '6k', words: ['चषके', 'अनुजः', 'चमसः', 'अस्ति।'], badIdx: 1, fix: 'अनुजस्य', rule: 'कस्य चमसः? → अनुजस्य चमसः।', audioKey: 'चषके अनुजस्य चमसः अस्ति।' },
+      { id: '6l', words: ['अनुजः', 'जनकस्य', 'चषकं', 'आनयति।'], badIdx: 2, fix: 'चषकम्', rule: 'स्वरात् पूर्वं म् → चषकम् आनयति।', audioKey: 'अनुजः जनकस्य चषकम् आनयति।' },
+      { id: '6m', words: ['जनकः', 'वैद्यस्य', 'घटं', 'आनयति।'], badIdx: 2, fix: 'घटम्', rule: 'स्वरात् पूर्वं म् → घटम् आनयति।', audioKey: 'जनकः वैद्यस्य घटम् आनयति।' },
+      { id: '6n', words: ['वृक्षः', 'बालकः', 'शुकं', 'पश्यति।'], badIdx: 0, fix: 'वृक्षे', rule: 'कुत्र पश्यति? → वृक्षे बालकः शुकं पश्यति।', audioKey: 'वृक्षे बालकः शुकं पश्यति।' },
+      { id: '6o', words: ['सरोवरः', 'सुन्दरः', 'हंसः', 'अस्ति।'], badIdx: 0, fix: 'सरोवरे', rule: 'कुत्र अस्ति? → सरोवरे सुन्दरः हंसः अस्ति।', audioKey: 'सरोवरे सुन्दरः हंसः अस्ति।' },
+      { id: '6p', words: ['दर्पणः', 'बालकः', 'दृश्यते।'], badIdx: 0, fix: 'दर्पणे', rule: 'कुत्र दृश्यते? → दर्पणे बालकः दृश्यते।', audioKey: 'दर्पणे बालकः दृश्यते।' },
+      { id: '6q', words: ['सोमवासरे', 'शिष्यः', 'स्यूतं', 'धारयन्ति।'], badIdx: 3, fix: 'धारयति', rule: 'शिष्यः (एकवचनम्) → धारयति।', audioKey: 'सोमवासरे शिष्यः स्यूतं धारयति।' },
+      { id: '6r', words: ['अग्रजः', 'जनकः', 'दर्पणं', 'पश्यति।'], badIdx: 1, fix: 'जनकस्य', rule: 'कस्य दर्पणम्? → जनकस्य दर्पणं पश्यति।', audioKey: 'अग्रजः जनकस्य दर्पणं पश्यति।' },
+      { id: '6s', words: ['घटे', 'शीतलं', 'जलं', 'अस्ति।'], badIdx: 2, fix: 'जलम्', rule: 'स्वरात् पूर्वं म् → जलम् अस्ति।', audioKey: 'घटे शीतलं जलम् अस्ति।' },
+      { id: '6t', words: ['वने', 'गजः', 'सिंहः', 'पश्यति।'], badIdx: 2, fix: 'सिंहं', rule: 'किं पश्यति? → सिंहं पश्यति।', audioKey: 'वने गजः सिंहं पश्यति।' }
+    ];
+
+    const MODULES = [
+      { id: 1, label: '१. प्रश्न-चयनम्', type: 'mcq', batchSize: 5, pool: SET1_POOL },
+      { id: 2, label: '२. दीर्घ-वाक्यम्', type: 'mcq', batchSize: 5, pool: SET2_POOL },
+      { id: 3, label: '३. वाक्य-निर्माणम् १', type: 'builder', batchSize: 5, pool: SET3_POOL },
+      { id: 4, label: '४. वाक्य-निर्माणम् २', type: 'builder', batchSize: 5, pool: SET4_POOL },
+      { id: 5, label: '५. प्रश्न-मेलयत', type: 'match', batchSize: 6, saTitle: 'मेलयत (प्रश्नः ↔ पदम्)', pool: SET5_POOL },
+      { id: 6, label: '६. महा-शोधनम्', type: 'bug', batchSize: 5, pool: SET6_POOL }
+    ];
+
+    let state = getState();
+    let currentModuleIdx = 0;
+    let showingRecapPrimer = true;
+    let activeQuestions = [];
+    let qIndex = 0;
+    let selectedOpt = null;
+    let selectedBugIdx = null;
+    let builderBank = [];
+    let builderPlaced = [];
+    let checked = false;
+    let sessionScore = 0;
+    let matchSelectedSubj = null;
+    let matchedCount = 0;
+    let levelRound = 1;
+
+    const setPillsEl = document.getElementById('setPills');
+    const stageAreaEl = document.getElementById('stageArea');
+    const progBarEl = document.getElementById('progBar');
+    const xpValEl = document.getElementById('xpVal');
+    const mainCtaEl = document.getElementById('mainCta');
+    const fbStripEl = document.getElementById('fbStrip');
+    const fbTextEl = document.getElementById('fbText');
+    const iastBtnEl = document.getElementById('iastBtn');
+
+    const explainModalEl = document.getElementById('explainModal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const modalMeaningTextEl = document.getElementById('modalMeaningText');
+    const modalBreakdownCardEl = document.getElementById('modalBreakdownCard');
+    const modalListenBtnEl = document.getElementById('modalListenBtn');
+
+    const suchiModalEl = document.getElementById('suchiModal');
+    const suchiBodyEl = document.getElementById('suchiBody');
+    const headerBmBtnEl = document.getElementById('headerBmBtn');
+
+    xpValEl.textContent = state.xp || 0;
+    iastBtnEl.classList.toggle('on', showIAST);
+
+    iastBtnEl.onclick = () => {
+      showIAST = !showIAST;
+      localStorage.setItem('sss_show_iast', showIAST ? '1' : '0');
+      iastBtnEl.classList.toggle('on', showIAST);
+      const modObj = MODULES[currentModuleIdx];
+      if (showingRecapPrimer) renderRecapPrimer();
+      else if (modObj.type === 'match') renderMatchGame(modObj, true);
+      else if (qIndex < activeQuestions.length) renderStep(true);
+    };
+
+    function speakText(text) { if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') window.AudioEngine.speak(text); }
+    function playFx(name) { if (window.AudioEngine && typeof window.AudioEngine[name] === 'function') { try { window.AudioEngine[name](); } catch {} } }
+
+    function syncHeaderBookmarkUI() {
+      const saved = isBookmarked(LEVEL_VOCAB.id);
+      headerBmBtnEl.classList.toggle('saved', saved);
+      headerBmBtnEl.title = saved ? 'शब्दकोशे रक्षितम्' : 'शब्दकोशे रक्ष';
+      headerBmBtnEl.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      const path = headerBmBtnEl.querySelector('path');
+      if (path) path.setAttribute('fill', saved ? '#F4DFB8' : 'none');
+    }
+
+    headerBmBtnEl.onclick = () => {
+      playFx('ok');
+      toggleBookmark(LEVEL_VOCAB);
+      syncHeaderBookmarkUI();
+    };
+
+    function renderModulePills() {
+      const doneSets = getDoneSets();
+      setPillsEl.innerHTML = MODULES.map((m, idx) => {
+        const isDone = doneSets.has(m.id);
+        return `<button type="button" class="set-pill ${isDone ? 'done' : ''} ${idx === currentModuleIdx ? 'active' : ''}" data-mod="${idx}">${isDone ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+      setPillsEl.querySelectorAll('.set-pill').forEach((btn) => {
+        btn.onclick = () => {
+          playFx('pop');
+          showingRecapPrimer = false;
+          currentModuleIdx = Number(btn.dataset.mod);
+          startModule();
+        };
+      });
+    }
+
+    function openExplanationModal(item, customFix = null) {
+      modalTitleEl.textContent = 'विवरणम्';
+      modalListenBtnEl.style.display = item.audioKey ? 'inline-block' : 'none';
+      modalMeaningTextEl.innerHTML = customFix ? `<strong>शुद्धम्:</strong> ${customFix}` : (item.audioKey ? `<strong>${item.audioKey}</strong>` : '');
+      modalBreakdownCardEl.innerHTML = item.rule || '';
+      explainModalEl.classList.add('open');
+    }
+    function closeExplanationModal() { explainModalEl.classList.remove('open'); }
+
+    /* Pre-Level 4-Anchor Recap Card (Full-Syllable Highlights — Zero Dotted Circles!) */
+    function renderRecapPrimer() {
+      showingRecapPrimer = true;
+      renderModulePills();
+      progBarEl.style.width = '0%';
+      fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn';
+      mainCtaEl.disabled = false;
+      mainCtaEl.textContent = 'आरम्भं कुर्मः →';
+
+      const masterSa = 'सोमवासरे शिष्यः आचार्यस्य ग्रन्थं पठति।';
+      stageAreaEl.innerHTML = `
+        <div class="sandal-hero">
+          <h2 class="sandal-title">⭐ चतुर्विध-स्मरणम्</h2>
+          <p class="primer-sub">चत्वारि रूपाणि एकस्मिन् वाक्ये पश्यन्तु।</p>
+          <div class="recap-grid">
+            <button type="button" class="recap-tile" data-say="शिष्यः">
+              <span class="recap-q v1">कः?</span>
+              <span class="recap-word">शि<span class="hi-1">ष्यः</span></span>
+              ${iastSpan('शिष्यः')}
+            </button>
+            <button type="button" class="recap-tile" data-say="आचार्यस्य">
+              <span class="recap-q v6">कस्य?</span>
+              <span class="recap-word">आचार्य<span class="hi-6">स्य</span></span>
+              ${iastSpan('आचार्यस्य')}
+            </button>
+            <button type="button" class="recap-tile" data-say="ग्रन्थम्">
+              <span class="recap-q v2">किम्?</span>
+              <span class="recap-word">ग्र<span class="hi-2">न्थम्</span></span>
+              ${iastSpan('ग्रन्थम्')}
+            </button>
+            <button type="button" class="recap-tile" data-say="सोमवासरे">
+              <span class="recap-q v7">कदा? / कुत्र?</span>
+              <span class="recap-word">सोमवास<span class="hi-7">रे</span></span>
+              ${iastSpan('सोमवासरे')}
+            </button>
+          </div>
+
+          <div class="master-sentence-box" data-say="${masterSa}">
+            सोमवास<span class="hi-7">रे</span> शि<span class="hi-1">ष्यः</span> आचार्य<span class="hi-6">स्य</span> ग्र<span class="hi-2">न्थं</span> पठति।
+            ${iastSpan(masterSa)}
+          </div>
+        </div>
+      `;
+      stageAreaEl.querySelectorAll('[data-say]').forEach((b) => {
+        b.onclick = () => { playFx('pop'); speakText(b.dataset.say); };
+      });
+    }
+
+    /* End-of-Level शब्द-शेवधिः (Strict Classical Order, 4/8 mastered) + वाक्य-सूत्राणि */
+    function openSuchiModal() {
+      syncHeaderBookmarkUI();
+      suchiBodyEl.innerHTML = `
+        <strong style="color:var(--pri);">🏛️ शब्द-शेवधिः (४/८ दृढीकृतम् ⭐):</strong>
+        <table class="shevadhi-table">
+          <thead>
+            <tr>
+              <th>प्रश्नः</th>
+              <th>एकवचनम्</th>
+              <th>द्विवचनम्</th>
+              <th>बहुवचनम्</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${SHEVADHI_ROWS.map((r) => `
+              <tr>
+                <td class="shevadhi-q">${r.q}</td>
+                ${r.status === 'done-v1'
+                  ? `<td class="shevadhi-unlocked" data-say="${r.sg}">${r.sg} ✓</td>`
+                  : r.status === 'done-v2'
+                    ? `<td class="shevadhi-unlocked done-v2" data-say="${r.sg}">${r.sg} ✓</td>`
+                    : r.status === 'done-v6'
+                      ? `<td class="shevadhi-unlocked done-v6" data-say="${r.sg}">${r.sg} ✓</td>`
+                      : r.status === 'done-v7'
+                        ? `<td class="shevadhi-unlocked done-v7" data-say="${r.sg}">${r.sg} ✓</td>`
+                        : `<td class="shevadhi-locked"><span class="shevadhi-blur">${r.sg}</span><span class="shevadhi-lock-ic">🔒</span></td>`
+                }
+                <td class="shevadhi-locked"><span class="shevadhi-blur">${r.du}</span><span class="shevadhi-lock-ic">🔒</span></td>
+                <td class="shevadhi-locked"><span class="shevadhi-blur">${r.pl}</span><span class="shevadhi-lock-ic">🔒</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+
+        <strong style="color:var(--pri);">⭐ अभ्यास-वाक्यानि:</strong>
+        <div class="formula-list">
+          ${LEVEL_VOCAB.items.map((v) => `
+            <button type="button" class="formula-row" data-say="${v.sa}">
+              <span class="formula-sa">${v.emoji} ${v.sa}</span>
+              <span class="formula-en">${v.en}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      suchiBodyEl.querySelectorAll('[data-say]').forEach((b) => {
+        b.onclick = () => { playFx('pop'); speakText(b.dataset.say); };
+      });
+      suchiModalEl.classList.add('open');
+    }
+    function closeSuchiModal() { suchiModalEl.classList.remove('open'); }
+
+    function startModule() {
+      renderModulePills();
+      const modObj = MODULES[currentModuleIdx];
+      qIndex = 0; sessionScore = 0;
+      if (modObj.type === 'match') { renderMatchGame(modObj); }
+      else { activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 5); renderStep(); }
+    }
+
+    function renderMatchGame(modObj, keepBatch = false) {
+      checked = false; matchSelectedSubj = null; matchedCount = 0;
+      if (!keepBatch) activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 6);
+      progBarEl.style.width = '0%'; fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn'; mainCtaEl.disabled = true; mainCtaEl.textContent = 'सर्वं मेलय...';
+
+      const leftItems = autoShuffle(activeQuestions.map((p, i) => ({ text: p.left, id: i })));
+      const rightItems = autoShuffle(activeQuestions.map((p, i) => ({ text: p.right, id: i })));
+
+      stageAreaEl.innerHTML = `
+        <div class="match-card">
+          <span class="task-pill">${modObj.saTitle}</span>
+          <div class="match-grid">
+            <div class="match-col"><div class="match-col-title">प्रश्नः</div>${leftItems.map((s) => `<button type="button" class="match-tile" data-type="subj" data-id="${s.id}"><span>${s.text}</span>${iastSpan(s.text)}</button>`).join('')}</div>
+            <div class="match-col"><div class="match-col-title">पदम्</div>${rightItems.map((v) => `<button type="button" class="match-tile" data-type="verb" data-id="${v.id}"><span>${v.text}</span>${iastSpan(v.text)}</button>`).join('')}</div>
+          </div>
+        </div>
+      `;
+
+      const totalPairs = activeQuestions.length;
+      stageAreaEl.querySelectorAll('[data-type="subj"]').forEach((btn) => {
+        btn.onclick = () => {
+          if (btn.classList.contains('matched')) return;
+          playFx('pop');
+          stageAreaEl.querySelectorAll('[data-type="subj"]').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected'); matchSelectedSubj = btn;
+        };
+      });
+      stageAreaEl.querySelectorAll('[data-type="verb"]').forEach((btn) => {
+        btn.onclick = () => {
+          if (btn.classList.contains('matched') || !matchSelectedSubj) return;
+          if (matchSelectedSubj.dataset.id === btn.dataset.id) {
+            playFx('ok'); speakText(btn.firstChild.textContent);
+            matchSelectedSubj.classList.remove('selected'); matchSelectedSubj.classList.add('matched'); btn.classList.add('matched');
+            matchedCount += 1;
+            fbTextEl.textContent = 'साधु!'; fbStripEl.className = 'feedback-strip show good';
+            progBarEl.style.width = `${Math.round((matchedCount / totalPairs) * 100)}%`;
+            matchSelectedSubj = null;
+            if (matchedCount === totalPairs) {
+              sessionScore = totalPairs; qIndex = totalPairs;
+              mainCtaEl.disabled = false; mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = 'समाप्तम् →';
+            }
+          } else {
+            playFx('err'); btn.classList.add('wrong-shake'); setTimeout(() => btn.classList.remove('wrong-shake'), 350);
+            fbTextEl.textContent = 'पुनः प्रयतस्व!'; fbStripEl.className = 'feedback-strip show bad';
+          }
+        };
+      });
+    }
+
+    function renderBuilderUI(item) {
+      const zoneEl = document.getElementById('builderZone');
+      const bankEl = document.getElementById('builderBank');
+      if (!zoneEl || !bankEl) return;
+
+      if (builderPlaced.length === 0) {
+        zoneEl.innerHTML = `<span class="builder-placeholder">पदानि क्रमशः स्पृश...</span>`;
+      } else {
+        zoneEl.innerHTML = builderPlaced.map((bankIdx, pos) => {
+          const w = builderBank[bankIdx];
+          return `<button type="button" class="word-tile placed" data-pos="${pos}">${w}${iastSpan(w)}</button>`;
+        }).join('');
+        zoneEl.querySelectorAll('.word-tile').forEach((btn) => {
+          btn.onclick = () => {
+            if (checked) return; playFx('pop');
+            builderPlaced.splice(Number(btn.dataset.pos), 1);
+            renderBuilderUI(item);
+          };
+        });
+      }
+
+      const usedSet = new Set(builderPlaced);
+      bankEl.innerHTML = builderBank.map((w, idx) => `
+        <button type="button" class="word-tile ${usedSet.has(idx) ? 'used' : ''}" data-bidx="${idx}">${w}${iastSpan(w)}</button>
+      `).join('');
+
+      bankEl.querySelectorAll('.word-tile').forEach((btn) => {
+        btn.onclick = () => {
+          if (checked) return;
+          const bIdx = Number(btn.dataset.bidx);
+          if (usedSet.has(bIdx)) return;
+          playFx('pop'); speakText(builderBank[bIdx]);
+          builderPlaced.push(bIdx);
+          renderBuilderUI(item);
+        };
+      });
+
+      if (!checked) mainCtaEl.disabled = builderPlaced.length !== builderBank.length;
+    }
+
+    function renderStep(keepState = false) {
+      const modObj = MODULES[currentModuleIdx];
+      const total = activeQuestions.length;
+      progBarEl.style.width = `${Math.round((qIndex / total) * 100)}%`;
+      if (qIndex >= total) { renderVictory(); return; }
+
+      const item = activeQuestions[qIndex];
+
+      if (!keepState) {
+        checked = false; selectedOpt = null; selectedBugIdx = null;
+        fbStripEl.className = 'feedback-strip'; mainCtaEl.className = 'cta-btn';
+        mainCtaEl.disabled = true; mainCtaEl.textContent = 'परीक्षां कुरु';
+      }
+
+      if (modObj.type === 'bug') {
+        stageAreaEl.innerHTML = `
+          <div class="bug-card">
+            <div style="font-size:2.4rem;">🔍 🐛</div>
+            <span class="task-pill">अशुद्धं पदं स्पृश!</span>
+            <div class="bug-sentence">
+              ${item.words.map((w, i) => `<button type="button" class="bug-word ${selectedBugIdx === i ? 'selected' : ''}" data-idx="${i}">${w}${iastSpan(w)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        stageAreaEl.querySelectorAll('.bug-word').forEach((btn) => {
+          btn.onclick = () => {
+            if (checked) return; playFx('pop');
+            stageAreaEl.querySelectorAll('.bug-word').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected'); selectedBugIdx = Number(btn.dataset.idx); mainCtaEl.disabled = false;
+          };
+        });
+        return;
+      }
+
+      if (modObj.type === 'builder') {
+        if (!keepState) { builderBank = autoShuffle(item.tiles); builderPlaced = []; }
+        stageAreaEl.innerHTML = `
+          <div class="builder-wrap">
+            <div class="builder-header">
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:7px;">
+                <span class="task-pill">वाक्यं रचय!</span>
+                <button type="button" class="listen-btn" id="sayBtn">🔊 शृणु</button>
+              </div>
+              <div class="q-right-vis">
+                <div class="big-emoji">${item.emoji}</div>
+                <div class="cue-emoji">${item.cue || ''}</div>
+              </div>
+            </div>
+            <div class="builder-zone" id="builderZone"></div>
+            <div class="builder-bank" id="builderBank"></div>
+          </div>
+        `;
+        document.getElementById('sayBtn').onclick = () => speakText(item.audioKey);
+        renderBuilderUI(item);
+        if (!keepState) speakText(item.audioKey);
+        return;
+      }
+
+      const shuffledOpts = keepState && item._opts ? item._opts : (item._opts = autoShuffle(item.opts));
+      const anchorCls = item.anchorClass ? `q-anchor-pill ${item.anchorClass}` : 'q-anchor-pill';
+      stageAreaEl.innerHTML = `
+        <div class="q-visual-card">
+          <div class="q-left-col">
+            <span class="${anchorCls}">${item.anchor}</span>
+            <h2 class="q-sentence">${item.prompt}${iastSpan(item.prompt)}</h2>
+            <button type="button" class="listen-btn" id="sayBtn">🔊 शृणु</button>
+          </div>
+          <div class="q-right-vis">
+            <div class="big-emoji">${item.emoji}</div>
+            ${item.cue ? `<div class="cue-emoji">${item.cue}</div>` : ''}
+          </div>
+        </div>
+        <div class="opt-grid-2x2">
+          ${shuffledOpts.map((opt) => `<button type="button" class="opt-tile ${selectedOpt === opt ? 'selected' : ''}" data-val="${opt}">${opt}${iastSpan(opt)}</button>`).join('')}
+        </div>
+      `;
+      document.getElementById('sayBtn').onclick = () => speakText(item.audioKey);
+      stageAreaEl.querySelectorAll('.opt-tile').forEach((btn) => {
+        btn.onclick = () => {
+          if (checked) return; playFx('pop');
+          stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => c.classList.remove('selected'));
+          btn.classList.add('selected'); selectedOpt = btn.dataset.val; mainCtaEl.disabled = false;
+        };
+      });
+      if (!keepState) speakText(item.audioKey);
+    }
+
+    mainCtaEl.onclick = () => {
+      if (showingRecapPrimer) { showingRecapPrimer = false; playFx('pop'); startModule(); return; }
+      const modObj = MODULES[currentModuleIdx];
+      if (modObj.type === 'match' && matchedCount === activeQuestions.length) { renderVictory(); return; }
+      if (qIndex >= activeQuestions.length) {
+        if (currentModuleIdx === MODULES.length - 1) { window.location.href = 'index.html'; return; }
+        currentModuleIdx += 1; startModule(); return;
+      }
+
+      const item = activeQuestions[qIndex];
+      if (checked) { qIndex += 1; renderStep(); return; }
+      checked = true;
+
+      let isRight = false;
+      if (modObj.type === 'bug') {
+        isRight = selectedBugIdx === item.badIdx;
+        const badBtn = stageAreaEl.querySelector(`.bug-word[data-idx="${item.badIdx}"]`);
+        if (badBtn) { badBtn.classList.add('correct'); badBtn.textContent = `${item.words[item.badIdx]} → ${item.fix}`; }
+      } else if (modObj.type === 'builder') {
+        const builtStr = builderPlaced.map((i) => builderBank[i]).join(' ');
+        isRight = item.accept.includes(builtStr);
+        const zoneEl = document.getElementById('builderZone');
+        if (zoneEl) zoneEl.classList.add(isRight ? 'ok' : 'bad');
+        if (isRight) speakText(item.audioKey);
+      } else {
+        isRight = selectedOpt === item.ans;
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => {
+          c.disabled = true;
+          if (c.dataset.val === item.ans) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+      }
+
+      if (isRight) {
+        sessionScore += 1;
+        const nextXp = (getState().xp || 0) + 5;
+        state = setState({ xp: nextXp }); xpValEl.textContent = nextXp;
+        playFx('ok');
+        fbTextEl.textContent = 'साधु!'; fbStripEl.className = 'feedback-strip show good';
+        mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = 'अग्रिमम् →';
+      } else {
+        playFx('err');
+        fbTextEl.textContent = 'पुनः पश्य!'; fbStripEl.className = 'feedback-strip show bad';
+        mainCtaEl.className = 'cta-btn bad'; mainCtaEl.textContent = 'अग्रिमम् →';
+        openExplanationModal(item);
+      }
+    };
+
+    function renderVictory() {
+      progBarEl.style.width = '100%';
+      const modObj = MODULES[currentModuleIdx];
+      markSetDone(modObj.id); renderModulePills();
+
+      const cur = getState();
+      const u6Done = new Set(cur.u6Completed || []);
+      const isLastSet = currentModuleIdx === MODULES.length - 1;
+      if (isLastSet) u6Done.add(5);
+      const nextXp = (cur.xp || 0) + 15;
+      setState({ xp: nextXp, u6Completed: Array.from(u6Done) });
+      xpValEl.textContent = nextXp; playFx('win');
+
+      const total = activeQuestions.length;
+      const pct = Math.round((sessionScore / total) * 100);
+      const nextMod = isLastSet ? null : MODULES[currentModuleIdx + 1];
+
+      if (isLastSet) {
+        stageAreaEl.innerHTML = `
+          <div class="sandal-hero">
+            <div style="font-size:2.8rem;">🏆</div>
+            <h2 class="sandal-title" style="margin:4px 0;">स्तरः ६.५ समाप्तः!</h2>
+            <p style="font-size:0.86rem; color:var(--muted); margin:4px 0;">Round ${levelRound} &bull; <strong>${sessionScore}/${total} (${pct}%)</strong> &bull; +15 XP</p>
+
+            <div class="victory-actions">
+              <button type="button" class="suchi-open-btn" id="openSuchiBtn">🏛️ शब्द-शेवधिः • वाक्य-सूत्राणि</button>
+              <button type="button" class="replay-btn" id="replayLevelBtn">🔄 इतोऽपि अधिकं ज्ञातुं पुनः अभ्यासं कुर्मः</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('openSuchiBtn').onclick = () => { playFx('pop'); openSuchiModal(); };
+        document.getElementById('replayLevelBtn').onclick = () => {
+          playFx('pop'); levelRound += 1; currentModuleIdx = 0; showingRecapPrimer = false; startModule();
+        };
+        mainCtaEl.disabled = false; mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = 'स्तर-सूचीं प्रति →';
+        setTimeout(() => openSuchiModal(), 450);
+      } else {
+        stageAreaEl.innerHTML = `
+          <div class="sandal-hero">
+            <div style="font-size:2.8rem;">🏆</div>
+            <h2 class="sandal-title" style="margin:4px 0;">${modObj.label} समाप्तः!</h2>
+            <p style="font-size:0.88rem; color:var(--muted); margin:6px 0;"><strong>${sessionScore}/${total} (${pct}%)</strong> &bull; +15 XP</p>
+          </div>
+        `;
+        mainCtaEl.disabled = false; mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = `अग्रिमः — ${nextMod.label} →`;
+      }
+    }
+
+    document.getElementById('fbExplainBtn').onclick = () => { if (MODULES[currentModuleIdx].type !== 'match' && activeQuestions[qIndex]) openExplanationModal(activeQuestions[qIndex]); };
+    document.getElementById('modalCloseBtn').onclick = closeExplanationModal;
+    document.getElementById('modalListenBtn').onclick = () => { if (activeQuestions[qIndex] && activeQuestions[qIndex].audioKey) speakText(activeQuestions[qIndex].audioKey); };
+    document.getElementById('modalContinueBtn').onclick = () => { closeExplanationModal(); if (checked && MODULES[currentModuleIdx].type !== 'match' && qIndex < activeQuestions.length) { qIndex += 1; renderStep(); } };
+    explainModalEl.onclick = (e) => { if (e.target === explainModalEl) closeExplanationModal(); };
+
+    document.getElementById('suchiCloseBtn').onclick = closeSuchiModal;
+    document.getElementById('suchiDoneBtn').onclick = closeSuchiModal;
+    suchiModalEl.onclick = (e) => { if (e.target === suchiModalEl) closeSuchiModal(); };
+
+    renderRecapPrimer();
+  </script>
+  <script src="js/profile-drawer.js"></script>
+</body>
+</html>

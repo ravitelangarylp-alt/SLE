@@ -316,6 +316,20 @@
   border-radius: 8px; padding: 6px 8px; margin-top: 8px; text-align: center;
 }
 
+/* Bookmark cards */
+.sss-bookmark-card { position: relative; overflow: hidden; }
+.sss-bookmark-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+.sss-bookmark-head h4 { margin: 0; font-size: 1rem; color: #800000; display: flex; align-items: center; gap: 6px; font-family: 'Tiro Devanagari Sanskrit', serif; }
+.sss-bookmark-remove {
+  width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #FCA5A5;
+  background: #FEF2F2; color: #B91C1C; font-size: 1rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1; flex-shrink: 0;
+}
+.sss-bookmark-remove:hover { background: #FEE2E2; border-color: #B91C1C; }
+.sss-bookmark-meta { font-size: 0.72rem; color: #78350F; margin-top: 6px; font-family: 'Outfit', sans-serif; }
+.sss-empty-card { text-align: center; padding: 26px 12px; }
+.sss-empty-msg { font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 1.05rem; color: #57534E; margin: 0; }
+
 /* Top-bar injected trigger button */
 .sss-profile-trigger {
   width: 34px; height: 34px; border-radius: 50%; border: 2px solid #D4AF37;

@@ -4,6 +4,7 @@
 
   const PROFILE_KEY = 'sss_v2_profile';
   const STATE_KEY = 'sss_v2_state';
+  const BOOKMARK_KEY = 'sss_vocab_bookmarks';
 
   const AVATARS = [
     {
@@ -119,8 +120,23 @@
     try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch {}
   }
   function getAppState() {
-    try { return JSON.parse(localStorage.getItem(STATE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [] }; }
-    catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [] }; }
+    try { return JSON.parse(localStorage.getItem(STATE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [], u5Completed: [], u6Completed: [] }; }
+    catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [], u5Completed: [], u6Completed: [] }; }
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  }
+  function getBookmarks() {
+    try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || []; } catch { return []; }
+  }
+  function removeBookmark(index) {
+    try {
+      const list = getBookmarks();
+      if (!list[index]) return;
+      list.splice(index, 1);
+      localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list));
+    } catch {}
   }
 
   function showToast(msg) {
@@ -151,11 +167,13 @@
           <button type="button" class="sss-p-tab active" data-tab="profile">स्वरूपं प्रगति च</button>
           <button type="button" class="sss-p-tab" data-tab="vocab">शब्द-शेवधिः</button>
           <button type="button" class="sss-p-tab" data-tab="verbs">धातु-धारा</button>
+          <button type="button" class="sss-p-tab" data-tab="bookmarks">🔖 मम शब्दकोशः</button>
         </div>
         <div class="sss-p-body">
           <div class="sss-p-pane active" id="sss-pane-profile"></div>
           <div class="sss-p-pane" id="sss-pane-vocab"></div>
           <div class="sss-p-pane" id="sss-pane-verbs"></div>
+          <div class="sss-p-pane" id="sss-pane-bookmarks"></div>
         </div>
       </div>
     `;
@@ -191,7 +209,10 @@
     const u1Done = (st.completed || []).length;
     const u2Done = (st.u2Completed || []).length;
     const u3Done = (st.u3Completed || []).length;
-    const totalDone = u1Done + u2Done + u3Done;
+    const u4Done = (st.u4Completed || []).length;
+    const u5Done = (st.u5Completed || []).length;
+    const u6Done = (st.u6Completed || []).length;
+    const totalDone = u1Done + u2Done + u3Done + u4Done + u5Done + u6Done;
 
     if (!profile || editMode) {
       selectedAvatar = profile ? (profile.avatar || 0) : 0;
@@ -257,6 +278,9 @@
           <div>Unit 1 (परिचयः): <strong>${u1Done}</strong> levels done</div>
           <div>Unit 2 (सः सा तत्): <strong>${u2Done}</strong> levels done</div>
           <div>Unit 3 (तञ्जावूरम्): <strong>${u3Done}</strong> levels done</div>
+          <div>Unit 4 (अकथितं): <strong>${u4Done}</strong> levels done</div>
+          <div>Unit 5 (अवश्यम्): <strong>${u5Done}</strong> levels done</div>
+          <div>Unit 6 (स्वयं-शिक्षकः): <strong>${u6Done}</strong> levels done</div>
         </div>
         <div class="sss-btn-row">
           <button type="button" class="sss-btn-sec" id="sss-copy-btn">Copy Summary</button>
@@ -267,7 +291,7 @@
 
     document.getElementById('sss-edit-prof-btn').addEventListener('click', () => { editMode = true; renderProfile(); });
     document.getElementById('sss-copy-btn').addEventListener('click', () => {
-      const summary = `Samskrita Swayam-Shikshaka\nName: ${profile.name}\nXP: ${st.xp || 0} | Streak: ${st.streak || 1}\nCompleted: U1(${u1Done}), U2(${u2Done}), U3(${u3Done})`;
+      const summary = `Samskrita Swayam-Shikshaka\nName: ${profile.name}\nXP: ${st.xp || 0} | Streak: ${st.streak || 1}\nCompleted: U1(${u1Done}), U2(${u2Done}), U3(${u3Done}), U4(${u4Done}), U5(${u5Done}), U6(${u6Done})`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).then(() => showToast('Summary copied!')).catch(() => showToast('Copy failed'));
       }
@@ -301,6 +325,51 @@
         btn.classList.add('active');
         const hint = document.getElementById(`sss-vh-${gi}`);
         if (hint) hint.innerHTML = `<strong>${btn.dataset.sa}</strong> &nbsp;—&nbsp; ${btn.dataset.en}`;
+      });
+    });
+  }
+
+  function renderBookmarks() {
+    const pane = document.getElementById('sss-pane-bookmarks');
+    if (!pane) return;
+    const list = getBookmarks();
+    if (!list || list.length === 0) {
+      pane.innerHTML = `
+        <div class="sss-card sss-empty-card">
+          <p class="sss-empty-msg">अद्यापि किमपि न रक्षितम्। (No bookmarks yet)</p>
+        </div>`;
+      return;
+    }
+    pane.innerHTML = list.map((entry, bi) => `
+      <div class="sss-card sss-bookmark-card" data-bi="${bi}">
+        <div class="sss-bookmark-head">
+          <h4>${esc(entry.category)}</h4>
+          <button type="button" class="sss-bookmark-remove" data-bi="${bi}" aria-label="Remove bookmark">✕</button>
+        </div>
+        <div class="sss-chip-group">
+          ${(entry.items || []).map((it) => `
+            <button type="button" class="sss-chip sss-bm-chip" data-sa="${esc(it.sa)}" title="${esc(it.en)}">${esc(it.emoji)} ${esc(it.sa)}</button>
+          `).join('')}
+        </div>
+        ${entry.savedAt ? `<div class="sss-bookmark-meta">Saved ${new Date(entry.savedAt).toLocaleDateString()}</div>` : ''}
+      </div>
+    `).join('');
+
+    pane.querySelectorAll('.sss-bm-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sa = btn.dataset.sa;
+        if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') {
+          try { window.AudioEngine.speak(sa); } catch {}
+        }
+      });
+    });
+
+    pane.querySelectorAll('.sss-bookmark-remove').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        removeBookmark(Number(btn.dataset.bi));
+        renderBookmarks();
+        showToast('Bookmark removed!');
       });
     });
   }
@@ -397,6 +466,7 @@
     editMode = false;
     renderProfile();
     renderVerbsOverview();
+    renderBookmarks();
     document.getElementById('sss-profile-overlay').classList.add('open');
   }
   function close() {

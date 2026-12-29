@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>स्वयं-शिक्षकः • स्तरः ५.३ — प्रायः • अवश्यम् (पुष्पाणि)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/profile-drawer.css" />
+
+  <style>
+    :root {
+      /* Unit 5 Royal Maroon + Cream + Gold Theme */
+      --pri: #800000;
+      --pri-dark: #5C0000;
+      --pri-deep: #3B0000;
+      --pri-soft: #FFF0F0;
+      --gold: #D4AF37;
+      --gold-soft: #FEF9E7;
+      --cream: #FDFBF7;
+      --paper: #F7EFE2;
+      --text: #1C1917;
+      --muted: #57534E;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --err: #DC2626;
+      --err-bg: #FEE2E2;
+      --font-sa: 'Tiro Devanagari Sanskrit', serif;
+      --font-ui: 'Outfit', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: linear-gradient(145deg, #F4E9D8 0%, #EAD9C3 100%);
+      font-family: var(--font-ui); color: var(--text); overflow: hidden;
+    }
+    body { display: flex; justify-content: center; align-items: center; }
+
+    .app-shell {
+      position: relative; width: 100%; max-width: 450px; height: 100dvh; max-height: 900px;
+      background: linear-gradient(180deg, var(--cream) 0%, #F9F2E7 100%);
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 32px; border: 2.5px solid #DEC8A4;
+      box-shadow: 0 26px 65px rgba(128, 0, 0, 0.18);
+    }
+    @media (max-width: 500px) {
+      .app-shell { max-width: 100%; max-height: 100dvh; border-radius: 0; border: none; box-shadow: none; }
+    }
+
+    /* Signature Top HUD */
+    .hud {
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(11px + env(safe-area-inset-top)) 14px 9px;
+      background: #FFFFFF; flex-shrink: 0; border-bottom: 1px solid #EFE4D2;
+    }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 12px; border: 2px solid #E5D1B3;
+      background: var(--cream); color: var(--pri); font-weight: 800; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; text-decoration: none;
+      flex-shrink: 0; cursor: pointer;
+    }
+    .progress-track { flex: 1; height: 11px; background: #EFE4D2; border-radius: 999px; overflow: hidden; border: 1px solid #DEC8A4; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pri-dark), var(--pri), var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
+    .xp-pill { padding: 4px 10px; border-radius: 12px; background: var(--gold-soft); border: 2px solid var(--gold); color: #78350F; font-weight: 800; font-size: 0.82rem; flex-shrink: 0; }
+
+    .studio-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 14px;
+      background: linear-gradient(90deg, var(--pri-deep), var(--pri-dark), var(--pri));
+      color: #FFFBEB; border-bottom: 2px solid var(--gold); flex-shrink: 0;
+    }
+    .studio-title { font-family: var(--font-sa); font-size: 1.02rem; font-weight: 700; }
+    .studio-badge { font-family: var(--font-sa); font-size: 0.82rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(254, 243, 199, 0.18); border: 1px solid var(--gold); color: #FDE68A; }
+
+    /* Signature Set Strip */
+    .set-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 12px; background: var(--paper); border-bottom: 1.5px solid #E5D1B3; flex-shrink: 0; }
+    .set-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+    .set-row::-webkit-scrollbar { display: none; }
+    .set-pill { flex: 0 0 auto; padding: 5px 10px; border-radius: 10px; border: 1.5px solid #D9C09A; background: #FFFFFF; color: var(--text); font-family: var(--font-sa); font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .set-pill.done { border-color: var(--ok); background: #ECFDF5; color: #166534; }
+    .set-pill.active { background: var(--pri); color: #FFFFFF; border-color: var(--pri-dark); }
+    .chart-btn { padding: 4px 9px; border-radius: 9px; border: 1.5px solid var(--pri); background: #FFFBEB; color: var(--pri); font-family: var(--font-ui); font-size: 0.72rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+    .chart-btn.on { background: var(--pri); color: #FFFFFF; }
+
+    .stage { flex: 1; overflow-y: auto; padding: 12px 14px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .iast-sub { display: block; font-family: var(--font-ui); font-size: 0.72rem; font-weight: 500; font-style: italic; color: var(--muted); margin-top: 2px; }
+
+    /* Unit 5 Parchment + Dashed Gold Split Layout */
+    .parchment-hero {
+      background: linear-gradient(180deg, #FBF3E4 0%, #F5E6CC 100%);
+      border: 2px solid var(--gold); border-radius: 20px;
+      padding: 14px 13px; text-align: center;
+      box-shadow: 0 6px 18px rgba(128, 0, 0, 0.08); margin: auto 0;
+    }
+    .parchment-title { font-family: var(--font-sa); font-size: 1.44rem; color: var(--pri); margin: 0 0 6px; }
+    .primer-sub { font-family: var(--font-sa); font-size: 0.98rem; color: var(--muted); margin: 0 0 10px; }
+
+    .primer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .primer-chip {
+      display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+      padding: 8px 10px; border-radius: 13px; background: #FFFFFF;
+      border: 2px dashed var(--gold); cursor: pointer;
+      font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700; color: var(--pri);
+    }
+    .primer-chip span.em { font-size: 1.55rem; line-height: 1; }
+
+    .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .legend-tile {
+      background: #FFFFFF; border: 2px dashed var(--gold); border-radius: 14px;
+      padding: 9px 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; font-size: 1.5rem;
+    }
+    .legend-word { font-family: var(--font-sa); font-size: 1.18rem; font-weight: 700; color: var(--pri); }
+
+    .example-split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 8px; align-items: stretch; margin-top: 8px; }
+    .ex-text-box {
+      background: #FFFFFF; border: 1.5px solid #E5D1B3; border-radius: 14px;
+      padding: 10px 11px; display: flex; flex-direction: column; justify-content: center;
+      text-align: left; font-family: var(--font-sa); font-size: 1.14rem; font-weight: 700; color: var(--text);
+    }
+    .ex-vis-box {
+      background: #FFFDF7; border: 2px dashed var(--gold); border-radius: 14px;
+      padding: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.8rem;
+    }
+
+    /* Split Question Stage */
+    .split-stage { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: stretch; }
+    .q-left-card {
+      background: #FFFFFF; border: 2px solid #E5D1B3; border-radius: 20px;
+      padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px;
+      box-shadow: 0 5px 0 #E5D1B3;
+    }
+    .q-right-card {
+      background: #FFFDF7; border: 2.5px dashed var(--gold); border-radius: 20px;
+      padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    }
+    .q-sentence { font-family: var(--font-sa); font-size: 1.32rem; font-weight: 700; color: var(--pri); margin: 0; line-height: 1.35; text-align: left; }
+    .big-emoji { font-size: 2.5rem; line-height: 1; }
+    .cue-emoji { font-size: 1.65rem; line-height: 1; }
+    .listen-btn { padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--gold); background: var(--gold-soft); color: #78350F; font-family: var(--font-sa); font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+
+    .opt-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .opt-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #FFFFFF; border: 2px solid #DFC7A0; border-radius: 15px;
+      padding: 12px 8px; min-height: 58px; cursor: pointer;
+      box-shadow: 0 4px 0 #DFC7A0; font-family: var(--font-sa);
+      font-size: 1.18rem; font-weight: 700; color: var(--text);
+    }
+    .opt-tile.selected { border-color: var(--pri); background: var(--pri-soft); color: var(--pri); box-shadow: 0 4px 0 var(--pri); }
+    .opt-tile.correct { border-color: var(--ok); background: var(--ok-bg); color: #166534; box-shadow: 0 4px 0 var(--ok); }
+    .opt-tile.wrong { border-color: var(--err); background: var(--err-bg); color: #991B1B; box-shadow: 0 4px 0 var(--err); }
+
+    /* Bug Hunt */
+    .bug-card {
+      background: #FFFFFF; border: 2.5px dashed var(--gold); border-radius: 22px;
+      padding: 16px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; margin: auto 0;
+    }
+    .task-pill { font-family: var(--font-sa); font-size: 1rem; font-weight: 700; color: var(--pri); background: var(--pri-soft); padding: 4px 13px; border-radius: 999px; border: 1.5px solid #F2B8B5; }
+    .bug-sentence { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .bug-word {
+      font-family: var(--font-sa); font-size: 1.22rem; font-weight: 700;
+      padding: 8px 13px; border-radius: 13px; border: 2px solid #DFC7A0;
+      background: var(--cream); color: var(--text); cursor: pointer; box-shadow: 0 3px 0 #D4B483;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .bug-word.selected { border-color: var(--err); background: var(--err-bg); color: #991B1B; box-shadow: 0 3px 0 var(--err); }
+    .bug-word.correct { border-color: var(--ok); background: var(--ok-bg); color: #166534; box-shadow: 0 3px 0 var(--ok); }
+
+    /* Match Game */
+    .match-card {
+      background: #FFFFFF; border: 2px dashed var(--gold); border-radius: 22px;
+      padding: 12px; text-align: center; display: flex; flex-direction: column; gap: 10px;
+    }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-col-title { font-family: var(--font-sa); font-size: 0.94rem; font-weight: 700; color: var(--pri); text-align: center; }
+    .match-tile {
+      font-family: var(--font-sa); font-size: 1.12rem; font-weight: 700;
+      padding: 7px 6px; min-height: 46px; border-radius: 13px; border: 2px solid #DFC7A0;
+      background: var(--cream); color: var(--text); cursor: pointer; box-shadow: 0 3px 0 #D4B483;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .match-tile.selected { border-color: var(--pri); background: var(--pri-soft); color: var(--pri); box-shadow: 0 3px 0 var(--pri); }
+    .match-tile.matched { border-color: var(--ok); background: var(--ok-bg); color: #166534; opacity: 0.68; pointer-events: none; box-shadow: none; }
+    .match-tile.wrong-shake { border-color: var(--err); background: var(--err-bg); color: #991B1B; }
+
+    /* Victory Action Buttons (Final Set Only) */
+    .victory-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .suchi-open-btn {
+      width: 100%; padding: 11px 12px; border-radius: 14px; border: 2px solid var(--gold);
+      background: var(--gold-soft); color: #78350F; font-family: var(--font-sa);
+      font-size: 1.12rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #DFC7A0;
+    }
+    .replay-btn {
+      width: 100%; padding: 11px 12px; border-radius: 14px; border: 2px solid var(--pri);
+      background: #FFFFFF; color: var(--pri); font-family: var(--font-sa);
+      font-size: 1.06rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #DFC7A0;
+    }
+
+    /* Vocab Popup List & Bookmark */
+    .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0 12px; }
+    .vocab-chip {
+      display: flex; align-items: center; gap: 6px; padding: 7px 8px; border-radius: 11px;
+      background: #FFFFFF; border: 1.5px solid #E5D1B3; cursor: pointer;
+      font-family: var(--font-sa); font-size: 1.02rem; font-weight: 700; color: var(--text);
+    }
+    .vocab-chip span.en { font-family: var(--font-ui); font-size: 0.66rem; color: var(--muted); font-weight: 600; margin-left: auto; }
+    .bm-btn {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--gold);
+      background: var(--gold-soft); color: #78350F; font-family: var(--font-sa);
+      font-size: 1.06rem; font-weight: 700; cursor: pointer;
+    }
+    .bm-btn.saved { background: var(--ok-bg); border-color: var(--ok); color: #166534; }
+
+    .footer-bar { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1.5px solid #E5D1B3; flex-shrink: 0; }
+    .feedback-strip { display: none; padding: 8px 11px; border-radius: 12px; margin-bottom: 8px; font-family: var(--font-sa); font-size: 1.04rem; font-weight: 700; justify-content: space-between; align-items: center; gap: 8px; }
+    .feedback-strip.show.good { display: flex; background: var(--ok-bg); color: #166534; border: 1.5px solid #86EFAC; }
+    .feedback-strip.show.bad { display: flex; background: var(--err-bg); color: #991B1B; border: 1.5px solid #FCA5A5; }
+    .strip-detail-btn { font-family: var(--font-sa); background: #FFFFFF; border: 1.5px solid currentColor; color: inherit; border-radius: 8px; padding: 2px 9px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+
+    .cta-btn { width: 100%; padding: 12px; border-radius: 15px; border: none; background: linear-gradient(180deg, var(--pri), var(--pri-dark)); color: #FFFFFF; font-family: var(--font-sa); font-size: 1.24rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--pri-deep); }
+    .cta-btn:disabled { background: #D4B483; color: #FFFDF7; box-shadow: 0 4px 0 #B89664; cursor: not-allowed; }
+    .cta-btn.ok { background: linear-gradient(180deg, #16A34A, #15803D); box-shadow: 0 4px 0 #14532D; }
+    .cta-btn.bad { background: linear-gradient(180deg, #DC2626, #B91C1C); box-shadow: 0 4px 0 #7F1D1D; }
+
+    .modal-overlay { position: absolute; inset: 0; background: rgba(28, 25, 23, 0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { width: 100%; max-width: 410px; background: var(--cream); border: 2.5px solid var(--gold); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+    .modal-header { background: linear-gradient(90deg, var(--pri-dark), var(--pri)); color: #FFFFFF; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--gold); }
+    .modal-header h3 { margin: 0; font-family: var(--font-sa); font-size: 1.14rem; }
+    .modal-x { background: transparent; border: none; color: #FDE68A; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+    .modal-content { padding: 12px 14px; font-family: var(--font-sa); font-size: 1rem; line-height: 1.45; max-height: 66vh; overflow-y: auto; }
+    .breakdown-card { background: #FFFFFF; border: 1.5px dashed var(--gold); border-radius: 13px; padding: 9px 11px; margin-top: 8px; }
+    .modal-actions { padding: 8px 14px 14px; display: flex; gap: 8px; }
+    .modal-actions button { flex: 1; padding: 10px; border-radius: 12px; font-family: var(--font-sa); font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+    .btn-m-sec { background: #FFFFFF; border: 2px solid #DFC7A0; color: var(--pri); }
+    .btn-m-pri { background: var(--pri); border: 2px solid var(--pri-dark); color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud">
+      <a href="index.html" class="close-btn" title="गृहम्">✕</a>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="xp-pill">⭐ <span id="xpVal">0</span></div>
+    </header>
+
+    <div class="studio-banner">
+      <span class="studio-title">५.३ • प्रायः • अवश्यम् (पुष्पाणि)</span>
+      <span class="studio-badge">सम्भावना / निश्चयः</span>
+    </div>
+
+    <div class="set-strip">
+      <div class="set-row" id="setPills"></div>
+      <button type="button" class="chart-btn" id="iastBtn">IAST</button>
+    </div>
+
+    <section class="stage" id="stageArea"></section>
+
+    <footer class="footer-bar">
+      <div class="feedback-strip" id="fbStrip">
+        <span id="fbText"></span>
+        <button type="button" class="strip-detail-btn" id="fbExplainBtn">विवरणम्</button>
+      </div>
+      <button type="button" class="cta-btn" id="mainCta">अग्रिमम् →</button>
+    </footer>
+
+    <!-- Rule Explanation Modal -->
+    <div class="modal-overlay" id="explainModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modalTitle">विवरणम्</h3>
+          <button type="button" class="modal-x" id="modalCloseBtn">✕</button>
+        </div>
+        <div class="modal-content">
+          <div id="modalMeaningText"></div>
+          <div class="breakdown-card" id="modalBreakdownCard"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-m-sec" id="modalListenBtn">🔊 शृणु</button>
+          <button type="button" class="btn-m-pri" id="modalContinueBtn">अग्रिमम् →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- End-of-Level पुष्पाणां सूची & Bookmark Popup Modal (Set 6 Only) -->
+    <div class="modal-overlay" id="suchiModal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>📋 पुष्पाणां सूची (अव्ययानि च)</h3>
+          <button type="button" class="modal-x" id="suchiCloseBtn">✕</button>
+        </div>
+        <div class="modal-content" id="suchiBody"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-m-pri" id="suchiDoneBtn">अस्तु ✓</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/audio/audio-map.js"></script>
+  <script src="js/vagdhenu-audio.js"></script>
+
+  <script>
+    /* IAST Transliteration */
+    const IAST_V = { 'अ':'a','आ':'ā','इ':'i','ई':'ī','उ':'u','ऊ':'ū','ऋ':'ṛ','ए':'e','ऐ':'ai','ओ':'o','औ':'au' };
+    const IAST_C = {
+      'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ','च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ',
+      'ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+      'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'ś','ष':'ṣ','स':'s','ह':'h'
+    };
+    const IAST_M = { 'ा':'ā','ि':'i','ी':'ī','ु':'u','ू':'ū','ृ':'ṛ','े':'e','ै':'ai','ो':'o','ौ':'au' };
+    function toIAST(str) {
+      if (!str || !/[\u0900-\u097F]/.test(str)) return '';
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i], nx = str[i + 1];
+        if (IAST_C[ch]) {
+          out += IAST_C[ch];
+          if (nx === '्') i++;
+          else if (IAST_M[nx]) { out += IAST_M[nx]; i++; }
+          else out += 'a';
+        } else if (IAST_V[ch]) out += IAST_V[ch];
+        else if (ch === 'ं') out += 'ṃ';
+        else if (ch === 'ः') out += 'ḥ';
+        else if (ch === '।') out += '.';
+        else out += ch;
+      }
+      return out;
+    }
+    let showIAST = localStorage.getItem('sss_show_iast') === '1';
+    function iastSpan(t) { return showIAST && toIAST(t) ? `<span class="iast-sub">${toIAST(t)}</span>` : ''; }
+
+    /* 6 Core Flowers (English ONLY inside the final Bookmarkable पुष्पाणां सूची Popup) */
+    const LEVEL_VOCAB = {
+      id: 'u5_l3_flowers',
+      category: 'पुष्पाणां सूची (Flowers)',
+      items: [
+        { emoji: '🪷', sa: 'कमलम्', en: 'Lotus' },
+        { emoji: '🌹', sa: 'पाटलम्', en: 'Rose' },
+        { emoji: '🌻', sa: 'सूर्यकान्तिः', en: 'Sunflower' },
+        { emoji: '🌺', sa: 'जपाकुसुमम्', en: 'Hibiscus' },
+        { emoji: '🌼', sa: 'मल्लिका', en: 'Jasmine' },
+        { emoji: '🌸', sa: 'पुष्पम्', en: 'Flower' }
+      ]
+    };
+
+    const STORE_KEY = 'sss_v2_state';
+    const DONE_SETS_KEY = 'sss_u5l3_done';
+    const SEEN_KEY = 'sss_u5l3_seen';
+    const BOOKMARK_KEY = 'sss_vocab_bookmarks';
+
+    function getState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [], u5Completed: [] }; }
+      catch { return { xp: 0, streak: 1, completed: [], u2Completed: [], u3Completed: [], u4Completed: [], u5Completed: [] }; }
+    }
+    function setState(patch) {
+      const next = { ...getState(), ...patch };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+    function getDoneSets() { try { return new Set(JSON.parse(localStorage.getItem(DONE_SETS_KEY)) || []); } catch { return new Set(); } }
+    function markSetDone(modId) { const s = getDoneSets(); s.add(modId); try { localStorage.setItem(DONE_SETS_KEY, JSON.stringify(Array.from(s))); } catch {} }
+    function getBookmarks() { try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || []; } catch { return []; } }
+    function isBookmarked(id) { return getBookmarks().some((b) => b.id === id); }
+    function toggleBookmark(entry) {
+      let list = getBookmarks();
+      if (list.some((b) => b.id === entry.id)) list = list.filter((b) => b.id !== entry.id);
+      else list.push({ ...entry, savedAt: new Date().toISOString() });
+      try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list)); } catch {}
+      return list.some((b) => b.id === entry.id);
+    }
+
+    function autoShuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    function pickFreshBatch(modId, pool, count) {
+      let seenMap = {};
+      try { seenMap = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch {}
+      const lastIds = new Set(seenMap[modId] || []);
+      let fresh = pool.filter((q) => !lastIds.has(q.id));
+      if (fresh.length < count) fresh = [...pool];
+      const chosen = autoShuffle(fresh).slice(0, Math.min(count, pool.length));
+      seenMap[modId] = chosen.map((q) => q.id);
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seenMap)); } catch {}
+      return chosen;
+    }
+
+    /* ================= 6 SETS × 20 QUESTIONS EACH = 120 TOTAL POOL ================= */
+
+    /* SET 1: प्रायः (🤔 — 20 items) */
+    const SET1_POOL = [
+      { id: '1a', emoji: '🪷', cue: '🤔', prompt: '___ तत्र कमलम् अस्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'वा', 'न'], audioKey: 'प्रायः तत्र कमलम् अस्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1b', emoji: '🌹', cue: '🤔', prompt: '___ अत्र पाटलम् अस्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'आम्', 'नास्ति'], audioKey: 'प्रायः अत्र पाटलम् अस्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1c', emoji: '🌻', cue: '🤔', prompt: '___ तत्र सूर्यकान्तिः अस्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'वा', 'एकत्र'], audioKey: 'प्रायः तत्र सूर्यकान्तिः अस्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1d', emoji: '🌺', cue: '🤔', prompt: '___ अत्र जपाकुसुमम् अस्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'न', 'सर्वत्र'], audioKey: 'प्रायः अत्र जपाकुसुमम् अस्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1e', emoji: '🌼', cue: '🤔', prompt: '___ तत्र मल्लिका अस्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'आम्', 'अन्यत्र'], audioKey: 'प्रायः तत्र मल्लिका अस्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1f', emoji: '🌸', cue: '🤔', prompt: '___ उद्याने पुष्पम् अस्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'वा', 'बहुत्र'], audioKey: 'प्रायः उद्याने पुष्पम् अस्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1g', emoji: '🌧️', cue: '🤔', prompt: '___ अद्य वृष्टिः भवति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'न', 'वा'], audioKey: 'प्रायः अद्य वृष्टिः भवति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1h', emoji: '🦚', cue: '🤔', prompt: '___ श्वः मयूरः नर्तनं करिष्यति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'आम्', 'न'], audioKey: 'प्रायः श्वः मयूरः नर्तनं करिष्यति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1i', emoji: '🐦', cue: '🤔', prompt: '___ कोकिलः गानं करिष्यति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'वा', 'अत्र'], audioKey: 'प्रायः कोकिलः गानं करिष्यति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1j', emoji: '🦁', cue: '🤔', prompt: '___ वने सिंहः अस्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'नास्ति', 'तत्र'], audioKey: 'प्रायः वने सिंहः अस्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1k', emoji: '🪷', cue: '🤔', prompt: 'जले ___ कमलानि सन्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'वा', 'न'], audioKey: 'जले प्रायः कमलानि सन्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1l', emoji: '🌹', cue: '🤔', prompt: 'तत्र ___ पाटलानि सन्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'आम्', 'एकत्र'], audioKey: 'तत्र प्रायः पाटलानि सन्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1m', emoji: '🌼', cue: '🤔', prompt: 'अत्र ___ मल्लिकाः सन्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'न', 'अन्यत्र'], audioKey: 'अत्र प्रायः मल्लिकाः सन्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1n', emoji: '🌺', cue: '🤔', prompt: 'उद्याने ___ जपाकुसुमानि सन्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'वा', 'सर्वत्र'], audioKey: 'उद्याने प्रायः जपाकुसुमानि सन्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1o', emoji: '🐘', cue: '🤔', prompt: '___ तत्र गजः भ्रमति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'आम्', 'न'], audioKey: 'प्रायः तत्र गजः भ्रमति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1p', emoji: '🦜', cue: '🤔', prompt: '___ शुकः वदति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'वा', 'नास्ति'], audioKey: 'प्रायः शुकः वदति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1q', emoji: '🌻', cue: '🤔', prompt: '___ अत्र सूर्यकान्तिः भवति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'न', 'बहुत्र'], audioKey: 'प्रायः अत्र सूर्यकान्तिः भवति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1r', emoji: '🌸', cue: '🤔', prompt: '___ श्वः पुष्पाणि विकसन्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'वा', 'आम्'], audioKey: 'प्रायः श्वः पुष्पाणि विकसन्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1s', emoji: '🦢', cue: '🤔', prompt: '___ सरोवरे हंसः अस्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'न', 'एकत्र'], audioKey: 'प्रायः सरोवरे हंसः अस्ति।', rule: 'सम्भावनायाम् — प्रायः।' },
+      { id: '1t', emoji: '🐇', cue: '🤔', prompt: '___ शशः तत्र धावति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'आम्', 'वा'], audioKey: 'प्रायः शशः तत्र धावति।', rule: 'सम्भावनायाम् — प्रायः।' }
+    ];
+
+    /* SET 2: अवश्यम् (💯 — 20 items) */
+    const SET2_POOL = [
+      { id: '2a', emoji: '🪷', cue: '💯', prompt: 'अत्र कमलम् ___ अस्ति।', ans: 'अवश्यम्', opts: ['अवश्यम्', 'प्रायः', 'वा', 'न'], audioKey: 'अत्र कमलम् अवश्यम् अस्ति।', rule: 'निश्चये — अवश्यम् (स्वरात् पूर्वं म्)।' },
+      { id: '2b', emoji: '🌹', cue: '💯', prompt: 'तत्र पाटलम् ___ अस्ति।', ans: 'अवश्यम्', opts: ['अवश्यम्', 'प्रायः', 'आम्', 'नास्ति'], audioKey: 'तत्र पाटलम् अवश्यम् अस्ति।', rule: 'निश्चये — अवश्यम्।' },
+      { id: '2c', emoji: '🌻', cue: '💯', prompt: 'अत्र सूर्यकान्तिः ___ अस्ति।', ans: 'अवश्यम्', opts: ['अवश्यम्', 'प्रायः', 'वा', 'एकत्र'], audioKey: 'अत्र सूर्यकान्तिः अवश्यम् अस्ति।', rule: 'निश्चये — अवश्यम्।' },
+      { id: '2d', emoji: '🌺', cue: '💯', prompt: 'तत्र जपाकुसुमम् ___ अस्ति।', ans: 'अवश्यम्', opts: ['अवश्यम्', 'प्रायः', 'न', 'अन्यत्र'], audioKey: 'तत्र जपाकुसुमम् अवश्यम् अस्ति।', rule: 'निश्चये — अवश्यम्।' },
+      { id: '2e', emoji: '🌼', cue: '💯', prompt: 'अत्र मल्लिका ___ अस्ति।', ans: 'अवश्यम्', opts: ['अवश्यम्', 'प्रायः', 'वा', 'सर्वत्र'], audioKey: 'अत्र मल्लिका अवश्यम् अस्ति।', rule: 'निश्चये — अवश्यम्।' },
+      { id: '2f', emoji: '🌸', cue: '💯', prompt: 'उद्याने पुष्पम् ___ अस्ति।', ans: 'अवश्यम्', opts: ['अवश्यम्', 'प्रायः', 'आम्', 'न'], audioKey: 'उद्याने पुष्पम् अवश्यम् अस्ति।', rule: 'निश्चये — अवश्यम्।' },
+      { id: '2g', emoji: '🦚', cue: '💯', prompt: 'मयूरः ___ नर्तनं करिष्यति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'वा', 'न'], audioKey: 'मयूरः अवश्यं नर्तनं करिष्यति।', rule: 'निश्चये — अवश्यं (व्यञ्जनात् पूर्वं ं)।' },
+      { id: '2h', emoji: '🐦', cue: '💯', prompt: 'कोकिलः ___ गानं करिष्यति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'आम्', 'नास्ति'], audioKey: 'कोकिलः अवश्यं गानं करिष्यति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2i', emoji: '🦁', cue: '💯', prompt: 'सिंहः ___ गर्जनं करोति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'वा', 'न'], audioKey: 'सिंहः अवश्यं गर्जनं करोति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2j', emoji: '🐎', cue: '💯', prompt: 'अश्वः ___ शीघ्रं धावति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'आम्', 'तत्र'], audioKey: 'अश्वः अवश्यं शीघ्रं धावति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2k', emoji: '🪷', cue: '💯', prompt: 'सरोवरे कमलानि ___ सन्ति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'वा', 'न'], audioKey: 'सरोवरे कमलानि अवश्यं सन्ति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2l', emoji: '🌹', cue: '💯', prompt: 'उद्याने पाटलानि ___ सन्ति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'आम्', 'अत्र'], audioKey: 'उद्याने पाटलानि अवश्यं सन्ति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2m', emoji: '🌼', cue: '💯', prompt: 'अत्र मल्लिकाः ___ सन्ति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'न', 'वा'], audioKey: 'अत्र मल्लिकाः अवश्यं सन्ति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2n', emoji: '🌺', cue: '💯', prompt: 'तत्र जपाकुसुमानि ___ सन्ति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'नास्ति', 'आम्'], audioKey: 'तत्र जपाकुसुमानि अवश्यं सन्ति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2o', emoji: '☀️', cue: '💯', prompt: 'श्वः सूर्यः ___ उदेष्यति।', ans: 'अवश्यम्', opts: ['अवश्यम्', 'प्रायः', 'वा', 'न'], audioKey: 'श्वः सूर्यः अवश्यम् उदेष्यति।', rule: 'निश्चये — अवश्यम् (उ स्वरः)।' },
+      { id: '2p', emoji: '🦜', cue: '💯', prompt: 'शुकः ___ वदिष्यति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'न', 'आम्'], audioKey: 'शुकः अवश्यं वदिष्यति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2q', emoji: '🐘', cue: '💯', prompt: 'गजः ___ चलिष्यति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'वा', 'नास्ति'], audioKey: 'गजः अवश्यं चलिष्यति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2r', emoji: '🌸', cue: '💯', prompt: 'तत्र पुष्पाणि ___ सन्ति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'न', 'वा'], audioKey: 'तत्र पुष्पाणि अवश्यं सन्ति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2s', emoji: '🐕', cue: '💯', prompt: 'शुनकः ___ रक्षणं करोति।', ans: 'अवश्यं', opts: ['अवश्यं', 'प्रायः', 'वा', 'न'], audioKey: 'शुनकः अवश्यं रक्षणं करोति।', rule: 'निश्चये — अवश्यं।' },
+      { id: '2t', emoji: '🌻', cue: '💯', prompt: 'सूर्यकान्तिः ___ अस्ति।', ans: 'अवश्यम्', opts: ['अवश्यम्', 'प्रायः', 'न', 'आम्'], audioKey: 'सूर्यकान्तिः अवश्यम् अस्ति।', rule: 'निश्चये — अवश्यम्।' }
+    ];
+
+    /* SET 3: प्रायः (🤔) vs अवश्यम् (💯) — 20 items */
+    const SET3_POOL = [
+      { id: '3a', emoji: '🪷', cue: '🤔', prompt: '___ तत्र कमलम् अस्ति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'प्रायः तत्र कमलम् अस्ति।', rule: '🤔 = प्रायः।' },
+      { id: '3b', emoji: '🪷', cue: '💯', prompt: 'अत्र कमलम् ___ अस्ति।', ans: 'अवश्यम्', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'अत्र कमलम् अवश्यम् अस्ति।', rule: '💯 = अवश्यम्।' },
+      { id: '3c', emoji: '🌹', cue: '🤔', prompt: '___ अत्र पाटलम् अस्ति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'प्रायः अत्र पाटलम् अस्ति।', rule: '🤔 = प्रायः।' },
+      { id: '3d', emoji: '🌹', cue: '💯', prompt: 'तत्र पाटलम् ___ अस्ति।', ans: 'अवश्यम्', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'तत्र पाटलम् अवश्यम् अस्ति।', rule: '💯 = अवश्यम्।' },
+      { id: '3e', emoji: '🌻', cue: '🤔', prompt: '___ तत्र सूर्यकान्तिः अस्ति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'प्रायः तत्र सूर्यकान्तिः अस्ति।', rule: '🤔 = प्रायः।' },
+      { id: '3f', emoji: '🌻', cue: '💯', prompt: 'अत्र सूर्यकान्तिः ___ अस्ति।', ans: 'अवश्यम्', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'अत्र सूर्यकान्तिः अवश्यम् अस्ति।', rule: '💯 = अवश्यम्।' },
+      { id: '3g', emoji: '🌺', cue: '🤔', prompt: '___ अत्र जपाकुसुमम् अस्ति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'प्रायः अत्र जपाकुसुमम् अस्ति।', rule: '🤔 = प्रायः।' },
+      { id: '3h', emoji: '🌺', cue: '💯', prompt: 'तत्र जपाकुसुमम् ___ अस्ति।', ans: 'अवश्यम्', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'तत्र जपाकुसुमम् अवश्यम् अस्ति।', rule: '💯 = अवश्यम्।' },
+      { id: '3i', emoji: '🌼', cue: '🤔', prompt: '___ तत्र मल्लिका अस्ति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'प्रायः तत्र मल्लिका अस्ति।', rule: '🤔 = प्रायः।' },
+      { id: '3j', emoji: '🌼', cue: '💯', prompt: 'अत्र मल्लिका ___ अस्ति।', ans: 'अवश्यम्', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'अत्र मल्लिका अवश्यम् अस्ति।', rule: '💯 = अवश्यम्।' },
+      { id: '3k', emoji: '🌸', cue: '🤔', prompt: '___ अत्र पुष्पम् अस्ति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'प्रायः अत्र पुष्पम् अस्ति।', rule: '🤔 = प्रायः।' },
+      { id: '3l', emoji: '🌸', cue: '💯', prompt: 'तत्र पुष्पम् ___ अस्ति।', ans: 'अवश्यम्', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'तत्र पुष्पम् अवश्यम् अस्ति।', rule: '💯 = अवश्यम्।' },
+      { id: '3m', emoji: '🦚', cue: '🤔', prompt: '___ मयूरः नर्तनं करिष्यति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यं 💯'], audioKey: 'प्रायः मयूरः नर्तनं करिष्यति।', rule: '🤔 = प्रायः।' },
+      { id: '3n', emoji: '🦚', cue: '💯', prompt: 'मयूरः ___ नर्तनं करिष्यति।', ans: 'अवश्यं', opts: ['प्रायः 🤔', 'अवश्यं 💯'], audioKey: 'मयूरः अवश्यं नर्तनं करिष्यति।', rule: '💯 = अवश्यं।' },
+      { id: '3o', emoji: '🌧️', cue: '🤔', prompt: '___ अद्य वृष्टिः भवति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'प्रायः अद्य वृष्टिः भवति।', rule: '🤔 = प्रायः।' },
+      { id: '3p', emoji: '☀️', cue: '💯', prompt: 'श्वः सूर्यः ___ उदेष्यति।', ans: 'अवश्यम्', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'श्वः सूर्यः अवश्यम् उदेष्यति।', rule: '💯 = अवश्यम्।' },
+      { id: '3q', emoji: '🦁', cue: '🤔', prompt: '___ वने सिंहः अस्ति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'प्रायः वने सिंहः अस्ति।', rule: '🤔 = प्रायः।' },
+      { id: '3r', emoji: '🦁', cue: '💯', prompt: 'वने सिंहः ___ अस्ति।', ans: 'अवश्यम्', opts: ['प्रायः 🤔', 'अवश्यम् 💯'], audioKey: 'वने सिंहः अवश्यम् अस्ति।', rule: '💯 = अवश्यम्।' },
+      { id: '3s', emoji: '🐦', cue: '🤔', prompt: '___ कोकिलः गानं करोति।', ans: 'प्रायः', opts: ['प्रायः 🤔', 'अवश्यं 💯'], audioKey: 'प्रायः कोकिलः गानं करोति।', rule: '🤔 = प्रायः।' },
+      { id: '3t', emoji: '🐦', cue: '💯', prompt: 'कोकिलः ___ गानं करोति।', ans: 'अवश्यं', opts: ['प्रायः 🤔', 'अवश्यं 💯'], audioKey: 'कोकिलः अवश्यं गानं करोति।', rule: '💯 = अवश्यं।' }
+    ];
+
+    /* SET 4: Mixed Pool — 6 Flowers + प्रायः/अवश्यम्/वा/न + Spiral Review (20 items) */
+    const SET4_POOL = [
+      { id: '4a', emoji: '🪷', cue: '💯', prompt: 'अत्र ___ अवश्यम् अस्ति।', ans: 'कमलम्', opts: ['कमलम्', 'पाटलम्', 'मल्लिका', 'जपाकुसुमम्'], audioKey: 'अत्र कमलम् अवश्यम् अस्ति।', rule: '🪷 = कमलम्।' },
+      { id: '4b', emoji: '🌹', cue: '🤔', prompt: 'प्रायः तत्र ___ अस्ति।', ans: 'पाटलम्', opts: ['पाटलम्', 'कमलम्', 'सूर्यकान्तिः', 'पुष्पम्'], audioKey: 'प्रायः तत्र पाटलम् अस्ति।', rule: '🌹 = पाटलम्।' },
+      { id: '4c', emoji: '🌻', cue: '💯', prompt: 'अत्र ___ अवश्यम् अस्ति।', ans: 'सूर्यकान्तिः', opts: ['सूर्यकान्तिः', 'मल्लिका', 'कमलम्', 'पाटलम्'], audioKey: 'अत्र सूर्यकान्तिः अवश्यम् अस्ति।', rule: '🌻 = सूर्यकान्तिः।' },
+      { id: '4d', emoji: '🌺', cue: '🤔', prompt: 'प्रायः अत्र ___ अस्ति।', ans: 'जपाकुसुमम्', opts: ['जपाकुसुमम्', 'पुष्पम्', 'कमलम्', 'सूर्यकान्तिः'], audioKey: 'प्रायः अत्र जपाकुसुमम् अस्ति।', rule: '🌺 = जपाकुसुमम्।' },
+      { id: '4e', emoji: '🌼', cue: '💯', prompt: 'तत्र ___ अवश्यम् अस्ति।', ans: 'मल्लिका', opts: ['मल्लिका', 'पाटलम्', 'जपाकुसुमम्', 'कमलम्'], audioKey: 'तत्र मल्लिका अवश्यम् अस्ति।', rule: '🌼 = मल्लिका।' },
+      { id: '4f', emoji: '🌸', cue: '🤔', prompt: 'प्रायः उद्याने ___ अस्ति।', ans: 'पुष्पम्', opts: ['पुष्पम्', 'कमलम्', 'सूर्यकान्तिः', 'मल्लिका'], audioKey: 'प्रायः उद्याने पुष्पम् अस्ति।', rule: '🌸 = पुष्पम्।' },
+      { id: '4g', emoji: '🪷', cue: '❓', prompt: 'तत्र कमलम् अस्ति ___?', ans: 'वा', opts: ['वा', 'प्रायः', 'अवश्यम्', 'न'], audioKey: 'तत्र कमलम् अस्ति वा?', rule: 'प्रश्ने — वा।' },
+      { id: '4h', emoji: '🌹', cue: '❌', prompt: 'अत्र पाटलम् ___।', ans: 'नास्ति', opts: ['नास्ति', 'प्रायः', 'अवश्यम्', 'वा'], audioKey: 'अत्र पाटलम् नास्ति।', rule: 'निषेधे — नास्ति।' },
+      { id: '4i', emoji: '🌻', cue: '🤔', prompt: '___ तत्र सूर्यकान्तिः अस्ति।', ans: 'प्रायः', opts: ['प्रायः', 'अवश्यम्', 'वा', 'न'], audioKey: 'प्रायः तत्र सूर्यकान्तिः अस्ति।', rule: '🤔 = प्रायः।' },
+      { id: '4j', emoji: '🌺', cue: '💯', prompt: 'अत्र जपाकुसुमम् ___ अस्ति।', ans: 'अवश्यम्', opts: ['अवश्यम्', 'प्रायः', 'वा', 'न'], audioKey: 'अत्र जपाकुसुमम् अवश्यम् अस्ति।', rule: '💯 = अवश्यम्।' },
+      { id: '4k', emoji: '🦚', cue: '💯', prompt: '___ अवश्यं नर्तनं करिष्यति।', ans: 'मयूरः', opts: ['मयूरः', 'काकः', 'शुकः', 'बकः'], audioKey: 'मयूरः अवश्यं नर्तनं करिष्यति।', rule: '🦚 = मयूरः।' },
+      { id: '4l', emoji: '🦁', cue: '🤔', prompt: 'प्रायः वने ___ अस्ति।', ans: 'सिंहः', opts: ['सिंहः', 'शशः', 'मृगः', 'शुनकः'], audioKey: 'प्रायः वने सिंहः अस्ति।', rule: '🦁 = सिंहः।' },
+      { id: '4m', emoji: '🌼', cue: '❓', prompt: 'एषा मल्लिका अस्ति ___?', ans: 'वा', opts: ['वा', 'न', 'प्रायः', 'अवश्यम्'], audioKey: 'एषा मल्लिका अस्ति वा?', rule: 'प्रश्ने — वा।' },
+      { id: '4n', emoji: '🌸', cue: '❌', prompt: 'तत्र पुष्पं ___ अस्ति।', ans: 'न', opts: ['न', 'वा', 'प्रायः', 'अवश्यम्'], audioKey: 'तत्र पुष्पं न अस्ति।', rule: 'निषेधे — न।' },
+      { id: '4o', emoji: '🪷', cue: '💯', prompt: 'जले ___ अवश्यं सन्ति।', ans: 'कमलानि', opts: ['कमलानि', 'पाटलानि', 'मल्लिकाः', 'पुष्पम्'], audioKey: 'जले कमलानि अवश्यं सन्ति।', rule: '🪷 = कमलानि (बहुवचनम्)।' },
+      { id: '4p', emoji: '🌹', cue: '🤔', prompt: 'प्रायः उद्याने ___ सन्ति।', ans: 'पाटलानि', opts: ['पाटलानि', 'कमलानि', 'जपाकुसुमम्', 'सूर्यकान्तिः'], audioKey: 'प्रायः उद्याने पाटलानि सन्ति।', rule: '🌹 = पाटलानि (बहुवचनम्)।' },
+      { id: '4q', emoji: '🦢', cue: '🤔', prompt: 'प्रायः सरोवरे ___ अस्ति।', ans: 'हंसः', opts: ['हंसः', 'काकः', 'कपोतः', 'कोकिलः'], audioKey: 'प्रायः सरोवरे हंसः अस्ति।', rule: '🦢 = हंसः।' },
+      { id: '4r', emoji: '🐘', cue: '💯', prompt: '___ अवश्यं चलिष्यति।', ans: 'गजः', opts: ['गजः', 'अश्वः', 'वानरः', 'मृगः'], audioKey: 'गजः अवश्यं चलिष्यति।', rule: '🐘 = गजः।' },
+      { id: '4s', emoji: '🌼', cue: '💯', prompt: 'अत्र ___ अवश्यं सन्ति।', ans: 'मल्लिकाः', opts: ['मल्लिकाः', 'कमलानि', 'पाटलानि', 'पुष्पाणि'], audioKey: 'अत्र मल्लिकाः अवश्यं सन्ति।', rule: '🌼 = मल्लिकाः।' },
+      { id: '4t', emoji: '🌸', cue: '💯', prompt: 'सर्वत्र ___ अवश्यं सन्ति।', ans: 'पुष्पाणि', opts: ['पुष्पाणि', 'कमलम्', 'पाटलम्', 'मल्लिका'], audioKey: 'सर्वत्र पुष्पाणि अवश्यं सन्ति।', rule: '🌸 = पुष्पाणि (बहुवचनम्)।' }
+    ];
+
+    /* SET 5: Pure Visual Match Pool (20 pairs — ZERO English!) */
+    const SET5_POOL = [
+      { id: '5a', left: 'कमलम्', right: '🪷' },
+      { id: '5b', left: 'पाटलम्', right: '🌹' },
+      { id: '5c', left: 'सूर्यकान्तिः', right: '🌻' },
+      { id: '5d', left: 'जपाकुसुमम्', right: '🌺' },
+      { id: '5e', left: 'मल्लिका', right: '🌼' },
+      { id: '5f', left: 'पुष्पम्', right: '🌸' },
+      { id: '5g', left: 'कमलानि', right: '🪷🪷' },
+      { id: '5h', left: 'पाटलानि', right: '🌹🌹' },
+      { id: '5i', left: 'सूर्यकान्तयः', right: '🌻🌻' },
+      { id: '5j', left: 'जपाकुसुमानि', right: '🌺🌺' },
+      { id: '5k', left: 'मल्लिकाः', right: '🌼🌼' },
+      { id: '5l', left: 'पुष्पाणि', right: '🌸🌸' },
+      { id: '5m', left: 'प्रायः', right: '🤔' },
+      { id: '5n', left: 'अवश्यम्', right: '💯' },
+      { id: '5o', left: 'वा', right: '❓' },
+      { id: '5p', left: 'आम्', right: '✅' },
+      { id: '5q', left: 'न', right: '❌' },
+      { id: '5r', left: 'मयूरः', right: '🦚' },
+      { id: '5s', left: 'सिंहः', right: '🦁' },
+      { id: '5t', left: 'हंसः', right: '🦢' }
+    ];
+
+    /* SET 6: Bug Hunt Pool (20 items — Dual-Fix + म्/ं & वचनम् rules) */
+    const SET6_POOL = [
+      { id: '6a', words: ['अत्र', 'कमलम्', 'अवश्यम्', 'सन्ति।'], badIdx: 3, fix: 'अस्ति', altFixes: { 1: 'कमलानि', 3: 'अस्ति' }, rule: 'कमलम् (एकवचनम्) → अस्ति।', audioKey: 'अत्र कमलम् अवश्यम् अस्ति।' },
+      { id: '6b', words: ['तत्र', 'पाटलानि', 'अवश्यं', 'अस्ति।'], badIdx: 3, fix: 'सन्ति', altFixes: { 1: 'पाटलम्', 3: 'सन्ति' }, rule: 'पाटलानि (बहुवचनम्) → सन्ति।', audioKey: 'तत्र पाटलानि अवश्यं सन्ति।' },
+      { id: '6c', words: ['प्रायः', 'अत्र', 'मल्लिका', 'सन्ति।'], badIdx: 3, fix: 'अस्ति', altFixes: { 2: 'मल्लिकाः', 3: 'अस्ति' }, rule: 'मल्लिका (एकवचनम्) → अस्ति।', audioKey: 'प्रायः अत्र मल्लिका अस्ति।' },
+      { id: '6d', words: ['अत्र', 'कमलम्', 'अवश्यं', 'अस्ति।'], badIdx: 2, fix: 'अवश्यम्', rule: 'स्वरात् पूर्वं म् → अवश्यम् अस्ति।', audioKey: 'अत्र कमलम् अवश्यम् अस्ति।' },
+      { id: '6e', words: ['मयूरः', 'अवश्यम्', 'नर्तनं', 'करिष्यति।'], badIdx: 1, fix: 'अवश्यं', rule: 'व्यञ्जनात् पूर्वं ं → अवश्यं नर्तनम्।', audioKey: 'मयूरः अवश्यं नर्तनं करिष्यति।' },
+      { id: '6f', words: ['तत्र', 'पुष्पाणि', 'प्रायः', 'अस्ति।'], badIdx: 3, fix: 'सन्ति', altFixes: { 1: 'पुष्पम्', 3: 'सन्ति' }, rule: 'पुष्पाणि (बहुवचनम्) → सन्ति।', audioKey: 'तत्र पुष्पाणि प्रायः सन्ति।' },
+      { id: '6g', words: ['अत्र', 'जपाकुसुमम्', 'अवश्यम्', 'सन्ति।'], badIdx: 3, fix: 'अस्ति', altFixes: { 1: 'जपाकुसुमानि', 3: 'अस्ति' }, rule: 'जपाकुसुमम् (एकवचनम्) → अस्ति।', audioKey: 'अत्र जपाकुसुमम् अवश्यम् अस्ति।' },
+      { id: '6h', words: ['प्रायः', 'सूर्यकान्तिः', 'तत्र', 'सन्ति।'], badIdx: 3, fix: 'अस्ति', altFixes: { 1: 'सूर्यकान्तयः', 3: 'अस्ति' }, rule: 'सूर्यकान्तिः (एकवचनम्) → अस्ति।', audioKey: 'प्रायः सूर्यकान्तिः तत्र अस्ति।' },
+      { id: '6i', words: ['तत्र', 'मल्लिकाः', 'अवश्यं', 'अस्ति।'], badIdx: 3, fix: 'सन्ति', altFixes: { 1: 'मल्लिका', 3: 'सन्ति' }, rule: 'मल्लिकाः (बहुवचनम्) → सन्ति।', audioKey: 'तत्र मल्लिकाः अवश्यं सन्ति।' },
+      { id: '6j', words: ['कोकिलः', 'अवश्यम्', 'गानं', 'करिष्यति।'], badIdx: 1, fix: 'अवश्यं', rule: 'व्यञ्जनात् पूर्वं ं → अवश्यं गानम्।', audioKey: 'कोकिलः अवश्यं गानं करिष्यति।' },
+      { id: '6k', words: ['अत्र', 'पाटलम्', 'अवश्यं', 'अस्ति।'], badIdx: 2, fix: 'अवश्यम्', rule: 'स्वरात् पूर्वं म् → अवश्यम् अस्ति।', audioKey: 'अत्र पाटलम् अवश्यम् अस्ति।' },
+      { id: '6l', words: ['उद्याने', 'कमलानि', 'प्रायः', 'अस्ति।'], badIdx: 3, fix: 'सन्ति', altFixes: { 1: 'कमलम्', 3: 'सन्ति' }, rule: 'कमलानि (बहुवचनम्) → सन्ति।', audioKey: 'उद्याने कमलानि प्रायः सन्ति।' },
+      { id: '6m', words: ['सिंहः', 'अवश्यम्', 'गर्जनं', 'करोति।'], badIdx: 1, fix: 'अवश्यं', rule: 'व्यञ्जनात् पूर्वं ं → अवश्यं गर्जनम्।', audioKey: 'सिंहः अवश्यं गर्जनं करोति।' },
+      { id: '6n', words: ['प्रायः', 'वने', 'गजाः', 'अस्ति।'], badIdx: 3, fix: 'सन्ति', altFixes: { 2: 'गजः', 3: 'सन्ति' }, rule: 'गजाः (बहुवचनम्) → सन्ति।', audioKey: 'प्रायः वने गजाः सन्ति।' },
+      { id: '6o', words: ['तत्र', 'पुष्पम्', 'अवश्यं', 'अस्ति।'], badIdx: 2, fix: 'अवश्यम्', rule: 'स्वरात् पूर्वं म् → अवश्यम् अस्ति।', audioKey: 'तत्र पुष्पम् अवश्यम् अस्ति।' },
+      { id: '6p', words: ['अत्र', 'जपाकुसुमानि', 'अवश्यं', 'अस्ति।'], badIdx: 3, fix: 'सन्ति', altFixes: { 1: 'जपाकुसुमम्', 3: 'सन्ति' }, rule: 'जपाकुसुमानि (बहुवचनम्) → सन्ति।', audioKey: 'अत्र जपाकुसुमानि अवश्यं सन्ति।' },
+      { id: '6q', words: ['अश्वः', 'अवश्यम्', 'धावति।'], badIdx: 1, fix: 'अवश्यं', rule: 'व्यञ्जनात् पूर्वं ं → अवश्यं धावति।', audioKey: 'अश्वः अवश्यं धावति।' },
+      { id: '6r', words: ['प्रायः', 'हंसाः', 'अत्र', 'अस्ति।'], badIdx: 3, fix: 'सन्ति', altFixes: { 1: 'हंसः', 3: 'सन्ति' }, rule: 'हंसाः (बहुवचनम्) → सन्ति।', audioKey: 'प्रायः हंसाः अत्र सन्ति।' },
+      { id: '6s', words: ['शुकः', 'अवश्यम्', 'वदिष्यति।'], badIdx: 1, fix: 'अवश्यं', rule: 'व्यञ्जनात् पूर्वं ं → अवश्यं वदिष्यति।', audioKey: 'शुकः अवश्यं वदिष्यति।' },
+      { id: '6t', words: ['श्वः', 'सूर्यः', 'अवश्यं', 'उदेष्यति।'], badIdx: 2, fix: 'अवश्यम्', rule: 'स्वरात् पूर्वं म् → अवश्यम् उदेष्यति।', audioKey: 'श्वः सूर्यः अवश्यम् उदेष्यति।' }
+    ];
+
+    const MODULES = [
+      {
+        id: 1, label: '१. प्रायः', type: 'mcq', batchSize: 5,
+        intro: {
+          title: 'प्रायः',
+          legend: [{ w: 'प्रायः', em: '🤔' }, { w: 'प्रायः अस्ति', em: '🪷 🤔' }],
+          examples: [{ sa: 'प्रायः तत्र कमलम् अस्ति।', vis: '🪷 🤔' }, { sa: 'प्रायः अद्य वृष्टिः भवति।', vis: '🌧️ 🤔' }]
+        },
+        pool: SET1_POOL
+      },
+      {
+        id: 2, label: '२. अवश्यम्', type: 'mcq', batchSize: 5,
+        intro: {
+          title: 'अवश्यम्',
+          legend: [{ w: 'अवश्यम्', em: '💯' }, { w: 'अवश्यं करोति', em: '🦚 💯' }],
+          examples: [{ sa: 'अत्र पाटलम् अवश्यम् अस्ति।', vis: '🌹 💯' }, { sa: 'मयूरः अवश्यं नर्तनं करिष्यति।', vis: '🦚 💯' }]
+        },
+        pool: SET2_POOL
+      },
+      { id: 3, label: '३. प्रायः / अवश्यम्', type: 'mcq', batchSize: 5, intro: null, pool: SET3_POOL },
+      { id: 4, label: '४. मिश्रणम्', type: 'mcq', batchSize: 5, intro: null, pool: SET4_POOL },
+      { id: 5, label: '५. मेलयत', type: 'match', batchSize: 6, saTitle: 'मेलयत (पदम् ↔ चित्रम्)', intro: null, pool: SET5_POOL },
+      { id: 6, label: '६. शोधनम्', type: 'bug', batchSize: 5, intro: null, pool: SET6_POOL }
+    ];
+
+    let state = getState();
+    let currentModuleIdx = 0;
+    let showingVocabPrimer = true;
+    let showingIntro = false;
+    let activeQuestions = [];
+    let qIndex = 0;
+    let selectedOpt = null;
+    let selectedBugIdx = null;
+    let checked = false;
+    let sessionScore = 0;
+    let matchSelectedSubj = null;
+    let matchedCount = 0;
+    let levelRound = 1;
+
+    const setPillsEl = document.getElementById('setPills');
+    const stageAreaEl = document.getElementById('stageArea');
+    const progBarEl = document.getElementById('progBar');
+    const xpValEl = document.getElementById('xpVal');
+    const mainCtaEl = document.getElementById('mainCta');
+    const fbStripEl = document.getElementById('fbStrip');
+    const fbTextEl = document.getElementById('fbText');
+    const iastBtnEl = document.getElementById('iastBtn');
+
+    const explainModalEl = document.getElementById('explainModal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const modalMeaningTextEl = document.getElementById('modalMeaningText');
+    const modalBreakdownCardEl = document.getElementById('modalBreakdownCard');
+    const modalListenBtnEl = document.getElementById('modalListenBtn');
+
+    const suchiModalEl = document.getElementById('suchiModal');
+    const suchiBodyEl = document.getElementById('suchiBody');
+
+    xpValEl.textContent = state.xp || 0;
+    iastBtnEl.classList.toggle('on', showIAST);
+
+    iastBtnEl.onclick = () => {
+      showIAST = !showIAST;
+      localStorage.setItem('sss_show_iast', showIAST ? '1' : '0');
+      iastBtnEl.classList.toggle('on', showIAST);
+      const modObj = MODULES[currentModuleIdx];
+      if (showingVocabPrimer) renderVocabPrimer();
+      else if (showingIntro) renderIntroCard(modObj);
+      else if (modObj.type === 'match') renderMatchGame(modObj, true);
+      else if (qIndex < activeQuestions.length) renderStep();
+    };
+
+    function speakText(text) { if (window.AudioEngine && typeof window.AudioEngine.speak === 'function') window.AudioEngine.speak(text); }
+    function playFx(name) { if (window.AudioEngine && typeof window.AudioEngine[name] === 'function') { try { window.AudioEngine[name](); } catch {} } }
+
+    function renderModulePills() {
+      const doneSets = getDoneSets();
+      setPillsEl.innerHTML = MODULES.map((m, idx) => {
+        const isDone = doneSets.has(m.id);
+        return `<button type="button" class="set-pill ${isDone ? 'done' : ''} ${idx === currentModuleIdx ? 'active' : ''}" data-mod="${idx}">${isDone ? '✓ ' : ''}${m.label}</button>`;
+      }).join('');
+      setPillsEl.querySelectorAll('.set-pill').forEach((btn) => {
+        btn.onclick = () => {
+          playFx('pop');
+          showingVocabPrimer = false;
+          currentModuleIdx = Number(btn.dataset.mod);
+          startModule();
+        };
+      });
+    }
+
+    function openExplanationModal(item, customFix = null) {
+      modalTitleEl.textContent = 'विवरणम्';
+      modalListenBtnEl.style.display = item.audioKey ? 'inline-block' : 'none';
+      modalMeaningTextEl.innerHTML = customFix ? `<strong>शुद्धम्:</strong> ${customFix}` : (item.audioKey ? `<strong>${item.audioKey}</strong>` : '');
+      modalBreakdownCardEl.innerHTML = item.rule || '';
+      explainModalEl.classList.add('open');
+    }
+    function closeExplanationModal() { explainModalEl.classList.remove('open'); }
+
+    /* Pre-Level Flower Vocabulary Primer */
+    function renderVocabPrimer() {
+      showingVocabPrimer = true;
+      showingIntro = false;
+      renderModulePills();
+      progBarEl.style.width = '0%';
+      fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn';
+      mainCtaEl.disabled = false;
+      mainCtaEl.textContent = 'अग्रिमम् →';
+
+      stageAreaEl.innerHTML = `
+        <div class="parchment-hero">
+          <h2 class="parchment-title">पुष्प-परिचयः</h2>
+          <p class="primer-sub">एतानि पुष्पाणि सन्ति, मनसि रक्षन्तु।</p>
+          <div class="primer-grid">
+            ${LEVEL_VOCAB.items.map((v) => `
+              <button type="button" class="primer-chip" data-say="${v.sa}">
+                <span class="em">${v.emoji}</span>
+                <div><span>${v.sa}</span>${iastSpan(v.sa)}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      stageAreaEl.querySelectorAll('.primer-chip').forEach((b) => {
+        b.onclick = () => { playFx('pop'); speakText(b.dataset.say); };
+      });
+    }
+
+    /* End-of-Level पुष्पाणां सूची & Bookmark Popup (Set 6 Only) */
+    function openSuchiModal() {
+      const saved = isBookmarked(LEVEL_VOCAB.id);
+      suchiBodyEl.innerHTML = `
+        <strong style="color:var(--pri);">अस्मिन् स्तरे पठितानि पुष्पाणि:</strong>
+        <div class="vocab-grid">
+          ${LEVEL_VOCAB.items.map((v) => `
+            <button type="button" class="vocab-chip" data-say="${v.sa}">
+              <span>${v.emoji}</span><span>${v.sa}</span><span class="en">${v.en}</span>
+            </button>
+          `).join('')}
+        </div>
+        <strong style="color:var(--pri);">अव्ययानि:</strong>
+        <div class="legend-grid" style="margin-bottom:12px;">
+          <div class="legend-tile" data-say="प्रायः">🤔<span class="legend-word">प्रायः</span></div>
+          <div class="legend-tile" data-say="अवश्यम्">💯<span class="legend-word">अवश्यम्</span></div>
+        </div>
+        <button type="button" class="bm-btn ${saved ? 'saved' : ''}" id="popupBmBtn">
+          ${saved ? '✓ शब्दकोशे रक्षितम् (Saved in Profile)' : '🔖 शब्दकोशे रक्ष (Bookmark to Profile)'}
+        </button>
+      `;
+      suchiBodyEl.querySelectorAll('[data-say]').forEach((b) => {
+        b.onclick = () => { playFx('pop'); speakText(b.dataset.say); };
+      });
+      document.getElementById('popupBmBtn').onclick = (e) => {
+        playFx('ok');
+        const nowSaved = toggleBookmark(LEVEL_VOCAB);
+        e.currentTarget.classList.toggle('saved', nowSaved);
+        e.currentTarget.textContent = nowSaved
+          ? '✓ शब्दकोशे रक्षितम् (Saved in Profile)'
+          : '🔖 शब्दकोशे रक्ष (Bookmark to Profile)';
+      };
+      suchiModalEl.classList.add('open');
+    }
+    function closeSuchiModal() { suchiModalEl.classList.remove('open'); }
+
+    function renderIntroCard(modObj) {
+      showingIntro = true;
+      progBarEl.style.width = '0%';
+      fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn'; mainCtaEl.disabled = false; mainCtaEl.textContent = 'आरम्भं कुर्मः →';
+      stageAreaEl.innerHTML = `
+        <div class="parchment-hero">
+          <h2 class="parchment-title">${modObj.intro.title}</h2>
+          <div class="legend-grid">
+            ${modObj.intro.legend.map((l) => `
+              <button type="button" class="legend-tile" data-say="${l.w}">
+                <span>${l.em}</span>
+                <div><span class="legend-word">${l.w}</span>${iastSpan(l.w)}</div>
+              </button>
+            `).join('')}
+          </div>
+          ${modObj.intro.examples.map((ex) => `
+            <div class="example-split">
+              <div class="ex-text-box">${ex.sa}${iastSpan(ex.sa)}</div>
+              <div class="ex-vis-box">${ex.vis}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      stageAreaEl.querySelectorAll('.legend-tile').forEach((b) => {
+        b.onclick = () => { playFx('pop'); speakText(b.dataset.say); };
+      });
+    }
+
+    function startModule(skipIntro = false) {
+      renderModulePills();
+      const modObj = MODULES[currentModuleIdx];
+      qIndex = 0; sessionScore = 0;
+      if (modObj.intro && !skipIntro) renderIntroCard(modObj);
+      else if (modObj.type === 'match') { showingIntro = false; renderMatchGame(modObj); }
+      else { showingIntro = false; activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 5); renderStep(); }
+    }
+
+    function renderMatchGame(modObj, keepBatch = false) {
+      checked = false; matchSelectedSubj = null; matchedCount = 0;
+      if (!keepBatch) activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 6);
+      progBarEl.style.width = '0%'; fbStripEl.className = 'feedback-strip';
+      mainCtaEl.className = 'cta-btn'; mainCtaEl.disabled = true; mainCtaEl.textContent = 'सर्वं मेलय...';
+
+      const leftItems = autoShuffle(activeQuestions.map((p, i) => ({ text: p.left, id: i })));
+      const rightItems = autoShuffle(activeQuestions.map((p, i) => ({ text: p.right, id: i })));
+
+      stageAreaEl.innerHTML = `
+        <div class="match-card">
+          <span class="task-pill">${modObj.saTitle}</span>
+          <div class="match-grid">
+            <div class="match-col"><div class="match-col-title">पदम्</div>${leftItems.map((s) => `<button type="button" class="match-tile" data-type="subj" data-id="${s.id}">${s.text}${iastSpan(s.text)}</button>`).join('')}</div>
+            <div class="match-col"><div class="match-col-title">चित्रम्</div>${rightItems.map((v) => `<button type="button" class="match-tile" data-type="verb" data-id="${v.id}">${v.text}</button>`).join('')}</div>
+          </div>
+        </div>
+      `;
+
+      const totalPairs = activeQuestions.length;
+      stageAreaEl.querySelectorAll('[data-type="subj"]').forEach((btn) => {
+        btn.onclick = () => {
+          if (btn.classList.contains('matched')) return;
+          playFx('pop');
+          stageAreaEl.querySelectorAll('[data-type="subj"]').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected'); matchSelectedSubj = btn; speakText(btn.firstChild.textContent);
+        };
+      });
+      stageAreaEl.querySelectorAll('[data-type="verb"]').forEach((btn) => {
+        btn.onclick = () => {
+          if (btn.classList.contains('matched') || !matchSelectedSubj) return;
+          if (matchSelectedSubj.dataset.id === btn.dataset.id) {
+            playFx('ok');
+            matchSelectedSubj.classList.remove('selected'); matchSelectedSubj.classList.add('matched'); btn.classList.add('matched');
+            matchedCount += 1;
+            fbTextEl.textContent = 'साधु!'; fbStripEl.className = 'feedback-strip show good';
+            progBarEl.style.width = `${Math.round((matchedCount / totalPairs) * 100)}%`;
+            matchSelectedSubj = null;
+            if (matchedCount === totalPairs) {
+              sessionScore = totalPairs; qIndex = totalPairs;
+              mainCtaEl.disabled = false; mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = 'समाप्तम् →';
+            }
+          } else {
+            playFx('err'); btn.classList.add('wrong-shake'); setTimeout(() => btn.classList.remove('wrong-shake'), 350);
+            fbTextEl.textContent = 'पुनः प्रयतस्व!'; fbStripEl.className = 'feedback-strip show bad';
+          }
+        };
+      });
+    }
+
+    function renderStep() {
+      checked = false; selectedOpt = null; selectedBugIdx = null;
+      fbStripEl.className = 'feedback-strip'; mainCtaEl.className = 'cta-btn';
+      const modObj = MODULES[currentModuleIdx];
+      const total = activeQuestions.length;
+      progBarEl.style.width = `${Math.round((qIndex / total) * 100)}%`;
+      if (qIndex >= total) { renderVictory(); return; }
+
+      const item = activeQuestions[qIndex];
+      mainCtaEl.disabled = true; mainCtaEl.textContent = 'परीक्षां कुरु';
+
+      if (modObj.type === 'bug') {
+        stageAreaEl.innerHTML = `
+          <div class="bug-card">
+            <div style="font-size:2.4rem;">🔍 🐛</div>
+            <span class="task-pill">अशुद्धं पदं स्पृश!</span>
+            <div class="bug-sentence">
+              ${item.words.map((w, i) => `<button type="button" class="bug-word" data-idx="${i}">${w}${iastSpan(w)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        stageAreaEl.querySelectorAll('.bug-word').forEach((btn) => {
+          btn.onclick = () => {
+            if (checked) return; playFx('pop');
+            stageAreaEl.querySelectorAll('.bug-word').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected'); selectedBugIdx = Number(btn.dataset.idx); mainCtaEl.disabled = false;
+          };
+        });
+        return;
+      }
+
+      const optsToRender = modObj.id === 3 ? item.opts : autoShuffle(item.opts);
+      stageAreaEl.innerHTML = `
+        <div class="split-stage">
+          <div class="q-left-card">
+            <h2 class="q-sentence">${item.prompt}${iastSpan(item.prompt)}</h2>
+            <button type="button" class="listen-btn" id="sayBtn">🔊 शृणु</button>
+          </div>
+          <div class="q-right-card">
+            <div class="big-emoji">${item.emoji}</div>
+            <div class="cue-emoji">${item.cue || ''}</div>
+          </div>
+        </div>
+        <div class="opt-grid-2x2">
+          ${optsToRender.map((opt) => {
+            const cleanVal = opt.split(' ')[0];
+            return `<button type="button" class="opt-tile" data-val="${cleanVal}">${opt}${iastSpan(cleanVal)}</button>`;
+          }).join('')}
+        </div>
+      `;
+      document.getElementById('sayBtn').onclick = () => speakText(item.audioKey);
+      stageAreaEl.querySelectorAll('.opt-tile').forEach((btn) => {
+        btn.onclick = () => {
+          if (checked) return; playFx('pop');
+          stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => c.classList.remove('selected'));
+          btn.classList.add('selected'); selectedOpt = btn.dataset.val; mainCtaEl.disabled = false;
+        };
+      });
+      speakText(item.audioKey);
+    }
+
+    mainCtaEl.onclick = () => {
+      if (showingVocabPrimer) {
+        showingVocabPrimer = false;
+        playFx('pop');
+        startModule();
+        return;
+      }
+
+      const modObj = MODULES[currentModuleIdx];
+      if (showingIntro) { showingIntro = false; activeQuestions = pickFreshBatch(modObj.id, modObj.pool, modObj.batchSize || 5); renderStep(); return; }
+      if (modObj.type === 'match' && matchedCount === activeQuestions.length) { renderVictory(); return; }
+      if (qIndex >= activeQuestions.length) {
+        if (currentModuleIdx === MODULES.length - 1) { window.location.href = 'index.html'; return; }
+        currentModuleIdx += 1; startModule(); return;
+      }
+
+      const item = activeQuestions[qIndex];
+      if (checked) { qIndex += 1; renderStep(); return; }
+      checked = true;
+
+      let isRight = false;
+      let customFix = null;
+
+      if (modObj.type === 'bug') {
+        const alt = item.altFixes || {};
+        if (alt[selectedBugIdx]) {
+          isRight = true;
+          customFix = `${item.words[selectedBugIdx]} → ${alt[selectedBugIdx]}`;
+          const btn = stageAreaEl.querySelector(`.bug-word[data-idx="${selectedBugIdx}"]`);
+          if (btn) { btn.classList.remove('selected'); btn.classList.add('correct'); btn.textContent = customFix; }
+        } else {
+          isRight = selectedBugIdx === item.badIdx;
+          const badBtn = stageAreaEl.querySelector(`.bug-word[data-idx="${item.badIdx}"]`);
+          if (badBtn) { badBtn.classList.add('correct'); badBtn.textContent = `${item.words[item.badIdx]} → ${item.fix}`; }
+        }
+      } else {
+        isRight = selectedOpt === item.ans;
+        stageAreaEl.querySelectorAll('.opt-tile').forEach((c) => {
+          c.disabled = true;
+          if (c.dataset.val === item.ans) c.classList.add('correct');
+          else if (c.dataset.val === selectedOpt) c.classList.add('wrong');
+        });
+      }
+
+      if (isRight) {
+        sessionScore += 1;
+        const nextXp = (getState().xp || 0) + 5;
+        state = setState({ xp: nextXp }); xpValEl.textContent = nextXp;
+        playFx('ok');
+        fbTextEl.textContent = 'साधु!'; fbStripEl.className = 'feedback-strip show good';
+        mainCtaEl.className = 'cta-btn ok'; mainCtaEl.textContent = 'अग्रिमम् →';
+      } else {
+        playFx('err');
+        fbTextEl.textContent = 'पुनः पश्य!'; fbStripEl.className = 'feedback-strip show bad';
+        mainCtaEl.className = 'cta-btn bad'; mainCtaEl.textContent = 'अग्रिमम् →';
+        openExplanationModal(item);
+      }
+    };
+
+    function renderVictory() {
+      progBarEl.style.width = '100%';
+      const modObj = MODULES[currentModuleIdx];
+      markSetDone(modObj.id); renderModulePills();
+
+      const cur = getState();
+      const u5Done = new Set(cur.u5Completed || []);
+      const isLastSet = currentModuleIdx === MODULES.length - 1;
+      if (isLastSet) u5Done.add(3);
+      const nextXp = (cur.xp || 0) + 15;
+      setState({ xp: nextXp, u5Completed: Array.from(u5Done) });
+      xpValEl.textContent = nextXp; playFx('win');
+
+      const total = activeQuestions.length;
+      const pct = Math.round((sessionScore / total) * 100);
+      const nextMod = isLastSet ? null : MODULES[currentModuleIdx + 1];
+
+      if (isLastSet) {
+        /* END OF LEVEL (Set 6): Show Bookmark + Full-Level Replay from Set 1 */
+        stageAreaEl.innerHTML = `
+          <div class="parchment-hero">
+            <div style="font-size:2.8rem;">🏆</div>
+            <h2 class="parchment-title" style="margin:4px 0;">स्तरः ५.३ समाप्तः!</h2>
+            <p style="font-size:0.86rem; color:var(--muted); margin:4px 0;">Round ${levelRound} &bull; <strong>${sessionScore}/${total} (${pct}%)</strong> &bull; +15 XP</p>
+
+            <div class="victory-actions">
+              <button type="button" class="suchi-open-btn" id="openSuchiBtn">📋 पुष्पाणां सूची (🔖 Bookmark)</button>
+              <button type="button" class="replay-btn" id="replayLevelBtn">🔄 इतोऽपि अधिकं ज्ञातुं पुनः अभ्यासं कुर्मः</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('openSuchiBtn').onclick = () => { playFx('pop'); openSuchiModal(); };
+        document.getElementById('replayLevelBtn').onclick = () => {
+          playFx('pop');
+          levelRound += 1;
+          currentModuleIdx = 0;
+          showingVocabPrimer = false;
+          startModule(true);
+        };
+
+        mainCtaEl.disabled = false;
+        mainCtaEl.className = 'cta-btn ok';
+        mainCtaEl.textContent = 'स्तर-सूचीं प्रति →';
+
+        setTimeout(() => openSuchiModal(), 450);
+      } else {
+        /* SETS 1–5: Clean Victory Screen — Straight to Next Set */
+        stageAreaEl.innerHTML = `
+          <div class="parchment-hero">
+            <div style="font-size:2.8rem;">🏆</div>
+            <h2 class="parchment-title" style="margin:4px 0;">${modObj.label} समाप्तः!</h2>
+            <p style="font-size:0.88rem; color:var(--muted); margin:6px 0;"><strong>${sessionScore}/${total} (${pct}%)</strong> &bull; +15 XP</p>
+          </div>
+        `;
+        mainCtaEl.disabled = false;
+        mainCtaEl.className = 'cta-btn ok';
+        mainCtaEl.textContent = `अग्रिमः — ${nextMod.label} →`;
+      }
+    }
+
+    document.getElementById('fbExplainBtn').onclick = () => { if (MODULES[currentModuleIdx].type !== 'match' && activeQuestions[qIndex]) openExplanationModal(activeQuestions[qIndex]); };
+    document.getElementById('modalCloseBtn').onclick = closeExplanationModal;
+    document.getElementById('modalListenBtn').onclick = () => { if (activeQuestions[qIndex] && activeQuestions[qIndex].audioKey) speakText(activeQuestions[qIndex].audioKey); };
+    document.getElementById('modalContinueBtn').onclick = () => { closeExplanationModal(); if (checked && MODULES[currentModuleIdx].type !== 'match' && qIndex < activeQuestions.length) { qIndex += 1; renderStep(); } };
+    explainModalEl.onclick = (e) => { if (e.target === explainModalEl) closeExplanationModal(); };
+
+    document.getElementById('suchiCloseBtn').onclick = closeSuchiModal;
+    document.getElementById('suchiDoneBtn').onclick = closeSuchiModal;
+    suchiModalEl.onclick = (e) => { if (e.target === suchiModalEl) closeSuchiModal(); };
+
+    /* Start with the Pre-Level Flower Primer */
+    renderVocabPrimer();
+  </script>
+  <script src="js/profile-drawer.js"></script>
+</body>
+</html>
